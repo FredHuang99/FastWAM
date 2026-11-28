@@ -78,15 +78,18 @@ def a100_json(name):
 
 
 def c36_two():
-    """11-29 (user-approved fallback): if c36fb_gate.py on the A100 started the fallback (C36FB_GATE.json fallback
-    true), card 36's verdict is the A100 one (V22_C36_A100.json) and nothing else; otherwise the A40's V22_C36."""
-    g = a100_json("C36FB_GATE.json") or {}
-    if g.get("fallback"):
-        j, src = a100_json("V22_C36_A100.json"), "A100 fallback"
-    else:
-        j, src = a40_json("V22_C36.json"), "A40"
+    """Card 36's 'condition two' for cards 37 / 35. The A40 is the registered machine, so its verdict (V22_C36.json) is
+    preferred; the A100 fallback verdict (V22_C36_A100.json) is used only when the A40 has not produced one.
+    11-29: the A100 fallback gate instance that started 01:08 predates the 04:xx revision, so it still forces the
+    fallback at noon whether or not the A40 judges card 36 on its freed GPUs 0-3; preferring the A40 verdict here means
+    cards 37 / 35 key off it as soon as it lands instead of waiting for the slower A100 re-run, independent of what the
+    running gate writes to C36FB_GATE.json."""
+    j = a40_json("V22_C36.json")
+    src = "A40"
     if not j or "early_stop" not in j:
-        return None, f"card 36 ({src}) not final"
+        j, src = a100_json("V22_C36_A100.json"), "A100 fallback"
+    if not j or "early_stop" not in j:
+        return None, "card 36 not final (neither the A40 nor the A100 fallback has a verdict)"
     return bool(j.get("card37_condition_two")), \
         f"card 36 ({src}) condition two {j.get('card37_condition_two')} ({j.get('verdict')})"
 
