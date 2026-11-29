@@ -17433,6 +17433,171 @@ tasks:
   command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag8.py report"
   pass_if: "m['rc'] == 0"
 
+# 11-29 20:33 (Opus, patrol round 7): diagnostic 8 reached the line on rearrange seed 18 with execute 16
+# (1-50 43 vs 31, gain +12; 1-100 89 vs 61; DIAG_V22_DIAG8.json rearr18_x16). The decision tree puts "which execution
+# setting the rearrange main table uses" to the user; the main-table cell is the two-seed mean, so the same setting on
+# seed 17 (rearr_pw_e30, 93 with execute 8) is needed for that choice. Described only, same arguments as the seed-18
+# cells (1-50 then 51-100, closed_loop/d8), report v22_verdict.py desc beside the seed-17 execute-8 episodes (v20).
+- id: A40-d8x-rearr17_x16-a0
+  lane: a40
+  kind: closed_loop
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "diagnostic 8 follow-up (described only): rearr_pw_e30 (seed 17) on rearrange_blocks 1-50 with --execute 16, the setting that reached the line on seed 18; shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_e30/export_e30.pt
+  label: rearr_pw_e30_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "16", "--limit", "50", "--shard", "0/5"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8x-rearr17_x16-a1
+  lane: a40
+  kind: closed_loop
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "diagnostic 8 follow-up (described only): rearr_pw_e30 (seed 17) on rearrange_blocks 1-50 with --execute 16, the setting that reached the line on seed 18; shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_e30/export_e30.pt
+  label: rearr_pw_e30_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "16", "--limit", "50", "--shard", "1/5"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8x-rearr17_x16-a2
+  lane: a40
+  kind: closed_loop
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "diagnostic 8 follow-up (described only): rearr_pw_e30 (seed 17) on rearrange_blocks 1-50 with --execute 16, the setting that reached the line on seed 18; shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_e30/export_e30.pt
+  label: rearr_pw_e30_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "16", "--limit", "50", "--shard", "2/5"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8x-rearr17_x16-a3
+  lane: a40
+  kind: closed_loop
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "diagnostic 8 follow-up (described only): rearr_pw_e30 (seed 17) on rearrange_blocks 1-50 with --execute 16, the setting that reached the line on seed 18; shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_e30/export_e30.pt
+  label: rearr_pw_e30_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "16", "--limit", "50", "--shard", "3/5"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8x-rearr17_x16-a4
+  lane: a40
+  kind: closed_loop
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "diagnostic 8 follow-up (described only): rearr_pw_e30 (seed 17) on rearrange_blocks 1-50 with --execute 16, the setting that reached the line on seed 18; shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_e30/export_e30.pt
+  label: rearr_pw_e30_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "16", "--limit", "50", "--shard", "4/5"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8x-rearr17_x16-b0
+  lane: a40
+  kind: closed_loop
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "diagnostic 8 follow-up (described only): rearr_pw_e30 (seed 17) on rearrange_blocks 51-100 with --execute 16, the setting that reached the line on seed 18; shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_e30/export_e30.pt
+  label: rearr_pw_e30_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "16", "--from-scene", "51", "--limit", "50", "--shard", "0/5"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8x-rearr17_x16-b1
+  lane: a40
+  kind: closed_loop
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "diagnostic 8 follow-up (described only): rearr_pw_e30 (seed 17) on rearrange_blocks 51-100 with --execute 16, the setting that reached the line on seed 18; shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_e30/export_e30.pt
+  label: rearr_pw_e30_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "16", "--from-scene", "51", "--limit", "50", "--shard", "1/5"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8x-rearr17_x16-b2
+  lane: a40
+  kind: closed_loop
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "diagnostic 8 follow-up (described only): rearr_pw_e30 (seed 17) on rearrange_blocks 51-100 with --execute 16, the setting that reached the line on seed 18; shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_e30/export_e30.pt
+  label: rearr_pw_e30_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "16", "--from-scene", "51", "--limit", "50", "--shard", "2/5"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8x-rearr17_x16-b3
+  lane: a40
+  kind: closed_loop
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "diagnostic 8 follow-up (described only): rearr_pw_e30 (seed 17) on rearrange_blocks 51-100 with --execute 16, the setting that reached the line on seed 18; shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_e30/export_e30.pt
+  label: rearr_pw_e30_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "16", "--from-scene", "51", "--limit", "50", "--shard", "3/5"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8x-rearr17_x16-b4
+  lane: a40
+  kind: closed_loop
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "diagnostic 8 follow-up (described only): rearr_pw_e30 (seed 17) on rearrange_blocks 51-100 with --execute 16, the setting that reached the line on seed 18; shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_e30/export_e30.pt
+  label: rearr_pw_e30_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "16", "--from-scene", "51", "--limit", "50", "--shard", "4/5"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8x-rearr17_x16-report
+  lane: a40cpu
+  kind: shell
+  after: [A40-d8x-rearr17_x16-a0, A40-d8x-rearr17_x16-a1, A40-d8x-rearr17_x16-a2, A40-d8x-rearr17_x16-a3, A40-d8x-rearr17_x16-a4, A40-d8x-rearr17_x16-b0, A40-d8x-rearr17_x16-b1, A40-d8x-rearr17_x16-b2, A40-d8x-rearr17_x16-b3, A40-d8x-rearr17_x16-b4]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "diagnostic 8 follow-up (described): rearr_pw_e30 execute 16 beside execute 8 (v20), and the seed-18 pair, success 1-100 and the split classes (v22_verdict.py desc)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v22_verdict.py desc rearrange_blocks v20:rearr_pw_e30 d8:rearr_pw_e30_x16 v21:rearr_pw_s18_e30 d8:rearr_pw_s18_e30_x16 --name=d8x_rearr_x16"
+  pass_if: "m['rc'] == 0"
+
 # 11-28 16:44 (Opus): plan v22 rev. 1 diagnostic 7(a) (CPU, existing episodes; its majority_above feeds card 32's gate) and diagnostic 9
 # (record off at test time, both seeds of rearr_pw e30, scenes 1-50), after diagnostic 8 (v22b 1.2 order).
 # Reports scripts/fullft/diag7a.py / diag_v22.py diag9, written before any of these numbers.
