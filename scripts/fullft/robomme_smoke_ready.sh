@@ -31,6 +31,11 @@ if [ ! -f $CD/.verified ]; then
   if [ -d $CD ]; then
     say "$C: copy here without .verified: verifying"
     $HFPY scripts/fullft/cache_relay.py verify $CD 2>&1 | tail -n 4; rc=${PIPESTATUS[0]}
+    if [ "$rc" != 0 ]; then          # e.g. a fetch cut off by the container restart: fetch again
+      say "$C: verify failed (exit $rc): fetching again from the cache relay"
+      HF_HUB_DOWNLOAD_TIMEOUT=60 $HFPY scripts/fullft/cache_relay.py get --name $C --dest outputs/memory_v2/press \
+        2>&1 | tail -n 4; rc=${PIPESTATUS[0]}
+    fi
   else
     say "$C: fetching from the cache relay"
     HF_HUB_DOWNLOAD_TIMEOUT=60 $HFPY scripts/fullft/cache_relay.py get --name $C --dest outputs/memory_v2/press \
