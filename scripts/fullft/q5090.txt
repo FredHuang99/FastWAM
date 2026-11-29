@@ -77,6 +77,21 @@ c25desc-close-e30 | gpu1 | bash scripts/fullft/relay_has.sh obs_cf200_e30 | expo
 probe-obs_s800_20_e10 | gpu1 | bash scripts/fullft/relay_has.sh obs_s800_20_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUNS=obs_s800_20 TAG=e10 bash scripts/fullft/card13b_5090.sh
 probe-obs_s800_s18_e10 | gpu1 | bash scripts/fullft/relay_has.sh obs_s800_s18_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUNS=obs_s800_s18 TAG=e10 bash scripts/fullft/card13b_5090.sh
 probe-obs_cf200_e30 | gpu1 | bash scripts/fullft/relay_has.sh obs_cf200_e30 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUNS=obs_cf200 TAG=e30 bash scripts/fullft/card13b_5090.sh
+# 11-29 16:50 (Opus, patrol round 6; the 5090 had no ready work since about 05:35): card 30 (obs_cf800) DESCRIBED items
+# registered above its gaas_queue.txt line but never queued here -- the frame-0 swap at the onset and in the wait window
+# on its held-out generated probe groups (cf10probe2, card30_5090.sh) and on held-out official demos, the onset action
+# loss trained vs held-out, and on the 5090 (object record, scenes 1-50) the first-close-on-target rate beside obs_s800
+# e10 (c25desc-close-obs_s800_e10, done 11-29 01:55); e5 is an early look. Plus the frame-0 probes Status 11-27 10.8 put
+# on every export of the find-same push runs that were not queued yet: obs_s800_20 e20, obs_s1600 e5 / e10.
+# All read-only, descriptive; each waits for its export on the relay.
+c30desc-probe-e5 | gpu1 | bash scripts/fullft/relay_has.sh obs_cf800_e5 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PART=probe PROBE=cf10probe2 RUNS="obs_cf800:e5" bash scripts/fullft/card25desc_5090.sh
+probe-obs_cf800_e5 | gpu1 | bash scripts/fullft/relay_has.sh obs_cf800_e5 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUNS=obs_cf800 TAG=e5 bash scripts/fullft/card13b_5090.sh
+probe-obs_s1600_e5 | gpu1 | bash scripts/fullft/relay_has.sh obs_s1600_e5 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUNS=obs_s1600 TAG=e5 bash scripts/fullft/card13b_5090.sh
+c30desc-probe-e10 | gpu1 | bash scripts/fullft/relay_has.sh obs_cf800_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PART=probe PROBE=cf10probe2 RUNS="obs_cf800:e10" bash scripts/fullft/card25desc_5090.sh
+c30desc-close-e10 | gpu1 | bash scripts/fullft/relay_has.sh obs_cf800_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PART=close RUN=obs_cf800 TAG=e10 bash scripts/fullft/card25desc_5090.sh
+probe-obs_cf800_e10 | gpu1 | bash scripts/fullft/relay_has.sh obs_cf800_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUNS=obs_cf800 TAG=e10 bash scripts/fullft/card13b_5090.sh
+probe-obs_s800_20_e20 | gpu1 | bash scripts/fullft/relay_has.sh obs_s800_20_e20 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUNS=obs_s800_20 TAG=e20 bash scripts/fullft/card13b_5090.sh
+probe-obs_s1600_e10 | gpu1 | bash scripts/fullft/relay_has.sh obs_s1600_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUNS=obs_s1600 TAG=e10 bash scripts/fullft/card13b_5090.sh
 dev-rearr_pw_s18_e10 | gpu1 | bash scripts/fullft/relay_has.sh rearr_pw_s18_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="rearr_pw_s18_e10:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh
 dev-rearr_pw_s18_e20 | gpu1 | bash scripts/fullft/relay_has.sh rearr_pw_s18_e20 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="rearr_pw_s18_e20:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh
 dev-rearr_ar_pw_e10-2 | gpu1 | bash scripts/fullft/relay_has.sh rearr_ar_pw_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="rearr_ar_pw_e10:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh

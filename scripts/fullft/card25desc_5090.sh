@@ -11,6 +11,8 @@
 #               obs_split.py beside a3diag:obs_ar_e30 (6/29 first closes on the target). RUN / TAG (default obs_cf200 e10).
 #   Written before the run (card 25): the frame-0 swap exceeds 2 % for obs_cf200 already at e10 (below 2 % for
 #   obs_s200); the first close is on the target in more than 40 % of the episodes with a close (20 % = blind).
+# 11-29 16:50 (patrol round 6): PROBE=<name> picks another never-trained probe-group cache dense_observe_and_pickup_<name>_v1
+# (default cf10probe = card 25's, unchanged); card 30 (obs_cf800) uses cf10probe2 for the same described probe.
 # Run by q5090.sh (GPU=$GPU). Own log: outputs/fullft/CARD25DESC_5090_<part>_<time>.txt
 set -u
 R=/workspace/FastWAM-memory2
@@ -33,7 +35,8 @@ say() { echo "[c25d] $(date '+%F %T') $*"; }
 say "start PART=$PART; checkout $(git -c safe.directory='*' log --oneline -1 | cut -c1-60); GPU $G"
 
 if [ "$PART" = probe ]; then
-  PR=$P/dense_${T}_cf10probe_v1
+  PB=${PROBE:-cf10probe}                    # 11-29 16:50: PROBE=cf10probe2 = card 30's probe groups (card30_5090.sh)
+  PR=$P/dense_${T}_${PB}_v1
   if [ ! -f $PR/CACHE.json ]; then
     say "probe-group cache not here: fetching $(basename $PR) from the cache relay"
     $HFPY scripts/fullft/cache_relay.py get --name $(basename $PR) --dest $P 2>&1 | tail -n 3
@@ -47,7 +50,7 @@ if [ "$PART" = probe ]; then
     for W in onset wait; do
       say "${RUN}_$TAG held-out generated probe groups, window $W"
       CUDA_VISIBLE_DEVICES=$G $PY scripts/fullft/obs_probe.py --export $CK --roots $PR --window $W --split all --choice 6 \
-        --out $F/align/OBS_PROBE_${RUN}_${TAG}_${W}_cf10probe.json 2>&1 | grep -v "Warning\|warn(\|^  [0-9]*/[0-9]*$"
+        --out $F/align/OBS_PROBE_${RUN}_${TAG}_${W}_${PB}.json 2>&1 | grep -v "Warning\|warn(\|^  [0-9]*/[0-9]*$"
       rc=${PIPESTATUS[0]}; [ "$rc" = 0 ] || { say "${RUN}_$TAG window $W: probe FAILED (exit code $rc)"; FAIL=1; }
     done
   done
