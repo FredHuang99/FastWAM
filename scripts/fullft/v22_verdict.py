@@ -158,8 +158,11 @@ def strat_ci(pairs_by_stratum, n=10_000, seed=0):
 
 # card 27 (H200 class: rearr_pw_long_s18 / rearr_pw_long from the new H200's resume checkpoints) and card 27b (the same
 # reading with the H100-class pair of card 33: rearr_pw_h100_long_s18 / rearr_pw_h100_long). seed -> (e30, e45, e60)
-C27 = {"c27": {18: (("v21", "rearr_pw_s18_e30"), ("v22", "rearr_pw_long_s18_e45"), ("v22", "rearr_pw_long_s18_e60")),
-               17: (("v20", "rearr_pw_e30"), ("v22", "rearr_pw_long_e45"), ("v22", "rearr_pw_long_e60"))},
+# 11-30 00:4x (Opus; user 11-29 20:47): card 27 filled by hand -- rearr_pw_long(_s18) now seed from the re-runs
+# rearr_pw_s18_rp / rearr_pw_rp (the originals' resume.pt was cleaned), so "e30" of the registered reading (e60 - e30 of
+# the same runs) is the re-runs' e30 (closed_loop/v22). The original e30 cells (v21 61 / v20 93) are reported beside.
+C27 = {"c27": {18: (("v22", "rearr_pw_s18_rp_e30"), ("v22", "rearr_pw_long_s18_e45"), ("v22", "rearr_pw_long_s18_e60")),
+               17: (("v22", "rearr_pw_rp_e30"), ("v22", "rearr_pw_long_e45"), ("v22", "rearr_pw_long_e60"))},
        "c27b": {18: (("v22", "rearr_pw_h100_s18_e30"), ("v22", "rearr_pw_h100_long_s18_e45"), ("v22", "rearr_pw_h100_long_s18_e60")),
                 17: (("v22", "rearr_pw_h100_e30"), ("v22", "rearr_pw_h100_long_e45"), ("v22", "rearr_pw_h100_long_e60"))}}
 
@@ -183,6 +186,13 @@ def c27(which="c27"):
                 row[tag] = {"cell": f"{folder}:{lab}", "finished": len(x), "success": sum(x.values()),
                             "classes": dict(Counter(v20.rearr_classes(folder, lab).values()))}
         out["seeds"][sd] = row
+    if which == "c27":                       # described: the original e30 cells (before the by-hand re-run)
+        out["original_e30"] = {}
+        for sd, (folder, lab) in ((18, ("v21", "rearr_pw_s18_e30")), (17, ("v20", "rearr_pw_e30"))):
+            order, x = success(folder, lab, task)
+            _, y = got[(sd, "e30")]
+            out["original_e30"][sd] = {"cell": f"{folder}:{lab}", "success": sum(x.values()),
+                                       "against_rerun_e30": compare(y, x, order) if x and len(y) >= 100 else None}
     o18, e30_18 = got[(18, "e30")]
     _, e60_18 = got[(18, "e60")]
     if len(e30_18) >= 100 and len(e60_18) >= 100:

@@ -9396,6 +9396,403 @@ tasks:
 # swapT_joint3_ow; verdicts v22_verdict.py c27 / c27b / c30 / c32 / c37 (synthetic-tested before any episode); pre-set
 # r2 extensions released only on UNCERTAIN. Fetch tasks wait for the exports (cards 32 / 37 / 27 open only if their
 # conditions hold).
+# 11-30 00:4x (Opus; user 11-29 20:47, rule fixed 20:4x; rearrange mean under execute 16 = 88.5 < 90): card 27 filled by
+# hand on the new H200 (rearr_pw_s18_rp / rearr_pw_rp re-run to e30 with resume.pt kept, then rearr_pw_long(_s18) on
+# from them). Their e30 is the seed point: evaluated here like the e60 cells and read by v22_verdict.py c27 as e30.
+- id: A40-fetch-rearr_pw_s18_rp-e30
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 240
+  hypothesis: "fetch rearr_pw_s18_rp_e30 from the relay (card 27 seed point re-run by hand, seed 18; sha256 checked; waits until it is there)"
+  command: "RUN=rearr_pw_s18_rp TAG=e30 bash /workspace/FastWAM-memory2/scripts/fullft/export_fetch.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-v22-rearr_pw_s18_rp-e30-smoke
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-rearr_pw_s18_rp-e30, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-fetch-rearr_pw_s18_rp-e30, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 3
+  hypothesis: "smoke: rearr_pw_s18_rp_e30, rearrange_blocks scene 1, one episode finishes on the A40 (closed_loop/v22smoke)"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_s18_rp_e30/export_e30.pt
+  label: rearr_pw_s18_rp_e30_smoke
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "1"]
+  output: closed_loop/v22smoke
+  env: {MWAM_TEXT_SOURCE: "cache"}
+  pass_if: "m.get('episodes', 0) >= 1"
+
+- id: A40-v22-rearr_pw_s18_rp-e30-rearr-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-rearr_pw_s18_rp-e30-smoke]
+  requires_pass: [A40-v22-rearr_pw_s18_rp-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v22 card 27 (training length, H200 pair): the e30 seed point rearr_pw_s18_rp_e30 (by-hand re-run) on rearrange_blocks 1-100; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_s18_rp_e30/export_e30.pt
+  label: rearr_pw_s18_rp_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/v22
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v22-rearr_pw_s18_rp-e30-rearr-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-rearr_pw_s18_rp-e30-smoke]
+  requires_pass: [A40-v22-rearr_pw_s18_rp-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v22 card 27 (training length, H200 pair): the e30 seed point rearr_pw_s18_rp_e30 (by-hand re-run) on rearrange_blocks 1-100; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_s18_rp_e30/export_e30.pt
+  label: rearr_pw_s18_rp_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/v22
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v22-rearr_pw_s18_rp-e30-rearr-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-rearr_pw_s18_rp-e30-smoke]
+  requires_pass: [A40-v22-rearr_pw_s18_rp-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v22 card 27 (training length, H200 pair): the e30 seed point rearr_pw_s18_rp_e30 (by-hand re-run) on rearrange_blocks 1-100; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_s18_rp_e30/export_e30.pt
+  label: rearr_pw_s18_rp_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/v22
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v22-rearr_pw_s18_rp-e30-rearr-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-rearr_pw_s18_rp-e30-smoke]
+  requires_pass: [A40-v22-rearr_pw_s18_rp-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v22 card 27 (training length, H200 pair): the e30 seed point rearr_pw_s18_rp_e30 (by-hand re-run) on rearrange_blocks 1-100; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_s18_rp_e30/export_e30.pt
+  label: rearr_pw_s18_rp_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/v22
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v22-rearr_pw_s18_rp-e30-rearr-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-rearr_pw_s18_rp-e30-smoke]
+  requires_pass: [A40-v22-rearr_pw_s18_rp-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v22 card 27 (training length, H200 pair): the e30 seed point rearr_pw_s18_rp_e30 (by-hand re-run) on rearrange_blocks 1-100; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_s18_rp_e30/export_e30.pt
+  label: rearr_pw_s18_rp_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/v22
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v22-rearr_pw_s18_rp-e30-rearr-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-rearr_pw_s18_rp-e30-smoke]
+  requires_pass: [A40-v22-rearr_pw_s18_rp-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v22 card 27 (training length, H200 pair): the e30 seed point rearr_pw_s18_rp_e30 (by-hand re-run) on rearrange_blocks 1-100; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_s18_rp_e30/export_e30.pt
+  label: rearr_pw_s18_rp_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/v22
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v22-rearr_pw_s18_rp-e30-rearr-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-rearr_pw_s18_rp-e30-smoke]
+  requires_pass: [A40-v22-rearr_pw_s18_rp-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v22 card 27 (training length, H200 pair): the e30 seed point rearr_pw_s18_rp_e30 (by-hand re-run) on rearrange_blocks 1-100; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_s18_rp_e30/export_e30.pt
+  label: rearr_pw_s18_rp_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/v22
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v22-rearr_pw_s18_rp-e30-rearr-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-rearr_pw_s18_rp-e30-smoke]
+  requires_pass: [A40-v22-rearr_pw_s18_rp-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v22 card 27 (training length, H200 pair): the e30 seed point rearr_pw_s18_rp_e30 (by-hand re-run) on rearrange_blocks 1-100; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_s18_rp_e30/export_e30.pt
+  label: rearr_pw_s18_rp_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/v22
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v22-rearr_pw_s18_rp-e30-rearr-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-rearr_pw_s18_rp-e30-smoke]
+  requires_pass: [A40-v22-rearr_pw_s18_rp-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v22 card 27 (training length, H200 pair): the e30 seed point rearr_pw_s18_rp_e30 (by-hand re-run) on rearrange_blocks 1-100; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_s18_rp_e30/export_e30.pt
+  label: rearr_pw_s18_rp_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/v22
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v22-rearr_pw_s18_rp-e30-rearr-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-rearr_pw_s18_rp-e30-smoke]
+  requires_pass: [A40-v22-rearr_pw_s18_rp-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v22 card 27 (training length, H200 pair): the e30 seed point rearr_pw_s18_rp_e30 (by-hand re-run) on rearrange_blocks 1-100; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_s18_rp_e30/export_e30.pt
+  label: rearr_pw_s18_rp_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/v22
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-fetch-rearr_pw_rp-e30
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 240
+  hypothesis: "fetch rearr_pw_rp_e30 from the relay (card 27 seed point re-run by hand, seed 17; sha256 checked; waits until it is there)"
+  command: "RUN=rearr_pw_rp TAG=e30 bash /workspace/FastWAM-memory2/scripts/fullft/export_fetch.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-v22-rearr_pw_rp-e30-smoke
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-rearr_pw_rp-e30, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-fetch-rearr_pw_rp-e30, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 3
+  hypothesis: "smoke: rearr_pw_rp_e30, rearrange_blocks scene 1, one episode finishes on the A40 (closed_loop/v22smoke)"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_rp_e30/export_e30.pt
+  label: rearr_pw_rp_e30_smoke
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "1"]
+  output: closed_loop/v22smoke
+  env: {MWAM_TEXT_SOURCE: "cache"}
+  pass_if: "m.get('episodes', 0) >= 1"
+
+- id: A40-v22-rearr_pw_rp-e30-rearr-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-rearr_pw_rp-e30-smoke]
+  requires_pass: [A40-v22-rearr_pw_rp-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v22 card 27 (training length, H200 pair): the e30 seed point rearr_pw_rp_e30 (by-hand re-run) on rearrange_blocks 1-100; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_rp_e30/export_e30.pt
+  label: rearr_pw_rp_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/v22
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v22-rearr_pw_rp-e30-rearr-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-rearr_pw_rp-e30-smoke]
+  requires_pass: [A40-v22-rearr_pw_rp-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v22 card 27 (training length, H200 pair): the e30 seed point rearr_pw_rp_e30 (by-hand re-run) on rearrange_blocks 1-100; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_rp_e30/export_e30.pt
+  label: rearr_pw_rp_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/v22
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v22-rearr_pw_rp-e30-rearr-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-rearr_pw_rp-e30-smoke]
+  requires_pass: [A40-v22-rearr_pw_rp-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v22 card 27 (training length, H200 pair): the e30 seed point rearr_pw_rp_e30 (by-hand re-run) on rearrange_blocks 1-100; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_rp_e30/export_e30.pt
+  label: rearr_pw_rp_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/v22
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v22-rearr_pw_rp-e30-rearr-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-rearr_pw_rp-e30-smoke]
+  requires_pass: [A40-v22-rearr_pw_rp-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v22 card 27 (training length, H200 pair): the e30 seed point rearr_pw_rp_e30 (by-hand re-run) on rearrange_blocks 1-100; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_rp_e30/export_e30.pt
+  label: rearr_pw_rp_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/v22
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v22-rearr_pw_rp-e30-rearr-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-rearr_pw_rp-e30-smoke]
+  requires_pass: [A40-v22-rearr_pw_rp-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v22 card 27 (training length, H200 pair): the e30 seed point rearr_pw_rp_e30 (by-hand re-run) on rearrange_blocks 1-100; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_rp_e30/export_e30.pt
+  label: rearr_pw_rp_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/v22
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v22-rearr_pw_rp-e30-rearr-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-rearr_pw_rp-e30-smoke]
+  requires_pass: [A40-v22-rearr_pw_rp-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v22 card 27 (training length, H200 pair): the e30 seed point rearr_pw_rp_e30 (by-hand re-run) on rearrange_blocks 1-100; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_rp_e30/export_e30.pt
+  label: rearr_pw_rp_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/v22
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v22-rearr_pw_rp-e30-rearr-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-rearr_pw_rp-e30-smoke]
+  requires_pass: [A40-v22-rearr_pw_rp-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v22 card 27 (training length, H200 pair): the e30 seed point rearr_pw_rp_e30 (by-hand re-run) on rearrange_blocks 1-100; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_rp_e30/export_e30.pt
+  label: rearr_pw_rp_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/v22
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v22-rearr_pw_rp-e30-rearr-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-rearr_pw_rp-e30-smoke]
+  requires_pass: [A40-v22-rearr_pw_rp-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v22 card 27 (training length, H200 pair): the e30 seed point rearr_pw_rp_e30 (by-hand re-run) on rearrange_blocks 1-100; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_rp_e30/export_e30.pt
+  label: rearr_pw_rp_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/v22
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v22-rearr_pw_rp-e30-rearr-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-rearr_pw_rp-e30-smoke]
+  requires_pass: [A40-v22-rearr_pw_rp-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v22 card 27 (training length, H200 pair): the e30 seed point rearr_pw_rp_e30 (by-hand re-run) on rearrange_blocks 1-100; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_rp_e30/export_e30.pt
+  label: rearr_pw_rp_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/v22
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v22-rearr_pw_rp-e30-rearr-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-rearr_pw_rp-e30-smoke]
+  requires_pass: [A40-v22-rearr_pw_rp-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v22 card 27 (training length, H200 pair): the e30 seed point rearr_pw_rp_e30 (by-hand re-run) on rearrange_blocks 1-100; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_rp_e30/export_e30.pt
+  label: rearr_pw_rp_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/v22
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
 - id: A40-fetch-rearr_pw_long_s18-e60
   lane: a40cpu
   kind: shell
@@ -9596,8 +9993,7 @@ tasks:
 - id: A40-V22-C27-s18
   lane: a40cpu
   kind: shell
-  after: [A40-v22-rearr_pw_long_s18-e60-rearr-s0, A40-v22-rearr_pw_long_s18-e60-rearr-s1, A40-v22-rearr_pw_long_s18-e60-rearr-s2, A40-v22-rearr_pw_long_s18-e60-rearr-s3, A40-v22-rearr_pw_long_s18-e60-rearr-s4, A40-v22-rearr_pw_long_s18-e60-rearr-s5, A40-v22-rearr_pw_long_s18-e60-rearr-s6, A40-v22-rearr_pw_long_s18-e60-rearr-s7, A40-v22-rearr_pw_long_s18-e60-rearr-s8, A40-v22-rearr_pw_long_s18-e60-rearr-s9]
-  requires_pass: [A40-v22-rearr_pw_long_s18-e60-rearr-s0, A40-v22-rearr_pw_long_s18-e60-rearr-s1, A40-v22-rearr_pw_long_s18-e60-rearr-s2, A40-v22-rearr_pw_long_s18-e60-rearr-s3, A40-v22-rearr_pw_long_s18-e60-rearr-s4, A40-v22-rearr_pw_long_s18-e60-rearr-s5, A40-v22-rearr_pw_long_s18-e60-rearr-s6, A40-v22-rearr_pw_long_s18-e60-rearr-s7, A40-v22-rearr_pw_long_s18-e60-rearr-s8, A40-v22-rearr_pw_long_s18-e60-rearr-s9]
+  after: [A40-v22-rearr_pw_long_s18-e60-rearr-s0, A40-v22-rearr_pw_long_s18-e60-rearr-s1, A40-v22-rearr_pw_long_s18-e60-rearr-s2, A40-v22-rearr_pw_long_s18-e60-rearr-s3, A40-v22-rearr_pw_long_s18-e60-rearr-s4, A40-v22-rearr_pw_long_s18-e60-rearr-s5, A40-v22-rearr_pw_long_s18-e60-rearr-s6, A40-v22-rearr_pw_long_s18-e60-rearr-s7, A40-v22-rearr_pw_long_s18-e60-rearr-s8, A40-v22-rearr_pw_long_s18-e60-rearr-s9, A40-v22-rearr_pw_s18_rp-e30-rearr-s0, A40-v22-rearr_pw_s18_rp-e30-rearr-s1, A40-v22-rearr_pw_s18_rp-e30-rearr-s2, A40-v22-rearr_pw_s18_rp-e30-rearr-s3, A40-v22-rearr_pw_s18_rp-e30-rearr-s4, A40-v22-rearr_pw_s18_rp-e30-rearr-s5, A40-v22-rearr_pw_s18_rp-e30-rearr-s6, A40-v22-rearr_pw_s18_rp-e30-rearr-s7, A40-v22-rearr_pw_s18_rp-e30-rearr-s8, A40-v22-rearr_pw_s18_rp-e30-rearr-s9]
   need_mib: 0
   timeout_h: 2
   hypothesis: "plan v22 card 27 (training length, H200 pair; registered 11-28): early stop on seed 18 (e60 - e30 >= +0.10 -> seed 17 trained; V22_C27 early_stop read by v22_gate.py c27s17)"
@@ -9804,8 +10200,7 @@ tasks:
 - id: A40-V22-C27-verdict
   lane: a40cpu
   kind: shell
-  after: [A40-v22-rearr_pw_long-e60-rearr-s0, A40-v22-rearr_pw_long-e60-rearr-s1, A40-v22-rearr_pw_long-e60-rearr-s2, A40-v22-rearr_pw_long-e60-rearr-s3, A40-v22-rearr_pw_long-e60-rearr-s4, A40-v22-rearr_pw_long-e60-rearr-s5, A40-v22-rearr_pw_long-e60-rearr-s6, A40-v22-rearr_pw_long-e60-rearr-s7, A40-v22-rearr_pw_long-e60-rearr-s8, A40-v22-rearr_pw_long-e60-rearr-s9, A40-v22-rearr_pw_long_s18-e60-rearr-s0, A40-v22-rearr_pw_long_s18-e60-rearr-s1, A40-v22-rearr_pw_long_s18-e60-rearr-s2, A40-v22-rearr_pw_long_s18-e60-rearr-s3, A40-v22-rearr_pw_long_s18-e60-rearr-s4, A40-v22-rearr_pw_long_s18-e60-rearr-s5, A40-v22-rearr_pw_long_s18-e60-rearr-s6, A40-v22-rearr_pw_long_s18-e60-rearr-s7, A40-v22-rearr_pw_long_s18-e60-rearr-s8, A40-v22-rearr_pw_long_s18-e60-rearr-s9]
-  requires_pass: [A40-v22-rearr_pw_long-e60-rearr-s0, A40-v22-rearr_pw_long-e60-rearr-s1, A40-v22-rearr_pw_long-e60-rearr-s2, A40-v22-rearr_pw_long-e60-rearr-s3, A40-v22-rearr_pw_long-e60-rearr-s4, A40-v22-rearr_pw_long-e60-rearr-s5, A40-v22-rearr_pw_long-e60-rearr-s6, A40-v22-rearr_pw_long-e60-rearr-s7, A40-v22-rearr_pw_long-e60-rearr-s8, A40-v22-rearr_pw_long-e60-rearr-s9, A40-v22-rearr_pw_long_s18-e60-rearr-s0, A40-v22-rearr_pw_long_s18-e60-rearr-s1, A40-v22-rearr_pw_long_s18-e60-rearr-s2, A40-v22-rearr_pw_long_s18-e60-rearr-s3, A40-v22-rearr_pw_long_s18-e60-rearr-s4, A40-v22-rearr_pw_long_s18-e60-rearr-s5, A40-v22-rearr_pw_long_s18-e60-rearr-s6, A40-v22-rearr_pw_long_s18-e60-rearr-s7, A40-v22-rearr_pw_long_s18-e60-rearr-s8, A40-v22-rearr_pw_long_s18-e60-rearr-s9]
+  after: [A40-v22-rearr_pw_long-e60-rearr-s0, A40-v22-rearr_pw_long-e60-rearr-s1, A40-v22-rearr_pw_long-e60-rearr-s2, A40-v22-rearr_pw_long-e60-rearr-s3, A40-v22-rearr_pw_long-e60-rearr-s4, A40-v22-rearr_pw_long-e60-rearr-s5, A40-v22-rearr_pw_long-e60-rearr-s6, A40-v22-rearr_pw_long-e60-rearr-s7, A40-v22-rearr_pw_long-e60-rearr-s8, A40-v22-rearr_pw_long-e60-rearr-s9, A40-v22-rearr_pw_long_s18-e60-rearr-s0, A40-v22-rearr_pw_long_s18-e60-rearr-s1, A40-v22-rearr_pw_long_s18-e60-rearr-s2, A40-v22-rearr_pw_long_s18-e60-rearr-s3, A40-v22-rearr_pw_long_s18-e60-rearr-s4, A40-v22-rearr_pw_long_s18-e60-rearr-s5, A40-v22-rearr_pw_long_s18-e60-rearr-s6, A40-v22-rearr_pw_long_s18-e60-rearr-s7, A40-v22-rearr_pw_long_s18-e60-rearr-s8, A40-v22-rearr_pw_long_s18-e60-rearr-s9, A40-v22-rearr_pw_s18_rp-e30-rearr-s0, A40-v22-rearr_pw_s18_rp-e30-rearr-s1, A40-v22-rearr_pw_s18_rp-e30-rearr-s2, A40-v22-rearr_pw_s18_rp-e30-rearr-s3, A40-v22-rearr_pw_s18_rp-e30-rearr-s4, A40-v22-rearr_pw_s18_rp-e30-rearr-s5, A40-v22-rearr_pw_s18_rp-e30-rearr-s6, A40-v22-rearr_pw_s18_rp-e30-rearr-s7, A40-v22-rearr_pw_s18_rp-e30-rearr-s8, A40-v22-rearr_pw_s18_rp-e30-rearr-s9, A40-v22-rearr_pw_rp-e30-rearr-s0, A40-v22-rearr_pw_rp-e30-rearr-s1, A40-v22-rearr_pw_rp-e30-rearr-s2, A40-v22-rearr_pw_rp-e30-rearr-s3, A40-v22-rearr_pw_rp-e30-rearr-s4, A40-v22-rearr_pw_rp-e30-rearr-s5, A40-v22-rearr_pw_rp-e30-rearr-s6, A40-v22-rearr_pw_rp-e30-rearr-s7, A40-v22-rearr_pw_rp-e30-rearr-s8, A40-v22-rearr_pw_rp-e30-rearr-s9]
   need_mib: 0
   timeout_h: 2
   hypothesis: "plan v22 card 27 (training length, H200 pair; registered 11-28): v22_verdict.py c27 (TRAINING-LIMITED / NOT TRAINING-LIMITED / UNCERTAIN, two seeds pooled)"
@@ -10166,13 +10561,13 @@ tasks:
 - id: A40-v22r2-rearr_pw_s18-e30-rearr-s0
   lane: a40
   kind: closed_loop
-  after: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18-e30]
-  requires_pass: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18-e30]
+  after: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18_rp-e30]
+  requires_pass: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18_rp-e30]
   need_mib: 30000
   timeout_h: 12
-  hypothesis: "card 27 pre-set extension: rearr_pw_s18_e30 with MWAM_NOISE_SALT=r2; shard 0 of 10"
-  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_s18_e30/export_e30.pt
-  label: rearr_pw_s18_e30
+  hypothesis: "card 27 pre-set extension: rearr_pw_s18_rp_e30 (by-hand re-run, 11-30 00:4x) with MWAM_NOISE_SALT=r2; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_s18_rp_e30/export_e30.pt
+  label: rearr_pw_s18_rp_e30
   modes: ["on"]
   scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
   tasks: [rearrange_blocks]
@@ -10183,13 +10578,13 @@ tasks:
 - id: A40-v22r2-rearr_pw_s18-e30-rearr-s1
   lane: a40
   kind: closed_loop
-  after: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18-e30]
-  requires_pass: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18-e30]
+  after: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18_rp-e30]
+  requires_pass: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18_rp-e30]
   need_mib: 30000
   timeout_h: 12
-  hypothesis: "card 27 pre-set extension: rearr_pw_s18_e30 with MWAM_NOISE_SALT=r2; shard 1 of 10"
-  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_s18_e30/export_e30.pt
-  label: rearr_pw_s18_e30
+  hypothesis: "card 27 pre-set extension: rearr_pw_s18_rp_e30 (by-hand re-run, 11-30 00:4x) with MWAM_NOISE_SALT=r2; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_s18_rp_e30/export_e30.pt
+  label: rearr_pw_s18_rp_e30
   modes: ["on"]
   scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
   tasks: [rearrange_blocks]
@@ -10200,13 +10595,13 @@ tasks:
 - id: A40-v22r2-rearr_pw_s18-e30-rearr-s2
   lane: a40
   kind: closed_loop
-  after: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18-e30]
-  requires_pass: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18-e30]
+  after: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18_rp-e30]
+  requires_pass: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18_rp-e30]
   need_mib: 30000
   timeout_h: 12
-  hypothesis: "card 27 pre-set extension: rearr_pw_s18_e30 with MWAM_NOISE_SALT=r2; shard 2 of 10"
-  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_s18_e30/export_e30.pt
-  label: rearr_pw_s18_e30
+  hypothesis: "card 27 pre-set extension: rearr_pw_s18_rp_e30 (by-hand re-run, 11-30 00:4x) with MWAM_NOISE_SALT=r2; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_s18_rp_e30/export_e30.pt
+  label: rearr_pw_s18_rp_e30
   modes: ["on"]
   scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
   tasks: [rearrange_blocks]
@@ -10217,13 +10612,13 @@ tasks:
 - id: A40-v22r2-rearr_pw_s18-e30-rearr-s3
   lane: a40
   kind: closed_loop
-  after: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18-e30]
-  requires_pass: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18-e30]
+  after: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18_rp-e30]
+  requires_pass: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18_rp-e30]
   need_mib: 30000
   timeout_h: 12
-  hypothesis: "card 27 pre-set extension: rearr_pw_s18_e30 with MWAM_NOISE_SALT=r2; shard 3 of 10"
-  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_s18_e30/export_e30.pt
-  label: rearr_pw_s18_e30
+  hypothesis: "card 27 pre-set extension: rearr_pw_s18_rp_e30 (by-hand re-run, 11-30 00:4x) with MWAM_NOISE_SALT=r2; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_s18_rp_e30/export_e30.pt
+  label: rearr_pw_s18_rp_e30
   modes: ["on"]
   scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
   tasks: [rearrange_blocks]
@@ -10234,13 +10629,13 @@ tasks:
 - id: A40-v22r2-rearr_pw_s18-e30-rearr-s4
   lane: a40
   kind: closed_loop
-  after: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18-e30]
-  requires_pass: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18-e30]
+  after: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18_rp-e30]
+  requires_pass: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18_rp-e30]
   need_mib: 30000
   timeout_h: 12
-  hypothesis: "card 27 pre-set extension: rearr_pw_s18_e30 with MWAM_NOISE_SALT=r2; shard 4 of 10"
-  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_s18_e30/export_e30.pt
-  label: rearr_pw_s18_e30
+  hypothesis: "card 27 pre-set extension: rearr_pw_s18_rp_e30 (by-hand re-run, 11-30 00:4x) with MWAM_NOISE_SALT=r2; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_s18_rp_e30/export_e30.pt
+  label: rearr_pw_s18_rp_e30
   modes: ["on"]
   scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
   tasks: [rearrange_blocks]
@@ -10251,13 +10646,13 @@ tasks:
 - id: A40-v22r2-rearr_pw_s18-e30-rearr-s5
   lane: a40
   kind: closed_loop
-  after: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18-e30]
-  requires_pass: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18-e30]
+  after: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18_rp-e30]
+  requires_pass: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18_rp-e30]
   need_mib: 30000
   timeout_h: 12
-  hypothesis: "card 27 pre-set extension: rearr_pw_s18_e30 with MWAM_NOISE_SALT=r2; shard 5 of 10"
-  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_s18_e30/export_e30.pt
-  label: rearr_pw_s18_e30
+  hypothesis: "card 27 pre-set extension: rearr_pw_s18_rp_e30 (by-hand re-run, 11-30 00:4x) with MWAM_NOISE_SALT=r2; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_s18_rp_e30/export_e30.pt
+  label: rearr_pw_s18_rp_e30
   modes: ["on"]
   scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
   tasks: [rearrange_blocks]
@@ -10268,13 +10663,13 @@ tasks:
 - id: A40-v22r2-rearr_pw_s18-e30-rearr-s6
   lane: a40
   kind: closed_loop
-  after: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18-e30]
-  requires_pass: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18-e30]
+  after: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18_rp-e30]
+  requires_pass: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18_rp-e30]
   need_mib: 30000
   timeout_h: 12
-  hypothesis: "card 27 pre-set extension: rearr_pw_s18_e30 with MWAM_NOISE_SALT=r2; shard 6 of 10"
-  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_s18_e30/export_e30.pt
-  label: rearr_pw_s18_e30
+  hypothesis: "card 27 pre-set extension: rearr_pw_s18_rp_e30 (by-hand re-run, 11-30 00:4x) with MWAM_NOISE_SALT=r2; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_s18_rp_e30/export_e30.pt
+  label: rearr_pw_s18_rp_e30
   modes: ["on"]
   scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
   tasks: [rearrange_blocks]
@@ -10285,13 +10680,13 @@ tasks:
 - id: A40-v22r2-rearr_pw_s18-e30-rearr-s7
   lane: a40
   kind: closed_loop
-  after: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18-e30]
-  requires_pass: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18-e30]
+  after: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18_rp-e30]
+  requires_pass: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18_rp-e30]
   need_mib: 30000
   timeout_h: 12
-  hypothesis: "card 27 pre-set extension: rearr_pw_s18_e30 with MWAM_NOISE_SALT=r2; shard 7 of 10"
-  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_s18_e30/export_e30.pt
-  label: rearr_pw_s18_e30
+  hypothesis: "card 27 pre-set extension: rearr_pw_s18_rp_e30 (by-hand re-run, 11-30 00:4x) with MWAM_NOISE_SALT=r2; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_s18_rp_e30/export_e30.pt
+  label: rearr_pw_s18_rp_e30
   modes: ["on"]
   scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
   tasks: [rearrange_blocks]
@@ -10302,13 +10697,13 @@ tasks:
 - id: A40-v22r2-rearr_pw_s18-e30-rearr-s8
   lane: a40
   kind: closed_loop
-  after: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18-e30]
-  requires_pass: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18-e30]
+  after: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18_rp-e30]
+  requires_pass: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18_rp-e30]
   need_mib: 30000
   timeout_h: 12
-  hypothesis: "card 27 pre-set extension: rearr_pw_s18_e30 with MWAM_NOISE_SALT=r2; shard 8 of 10"
-  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_s18_e30/export_e30.pt
-  label: rearr_pw_s18_e30
+  hypothesis: "card 27 pre-set extension: rearr_pw_s18_rp_e30 (by-hand re-run, 11-30 00:4x) with MWAM_NOISE_SALT=r2; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_s18_rp_e30/export_e30.pt
+  label: rearr_pw_s18_rp_e30
   modes: ["on"]
   scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
   tasks: [rearrange_blocks]
@@ -10319,13 +10714,183 @@ tasks:
 - id: A40-v22r2-rearr_pw_s18-e30-rearr-s9
   lane: a40
   kind: closed_loop
-  after: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18-e30]
-  requires_pass: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18-e30]
+  after: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18_rp-e30]
+  requires_pass: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_s18_rp-e30]
   need_mib: 30000
   timeout_h: 12
-  hypothesis: "card 27 pre-set extension: rearr_pw_s18_e30 with MWAM_NOISE_SALT=r2; shard 9 of 10"
-  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_s18_e30/export_e30.pt
-  label: rearr_pw_s18_e30
+  hypothesis: "card 27 pre-set extension: rearr_pw_s18_rp_e30 (by-hand re-run, 11-30 00:4x) with MWAM_NOISE_SALT=r2; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_s18_rp_e30/export_e30.pt
+  label: rearr_pw_s18_rp_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v22r2-rearr_pw_rp-e30-rearr-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_rp-e30]
+  requires_pass: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_rp-e30]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 27 pre-set extension: rearr_pw_rp_e30 (by-hand re-run, 11-30 00:4x) with MWAM_NOISE_SALT=r2; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_rp_e30/export_e30.pt
+  label: rearr_pw_rp_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v22r2-rearr_pw_rp-e30-rearr-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_rp-e30]
+  requires_pass: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_rp-e30]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 27 pre-set extension: rearr_pw_rp_e30 (by-hand re-run, 11-30 00:4x) with MWAM_NOISE_SALT=r2; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_rp_e30/export_e30.pt
+  label: rearr_pw_rp_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v22r2-rearr_pw_rp-e30-rearr-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_rp-e30]
+  requires_pass: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_rp-e30]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 27 pre-set extension: rearr_pw_rp_e30 (by-hand re-run, 11-30 00:4x) with MWAM_NOISE_SALT=r2; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_rp_e30/export_e30.pt
+  label: rearr_pw_rp_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v22r2-rearr_pw_rp-e30-rearr-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_rp-e30]
+  requires_pass: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_rp-e30]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 27 pre-set extension: rearr_pw_rp_e30 (by-hand re-run, 11-30 00:4x) with MWAM_NOISE_SALT=r2; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_rp_e30/export_e30.pt
+  label: rearr_pw_rp_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v22r2-rearr_pw_rp-e30-rearr-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_rp-e30]
+  requires_pass: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_rp-e30]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 27 pre-set extension: rearr_pw_rp_e30 (by-hand re-run, 11-30 00:4x) with MWAM_NOISE_SALT=r2; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_rp_e30/export_e30.pt
+  label: rearr_pw_rp_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v22r2-rearr_pw_rp-e30-rearr-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_rp-e30]
+  requires_pass: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_rp-e30]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 27 pre-set extension: rearr_pw_rp_e30 (by-hand re-run, 11-30 00:4x) with MWAM_NOISE_SALT=r2; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_rp_e30/export_e30.pt
+  label: rearr_pw_rp_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v22r2-rearr_pw_rp-e30-rearr-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_rp-e30]
+  requires_pass: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_rp-e30]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 27 pre-set extension: rearr_pw_rp_e30 (by-hand re-run, 11-30 00:4x) with MWAM_NOISE_SALT=r2; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_rp_e30/export_e30.pt
+  label: rearr_pw_rp_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v22r2-rearr_pw_rp-e30-rearr-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_rp-e30]
+  requires_pass: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_rp-e30]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 27 pre-set extension: rearr_pw_rp_e30 (by-hand re-run, 11-30 00:4x) with MWAM_NOISE_SALT=r2; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_rp_e30/export_e30.pt
+  label: rearr_pw_rp_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v22r2-rearr_pw_rp-e30-rearr-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_rp-e30]
+  requires_pass: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_rp-e30]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 27 pre-set extension: rearr_pw_rp_e30 (by-hand re-run, 11-30 00:4x) with MWAM_NOISE_SALT=r2; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_rp_e30/export_e30.pt
+  label: rearr_pw_rp_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v22r2-rearr_pw_rp-e30-rearr-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_rp-e30]
+  requires_pass: [A40-V22-C27-gate-r2, A40-fetch-rearr_pw_rp-e30]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 27 pre-set extension: rearr_pw_rp_e30 (by-hand re-run, 11-30 00:4x) with MWAM_NOISE_SALT=r2; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_pw_rp_e30/export_e30.pt
+  label: rearr_pw_rp_e30
   modes: ["on"]
   scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
   tasks: [rearrange_blocks]
@@ -10336,8 +10901,7 @@ tasks:
 - id: A40-V22-C27-ext-verdict
   lane: a40cpu
   kind: shell
-  after: [A40-v22r2-rearr_pw_long_s18-e60-rearr-s0, A40-v22r2-rearr_pw_long_s18-e60-rearr-s1, A40-v22r2-rearr_pw_long_s18-e60-rearr-s2, A40-v22r2-rearr_pw_long_s18-e60-rearr-s3, A40-v22r2-rearr_pw_long_s18-e60-rearr-s4, A40-v22r2-rearr_pw_long_s18-e60-rearr-s5, A40-v22r2-rearr_pw_long_s18-e60-rearr-s6, A40-v22r2-rearr_pw_long_s18-e60-rearr-s7, A40-v22r2-rearr_pw_long_s18-e60-rearr-s8, A40-v22r2-rearr_pw_long_s18-e60-rearr-s9, A40-v22r2-rearr_pw_long-e60-rearr-s0, A40-v22r2-rearr_pw_long-e60-rearr-s1, A40-v22r2-rearr_pw_long-e60-rearr-s2, A40-v22r2-rearr_pw_long-e60-rearr-s3, A40-v22r2-rearr_pw_long-e60-rearr-s4, A40-v22r2-rearr_pw_long-e60-rearr-s5, A40-v22r2-rearr_pw_long-e60-rearr-s6, A40-v22r2-rearr_pw_long-e60-rearr-s7, A40-v22r2-rearr_pw_long-e60-rearr-s8, A40-v22r2-rearr_pw_long-e60-rearr-s9, A40-v22r2-rearr_pw_s18-e30-rearr-s0, A40-v22r2-rearr_pw_s18-e30-rearr-s1, A40-v22r2-rearr_pw_s18-e30-rearr-s2, A40-v22r2-rearr_pw_s18-e30-rearr-s3, A40-v22r2-rearr_pw_s18-e30-rearr-s4, A40-v22r2-rearr_pw_s18-e30-rearr-s5, A40-v22r2-rearr_pw_s18-e30-rearr-s6, A40-v22r2-rearr_pw_s18-e30-rearr-s7, A40-v22r2-rearr_pw_s18-e30-rearr-s8, A40-v22r2-rearr_pw_s18-e30-rearr-s9]
-  requires_pass: [A40-v22r2-rearr_pw_long_s18-e60-rearr-s0, A40-v22r2-rearr_pw_long_s18-e60-rearr-s1, A40-v22r2-rearr_pw_long_s18-e60-rearr-s2, A40-v22r2-rearr_pw_long_s18-e60-rearr-s3, A40-v22r2-rearr_pw_long_s18-e60-rearr-s4, A40-v22r2-rearr_pw_long_s18-e60-rearr-s5, A40-v22r2-rearr_pw_long_s18-e60-rearr-s6, A40-v22r2-rearr_pw_long_s18-e60-rearr-s7, A40-v22r2-rearr_pw_long_s18-e60-rearr-s8, A40-v22r2-rearr_pw_long_s18-e60-rearr-s9, A40-v22r2-rearr_pw_long-e60-rearr-s0, A40-v22r2-rearr_pw_long-e60-rearr-s1, A40-v22r2-rearr_pw_long-e60-rearr-s2, A40-v22r2-rearr_pw_long-e60-rearr-s3, A40-v22r2-rearr_pw_long-e60-rearr-s4, A40-v22r2-rearr_pw_long-e60-rearr-s5, A40-v22r2-rearr_pw_long-e60-rearr-s6, A40-v22r2-rearr_pw_long-e60-rearr-s7, A40-v22r2-rearr_pw_long-e60-rearr-s8, A40-v22r2-rearr_pw_long-e60-rearr-s9, A40-v22r2-rearr_pw_s18-e30-rearr-s0, A40-v22r2-rearr_pw_s18-e30-rearr-s1, A40-v22r2-rearr_pw_s18-e30-rearr-s2, A40-v22r2-rearr_pw_s18-e30-rearr-s3, A40-v22r2-rearr_pw_s18-e30-rearr-s4, A40-v22r2-rearr_pw_s18-e30-rearr-s5, A40-v22r2-rearr_pw_s18-e30-rearr-s6, A40-v22r2-rearr_pw_s18-e30-rearr-s7, A40-v22r2-rearr_pw_s18-e30-rearr-s8, A40-v22r2-rearr_pw_s18-e30-rearr-s9]
+  after: [A40-v22r2-rearr_pw_long_s18-e60-rearr-s0, A40-v22r2-rearr_pw_long_s18-e60-rearr-s1, A40-v22r2-rearr_pw_long_s18-e60-rearr-s2, A40-v22r2-rearr_pw_long_s18-e60-rearr-s3, A40-v22r2-rearr_pw_long_s18-e60-rearr-s4, A40-v22r2-rearr_pw_long_s18-e60-rearr-s5, A40-v22r2-rearr_pw_long_s18-e60-rearr-s6, A40-v22r2-rearr_pw_long_s18-e60-rearr-s7, A40-v22r2-rearr_pw_long_s18-e60-rearr-s8, A40-v22r2-rearr_pw_long_s18-e60-rearr-s9, A40-v22r2-rearr_pw_long-e60-rearr-s0, A40-v22r2-rearr_pw_long-e60-rearr-s1, A40-v22r2-rearr_pw_long-e60-rearr-s2, A40-v22r2-rearr_pw_long-e60-rearr-s3, A40-v22r2-rearr_pw_long-e60-rearr-s4, A40-v22r2-rearr_pw_long-e60-rearr-s5, A40-v22r2-rearr_pw_long-e60-rearr-s6, A40-v22r2-rearr_pw_long-e60-rearr-s7, A40-v22r2-rearr_pw_long-e60-rearr-s8, A40-v22r2-rearr_pw_long-e60-rearr-s9, A40-v22r2-rearr_pw_s18-e30-rearr-s0, A40-v22r2-rearr_pw_s18-e30-rearr-s1, A40-v22r2-rearr_pw_s18-e30-rearr-s2, A40-v22r2-rearr_pw_s18-e30-rearr-s3, A40-v22r2-rearr_pw_s18-e30-rearr-s4, A40-v22r2-rearr_pw_s18-e30-rearr-s5, A40-v22r2-rearr_pw_s18-e30-rearr-s6, A40-v22r2-rearr_pw_s18-e30-rearr-s7, A40-v22r2-rearr_pw_s18-e30-rearr-s8, A40-v22r2-rearr_pw_s18-e30-rearr-s9, A40-v22r2-rearr_pw_rp-e30-rearr-s0, A40-v22r2-rearr_pw_rp-e30-rearr-s1, A40-v22r2-rearr_pw_rp-e30-rearr-s2, A40-v22r2-rearr_pw_rp-e30-rearr-s3, A40-v22r2-rearr_pw_rp-e30-rearr-s4, A40-v22r2-rearr_pw_rp-e30-rearr-s5, A40-v22r2-rearr_pw_rp-e30-rearr-s6, A40-v22r2-rearr_pw_rp-e30-rearr-s7, A40-v22r2-rearr_pw_rp-e30-rearr-s8, A40-v22r2-rearr_pw_rp-e30-rearr-s9]
   need_mib: 0
   timeout_h: 2
   hypothesis: "card 27 verdict with the pre-set extension (200 pairs per seed)"
@@ -10939,7 +11503,6 @@ tasks:
   lane: a40cpu
   kind: shell
   after: [A40-v22-rearr_pw_h100_long_s18-e60-rearr-s0, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s1, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s2, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s3, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s4, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s5, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s6, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s7, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s8, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s9, A40-v22-rearr_pw_h100_s18-e30-rearr-s0, A40-v22-rearr_pw_h100_s18-e30-rearr-s1, A40-v22-rearr_pw_h100_s18-e30-rearr-s2, A40-v22-rearr_pw_h100_s18-e30-rearr-s3, A40-v22-rearr_pw_h100_s18-e30-rearr-s4, A40-v22-rearr_pw_h100_s18-e30-rearr-s5, A40-v22-rearr_pw_h100_s18-e30-rearr-s6, A40-v22-rearr_pw_h100_s18-e30-rearr-s7, A40-v22-rearr_pw_h100_s18-e30-rearr-s8, A40-v22-rearr_pw_h100_s18-e30-rearr-s9]
-  requires_pass: [A40-v22-rearr_pw_h100_long_s18-e60-rearr-s0, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s1, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s2, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s3, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s4, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s5, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s6, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s7, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s8, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s9, A40-v22-rearr_pw_h100_s18-e30-rearr-s0, A40-v22-rearr_pw_h100_s18-e30-rearr-s1, A40-v22-rearr_pw_h100_s18-e30-rearr-s2, A40-v22-rearr_pw_h100_s18-e30-rearr-s3, A40-v22-rearr_pw_h100_s18-e30-rearr-s4, A40-v22-rearr_pw_h100_s18-e30-rearr-s5, A40-v22-rearr_pw_h100_s18-e30-rearr-s6, A40-v22-rearr_pw_h100_s18-e30-rearr-s7, A40-v22-rearr_pw_h100_s18-e30-rearr-s8, A40-v22-rearr_pw_h100_s18-e30-rearr-s9]
   need_mib: 0
   timeout_h: 2
   hypothesis: "plan v22 card 27b (training length, H100 pair = card 27 reading; registered 11-28): early stop on seed 18 (V22_C27B early_stop read by v22_gate.py c27bs17 on the H100)"
@@ -11147,7 +11710,6 @@ tasks:
   lane: a40cpu
   kind: shell
   after: [A40-v22-rearr_pw_h100_long-e60-rearr-s0, A40-v22-rearr_pw_h100_long-e60-rearr-s1, A40-v22-rearr_pw_h100_long-e60-rearr-s2, A40-v22-rearr_pw_h100_long-e60-rearr-s3, A40-v22-rearr_pw_h100_long-e60-rearr-s4, A40-v22-rearr_pw_h100_long-e60-rearr-s5, A40-v22-rearr_pw_h100_long-e60-rearr-s6, A40-v22-rearr_pw_h100_long-e60-rearr-s7, A40-v22-rearr_pw_h100_long-e60-rearr-s8, A40-v22-rearr_pw_h100_long-e60-rearr-s9, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s0, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s1, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s2, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s3, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s4, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s5, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s6, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s7, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s8, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s9, A40-v22-rearr_pw_h100_s18-e30-rearr-s0, A40-v22-rearr_pw_h100_s18-e30-rearr-s1, A40-v22-rearr_pw_h100_s18-e30-rearr-s2, A40-v22-rearr_pw_h100_s18-e30-rearr-s3, A40-v22-rearr_pw_h100_s18-e30-rearr-s4, A40-v22-rearr_pw_h100_s18-e30-rearr-s5, A40-v22-rearr_pw_h100_s18-e30-rearr-s6, A40-v22-rearr_pw_h100_s18-e30-rearr-s7, A40-v22-rearr_pw_h100_s18-e30-rearr-s8, A40-v22-rearr_pw_h100_s18-e30-rearr-s9, A40-v22-rearr_pw_h100-e30-rearr-s0, A40-v22-rearr_pw_h100-e30-rearr-s1, A40-v22-rearr_pw_h100-e30-rearr-s2, A40-v22-rearr_pw_h100-e30-rearr-s3, A40-v22-rearr_pw_h100-e30-rearr-s4, A40-v22-rearr_pw_h100-e30-rearr-s5, A40-v22-rearr_pw_h100-e30-rearr-s6, A40-v22-rearr_pw_h100-e30-rearr-s7, A40-v22-rearr_pw_h100-e30-rearr-s8, A40-v22-rearr_pw_h100-e30-rearr-s9]
-  requires_pass: [A40-v22-rearr_pw_h100_long-e60-rearr-s0, A40-v22-rearr_pw_h100_long-e60-rearr-s1, A40-v22-rearr_pw_h100_long-e60-rearr-s2, A40-v22-rearr_pw_h100_long-e60-rearr-s3, A40-v22-rearr_pw_h100_long-e60-rearr-s4, A40-v22-rearr_pw_h100_long-e60-rearr-s5, A40-v22-rearr_pw_h100_long-e60-rearr-s6, A40-v22-rearr_pw_h100_long-e60-rearr-s7, A40-v22-rearr_pw_h100_long-e60-rearr-s8, A40-v22-rearr_pw_h100_long-e60-rearr-s9, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s0, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s1, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s2, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s3, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s4, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s5, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s6, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s7, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s8, A40-v22-rearr_pw_h100_long_s18-e60-rearr-s9, A40-v22-rearr_pw_h100_s18-e30-rearr-s0, A40-v22-rearr_pw_h100_s18-e30-rearr-s1, A40-v22-rearr_pw_h100_s18-e30-rearr-s2, A40-v22-rearr_pw_h100_s18-e30-rearr-s3, A40-v22-rearr_pw_h100_s18-e30-rearr-s4, A40-v22-rearr_pw_h100_s18-e30-rearr-s5, A40-v22-rearr_pw_h100_s18-e30-rearr-s6, A40-v22-rearr_pw_h100_s18-e30-rearr-s7, A40-v22-rearr_pw_h100_s18-e30-rearr-s8, A40-v22-rearr_pw_h100_s18-e30-rearr-s9, A40-v22-rearr_pw_h100-e30-rearr-s0, A40-v22-rearr_pw_h100-e30-rearr-s1, A40-v22-rearr_pw_h100-e30-rearr-s2, A40-v22-rearr_pw_h100-e30-rearr-s3, A40-v22-rearr_pw_h100-e30-rearr-s4, A40-v22-rearr_pw_h100-e30-rearr-s5, A40-v22-rearr_pw_h100-e30-rearr-s6, A40-v22-rearr_pw_h100-e30-rearr-s7, A40-v22-rearr_pw_h100-e30-rearr-s8, A40-v22-rearr_pw_h100-e30-rearr-s9]
   need_mib: 0
   timeout_h: 2
   hypothesis: "plan v22 card 27b (training length, H100 pair = card 27 reading; registered 11-28): v22_verdict.py c27b"
@@ -11355,7 +11917,6 @@ tasks:
   lane: a40cpu
   kind: shell
   after: [A40-v22-obs_cf800-e10-obs-s0, A40-v22-obs_cf800-e10-obs-s1, A40-v22-obs_cf800-e10-obs-s2, A40-v22-obs_cf800-e10-obs-s3, A40-v22-obs_cf800-e10-obs-s4, A40-v22-obs_cf800-e10-obs-s5, A40-v22-obs_cf800-e10-obs-s6, A40-v22-obs_cf800-e10-obs-s7, A40-v22-obs_cf800-e10-obs-s8, A40-v22-obs_cf800-e10-obs-s9]
-  requires_pass: [A40-v22-obs_cf800-e10-obs-s0, A40-v22-obs_cf800-e10-obs-s1, A40-v22-obs_cf800-e10-obs-s2, A40-v22-obs_cf800-e10-obs-s3, A40-v22-obs_cf800-e10-obs-s4, A40-v22-obs_cf800-e10-obs-s5, A40-v22-obs_cf800-e10-obs-s6, A40-v22-obs_cf800-e10-obs-s7, A40-v22-obs_cf800-e10-obs-s8, A40-v22-obs_cf800-e10-obs-s9]
   need_mib: 0
   timeout_h: 2
   hypothesis: "plan v22 card 30 (obs_cf800; registered 11-28): v22_verdict.py c30 (COUNTERFACTUAL GROUPS HELP AT 800 / NO GAIN AT 800 / UNCERTAIN)"
@@ -11717,7 +12278,6 @@ tasks:
   lane: a40cpu
   kind: shell
   after: [A40-v22r2-obs_cf800-e10-obs-s0, A40-v22r2-obs_cf800-e10-obs-s1, A40-v22r2-obs_cf800-e10-obs-s2, A40-v22r2-obs_cf800-e10-obs-s3, A40-v22r2-obs_cf800-e10-obs-s4, A40-v22r2-obs_cf800-e10-obs-s5, A40-v22r2-obs_cf800-e10-obs-s6, A40-v22r2-obs_cf800-e10-obs-s7, A40-v22r2-obs_cf800-e10-obs-s8, A40-v22r2-obs_cf800-e10-obs-s9, A40-v22r2-obs_s800-e10-obs-s0, A40-v22r2-obs_s800-e10-obs-s1, A40-v22r2-obs_s800-e10-obs-s2, A40-v22r2-obs_s800-e10-obs-s3, A40-v22r2-obs_s800-e10-obs-s4, A40-v22r2-obs_s800-e10-obs-s5, A40-v22r2-obs_s800-e10-obs-s6, A40-v22r2-obs_s800-e10-obs-s7, A40-v22r2-obs_s800-e10-obs-s8, A40-v22r2-obs_s800-e10-obs-s9]
-  requires_pass: [A40-v22r2-obs_cf800-e10-obs-s0, A40-v22r2-obs_cf800-e10-obs-s1, A40-v22r2-obs_cf800-e10-obs-s2, A40-v22r2-obs_cf800-e10-obs-s3, A40-v22r2-obs_cf800-e10-obs-s4, A40-v22r2-obs_cf800-e10-obs-s5, A40-v22r2-obs_cf800-e10-obs-s6, A40-v22r2-obs_cf800-e10-obs-s7, A40-v22r2-obs_cf800-e10-obs-s8, A40-v22r2-obs_cf800-e10-obs-s9, A40-v22r2-obs_s800-e10-obs-s0, A40-v22r2-obs_s800-e10-obs-s1, A40-v22r2-obs_s800-e10-obs-s2, A40-v22r2-obs_s800-e10-obs-s3, A40-v22r2-obs_s800-e10-obs-s4, A40-v22r2-obs_s800-e10-obs-s5, A40-v22r2-obs_s800-e10-obs-s6, A40-v22r2-obs_s800-e10-obs-s7, A40-v22r2-obs_s800-e10-obs-s8, A40-v22r2-obs_s800-e10-obs-s9]
   need_mib: 0
   timeout_h: 2
   hypothesis: "card 30 verdict with the pre-set extension"
@@ -12265,7 +12825,6 @@ tasks:
   lane: a40cpu
   kind: shell
   after: [A40-v22-rearr_joint3-e30-rearr-s0, A40-v22-rearr_joint3-e30-rearr-s1, A40-v22-rearr_joint3-e30-rearr-s2, A40-v22-rearr_joint3-e30-rearr-s3, A40-v22-rearr_joint3-e30-rearr-s4, A40-v22-rearr_joint3-e30-rearr-s5, A40-v22-rearr_joint3-e30-rearr-s6, A40-v22-rearr_joint3-e30-rearr-s7, A40-v22-rearr_joint3-e30-rearr-s8, A40-v22-rearr_joint3-e30-rearr-s9, A40-v22-rearr_joint3-e30-put-s0, A40-v22-rearr_joint3-e30-put-s1, A40-v22-rearr_joint3-e30-put-s2, A40-v22-rearr_joint3-e30-put-s3, A40-v22-rearr_joint3-e30-put-s4, A40-v22-rearr_joint3-e30-put-s5, A40-v22-rearr_joint3-e30-put-s6, A40-v22-rearr_joint3-e30-put-s7, A40-v22-rearr_joint3-e30-put-s8, A40-v22-rearr_joint3-e30-put-s9, A40-v22-rearr_joint3-e30-swap-s0, A40-v22-rearr_joint3-e30-swap-s1, A40-v22-rearr_joint3-e30-swap-s2, A40-v22-rearr_joint3-e30-swap-s3, A40-v22-rearr_joint3-e30-swap-s4, A40-v22-rearr_joint3-e30-swap-s5, A40-v22-rearr_joint3-e30-swap-s6, A40-v22-rearr_joint3-e30-swap-s7, A40-v22-rearr_joint3-e30-swap-s8, A40-v22-rearr_joint3-e30-swap-s9]
-  requires_pass: [A40-v22-rearr_joint3-e30-rearr-s0, A40-v22-rearr_joint3-e30-rearr-s1, A40-v22-rearr_joint3-e30-rearr-s2, A40-v22-rearr_joint3-e30-rearr-s3, A40-v22-rearr_joint3-e30-rearr-s4, A40-v22-rearr_joint3-e30-rearr-s5, A40-v22-rearr_joint3-e30-rearr-s6, A40-v22-rearr_joint3-e30-rearr-s7, A40-v22-rearr_joint3-e30-rearr-s8, A40-v22-rearr_joint3-e30-rearr-s9]
   need_mib: 0
   timeout_h: 2
   hypothesis: "plan v22 card 32 (rearr_joint3, conditional; registered 11-28): v22_verdict.py c32 (CO-TRAINING HELPS REARRANGE / NO HELP / UNCERTAIN; put / swap non-inferiority beside)"
@@ -12627,7 +13186,6 @@ tasks:
   lane: a40cpu
   kind: shell
   after: [A40-v22r2-rearr_joint3-e30-rearr-s0, A40-v22r2-rearr_joint3-e30-rearr-s1, A40-v22r2-rearr_joint3-e30-rearr-s2, A40-v22r2-rearr_joint3-e30-rearr-s3, A40-v22r2-rearr_joint3-e30-rearr-s4, A40-v22r2-rearr_joint3-e30-rearr-s5, A40-v22r2-rearr_joint3-e30-rearr-s6, A40-v22r2-rearr_joint3-e30-rearr-s7, A40-v22r2-rearr_joint3-e30-rearr-s8, A40-v22r2-rearr_joint3-e30-rearr-s9, A40-v22r2-rearr_v3c_h2-e30-rearr-s0, A40-v22r2-rearr_v3c_h2-e30-rearr-s1, A40-v22r2-rearr_v3c_h2-e30-rearr-s2, A40-v22r2-rearr_v3c_h2-e30-rearr-s3, A40-v22r2-rearr_v3c_h2-e30-rearr-s4, A40-v22r2-rearr_v3c_h2-e30-rearr-s5, A40-v22r2-rearr_v3c_h2-e30-rearr-s6, A40-v22r2-rearr_v3c_h2-e30-rearr-s7, A40-v22r2-rearr_v3c_h2-e30-rearr-s8, A40-v22r2-rearr_v3c_h2-e30-rearr-s9]
-  requires_pass: [A40-v22r2-rearr_joint3-e30-rearr-s0, A40-v22r2-rearr_joint3-e30-rearr-s1, A40-v22r2-rearr_joint3-e30-rearr-s2, A40-v22r2-rearr_joint3-e30-rearr-s3, A40-v22r2-rearr_joint3-e30-rearr-s4, A40-v22r2-rearr_joint3-e30-rearr-s5, A40-v22r2-rearr_joint3-e30-rearr-s6, A40-v22r2-rearr_joint3-e30-rearr-s7, A40-v22r2-rearr_joint3-e30-rearr-s8, A40-v22r2-rearr_joint3-e30-rearr-s9, A40-v22r2-rearr_v3c_h2-e30-rearr-s0, A40-v22r2-rearr_v3c_h2-e30-rearr-s1, A40-v22r2-rearr_v3c_h2-e30-rearr-s2, A40-v22r2-rearr_v3c_h2-e30-rearr-s3, A40-v22r2-rearr_v3c_h2-e30-rearr-s4, A40-v22r2-rearr_v3c_h2-e30-rearr-s5, A40-v22r2-rearr_v3c_h2-e30-rearr-s6, A40-v22r2-rearr_v3c_h2-e30-rearr-s7, A40-v22r2-rearr_v3c_h2-e30-rearr-s8, A40-v22r2-rearr_v3c_h2-e30-rearr-s9]
   need_mib: 0
   timeout_h: 2
   hypothesis: "card 32 verdict with the pre-set extension"
@@ -13175,7 +13733,6 @@ tasks:
   lane: a40cpu
   kind: shell
   after: [A40-v22-swapT_joint3_ow-e30-swapT-s0, A40-v22-swapT_joint3_ow-e30-swapT-s1, A40-v22-swapT_joint3_ow-e30-swapT-s2, A40-v22-swapT_joint3_ow-e30-swapT-s3, A40-v22-swapT_joint3_ow-e30-swapT-s4, A40-v22-swapT_joint3_ow-e30-swapT-s5, A40-v22-swapT_joint3_ow-e30-swapT-s6, A40-v22-swapT_joint3_ow-e30-swapT-s7, A40-v22-swapT_joint3_ow-e30-swapT-s8, A40-v22-swapT_joint3_ow-e30-swapT-s9, A40-v22-swapT_joint3_ow-e30-put-s0, A40-v22-swapT_joint3_ow-e30-put-s1, A40-v22-swapT_joint3_ow-e30-put-s2, A40-v22-swapT_joint3_ow-e30-put-s3, A40-v22-swapT_joint3_ow-e30-put-s4, A40-v22-swapT_joint3_ow-e30-put-s5, A40-v22-swapT_joint3_ow-e30-put-s6, A40-v22-swapT_joint3_ow-e30-put-s7, A40-v22-swapT_joint3_ow-e30-put-s8, A40-v22-swapT_joint3_ow-e30-put-s9, A40-v22-swapT_joint3_ow-e30-swap-s0, A40-v22-swapT_joint3_ow-e30-swap-s1, A40-v22-swapT_joint3_ow-e30-swap-s2, A40-v22-swapT_joint3_ow-e30-swap-s3, A40-v22-swapT_joint3_ow-e30-swap-s4, A40-v22-swapT_joint3_ow-e30-swap-s5, A40-v22-swapT_joint3_ow-e30-swap-s6, A40-v22-swapT_joint3_ow-e30-swap-s7, A40-v22-swapT_joint3_ow-e30-swap-s8, A40-v22-swapT_joint3_ow-e30-swap-s9]
-  requires_pass: [A40-v22-swapT_joint3_ow-e30-swapT-s0, A40-v22-swapT_joint3_ow-e30-swapT-s1, A40-v22-swapT_joint3_ow-e30-swapT-s2, A40-v22-swapT_joint3_ow-e30-swapT-s3, A40-v22-swapT_joint3_ow-e30-swapT-s4, A40-v22-swapT_joint3_ow-e30-swapT-s5, A40-v22-swapT_joint3_ow-e30-swapT-s6, A40-v22-swapT_joint3_ow-e30-swapT-s7, A40-v22-swapT_joint3_ow-e30-swapT-s8, A40-v22-swapT_joint3_ow-e30-swapT-s9]
   need_mib: 0
   timeout_h: 2
   hypothesis: "plan v22 card 37 (swapT_joint3_ow, conditional; registered 11-28): v22_verdict.py c37 (ADDS UP / NO FURTHER GAIN / UNCERTAIN; put / swap non-inferiority beside)"
@@ -13537,7 +14094,6 @@ tasks:
   lane: a40cpu
   kind: shell
   after: [A40-v22r2-swapT_joint3_ow-e30-swapT-s0, A40-v22r2-swapT_joint3_ow-e30-swapT-s1, A40-v22r2-swapT_joint3_ow-e30-swapT-s2, A40-v22r2-swapT_joint3_ow-e30-swapT-s3, A40-v22r2-swapT_joint3_ow-e30-swapT-s4, A40-v22r2-swapT_joint3_ow-e30-swapT-s5, A40-v22r2-swapT_joint3_ow-e30-swapT-s6, A40-v22r2-swapT_joint3_ow-e30-swapT-s7, A40-v22r2-swapT_joint3_ow-e30-swapT-s8, A40-v22r2-swapT_joint3_ow-e30-swapT-s9, A40-v22r2-swapT_joint3-e30-swapT-s0, A40-v22r2-swapT_joint3-e30-swapT-s1, A40-v22r2-swapT_joint3-e30-swapT-s2, A40-v22r2-swapT_joint3-e30-swapT-s3, A40-v22r2-swapT_joint3-e30-swapT-s4, A40-v22r2-swapT_joint3-e30-swapT-s5, A40-v22r2-swapT_joint3-e30-swapT-s6, A40-v22r2-swapT_joint3-e30-swapT-s7, A40-v22r2-swapT_joint3-e30-swapT-s8, A40-v22r2-swapT_joint3-e30-swapT-s9]
-  requires_pass: [A40-v22r2-swapT_joint3_ow-e30-swapT-s0, A40-v22r2-swapT_joint3_ow-e30-swapT-s1, A40-v22r2-swapT_joint3_ow-e30-swapT-s2, A40-v22r2-swapT_joint3_ow-e30-swapT-s3, A40-v22r2-swapT_joint3_ow-e30-swapT-s4, A40-v22r2-swapT_joint3_ow-e30-swapT-s5, A40-v22r2-swapT_joint3_ow-e30-swapT-s6, A40-v22r2-swapT_joint3_ow-e30-swapT-s7, A40-v22r2-swapT_joint3_ow-e30-swapT-s8, A40-v22r2-swapT_joint3_ow-e30-swapT-s9, A40-v22r2-swapT_joint3-e30-swapT-s0, A40-v22r2-swapT_joint3-e30-swapT-s1, A40-v22r2-swapT_joint3-e30-swapT-s2, A40-v22r2-swapT_joint3-e30-swapT-s3, A40-v22r2-swapT_joint3-e30-swapT-s4, A40-v22r2-swapT_joint3-e30-swapT-s5, A40-v22r2-swapT_joint3-e30-swapT-s6, A40-v22r2-swapT_joint3-e30-swapT-s7, A40-v22r2-swapT_joint3-e30-swapT-s8, A40-v22r2-swapT_joint3-e30-swapT-s9]
   need_mib: 0
   timeout_h: 2
   hypothesis: "card 37 verdict with the pre-set extension"
@@ -14106,7 +14662,6 @@ tasks:
   lane: a40cpu
   kind: shell
   after: [A40-v22-c31r2-press_cd_e30-s0, A40-v22-c31r2-press_cd_e30-s1, A40-v22-c31r2-press_cd_e30-s2, A40-v22-c31r2-press_cd_e30-s3, A40-v22-c31r2-press_cd_e30-s4, A40-v22-c31r2-press_cd_e30-s5, A40-v22-c31r2-press_cd_e30-s6, A40-v22-c31r2-press_cd_e30-s7, A40-v22-c31r2-press_cd_e30-s8, A40-v22-c31r2-press_cd_e30-s9, A40-v22-c31r2-press_told_e30-s0, A40-v22-c31r2-press_told_e30-s1, A40-v22-c31r2-press_told_e30-s2, A40-v22-c31r2-press_told_e30-s3, A40-v22-c31r2-press_told_e30-s4, A40-v22-c31r2-press_told_e30-s5, A40-v22-c31r2-press_told_e30-s6, A40-v22-c31r2-press_told_e30-s7, A40-v22-c31r2-press_told_e30-s8, A40-v22-c31r2-press_told_e30-s9]
-  requires_pass: [A40-v22-c31r2-press_cd_e30-s0, A40-v22-c31r2-press_cd_e30-s1, A40-v22-c31r2-press_cd_e30-s2, A40-v22-c31r2-press_cd_e30-s3, A40-v22-c31r2-press_cd_e30-s4, A40-v22-c31r2-press_cd_e30-s5, A40-v22-c31r2-press_cd_e30-s6, A40-v22-c31r2-press_cd_e30-s7, A40-v22-c31r2-press_cd_e30-s8, A40-v22-c31r2-press_cd_e30-s9, A40-v22-c31r2-press_told_e30-s0, A40-v22-c31r2-press_told_e30-s1, A40-v22-c31r2-press_told_e30-s2, A40-v22-c31r2-press_told_e30-s3, A40-v22-c31r2-press_told_e30-s4, A40-v22-c31r2-press_told_e30-s5, A40-v22-c31r2-press_told_e30-s6, A40-v22-c31r2-press_told_e30-s7, A40-v22-c31r2-press_told_e30-s8, A40-v22-c31r2-press_told_e30-s9]
   need_mib: 0
   timeout_h: 2
   hypothesis: "card 31 verdict with the pre-set extension (200 pairs, the same rule)"
