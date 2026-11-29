@@ -58,6 +58,26 @@ while true; do
     echo "[queue] $(date '+%F %T') GPU0 busy ($used MiB) or a trainer runs; waiting"; sleep 300
   done
   ARGS=(); for s in $SETS; do ARGS+=(--set "$s"); done
+  case "$RUN" in
+    smoke_*)   # 11-29 21:00 (Opus; user 20:41, RoboMME training smoke): a smoke line runs `train smoke` (one episode per
+               # task, SMOKE_UPDATES updates; the trainer's own pass rule: step-0 history == none, peak <= 135 GiB,
+               # fixed-noise action loss drop >= 80 %) and writes <run>/SMOKE.json (copied to SUMMARY.json so pick()
+               # sees it finished). Pass or fail, the queue goes on with the next line: a failed smoke must not leave
+               # GPU0 idle (no SMOKE.json -> <run>/QUEUE_FAILED, never retried). No exports, no export_watch.
+      echo "[queue] $(date '+%F %T') ===== $RUN (smoke, ${SMOKE_UPDATES:-200} updates; GPU0 $used MiB before)"
+      $PY -m fastwam.fullft.train smoke --config configs/fullft/base_2task.yaml --set name=$RUN "${ARGS[@]}" \
+        --updates ${SMOKE_UPDATES:-200} >> $OUT/QUEUE_$RUN.log 2>&1
+      rc=$?
+      mkdir -p $OUT/$RUN
+      if [ -f $OUT/$RUN/SMOKE.json ]; then
+        cp $OUT/$RUN/SMOKE.json $OUT/$RUN/SUMMARY.json
+        echo "[queue] $(date '+%F %T') $RUN smoke exit code $rc: $(grep -ah 'SMOKE PASS\|SMOKE FAIL' $OUT/QUEUE_$RUN.log | tail -n 1 | cut -c1-220)"
+      else
+        { echo "smoke exit code $rc at $(date '+%F %T'); last trainer lines:"; tail -n 30 $OUT/QUEUE_$RUN.log; } > $OUT/$RUN/QUEUE_FAILED
+        echo "[queue] $(date '+%F %T') $RUN smoke FAILED (exit code $rc, no SMOKE.json; $OUT/$RUN/QUEUE_FAILED); the queue goes on"
+      fi
+      continue;;
+  esac
   RUN=$RUN nohup bash scripts/fullft/export_watch.sh > /dev/null 2>&1 &
   for attempt in 1 2; do
     echo "[queue] $(date '+%F %T') ===== $RUN attempt $attempt (GPU0 $used MiB before)"

@@ -2,6 +2,12 @@
 # Fields: run | --set values, space separated (on top of configs/fullft/base_2task.yaml: 30 frame-epochs, lr 1e-4,
 # exports at 10 / 20 / 30) | condition (shell test in the repo; the line waits while it fails).
 # READY_<variant> markers are written by the unit-test command Opus gives (tests pass -> marker).
+# 11-29 21:00 (Opus; user 20:41 "RoboMME ... 我现在可以处理"): the RoboMME training smoke (plan v22 6.6 step 3) first on
+# GPU0 once card 31 (press_cd) is done and the container restarted: base_2task.yaml + the five keys in which
+# configs/fullft/robomme_ar.yaml differs (data.roots / data.tasks / model.base / model.stats; the name is the queue's),
+# the root where cache_ready-style fetching puts it. A smoke_ line runs `train smoke` (h200_queue.sh) and never stops the
+# queue; condition robomme_smoke_ready.sh (GO file, cache dense_robomme_v1, LIBERO base). Engineering only, no reading.
+smoke_robomme | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_robomme_v1] data.tasks=[PickXtimes,BinFill] model.base=/workspace/FastWAM/resources/base/libero_optional_idm_2cam224.pt model.stats= | bash scripts/fullft/robomme_smoke_ready.sh
 obs_ar | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_v1] data.tasks=[observe_and_pickup] | test -f outputs/memory_v2/press/dense_observe_and_pickup_v1/.verified
 # 11-13 (Opus; runs only with the marker outputs/fullft/GO_ar2_prop, set after the user chose B): N7 with the ledger, same data / epochs / seed as N7 (ar_2task);
 # put is saturated (50/50 at e20 and e30), swap fails by not knowing it is done (kept moving) -> the clean AR vs AR+PROP comparison
