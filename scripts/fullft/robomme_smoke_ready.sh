@@ -9,7 +9,8 @@
 #   2 Fast-WAM's LIBERO base (public, yuanty/fastwam; the same files the 5090 downloaded on 11-23 with the user's
 #     approval): libero_optional_idm_2cam224.pt (12,041,735,545 bytes, sha256 26b4efff...) and its dataset stats,
 #     into /workspace/FastWAM/resources/base/ unless already there; size and sha256 prefix checked
-#   At most one attempt per 2 h (marker outputs/fullft/ROBOMME_SMOKE_TRIED). Log: outputs/fullft/ROBOMME_SMOKE_READY.log
+#   After a FAILED attempt, none for 2 h (marker outputs/fullft/ROBOMME_SMOKE_TRIED, written only on failure: an attempt
+#   cut off by the container restart is retried at once by the new queue). Log: outputs/fullft/ROBOMME_SMOKE_READY.log
 set -u
 R=/workspace/FastWAM-memory2
 F=$R/outputs/fullft
@@ -20,7 +21,6 @@ cd $R
 [ -f outputs/memory_v2/press/$C/.verified ] && [ -f $BASE/libero_optional_idm_2cam224.pt.ok ] && exit 0
 T=$F/ROBOMME_SMOKE_TRIED
 if [ -f $T ] && [ $(( $(date +%s) - $(stat -c %Y $T) )) -lt 7200 ]; then exit 1; fi
-touch $T
 exec >> $F/ROBOMME_SMOKE_READY.log 2>&1
 say() { echo "[robomme-ready] $(TZ=Asia/Shanghai date '+%F %T') $*"; }
 PY=/opt/mwam/bin/python
@@ -36,7 +36,7 @@ if [ ! -f $CD/.verified ]; then
     HF_HUB_DOWNLOAD_TIMEOUT=60 $HFPY scripts/fullft/cache_relay.py get --name $C --dest outputs/memory_v2/press \
       2>&1 | tail -n 4; rc=${PIPESTATUS[0]}
   fi
-  [ "$rc" = 0 ] || { say "$C: fetch / sha256 check failed (exit $rc): NOT READY"; exit 1; }
+  [ "$rc" = 0 ] || { say "$C: fetch / sha256 check failed (exit $rc): NOT READY"; touch $T; exit 1; }
   touch $CD/.verified && say "$C: verified ($(du -sh $CD | cut -f1))"
 fi
 if [ ! -f $BASE/libero_optional_idm_2cam224.pt.ok ]; then
@@ -56,7 +56,7 @@ for name in ('libero_optional_idm_2cam224.pt', 'libero_optional_idm_2cam224_data
     if name.endswith('.pt') and (os.path.getsize(name) != 12041735545 or not h.hexdigest().startswith('26b4efff')):
         print('[base] MISMATCH against the 5090 copy of 11-23 (12,041,735,545 bytes, 26b4efff...)'); sys.exit(1)
 PY
-  ) || { say "LIBERO base: download / check failed: NOT READY"; exit 1; }
+  ) || { say "LIBERO base: download / check failed: NOT READY"; touch $T; exit 1; }
   touch $BASE/libero_optional_idm_2cam224.pt.ok && say "LIBERO base: ok"
 fi
 say "READY"
