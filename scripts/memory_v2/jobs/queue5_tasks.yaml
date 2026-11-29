@@ -60841,6 +60841,20 @@ tasks:
   command: "bash /workspace/FastWAM-memory2/scripts/fullft/e22_a100.sh pack hid2"
   pass_if: "m['rc'] == 0"
 
+# 11-29 16:35 (Opus, patrol round 6): A100-E22h-pack-hid2 was SKIPPED at 10:07:55 because its requires_pass names the
+# 25 closed_loop shards, and a closed_loop task without pass_if finishes as DONE, never PASS (queue5.py: requires_pass
+# = SKIPPED unless every one PASSed). All 25 shards are DONE (A100 STATES.tsv), so the pack never ran and
+# A40-E22h-fetch-hid2 waits on the relay. Same pack, ordered by `after` only (no requires_pass); command unchanged.
+- id: A100-E22h-pack-hid2b
+  lane: cpu
+  kind: shell
+  after: [A100-E22h-clock-p256-hid-swap-s0, A100-E22h-clock-p256-hid-swap-s1, A100-E22h-clock-p256-hid-swap-s2, A100-E22h-clock-p256-hid-swap-s3, A100-E22h-clock-p256-hid-swap-s4, A100-E22h-clock-p256-hid-put-s0, A100-E22h-clock-p256-hid-put-s1, A100-E22h-clock-p256-hid-put-s2, A100-E22h-clock-p256-hid-put-s3, A100-E22h-clock-p256-hid-put-s4, A100-E22h-ledger-p256-hid-put-s0, A100-E22h-ledger-p256-hid-put-s1, A100-E22h-ledger-p256-hid-put-s2, A100-E22h-ledger-p256-hid-put-s3, A100-E22h-ledger-p256-hid-put-s4, A100-E22h-clock-p1024-hid-swap-s0, A100-E22h-clock-p1024-hid-swap-s1, A100-E22h-clock-p1024-hid-swap-s2, A100-E22h-clock-p1024-hid-swap-s3, A100-E22h-clock-p1024-hid-swap-s4, A100-E22h-ledger-p1024-hid-swap-s0, A100-E22h-ledger-p1024-hid-swap-s1, A100-E22h-ledger-p1024-hid-swap-s2, A100-E22h-ledger-p1024-hid-swap-s3, A100-E22h-ledger-p1024-hid-swap-s4]
+  need_mib: 0
+  timeout_h: 3
+  hypothesis: "E22a hidden-arm re-run cells (_hid2) -> relay diag/e22_a100 (e22_a100.sh pack hid2); re-issue of A100-E22h-pack-hid2 without requires_pass"
+  command: "bash /workspace/FastWAM-memory2/scripts/fullft/e22_a100.sh pack hid2"
+  pass_if: "m['rc'] == 0"
+
 - id: A40-E22h-fetch-hid2
   lane: a40cpu
   kind: shell
