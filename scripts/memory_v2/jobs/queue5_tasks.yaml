@@ -25859,6 +25859,7 @@ tasks:
   pass_if: "m.get('episodes', 0) >= 1"
 
 - id: A100-C36FB-ow-s0
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-smoke]
@@ -25876,6 +25877,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-C36FB-ref-s0
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-smoke, A100-C36FB-fetch-ref]
@@ -25893,6 +25895,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-C36FB-ow-s1
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-smoke]
@@ -25910,6 +25913,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-C36FB-ref-s1
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-smoke, A100-C36FB-fetch-ref]
@@ -25927,6 +25931,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-C36FB-ow-s2
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-smoke]
@@ -25944,6 +25949,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-C36FB-ref-s2
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-smoke, A100-C36FB-fetch-ref]
@@ -25961,6 +25967,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-C36FB-ow-s3
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-smoke]
@@ -25978,6 +25985,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-C36FB-ref-s3
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-smoke, A100-C36FB-fetch-ref]
@@ -25995,6 +26003,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-C36FB-ow-s4
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-smoke]
@@ -26012,6 +26021,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-C36FB-ref-s4
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-smoke, A100-C36FB-fetch-ref]
@@ -26029,6 +26039,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-C36FB-ow-s5
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-smoke]
@@ -26046,6 +26057,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-C36FB-ref-s5
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-smoke, A100-C36FB-fetch-ref]
@@ -26063,6 +26075,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-C36FB-ow-s6
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-smoke]
@@ -26080,6 +26093,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-C36FB-ref-s6
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-smoke, A100-C36FB-fetch-ref]
@@ -26097,6 +26111,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-C36FB-ow-s7
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-smoke]
@@ -26114,6 +26129,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-C36FB-ref-s7
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-smoke, A100-C36FB-fetch-ref]
@@ -26131,6 +26147,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-C36FB-ow-s8
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-smoke]
@@ -26148,6 +26165,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-C36FB-ref-s8
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-smoke, A100-C36FB-fetch-ref]
@@ -26165,6 +26183,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-C36FB-ow-s9
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-smoke]
@@ -26182,6 +26201,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-C36FB-ref-s9
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-smoke, A100-C36FB-fetch-ref]
@@ -26199,6 +26219,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-C36FB-verdict
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: cpu
   kind: shell
   after: [A100-C36FB-ow-s0, A100-C36FB-ref-s0, A100-C36FB-ow-s1, A100-C36FB-ref-s1, A100-C36FB-ow-s2, A100-C36FB-ref-s2, A100-C36FB-ow-s3, A100-C36FB-ref-s3, A100-C36FB-ow-s4, A100-C36FB-ref-s4, A100-C36FB-ow-s5, A100-C36FB-ref-s5, A100-C36FB-ow-s6, A100-C36FB-ref-s6, A100-C36FB-ow-s7, A100-C36FB-ref-s7, A100-C36FB-ow-s8, A100-C36FB-ref-s8, A100-C36FB-ow-s9, A100-C36FB-ref-s9]
@@ -26210,6 +26231,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A100-C36FB-gate-r2
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: cpu
   kind: shell
   after: [A100-C36FB-verdict]
@@ -26221,6 +26243,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A100-C36FB-ow-r2-s0
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-gate-r2]
@@ -26238,6 +26261,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
 
 - id: A100-C36FB-ref-r2-s0
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-gate-r2]
@@ -26255,6 +26279,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
 
 - id: A100-C36FB-ow-r2-s1
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-gate-r2]
@@ -26272,6 +26297,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
 
 - id: A100-C36FB-ref-r2-s1
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-gate-r2]
@@ -26289,6 +26315,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
 
 - id: A100-C36FB-ow-r2-s2
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-gate-r2]
@@ -26306,6 +26333,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
 
 - id: A100-C36FB-ref-r2-s2
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-gate-r2]
@@ -26323,6 +26351,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
 
 - id: A100-C36FB-ow-r2-s3
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-gate-r2]
@@ -26340,6 +26369,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
 
 - id: A100-C36FB-ref-r2-s3
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-gate-r2]
@@ -26357,6 +26387,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
 
 - id: A100-C36FB-ow-r2-s4
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-gate-r2]
@@ -26374,6 +26405,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
 
 - id: A100-C36FB-ref-r2-s4
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-gate-r2]
@@ -26391,6 +26423,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
 
 - id: A100-C36FB-ow-r2-s5
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-gate-r2]
@@ -26408,6 +26441,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
 
 - id: A100-C36FB-ref-r2-s5
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-gate-r2]
@@ -26425,6 +26459,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
 
 - id: A100-C36FB-ow-r2-s6
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-gate-r2]
@@ -26442,6 +26477,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
 
 - id: A100-C36FB-ref-r2-s6
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-gate-r2]
@@ -26459,6 +26495,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
 
 - id: A100-C36FB-ow-r2-s7
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-gate-r2]
@@ -26476,6 +26513,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
 
 - id: A100-C36FB-ref-r2-s7
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-gate-r2]
@@ -26493,6 +26531,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
 
 - id: A100-C36FB-ow-r2-s8
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-gate-r2]
@@ -26510,6 +26549,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
 
 - id: A100-C36FB-ref-r2-s8
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-gate-r2]
@@ -26527,6 +26567,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
 
 - id: A100-C36FB-ow-r2-s9
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-gate-r2]
@@ -26544,6 +26585,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
 
 - id: A100-C36FB-ref-r2-s9
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: loop
   kind: closed_loop
   after: [A100-C36FB-gate-r2]
@@ -26561,6 +26603,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
 
 - id: A100-C36FB-verdict-r2
+  hold: true  # 11-29 12:3x: A40 judged card 36 (UNCERTAIN) itself; v22_gate uses the A40 verdict, so this A100 fallback eval is redundant (the 01:08 gate forced it on stale code). Held to stop the needless run; running ow-s0 left to finish.
   lane: cpu
   kind: shell
   after: [A100-C36FB-ow-r2-s0, A100-C36FB-ref-r2-s0, A100-C36FB-ow-r2-s1, A100-C36FB-ref-r2-s1, A100-C36FB-ow-r2-s2, A100-C36FB-ref-r2-s2, A100-C36FB-ow-r2-s3, A100-C36FB-ref-r2-s3, A100-C36FB-ow-r2-s4, A100-C36FB-ref-r2-s4, A100-C36FB-ow-r2-s5, A100-C36FB-ref-r2-s5, A100-C36FB-ow-r2-s6, A100-C36FB-ref-r2-s6, A100-C36FB-ow-r2-s7, A100-C36FB-ref-r2-s7, A100-C36FB-ow-r2-s8, A100-C36FB-ref-r2-s8, A100-C36FB-ow-r2-s9, A100-C36FB-ref-r2-s9]
