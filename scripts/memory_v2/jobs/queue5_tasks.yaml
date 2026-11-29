@@ -18837,6 +18837,198 @@ tasks:
   output: closed_loop/d8
   env: {MWAM_TEXT_SOURCE: "cache"}
 
+# 11-30 04:3x (Opus, patrol round 9): find-same same-table (obs_cf200 e30) with execute 16 reached the line (1-100 71 vs
+# 46); the same setting on card 30's obs_cf800 e10 once it is exported (after card 30's registered MAIN with execute 8).
+- id: A40-d8x-cf800_x16-a0
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-obs_cf800-e10]
+  requires_pass: [A40-fetch-obs_cf800-e10]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "diagnostic 8 follow-up (described only): obs_cf800_e10 (card 30) with --execute 16 on observe_and_pickup 1-50; shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_e10/export_e10.pt
+  label: obs_cf800_e10_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "16", "--limit", "50", "--shard", "0/5"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8x-cf800_x16-a1
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-obs_cf800-e10]
+  requires_pass: [A40-fetch-obs_cf800-e10]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "diagnostic 8 follow-up (described only): obs_cf800_e10 (card 30) with --execute 16 on observe_and_pickup 1-50; shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_e10/export_e10.pt
+  label: obs_cf800_e10_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "16", "--limit", "50", "--shard", "1/5"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8x-cf800_x16-a2
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-obs_cf800-e10]
+  requires_pass: [A40-fetch-obs_cf800-e10]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "diagnostic 8 follow-up (described only): obs_cf800_e10 (card 30) with --execute 16 on observe_and_pickup 1-50; shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_e10/export_e10.pt
+  label: obs_cf800_e10_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "16", "--limit", "50", "--shard", "2/5"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8x-cf800_x16-a3
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-obs_cf800-e10]
+  requires_pass: [A40-fetch-obs_cf800-e10]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "diagnostic 8 follow-up (described only): obs_cf800_e10 (card 30) with --execute 16 on observe_and_pickup 1-50; shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_e10/export_e10.pt
+  label: obs_cf800_e10_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "16", "--limit", "50", "--shard", "3/5"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8x-cf800_x16-a4
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-obs_cf800-e10]
+  requires_pass: [A40-fetch-obs_cf800-e10]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "diagnostic 8 follow-up (described only): obs_cf800_e10 (card 30) with --execute 16 on observe_and_pickup 1-50; shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_e10/export_e10.pt
+  label: obs_cf800_e10_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "16", "--limit", "50", "--shard", "4/5"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8x-cf800_x16-gate
+  lane: a40cpu
+  kind: shell
+  after: [A40-d8x-cf800_x16-a0, A40-d8x-cf800_x16-a1, A40-d8x-cf800_x16-a2, A40-d8x-cf800_x16-a3, A40-d8x-cf800_x16-a4, A40-V22-C30-verdict]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "diagnostic 8 follow-up gate: cf800_x16 gained >= 8 on scenes 1-50 against card 30's execute-8 episodes -> release 51-100 (diag8.py gate)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag8.py gate cf800_x16"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-d8x-cf800_x16-b0
+  lane: a40
+  kind: closed_loop
+  after: [A40-d8x-cf800_x16-gate]
+  requires_pass: [A40-d8x-cf800_x16-gate]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "diagnostic 8 follow-up (described only): obs_cf800_e10 (card 30) with --execute 16 on observe_and_pickup 51-100 (released by the +8 gate); shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_e10/export_e10.pt
+  label: obs_cf800_e10_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "16", "--from-scene", "51", "--limit", "50", "--shard", "0/5"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8x-cf800_x16-b1
+  lane: a40
+  kind: closed_loop
+  after: [A40-d8x-cf800_x16-gate]
+  requires_pass: [A40-d8x-cf800_x16-gate]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "diagnostic 8 follow-up (described only): obs_cf800_e10 (card 30) with --execute 16 on observe_and_pickup 51-100 (released by the +8 gate); shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_e10/export_e10.pt
+  label: obs_cf800_e10_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "16", "--from-scene", "51", "--limit", "50", "--shard", "1/5"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8x-cf800_x16-b2
+  lane: a40
+  kind: closed_loop
+  after: [A40-d8x-cf800_x16-gate]
+  requires_pass: [A40-d8x-cf800_x16-gate]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "diagnostic 8 follow-up (described only): obs_cf800_e10 (card 30) with --execute 16 on observe_and_pickup 51-100 (released by the +8 gate); shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_e10/export_e10.pt
+  label: obs_cf800_e10_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "16", "--from-scene", "51", "--limit", "50", "--shard", "2/5"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8x-cf800_x16-b3
+  lane: a40
+  kind: closed_loop
+  after: [A40-d8x-cf800_x16-gate]
+  requires_pass: [A40-d8x-cf800_x16-gate]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "diagnostic 8 follow-up (described only): obs_cf800_e10 (card 30) with --execute 16 on observe_and_pickup 51-100 (released by the +8 gate); shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_e10/export_e10.pt
+  label: obs_cf800_e10_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "16", "--from-scene", "51", "--limit", "50", "--shard", "3/5"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8x-cf800_x16-b4
+  lane: a40
+  kind: closed_loop
+  after: [A40-d8x-cf800_x16-gate]
+  requires_pass: [A40-d8x-cf800_x16-gate]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "diagnostic 8 follow-up (described only): obs_cf800_e10 (card 30) with --execute 16 on observe_and_pickup 51-100 (released by the +8 gate); shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_e10/export_e10.pt
+  label: obs_cf800_e10_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "16", "--from-scene", "51", "--limit", "50", "--shard", "4/5"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8x-report2
+  lane: a40cpu
+  kind: shell
+  after: [A40-d8x-cf800_x16-b0, A40-d8x-cf800_x16-b1, A40-d8x-cf800_x16-b2, A40-d8x-cf800_x16-b3, A40-d8x-cf800_x16-b4, A40-d8x-cf800_x16-gate]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "diagnostic 8 report again with card 30's execute-16 cells (DIAG_V22_DIAG8.json)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag8.py report"
+  pass_if: "m['rc'] == 0"
+
 - id: A40-d8x-report
   lane: a40cpu
   kind: shell

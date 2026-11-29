@@ -60,6 +60,10 @@ SETTINGS = {
     "joint3_x16": ("swap_T", "swapT_joint3_e30_x16", "swapT_joint3_e30", "v20"),
     "obs800_x16": ("observe_and_pickup", "obs_s800_e10_x16", "obs_s800_e10", "v20"),
     "cf200_x16": ("observe_and_pickup", "obs_cf200_e30_x16", "obs_cf200_e30", "v21"),
+    # 11-30 04:3x (Opus, patrol round 9): cf200_x16 reached the line (1-50 35 vs 24; 1-100 71 vs 46), so the same setting
+    # on card 30's checkpoint (obs_cf800 e10, the same recipe at 800 scenes; its MAIN with execute 8 is registered and
+    # unchanged). Added before any of its episodes; same line and gate; described only.
+    "cf800_x16": ("observe_and_pickup", "obs_cf800_e10_x16", "obs_cf800_e10", "v22"),
 }
 LINE = 8          # "8 or more successes more than the original on scenes 1-50"
 
