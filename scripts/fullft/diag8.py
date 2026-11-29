@@ -9,6 +9,9 @@ Settings (A40, official seed-42 banks, default noise; new episodes in closed_loo
                                        --execute 32 / --steps 50; original = closed_loop/e6 swapT_ar_e30 (execute 8, 10 steps)
   press_x16 / press_x32 / press_s50    press_fast_e30 (26/100); original = closed_loop/e17 press_fast_e30
   rearr18_x16                          rearr_pw_s18_e30 (61/100); original = closed_loop/v21 rearr_pw_s18_e30
+  11-29 20:48 additions (execute 16): rearr17_x16 rearr_pw_e30 (93, v20; 1-100, no gate: the two-seed cell needs it);
+  rank_x16 ranking_v3a_e30 (91, v20); joint3_x16 swapT_joint3_e30 (85, v20); obs800_x16 obs_s800_e10 (49, v20);
+  cf200_x16 obs_cf200_e30 (46, v21) -- the same line and gate
 Rule of the plan (v22b part 3 section 3): a setting is chosen on scenes 1-50 only; if it succeeds 8 or more times more
 than the original on the same 50 scenes, the same setting is re-evaluated on 51-100 automatically (the gate below) and
 reported on 1-100 with 51-100 listed apart; the user then decides which protocol the main table uses.
@@ -48,6 +51,15 @@ SETTINGS = {
     "press_x32": ("press_button", "press_fast_e30_x32", "press_fast_e30", "e17"),
     "press_s50": ("press_button", "press_fast_e30_s50", "press_fast_e30", "e17"),
     "rearr18_x16": ("rearrange_blocks", "rearr_pw_s18_e30_x16", "rearr_pw_s18_e30", "v21"),
+    # 11-29 20:48 (Opus; user 20:47 agreed): execute 16 reached the line on rearrange seed 18, so the same setting on
+    # seed 17 (needed for the two-seed main-table cell; run on 1-100 without a gate) and on the current best
+    # checkpoints of the other lagging tasks (same line and gate). Added before any of these episodes; the seven
+    # settings above are unchanged.
+    "rearr17_x16": ("rearrange_blocks", "rearr_pw_e30_x16", "rearr_pw_e30", "v20"),
+    "rank_x16": ("blocks_ranking_try", "ranking_v3a_e30_x16", "ranking_v3a_e30", "v20"),
+    "joint3_x16": ("swap_T", "swapT_joint3_e30_x16", "swapT_joint3_e30", "v20"),
+    "obs800_x16": ("observe_and_pickup", "obs_s800_e10_x16", "obs_s800_e10", "v20"),
+    "cf200_x16": ("observe_and_pickup", "obs_cf200_e30_x16", "obs_cf200_e30", "v21"),
 }
 LINE = 8          # "8 or more successes more than the original on scenes 1-50"
 
