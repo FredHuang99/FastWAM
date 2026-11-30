@@ -19716,7 +19716,7 @@ tasks:
   hypothesis: "diagnostic 8 report with s1600_x16 (DIAG_V22_DIAG8.json)"
   command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag8.py report"
   pass_if: "m['rc'] == 0"
-# 12-01 04:33 (Opus, round 15): card 27 re-runs at execute 16 (diag8.py rp18_x16 / rp17_x16; described only).
+# 12-01 04:31 (Opus, round 15): card 27 re-runs at execute 16 (diag8.py rp18_x16 / rp17_x16; described only).
 - id: A40-d8x-rp18_x16-a0
   lane: a40
   kind: closed_loop
