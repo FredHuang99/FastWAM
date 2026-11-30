@@ -64,6 +64,16 @@ SETTINGS = {
     # on card 30's checkpoint (obs_cf800 e10, the same recipe at 800 scenes; its MAIN with execute 8 is registered and
     # unchanged). Added before any of its episodes; same line and gate; described only.
     "cf800_x16": ("observe_and_pickup", "obs_cf800_e10_x16", "obs_cf800_e10", "v22"),
+    # 12-01 00:34 (Opus, patrol round 14): cf800_x16 1-100 88 vs 69. The main-table protocol is chosen per task / recipe
+    # (user 11-29 20:47 and 11-30 13:59: the more accurate one). Added before any of these episodes:
+    #   rearrange is already at execute 16 (two-seed rule of 11-29), so its new candidates (card 32's rearr_joint3 e30;
+    #   card 27's two e60) are run at execute 16 on 1-100 without a gate (as rearr17_x16);
+    #   find-same picks per recipe, so obs_s1600 e10 (the last find-same push run) goes through the usual 1-50 gate.
+    # Described only; registered verdicts (card 32, card 27) are unchanged and read execute 8.
+    "rj3_x16": ("rearrange_blocks", "rearr_joint3_e30_x16", "rearr_joint3_e30", "v22"),
+    "long18_x16": ("rearrange_blocks", "rearr_pw_long_s18_e60_x16", "rearr_pw_long_s18_e60", "v22"),
+    "long17_x16": ("rearrange_blocks", "rearr_pw_long_e60_x16", "rearr_pw_long_e60", "v22"),
+    "s1600_x16": ("observe_and_pickup", "obs_s1600_e10_x16", "obs_s1600_e10", "v21"),
 }
 LINE = 8          # "8 or more successes more than the original on scenes 1-50"
 
