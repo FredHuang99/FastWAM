@@ -74,6 +74,12 @@ SETTINGS = {
     "long18_x16": ("rearrange_blocks", "rearr_pw_long_s18_e60_x16", "rearr_pw_long_s18_e60", "v22"),
     "long17_x16": ("rearrange_blocks", "rearr_pw_long_e60_x16", "rearr_pw_long_e60", "v22"),
     "s1600_x16": ("observe_and_pickup", "obs_s1600_e10_x16", "obs_s1600_e10", "v21"),
+    # 12-01 04:33 (Opus, round 14 -> 15): card 27's by-hand re-runs of the seed checkpoints at execute 16 too (rearrange's
+    # main-table protocol; no gate), added before any of their episodes. The seed-18 re-run reached 86 at execute 8
+    # against 61 for the original seed-18 run (V22_DESC_C27_RP18): the same line twice, so these cells measure the
+    # training-level spread at the protocol the main table uses. Described only.
+    "rp18_x16": ("rearrange_blocks", "rearr_pw_s18_rp_e30_x16", "rearr_pw_s18_rp_e30", "v22"),
+    "rp17_x16": ("rearrange_blocks", "rearr_pw_rp_e30_x16", "rearr_pw_rp_e30", "v22"),
 }
 LINE = 8          # "8 or more successes more than the original on scenes 1-50"
 
