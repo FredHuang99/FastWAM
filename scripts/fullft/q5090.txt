@@ -75,7 +75,7 @@ c25desc-close-e10 | gpu1 | bash scripts/fullft/relay_has.sh obs_cf200_e10 | expo
 c25desc-probe-e30 | gpu1 | bash scripts/fullft/relay_has.sh obs_cf200_e30 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PART=probe RUNS="obs_cf200:e30" bash scripts/fullft/card25desc_5090.sh
 c25desc-close-e30 | gpu1 | bash scripts/fullft/relay_has.sh obs_cf200_e30 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PART=close RUN=obs_cf200 TAG=e30 bash scripts/fullft/card25desc_5090.sh
 probe-obs_s800_20_e10 | gpu1 | bash scripts/fullft/relay_has.sh obs_s800_20_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUNS=obs_s800_20 TAG=e10 bash scripts/fullft/card13b_5090.sh
-probe-obs_s800_s18_e10 | gpu1 | bash scripts/fullft/relay_has.sh obs_s800_s18_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUNS=obs_s800_s18 TAG=e10 bash scripts/fullft/card13b_5090.sh
+probe-obs_s800_s18_e10 | gpu1 | bash scripts/fullft/relay_has.sh obs_s800_s18_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); SPLITS=val RUNS=obs_s800_s18 TAG=e10 bash scripts/fullft/card13b_5090.sh
 probe-obs_cf200_e30 | gpu1 | bash scripts/fullft/relay_has.sh obs_cf200_e30 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUNS=obs_cf200 TAG=e30 bash scripts/fullft/card13b_5090.sh
 # 11-29 16:50 (Opus, patrol round 6; the 5090 had no ready work since about 05:35): card 30 (obs_cf800) DESCRIBED items
 # registered above its gaas_queue.txt line but never queued here -- the frame-0 swap at the onset and in the wait window
@@ -89,12 +89,12 @@ probe-obs_cf800_e5 | gpu1 | bash scripts/fullft/relay_has.sh obs_cf800_e5 | expo
 probe-obs_s1600_e5 | gpu1 | bash scripts/fullft/relay_has.sh obs_s1600_e5 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUNS=obs_s1600 TAG=e5 bash scripts/fullft/card13b_5090.sh
 # 11-30 14:04 (Opus): GPU1 dropped off (Q5090_STATE 11-30 13:35 "GPU1 No devices were found"); probe-obs_s1600_e5 failed
 # 11-30 00:41 with "CUDA unknown error" at CUDA init (not the probe itself). Retry under a new id after the user's reboot.
-probe-obs_s1600_e5-2 | gpu1 | bash scripts/fullft/relay_has.sh obs_s1600_e5 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUNS=obs_s1600 TAG=e5 bash scripts/fullft/card13b_5090.sh
+probe-obs_s1600_e5-2 | gpu1 | bash scripts/fullft/relay_has.sh obs_s1600_e5 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); SPLITS=val RUNS=obs_s1600 TAG=e5 bash scripts/fullft/card13b_5090.sh
 c30desc-probe-e10 | gpu1 | bash scripts/fullft/relay_has.sh obs_cf800_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PART=probe PROBE=cf10probe2 RUNS="obs_cf800:e10" bash scripts/fullft/card25desc_5090.sh
 c30desc-close-e10 | gpu1 | bash scripts/fullft/relay_has.sh obs_cf800_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PART=close RUN=obs_cf800 TAG=e10 bash scripts/fullft/card25desc_5090.sh
-probe-obs_cf800_e10 | gpu1 | bash scripts/fullft/relay_has.sh obs_cf800_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUNS=obs_cf800 TAG=e10 bash scripts/fullft/card13b_5090.sh
-probe-obs_s800_20_e20 | gpu1 | bash scripts/fullft/relay_has.sh obs_s800_20_e20 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUNS=obs_s800_20 TAG=e20 bash scripts/fullft/card13b_5090.sh
-probe-obs_s1600_e10 | gpu1 | bash scripts/fullft/relay_has.sh obs_s1600_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUNS=obs_s1600 TAG=e10 bash scripts/fullft/card13b_5090.sh
+probe-obs_cf800_e10 | gpu1 | bash scripts/fullft/relay_has.sh obs_cf800_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); SPLITS=val RUNS=obs_cf800 TAG=e10 bash scripts/fullft/card13b_5090.sh
+probe-obs_s800_20_e20 | gpu1 | bash scripts/fullft/relay_has.sh obs_s800_20_e20 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); SPLITS=val RUNS=obs_s800_20 TAG=e20 bash scripts/fullft/card13b_5090.sh
+probe-obs_s1600_e10 | gpu1 | bash scripts/fullft/relay_has.sh obs_s1600_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); SPLITS=val RUNS=obs_s1600 TAG=e10 bash scripts/fullft/card13b_5090.sh
 dev-rearr_pw_s18_e10 | gpu1 | bash scripts/fullft/relay_has.sh rearr_pw_s18_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="rearr_pw_s18_e10:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh
 dev-rearr_pw_s18_e20 | gpu1 | bash scripts/fullft/relay_has.sh rearr_pw_s18_e20 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="rearr_pw_s18_e20:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh
 dev-rearr_ar_pw_e10-2 | gpu1 | bash scripts/fullft/relay_has.sh rearr_ar_pw_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="rearr_ar_pw_e10:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh
@@ -186,3 +186,8 @@ gen800b-logtail | cpu | - | /opt/mwam/bin/python scripts/fullft/logtail_json.py 
 # 11-27 17:50 (Opus): GPU 0 is missing from nvidia-smi again -> every GPU line maps the runner's index to the CUDA ordinal
 # (cuda_ordinal.sh). Retries of what failed on it (new ids; the failed ones stay failed):
 gen800b-2 | gpu | - | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); GEN_GPU=$GPU GEN_GATE=background GEN_MORE=gen800b:800 bash scripts/fullft/gen_obs_5090.sh
+
+# 11-30 16:33 (Opus): the train half of card 30's registered probe ("trained vs held-out onset loss"), split off
+# because the train half of this script took GPU1 off the bus three times in a row (11-27, 11-30 00:41, 11-30 14:56).
+# Runs only once GPU1's power limit is <= 460 W (the user's cap at reboot; nvidia-smi reads it inside the container).
+probe-obs_cf800_e10-train | gpu1 | bash scripts/fullft/relay_has.sh obs_cf800_e10 && awk -v p="$(nvidia-smi -i 1 --query-gpu=power.limit --format=csv,noheader,nounits 2>/dev/null)" 'BEGIN{exit !(p != "" && p+0 <= 460)}' | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); SPLITS=train RUNS=obs_cf800 TAG=e10 bash scripts/fullft/card13b_5090.sh

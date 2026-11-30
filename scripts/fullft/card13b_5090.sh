@@ -26,7 +26,10 @@ FAIL=0     # 11-27 21:30: a failed probe part makes the script fail (09:57 a GPU
 for RUN in ${RUNS:-obs_ar obs_none}; do
   RUN=$RUN TAG=$TAG POLL=60 bash scripts/fullft/export_fetch.sh || { echo "[13b] ${RUN}_$TAG: fetch failed"; exit 1; }
   CK=$F/exports/${RUN}_$TAG/export_$TAG.pt
-  for S in val train; do
+  # 11-30 16:33 (Opus): SPLITS (default "val train", unchanged). GPU1 fell off the bus three times in a row 2-7 min
+  # into this script, each time in the train half (11-27 09:57 obs_s800 e10, 11-30 00:41 obs_s1600 e5, 11-30 14:56
+  # obs_cf800 e5); q5090.txt now runs the held-out half alone (SPLITS=val) and the train half only under a power cap.
+  for S in ${SPLITS:-val train}; do
     n=6; [ $S = val ] && n=20
     for W in wait onset; do
       echo "[13b] $(date '+%F %T') ${RUN}_$TAG split $S window $W"
