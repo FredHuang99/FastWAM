@@ -19029,6 +19029,350 @@ tasks:
   command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag8.py report"
   pass_if: "m['rc'] == 0"
 
+# 11-30 20:32 (Opus, round 13): card 34 (obs_cf800_s18 = obs_cf800 with seed 18; registered 11-28, filled 11-30 20:32): fetch, smoke, 1-100 at execute 8 (the registered protocol of card 30) and at
+# execute 16 (the user's 11-30 13:59 rule: a recipe's main-table cell uses its more accurate protocol; obs_cf800's
+# execute-16 gate passed on 1-50). Described only (two-seed mean of the cell, rule R1); reports via v22_verdict.py desc.
+- id: A40-fetch-obs_cf800_s18-e10
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 240
+  hypothesis: "fetch obs_cf800_s18_e10 from the relay (card 34 (obs_cf800_s18 = obs_cf800 with seed 18; registered 11-28, filled 11-30 20:32); sha256 checked; waits until it is there)"
+  command: "RUN=obs_cf800_s18 TAG=e10 bash /workspace/FastWAM-memory2/scripts/fullft/export_fetch.sh"
+  pass_if: "m['rc'] == 0"
+- id: A40-v22-obs_cf800_s18-e10-smoke
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-obs_cf800_s18-e10, A40-prep2-observe_and_pickup]
+  requires_pass: [A40-fetch-obs_cf800_s18-e10, A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 3
+  hypothesis: "smoke: obs_cf800_s18_e10, observe_and_pickup scene 1, one episode finishes on the A40 (closed_loop/v22smoke)"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_s18_e10/export_e10.pt
+  label: obs_cf800_s18_e10_smoke
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "1"]
+  output: closed_loop/v22smoke
+- id: A40-v22-obs_cf800_s18-e10-obs-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-obs_cf800_s18-e10-smoke]
+  requires_pass: [A40-v22-obs_cf800_s18-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 34 (obs_cf800_s18 = obs_cf800 with seed 18; registered 11-28, filled 11-30 20:32): obs_cf800_s18_e10 on observe_and_pickup 1-100, execute 8; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_s18_e10/export_e10.pt
+  label: obs_cf800_s18_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/v22
+- id: A40-v22-obs_cf800_s18-e10-obs-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-obs_cf800_s18-e10-smoke]
+  requires_pass: [A40-v22-obs_cf800_s18-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 34 (obs_cf800_s18 = obs_cf800 with seed 18; registered 11-28, filled 11-30 20:32): obs_cf800_s18_e10 on observe_and_pickup 1-100, execute 8; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_s18_e10/export_e10.pt
+  label: obs_cf800_s18_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/v22
+- id: A40-v22-obs_cf800_s18-e10-obs-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-obs_cf800_s18-e10-smoke]
+  requires_pass: [A40-v22-obs_cf800_s18-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 34 (obs_cf800_s18 = obs_cf800 with seed 18; registered 11-28, filled 11-30 20:32): obs_cf800_s18_e10 on observe_and_pickup 1-100, execute 8; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_s18_e10/export_e10.pt
+  label: obs_cf800_s18_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/v22
+- id: A40-v22-obs_cf800_s18-e10-obs-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-obs_cf800_s18-e10-smoke]
+  requires_pass: [A40-v22-obs_cf800_s18-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 34 (obs_cf800_s18 = obs_cf800 with seed 18; registered 11-28, filled 11-30 20:32): obs_cf800_s18_e10 on observe_and_pickup 1-100, execute 8; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_s18_e10/export_e10.pt
+  label: obs_cf800_s18_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/v22
+- id: A40-v22-obs_cf800_s18-e10-obs-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-obs_cf800_s18-e10-smoke]
+  requires_pass: [A40-v22-obs_cf800_s18-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 34 (obs_cf800_s18 = obs_cf800 with seed 18; registered 11-28, filled 11-30 20:32): obs_cf800_s18_e10 on observe_and_pickup 1-100, execute 8; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_s18_e10/export_e10.pt
+  label: obs_cf800_s18_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/v22
+- id: A40-v22-obs_cf800_s18-e10-obs-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-obs_cf800_s18-e10-smoke]
+  requires_pass: [A40-v22-obs_cf800_s18-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 34 (obs_cf800_s18 = obs_cf800 with seed 18; registered 11-28, filled 11-30 20:32): obs_cf800_s18_e10 on observe_and_pickup 1-100, execute 8; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_s18_e10/export_e10.pt
+  label: obs_cf800_s18_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/v22
+- id: A40-v22-obs_cf800_s18-e10-obs-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-obs_cf800_s18-e10-smoke]
+  requires_pass: [A40-v22-obs_cf800_s18-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 34 (obs_cf800_s18 = obs_cf800 with seed 18; registered 11-28, filled 11-30 20:32): obs_cf800_s18_e10 on observe_and_pickup 1-100, execute 8; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_s18_e10/export_e10.pt
+  label: obs_cf800_s18_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/v22
+- id: A40-v22-obs_cf800_s18-e10-obs-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-obs_cf800_s18-e10-smoke]
+  requires_pass: [A40-v22-obs_cf800_s18-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 34 (obs_cf800_s18 = obs_cf800 with seed 18; registered 11-28, filled 11-30 20:32): obs_cf800_s18_e10 on observe_and_pickup 1-100, execute 8; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_s18_e10/export_e10.pt
+  label: obs_cf800_s18_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/v22
+- id: A40-v22-obs_cf800_s18-e10-obs-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-obs_cf800_s18-e10-smoke]
+  requires_pass: [A40-v22-obs_cf800_s18-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 34 (obs_cf800_s18 = obs_cf800 with seed 18; registered 11-28, filled 11-30 20:32): obs_cf800_s18_e10 on observe_and_pickup 1-100, execute 8; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_s18_e10/export_e10.pt
+  label: obs_cf800_s18_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/v22
+- id: A40-v22-obs_cf800_s18-e10-obs-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-obs_cf800_s18-e10-smoke]
+  requires_pass: [A40-v22-obs_cf800_s18-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 34 (obs_cf800_s18 = obs_cf800 with seed 18; registered 11-28, filled 11-30 20:32): obs_cf800_s18_e10 on observe_and_pickup 1-100, execute 8; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_s18_e10/export_e10.pt
+  label: obs_cf800_s18_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/v22
+- id: A40-v22-obs_cf800_s18-e10-x16-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-obs_cf800_s18-e10-smoke]
+  requires_pass: [A40-v22-obs_cf800_s18-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 34 (obs_cf800_s18 = obs_cf800 with seed 18; registered 11-28, filled 11-30 20:32): obs_cf800_s18_e10 on observe_and_pickup 1-100, execute 16; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_s18_e10/export_e10.pt
+  label: obs_cf800_s18_e10_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "16", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/d8
+- id: A40-v22-obs_cf800_s18-e10-x16-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-obs_cf800_s18-e10-smoke]
+  requires_pass: [A40-v22-obs_cf800_s18-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 34 (obs_cf800_s18 = obs_cf800 with seed 18; registered 11-28, filled 11-30 20:32): obs_cf800_s18_e10 on observe_and_pickup 1-100, execute 16; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_s18_e10/export_e10.pt
+  label: obs_cf800_s18_e10_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "16", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/d8
+- id: A40-v22-obs_cf800_s18-e10-x16-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-obs_cf800_s18-e10-smoke]
+  requires_pass: [A40-v22-obs_cf800_s18-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 34 (obs_cf800_s18 = obs_cf800 with seed 18; registered 11-28, filled 11-30 20:32): obs_cf800_s18_e10 on observe_and_pickup 1-100, execute 16; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_s18_e10/export_e10.pt
+  label: obs_cf800_s18_e10_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "16", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/d8
+- id: A40-v22-obs_cf800_s18-e10-x16-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-obs_cf800_s18-e10-smoke]
+  requires_pass: [A40-v22-obs_cf800_s18-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 34 (obs_cf800_s18 = obs_cf800 with seed 18; registered 11-28, filled 11-30 20:32): obs_cf800_s18_e10 on observe_and_pickup 1-100, execute 16; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_s18_e10/export_e10.pt
+  label: obs_cf800_s18_e10_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "16", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/d8
+- id: A40-v22-obs_cf800_s18-e10-x16-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-obs_cf800_s18-e10-smoke]
+  requires_pass: [A40-v22-obs_cf800_s18-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 34 (obs_cf800_s18 = obs_cf800 with seed 18; registered 11-28, filled 11-30 20:32): obs_cf800_s18_e10 on observe_and_pickup 1-100, execute 16; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_s18_e10/export_e10.pt
+  label: obs_cf800_s18_e10_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "16", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/d8
+- id: A40-v22-obs_cf800_s18-e10-x16-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-obs_cf800_s18-e10-smoke]
+  requires_pass: [A40-v22-obs_cf800_s18-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 34 (obs_cf800_s18 = obs_cf800 with seed 18; registered 11-28, filled 11-30 20:32): obs_cf800_s18_e10 on observe_and_pickup 1-100, execute 16; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_s18_e10/export_e10.pt
+  label: obs_cf800_s18_e10_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "16", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/d8
+- id: A40-v22-obs_cf800_s18-e10-x16-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-obs_cf800_s18-e10-smoke]
+  requires_pass: [A40-v22-obs_cf800_s18-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 34 (obs_cf800_s18 = obs_cf800 with seed 18; registered 11-28, filled 11-30 20:32): obs_cf800_s18_e10 on observe_and_pickup 1-100, execute 16; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_s18_e10/export_e10.pt
+  label: obs_cf800_s18_e10_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "16", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/d8
+- id: A40-v22-obs_cf800_s18-e10-x16-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-obs_cf800_s18-e10-smoke]
+  requires_pass: [A40-v22-obs_cf800_s18-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 34 (obs_cf800_s18 = obs_cf800 with seed 18; registered 11-28, filled 11-30 20:32): obs_cf800_s18_e10 on observe_and_pickup 1-100, execute 16; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_s18_e10/export_e10.pt
+  label: obs_cf800_s18_e10_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "16", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/d8
+- id: A40-v22-obs_cf800_s18-e10-x16-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-obs_cf800_s18-e10-smoke]
+  requires_pass: [A40-v22-obs_cf800_s18-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 34 (obs_cf800_s18 = obs_cf800 with seed 18; registered 11-28, filled 11-30 20:32): obs_cf800_s18_e10 on observe_and_pickup 1-100, execute 16; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_s18_e10/export_e10.pt
+  label: obs_cf800_s18_e10_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "16", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/d8
+- id: A40-v22-obs_cf800_s18-e10-x16-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-v22-obs_cf800_s18-e10-smoke]
+  requires_pass: [A40-v22-obs_cf800_s18-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 34 (obs_cf800_s18 = obs_cf800 with seed 18; registered 11-28, filled 11-30 20:32): obs_cf800_s18_e10 on observe_and_pickup 1-100, execute 16; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_s18_e10/export_e10.pt
+  label: obs_cf800_s18_e10_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "16", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/d8
+- id: A40-C34-report
+  lane: a40cpu
+  kind: shell
+  after: [A40-v22-obs_cf800_s18-e10-obs-s0, A40-v22-obs_cf800_s18-e10-obs-s1, A40-v22-obs_cf800_s18-e10-obs-s2, A40-v22-obs_cf800_s18-e10-obs-s3, A40-v22-obs_cf800_s18-e10-obs-s4, A40-v22-obs_cf800_s18-e10-obs-s5, A40-v22-obs_cf800_s18-e10-obs-s6, A40-v22-obs_cf800_s18-e10-obs-s7, A40-v22-obs_cf800_s18-e10-obs-s8, A40-v22-obs_cf800_s18-e10-obs-s9]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "card 34 (obs_cf800_s18 = obs_cf800 with seed 18; registered 11-28, filled 11-30 20:32): seed 18 beside seed 17 at execute 8 (V22_DESC_C34_X8.json; described)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v22_verdict.py desc observe_and_pickup v22:obs_cf800_e10 v22:obs_cf800_s18_e10 --name=c34_x8"
+  pass_if: "m['rc'] == 0"
+- id: A40-C34-report-x16
+  lane: a40cpu
+  kind: shell
+  after: [A40-v22-obs_cf800_s18-e10-x16-s0, A40-v22-obs_cf800_s18-e10-x16-s1, A40-v22-obs_cf800_s18-e10-x16-s2, A40-v22-obs_cf800_s18-e10-x16-s3, A40-v22-obs_cf800_s18-e10-x16-s4, A40-v22-obs_cf800_s18-e10-x16-s5, A40-v22-obs_cf800_s18-e10-x16-s6, A40-v22-obs_cf800_s18-e10-x16-s7, A40-v22-obs_cf800_s18-e10-x16-s8, A40-v22-obs_cf800_s18-e10-x16-s9, A40-d8x-report2]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "card 34 (obs_cf800_s18 = obs_cf800 with seed 18; registered 11-28, filled 11-30 20:32): seed 18 beside seed 17 at execute 16 (V22_DESC_C34_X16.json; described; seed 17's 51-100 come from diagnostic 8's b shards)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v22_verdict.py desc observe_and_pickup d8:obs_cf800_e10_x16 d8:obs_cf800_s18_e10_x16 --name=c34_x16"
+  pass_if: "m['rc'] == 0"
 - id: A40-d8x-report
   lane: a40cpu
   kind: shell

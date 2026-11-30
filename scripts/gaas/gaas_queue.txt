@@ -719,6 +719,21 @@ swapT_joint3_s18 | seed=18 data.roots=[/workspace/FastWAM/outputs/s1_dense_joint
 #   scenes).
 #   A main-table entry from this run carries a double dagger (generated scenes with a designed target assignment).
 obs_cf800 | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_cf755_v1] data.tasks=[observe_and_pickup] schedule.frame_epochs=10 schedule.export_at_epochs=[5,10] | test -f outputs/memory_v2/press/dense_observe_and_pickup_v1/.verified && test -f outputs/memory_v2/press/dense_observe_and_pickup_cf755_v1/.verified
+#
+# Card 34 (plan v22, P1; replaces the placement of obs_s800_s18), registered text (plan v22 upper half 5.4, 11-28):
+# the second seed (18) of the find-same recipe that leads on the A40 on the evening card 30's e10 is out. Candidates:
+# obs_s800 e10, obs_s800_20 e10 / e20, obs_cf800 e10, obs_s1600 e10 if out; ties within 5/100 -> the recipe with fewer
+# training steps. Exact line of that recipe with seed 18, H200 class. Described only; the main-table cell (dagger /
+# double dagger) is the mean of the two seeds at the recipe's last export (rule R1 of plan v19). No verdict.
+# Filled 11-30 20:32 (Opus, round 13) from the A40 snapshot of 20:16, the evening card 30's e10 is out (V22_C30 19:54):
+#   obs_cf800 e10 69/100 (execute 8; card 30 UNCERTAIN, r2 extension running); obs_s800 e10 49 (execute 16 on 1-50:
+#   25 vs 27, below the line); obs_s800_20 e10 41; obs_s800_20 e20 not out (1 of 10 shards); obs_s1600 e10 not out.
+#   Under the user's 11-30 13:59 rule (each recipe at its more accurate execution protocol) the order is the same:
+#   obs_cf800's execute-16 gate passed on 1-50 (+8 or more), 51-100 pending. Leader by 20: obs_cf800 -> obs_cf800_s18.
+#   (obs_cf200 is not on the registered candidate list.) Exports only e10 (the recipe's last export; plan v22b part 3
+#   4 item 7). If card 30's extension ends not UNCERTAIN with |D| < 0.30, card 30's own seed clause also asks for
+#   obs_s800_s18 (then the obs_s800_s18 go file opens; not done here).
+obs_cf800_s18 | seed=18 data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_cf755_v1] data.tasks=[observe_and_pickup] schedule.frame_epochs=10 schedule.export_at_epochs=[10] | test -f outputs/memory_v2/press/dense_observe_and_pickup_v1/.verified && test -f outputs/memory_v2/press/dense_observe_and_pickup_cf755_v1/.verified
 
 #
 # 11-28 (Opus): plan v22 card 32 (pre-approved by the user 11-28 15:52, decision E: only if the card's three conditions
