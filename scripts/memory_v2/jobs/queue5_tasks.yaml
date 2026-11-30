@@ -19355,6 +19355,26 @@ tasks:
   tasks: [observe_and_pickup]
   online_args: ["--execute", "16", "--limit", "100", "--shard", "9/10"]
   output: closed_loop/d8
+# 12-01 00:32 (Opus, round 14): the card-27 re-runs' e30 beside the original e30 as soon as their shards are done
+# (described; nothing reads these files for a decision). Training-level spread of the same line and seed.
+- id: A40-C27-rp18-report
+  lane: a40cpu
+  kind: shell
+  after: [A40-v22-rearr_pw_s18_rp-e30-rearr-s0, A40-v22-rearr_pw_s18_rp-e30-rearr-s1, A40-v22-rearr_pw_s18_rp-e30-rearr-s2, A40-v22-rearr_pw_s18_rp-e30-rearr-s3, A40-v22-rearr_pw_s18_rp-e30-rearr-s4, A40-v22-rearr_pw_s18_rp-e30-rearr-s5, A40-v22-rearr_pw_s18_rp-e30-rearr-s6, A40-v22-rearr_pw_s18_rp-e30-rearr-s7, A40-v22-rearr_pw_s18_rp-e30-rearr-s8, A40-v22-rearr_pw_s18_rp-e30-rearr-s9]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "card 27 seed point re-run (seed 18): e30 of the re-run beside the original e30 (described; the card-27 verdict itself is unchanged and reads the re-run, as registered)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v22_verdict.py desc rearrange_blocks v21:rearr_pw_s18_e30 v22:rearr_pw_s18_rp_e30 --name=c27_rp18"
+  pass_if: "m['rc'] == 0"
+- id: A40-C27-rp17-report
+  lane: a40cpu
+  kind: shell
+  after: [A40-v22-rearr_pw_rp-e30-rearr-s0, A40-v22-rearr_pw_rp-e30-rearr-s1, A40-v22-rearr_pw_rp-e30-rearr-s2, A40-v22-rearr_pw_rp-e30-rearr-s3, A40-v22-rearr_pw_rp-e30-rearr-s4, A40-v22-rearr_pw_rp-e30-rearr-s5, A40-v22-rearr_pw_rp-e30-rearr-s6, A40-v22-rearr_pw_rp-e30-rearr-s7, A40-v22-rearr_pw_rp-e30-rearr-s8, A40-v22-rearr_pw_rp-e30-rearr-s9]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "card 27 seed point re-run (seed 17): e30 of the re-run beside the original e30 (described; the card-27 verdict itself is unchanged and reads the re-run, as registered)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v22_verdict.py desc rearrange_blocks v20:rearr_pw_e30 v22:rearr_pw_rp_e30 --name=c27_rp17"
+  pass_if: "m['rc'] == 0"
 - id: A40-C34-report
   lane: a40cpu
   kind: shell
