@@ -577,7 +577,7 @@ def reconcile(tasks, cfg, occupied):
                         waiting="paused / waiting before; re-queued")
             log(f"{t['id']}: was paused; back in the queue (attempt counter unchanged)")
             continue
-        # 11-30 14:3x (Opus): on this dispatcher's FIRST pass, an exec that started before this dispatcher and is gone
+        # 11-30 14:27 (Opus): on this dispatcher's FIRST pass, an exec that started before this dispatcher and is gone
         # ended with the previous dispatcher, i.e. the container restart (a40_restart.sh / container_restart.sh). That
         # is not the task's failure: back in the queue with the attempt counter unchanged. Before this, every restart
         # used one attempt of every running task; the relay fetches that wait for exports for days (card 27 / 27b /
