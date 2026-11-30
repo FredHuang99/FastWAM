@@ -547,6 +547,10 @@ def needs_gpu(task):
     return task.get("lane") != "cpu" and task["kind"] != "analysis" and int(task.get("need_mib", 30000)) > 0
 
 
+POOL_START = [None]   # this dispatcher's start (BJ text), set by cmd_pool
+FIRST_PASS = [False]  # True only during this dispatcher's first reconcile
+
+
 def reconcile(tasks, cfg, occupied):
     """Running tasks of our lanes: alive -> GPU occupied; exec gone -> adopt the job or re-queue."""
     for t in tasks:
@@ -572,6 +576,21 @@ def reconcile(tasks, cfg, occupied):
             q.set_state(t["id"], status="pending", pid=None, child_pid=None, paused=None, paused_at=None,
                         waiting="paused / waiting before; re-queued")
             log(f"{t['id']}: was paused; back in the queue (attempt counter unchanged)")
+            continue
+        # 11-30 14:3x (Opus): on this dispatcher's FIRST pass, an exec that started before this dispatcher and is gone
+        # ended with the previous dispatcher, i.e. the container restart (a40_restart.sh / container_restart.sh). That
+        # is not the task's failure: back in the queue with the attempt counter unchanged. Before this, every restart
+        # used one attempt of every running task; the relay fetches that wait for exports for days (card 27 / 27b /
+        # 30 / 32 ...) were at attempt 3 of 3 after the 11-29 and 11-30 restarts, so one more restart would have
+        # judged them (FAIL) and released their MAIN shards without an export. After the first pass nothing changes.
+        if FIRST_PASS[0] and POOL_START[0] and str(s.get("start") or "9999") < POOL_START[0]:
+            failures = (s.get("failures") or []) + [{"attempt": s.get("attempt"), "gpu": s.get("gpu"), "time": q.now_bj(),
+                                                     "why": "ended with the previous dispatcher (container restart); "
+                                                            "not counted"}]
+            q.set_state(t["id"], status="pending", pid=None, child_pid=None, failures=failures,
+                        attempt=max(0, int(s.get("attempt") or 1) - 1), retry_after=time.time() + 60)
+            log(f"{t['id']}: started {s.get('start')}, before this dispatcher ({POOL_START[0]}), and gone: ended with the "
+                f"container restart; back in the queue, attempt counter unchanged")
             continue
         why = "exec process died without a verdict (killed / crash / container restart)"
         failures = (s.get("failures") or []) + [{"attempt": s.get("attempt"), "gpu": s.get("gpu"), "time": q.now_bj(),
@@ -638,7 +657,12 @@ def cmd_pool(args):
             except Exception as error:             # noqa: BLE001
                 log(f"readmit_healthy failed: {error!r}")
         occupied = {}
-        reconcile(tasks, cfg, occupied)
+        if POOL_START[0] is None:
+            POOL_START[0], FIRST_PASS[0] = start, True
+        try:
+            reconcile(tasks, cfg, occupied)
+        finally:
+            FIRST_PASS[0] = False
         if time.time() - last_stall > 300:
             stall_check(tasks, cfg)
             last_stall = time.time()
