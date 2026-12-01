@@ -319,6 +319,146 @@ def c37():
     return out
 
 
+# card 28 (registered 11-28 in gaas_queue.txt above rearr_ar_pw_s18, before any run; described only, no verdict word).
+# 12-01 (Opus; plan v23 tonight-doc section 4): the pooled intervals with the ORIGINAL two trainings per arm, and beside
+# them (described) the same two intervals with the four new-H200 trainings of rearr_pw (93 / 63 / 61 / 86).
+C28 = {"pw": {17: ("v20", "rearr_pw_e30"), 18: ("v21", "rearr_pw_s18_e30")},
+       "ar_pw": {17: ("v21", "rearr_ar_pw_e30"), 18: ("v22", "rearr_ar_pw_s18_e30")},
+       "arprop_pw": {17: ("v21", "rearr_arprop_pw_e30"), 18: ("v22", "rearr_arprop_pw_s18_e30")}}
+C28_PW4 = [("v20", "rearr_pw_e30"), ("v22", "rearr_pw_rp_e30"), ("v21", "rearr_pw_s18_e30"), ("v22", "rearr_pw_s18_rp_e30")]
+
+
+def runs_ci(runs_a, runs_b, n=10_000, seed=0):
+    """D = mean over runs of arm A - mean over runs of arm B (each run's mean over the common scenes); each replicate
+    resamples the scenes once for all runs (paired by scene) and the runs within each arm (stratified by arm).
+    Used when the arms have different numbers of trainings (card 28's four-run side version)."""
+    import random
+    rng = random.Random(seed)
+    common = sorted(set.intersection(*[set(r) for r in runs_a + runs_b]))
+    if not common:
+        return None, None, 0
+    A = [[r[s] for s in common] for r in runs_a]
+    B = [[r[s] for s in common] for r in runs_b]
+    mean = lambda rows, idx: sum(sum(row[i] for i in idx) / len(idx) for row in rows) / len(rows)  # noqa: E731
+    allidx = list(range(len(common)))
+    d = mean(A, allidx) - mean(B, allidx)
+    stats = []
+    for _ in range(n):
+        idx = [rng.randrange(len(common)) for _ in common]
+        ra = [A[rng.randrange(len(A))] for _ in A]
+        rb = [B[rng.randrange(len(B))] for _ in B]
+        stats.append(mean(ra, idx) - mean(rb, idx))
+    stats.sort()
+    return round(d, 4), [round(stats[int(0.025 * n)], 4), round(stats[int(0.975 * n) - 1], 4)], len(common)
+
+
+def c28():
+    """Card 28 (described): success 1-100 and rearr_split classes of each seed-18 run beside its seed-17 run; pooled,
+    two seeds per arm (stratified paired bootstrap over seeds and scenes, 10,000, seed 0):
+      D_record = mean success(rearr_pw; s17, s18) - mean success(rearr_ar_pw; s17, s18), beside card 20's SESOI +0.15
+      D_writer = mean success(rearr_arprop_pw; s17, s18) - mean success(rearr_pw; s17, s18), beside card 21's margin -0.10
+    Expectation written before the run: record needed at the recipe level -> rearr_ar_pw_s18 15 or more below
+    rearr_pw_s18 (61) with "pressed twice" >= 20; seed 17's 93 one lucky training -> both seed-18 runs within 15 of 61.
+    Reading for the paper (plan v23 tonight-doc 4): lower bound of D_record > +0.15 -> "this recipe needs the record";
+    upper bound of D_writer < -0.10 -> "it needs early writing"; otherwise "one training's observation"."""
+    task = "rearrange_blocks"
+    out = {"run": "card 28 rearrange: the record and the writer at two seeds per arm (described)", "arms": {}}
+    got = {}
+    for arm, seeds in C28.items():
+        out["arms"][arm] = {}
+        for sd, (folder, lab) in seeds.items():
+            order, x = success(folder, lab, task)
+            got[(arm, sd)] = x
+            row = {"cell": f"{folder}:{lab}", "finished": len(x), "success": sum(x.values())}
+            if x:
+                row["classes"] = dict(Counter(v20.rearr_classes(folder, lab).values()))
+            out["arms"][arm][sd] = row
+    done = all(len(x) >= 100 for x in got.values())
+
+    def pooled(a, b):
+        strata = []
+        for sd in (17, 18):
+            xa, xb = got[(a, sd)], got[(b, sd)]
+            strata.append([(xa[s], xb[s]) for s in sorted(set(xa) & set(xb))])
+        if not all(strata):
+            return None
+        d, ci = strat_ci(strata)
+        return {"D": d, "ci95": ci, "pairs_per_seed": [len(p) for p in strata]}
+    out["pooled_two_seeds"] = {"D_record (pw - ar_pw)": pooled("pw", "ar_pw"), "card20_sesoi": 0.15,
+                               "D_writer (arprop_pw - pw)": pooled("arprop_pw", "pw"), "card21_margin": -0.10}
+    pr, pw_ = out["pooled_two_seeds"]["D_record (pw - ar_pw)"], out["pooled_two_seeds"]["D_writer (arprop_pw - pw)"]
+    if done and pr and pw_:
+        out["paper_sentence"] = {
+            "record": "this recipe needs the record" if pr["ci95"][0] > 0.15 else "one training's observation",
+            "writer": "it needs early writing" if pw_["ci95"][1] < -0.10 else "one training's observation"}
+    s18 = {a: got[(a, 18)] for a in C28}
+    if all(len(x) >= 100 for x in s18.values()):
+        twice = Counter(v20.rearr_classes("v22", "rearr_ar_pw_s18_e30").values()).get(
+            "pressed twice or more (after step 1 was complete)", 0)
+        out["expectation_written_before"] = {
+            "record_needed (ar_pw_s18 <= pw_s18 - 15 and twice >= 20)":
+                sum(s18["ar_pw"].values()) <= sum(s18["pw"].values()) - 15 and twice >= 20,
+            "seed17_lucky (both seed-18 runs within 15 of 61)":
+                all(abs(sum(s18[a].values()) - 61) <= 15 for a in ("ar_pw", "arprop_pw"))}
+    pw4 = []
+    for folder, lab in C28_PW4:
+        _, x = success(folder, lab, task)
+        pw4.append((f"{folder}:{lab}", x))
+    side = {"rearr_pw_runs": {k: sum(x.values()) for k, x in pw4}}
+    if all(len(x) >= 100 for _, x in pw4) and done:
+        A4 = [x for _, x in pw4]
+        d, ci, n = runs_ci(A4, [got[("ar_pw", 17)], got[("ar_pw", 18)]])
+        side["D_record (pw x4 - ar_pw x2)"] = {"D": d, "ci95": ci, "scenes": n}
+        d, ci, n = runs_ci([got[("arprop_pw", 17)], got[("arprop_pw", 18)]], A4)
+        side["D_writer (arprop_pw x2 - pw x4)"] = {"D": d, "ci95": ci, "scenes": n}
+    out["described_four_runs_of_rearr_pw"] = side
+    out["verdict"] = "DESCRIBED" if done else "PARTIAL"
+    return out
+
+
+# card 33 (registered 11-28 in h100_queue.txt, before any run; described only, no verdict word)
+C33_B1 = {"arprop": {17: ("e6", "rearrange_arprop_e30"), 18: ("v22", "rearrange_arprop_s18_e30")},
+          "ar": {17: ("e6", "rearrange_ar_e30"), 18: ("v22", "rearrange_ar_s18_e30")}}
+C33_PW = [("H200", 17, "v20", "rearr_pw_e30"), ("H200", 18, "v21", "rearr_pw_s18_e30"),
+          ("H100", 17, "v22", "rearr_pw_h100_e30"), ("H100", 18, "v22", "rearr_pw_h100_s18_e30")]
+
+
+def c33():
+    """Card 33 (described): success 1-100 and rearr_split classes of each run; B1 with two seeds per arm: mean
+    success(rearrange_arprop; s17, s18) - mean success(rearrange_ar; s17, s18), stratified paired bootstrap over seeds
+    and scenes (10,000, seed 0), 95 % CI, beside B1's verdict (LEDGER HELPS, which stands); rearr_pw on the two machine
+    classes side by side (the H200-class re-runs 63 / 86 listed beside, 12-01)."""
+    task = "rearrange_blocks"
+    out = {"run": "card 33 rearrange on the H100 class: B1 at two seeds, rearr_pw on two machine classes (described)",
+           "b1": {}, "rearr_pw": {}}
+    got = {}
+    for arm, seeds in C33_B1.items():
+        out["b1"][arm] = {}
+        for sd, (folder, lab) in seeds.items():
+            _, x = success(folder, lab, task)
+            got[(arm, sd)] = x
+            row = {"cell": f"{folder}:{lab}", "finished": len(x), "success": sum(x.values())}
+            if x:
+                row["classes"] = dict(Counter(v20.rearr_classes(folder, lab).values()))
+            out["b1"][arm][sd] = row
+    strata = [[(got[("arprop", sd)][s], got[("ar", sd)][s]) for s in sorted(set(got[("arprop", sd)]) & set(got[("ar", sd)]))]
+              for sd in (17, 18)]
+    if all(strata):
+        d, ci = strat_ci(strata)
+        out["b1"]["pooled (arprop - ar)"] = {"D": d, "ci95": ci, "pairs_per_seed": [len(p) for p in strata],
+                                             "b1_verdict_stands": "LEDGER HELPS (62 vs 29, seed 17)"}
+    for cls, sd, folder, lab in C33_PW + [("H200 re-run", 17, "v22", "rearr_pw_rp_e30"), ("H200 re-run", 18, "v22", "rearr_pw_s18_rp_e30")]:
+        _, x = success(folder, lab, task)
+        row = {"machine_class": cls, "seed": sd, "finished": len(x), "success": sum(x.values())}
+        if x:
+            row["classes"] = dict(Counter(v20.rearr_classes(folder, lab).values()))
+        out["rearr_pw"][f"{folder}:{lab}"] = row
+    done = all(len(x) >= 100 for x in got.values()) and all(
+        v["finished"] >= 100 for k, v in out["rearr_pw"].items())
+    out["verdict"] = "DESCRIBED" if done else "PARTIAL"
+    return out
+
+
 def desc(task, items):
     """Described-only cards (28, 29, 33, 35, fillers): success 1-100 of each FOLDER:LABEL, beside the first item
     (the reference), with the task's split classes for rearrange."""
@@ -357,7 +497,7 @@ def main():
     if name == "gate":
         return gate(sys.argv[2], sys.argv[3], "--anywhere" in sys.argv)
     fns = {"c36": c36, "c36_a100": c36_a100, "c36b": c36b, "c31": c31, "c27": lambda: c27("c27"), "c27b": lambda: c27("c27b"),
-           "c30": c30, "c32": c32, "c37": c37}
+           "c30": c30, "c32": c32, "c37": c37, "c28": c28, "c33": c33}
     if name == "desc":                       # desc <task> <ref folder:label> <folder:label> ... [--name X]
         args = [a for a in sys.argv[2:] if not a.startswith("--name")]
         nm = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--name=")), args[2].split(":", 1)[1])

@@ -22824,8 +22824,8 @@ tasks:
   after: [A40-v22-rearr_ar_pw_s18-e30-rearr-s0, A40-v22-rearr_ar_pw_s18-e30-rearr-s1, A40-v22-rearr_ar_pw_s18-e30-rearr-s2, A40-v22-rearr_ar_pw_s18-e30-rearr-s3, A40-v22-rearr_ar_pw_s18-e30-rearr-s4, A40-v22-rearr_ar_pw_s18-e30-rearr-s5, A40-v22-rearr_ar_pw_s18-e30-rearr-s6, A40-v22-rearr_ar_pw_s18-e30-rearr-s7, A40-v22-rearr_ar_pw_s18-e30-rearr-s8, A40-v22-rearr_ar_pw_s18-e30-rearr-s9, A40-v22-rearr_arprop_pw_s18-e30-rearr-s0, A40-v22-rearr_arprop_pw_s18-e30-rearr-s1, A40-v22-rearr_arprop_pw_s18-e30-rearr-s2, A40-v22-rearr_arprop_pw_s18-e30-rearr-s3, A40-v22-rearr_arprop_pw_s18-e30-rearr-s4, A40-v22-rearr_arprop_pw_s18-e30-rearr-s5, A40-v22-rearr_arprop_pw_s18-e30-rearr-s6, A40-v22-rearr_arprop_pw_s18-e30-rearr-s7, A40-v22-rearr_arprop_pw_s18-e30-rearr-s8, A40-v22-rearr_arprop_pw_s18-e30-rearr-s9]
   need_mib: 0
   timeout_h: 2
-  hypothesis: "plan v22 card 28 (described): described report (v22_verdict.py desc)"
-  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v22_verdict.py desc rearrange_blocks v21:rearr_pw_s18_e30 v22:rearr_ar_pw_s18_e30 v22:rearr_arprop_pw_s18_e30 --name=c28"
+  hypothesis: "plan v22 card 28 (described): described report (v22_verdict.py desc) + the registered pooled intervals with two seeds per arm and the four-run side version (v22_verdict.py c28, 12-01 plan v23 tonight-doc 4) + rearr_ledger.py for rearr_arprop_pw_s18"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v22_verdict.py desc rearrange_blocks v21:rearr_pw_s18_e30 v22:rearr_ar_pw_s18_e30 v22:rearr_arprop_pw_s18_e30 --name=c28 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v22_verdict.py c28 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/rearr_ledger.py v22:rearr_arprop_pw_s18_e30 v21:rearr_arprop_pw_e30"
   pass_if: "m['rc'] == 0"
 
 - id: A40-fetch-rearrange_ar_s18-e30
@@ -23230,6 +23230,16 @@ tasks:
   timeout_h: 2
   hypothesis: "plan v22 card 33 (described): described report (v22_verdict.py desc)"
   command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v22_verdict.py desc rearrange_blocks e6:rearrange_ar_e30 v22:rearrange_ar_s18_e30 v22:rearrange_arprop_s18_e30 --name=c33"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-V22-C33-pooled
+  lane: a40cpu
+  kind: shell
+  after: [A40-v22-rearrange_ar_s18-e30-rearr-s0, A40-v22-rearrange_ar_s18-e30-rearr-s1, A40-v22-rearrange_ar_s18-e30-rearr-s2, A40-v22-rearrange_ar_s18-e30-rearr-s3, A40-v22-rearrange_ar_s18-e30-rearr-s4, A40-v22-rearrange_ar_s18-e30-rearr-s5, A40-v22-rearrange_ar_s18-e30-rearr-s6, A40-v22-rearrange_ar_s18-e30-rearr-s7, A40-v22-rearrange_ar_s18-e30-rearr-s8, A40-v22-rearrange_ar_s18-e30-rearr-s9, A40-v22-rearrange_arprop_s18-e30-rearr-s0, A40-v22-rearrange_arprop_s18-e30-rearr-s1, A40-v22-rearrange_arprop_s18-e30-rearr-s2, A40-v22-rearrange_arprop_s18-e30-rearr-s3, A40-v22-rearrange_arprop_s18-e30-rearr-s4, A40-v22-rearrange_arprop_s18-e30-rearr-s5, A40-v22-rearrange_arprop_s18-e30-rearr-s6, A40-v22-rearrange_arprop_s18-e30-rearr-s7, A40-v22-rearrange_arprop_s18-e30-rearr-s8, A40-v22-rearrange_arprop_s18-e30-rearr-s9, A40-v22-rearr_pw_h100_s18-e30-rearr-s0, A40-v22-rearr_pw_h100_s18-e30-rearr-s1, A40-v22-rearr_pw_h100_s18-e30-rearr-s2, A40-v22-rearr_pw_h100_s18-e30-rearr-s3, A40-v22-rearr_pw_h100_s18-e30-rearr-s4, A40-v22-rearr_pw_h100_s18-e30-rearr-s5, A40-v22-rearr_pw_h100_s18-e30-rearr-s6, A40-v22-rearr_pw_h100_s18-e30-rearr-s7, A40-v22-rearr_pw_h100_s18-e30-rearr-s8, A40-v22-rearr_pw_h100_s18-e30-rearr-s9]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "plan v22 card 33 (described; 12-01 plan v23 tonight-doc 4): B1 two seeds pooled (stratified paired bootstrap) beside B1's verdict; rearr_pw's runs on the two machine classes side by side, with classes (v22_verdict.py c33)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v22_verdict.py c33"
   pass_if: "m['rc'] == 0"
 
 # 12-01 (Opus; plan v23 tonight-doc 6.5, diagnostics 16-18(a), described only; definitions and the expectations written
