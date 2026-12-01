@@ -222,6 +222,14 @@ press-gen-dry | cpu | test -f outputs/fullft/q5090/press-gen.failed | PRESS_CHEC
 # cards); steps 0-2 are skipped (their files are there), check 3 re-runs, and only a top-level pass builds the two caches
 # and puts them and the events file on the relays (nothing else changed).
 press-gen-2 | gpu1 | test -f outputs/fullft/q5090/press-gen.failed && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PRESS_CHECK_BUTTON=cards bash scripts/fullft/press_gen_5090.sh
+# 12-02 02:4x (Opus): press-gen-2 built and uploaded the training cache dense_press_button_g360_v1 (02:16:21) and then
+# failed on the 8-scene probe cache in 21 s (GPU 0 had dropped off the bus; CUDA on GPU 1 fails until the reboot), so
+# the events file never reached the relay. press-gen-events (CPU) puts the events file that press-gen-2's check 3 wrote
+# on the relay, so the precheck and card 40 do not wait for the reboot; press-gen-3 (GPU 1, after the reboot) re-runs
+# the script: the training cache is complete and on the relay (skipped), the probe cache is built and uploaded. It waits
+# until both GPUs are listed again (with GPU 0 off the bus a new CUDA process on GPU 1 fails), i.e. after the reboot.
+press-gen-events | cpu | test -f outputs/fullft/q5090/press-gen-2.failed && test -s outputs/fullft/events/events_press_button_fast_g360.json && test -s outputs/memory_v2/press/dense_press_button_g360_v1/CACHE.json | H=/opt/hf-tools/bin/python; [ -x $H ] || H=/opt/mwam/bin/python; $H scripts/memory_v2/migrate/relay.py put outputs/fullft/events/events_press_button_fast_g360.json --prefix diag/press_button_fast_g360 2>&1 | tail -n 1; $H scripts/memory_v2/migrate/relay.py ls --prefix diag/press_button_fast_g360 2>/dev/null | grep -q '^events_press_button_fast_g360.json ' && echo "events file on the relay (sha256 $(sha256sum outputs/fullft/events/events_press_button_fast_g360.json | cut -c1-16))"
+press-gen-3 | gpu1 | test -f outputs/fullft/q5090/press-gen-2.failed && [ "$(nvidia-smi -L 2>/dev/null | grep -c '^GPU')" = 2 ] && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PRESS_CHECK_BUTTON=cards bash scripts/fullft/press_gen_5090.sh
 
 # 12-01 17:3x (Opus; plan v23 automation item 7): RoboMME evaluations as 5090-queue tasks through the resident client
 # (robomme_daemon.py in robomme:582ab30, started ONCE by the user on the host: Status 13.7; it joins mwam5090's network).
@@ -265,7 +273,7 @@ press-check28-copy | cpu | test -s outputs/fullft/gen_press/CHECK28.json | cp -p
 # 12-01 17:3x (Opus; plan v23 card 40, registered in gaas_queue.txt above press_g400): after the generation, the new
 # H200 job's own readiness check of press_g400 run here first (ledger_ready over both caches with both events files);
 # PASS -> diag/press_button_fast_g360/PRESS_G400_PRECHECK.json on the relay, which go/press_g400 waits for. CPU.
-press-g400-precheck | cpu | test -f outputs/fullft/q5090/press-gen.done -o -f outputs/fullft/q5090/press-gen-2.done | bash scripts/fullft/press_g400_precheck_5090.sh
+press-g400-precheck | cpu | test -f outputs/fullft/q5090/press-gen.done -o -f outputs/fullft/q5090/press-gen-2.done -o -f outputs/fullft/q5090/press-gen-events.done | bash scripts/fullft/press_g400_precheck_5090.sh
 
 # 12-01 17:4x (Opus; plan v23 check 32 for diagnostic 19): the official demos' scene seeds of the nine tasks (seed.txt,
 # here) -> outputs/fullft/CHECK32_OFFICIAL.json (count, min, max, any >= 100,000), beside the A40's check of the seed-0
