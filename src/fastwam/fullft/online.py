@@ -218,6 +218,8 @@ def decide_encoded(model: FullModel, rule: HistoryRule, cache: FrameCache, encod
         batch.update(event_proprio=states, event_valid=valid)
     if ledger is not None:
         batch.update(ledger=ledger[0][None].to(device), ledger_valid=ledger[1][None].to(device))
+        if len(ledger) > 2 and ledger[2] is not None:                 # 12-01 card 42: per-task record size
+            batch["ledger_slots"] = ledger[2][None].to(device)
     actions = model.sample(batch, noise.to(device), steps, history)
     cache.evict(keep_set(rule, current, events))
     return {"normalised": actions[0], "ids": ids, "positions": positions}
@@ -539,41 +541,43 @@ class FullSession:
                 if p.rule.variant == "arev" and event_frames_off():     # 11-19 plan v15 E9: event frames switched off
                     known = []
                 if p.rule.variant == "arprop":
+                    import dataclasses
+                    per_task = bool(getattr(p.rule, "entries_by_task", ()))   # 12-01 card 42; off = as before
+                    cap = p.rule.cap(self.task) if per_task else None
+                    emax = cap if per_task else int(p.rule.event_max)
+                    rule_e = dataclasses.replace(self.rule, event_max=cap) if per_task else self.rule
                     if self.decisions == 0:
-                        check_ledger_slots(self.text[0], p.rule.event_max, "(online instruction)")
+                        check_ledger_slots(self.text[0], emax, "(online instruction)")
                     evs = seen + visible_events(self.detector.pending(), self.hide_after)   # 11-19: undecided
                                                                        # provisional entries (none when off)
                     mode = os.environ.get("MWAM_LEDGER", "").strip().lower()      # 11-14: test-time ablations
                     if getattr(self.rule, "count_mode", "") == "remaining":      # 11-28 plan v22 card 31
                         evs = self._countdown(evs)
                         cd = evs
-                    entries = ledger_entries(self.rule, current, evs, self._proprio)
+                    entries = ledger_entries(rule_e, current, evs, self._proprio)
                     if mode == "oracle":                 # 11-21 plan v18 Z0: zero-delay write of the TRUE presses
                         evs_o = [e for e in evs if e.get("kind") != "bottom"] + visible_events(
                             oracle_presses(self.raw, current), self.hide_after)        # Z1b blind: hidden as well
                         if getattr(self.rule, "count_mode", "") == "remaining":
                             evs_o = self._countdown(evs_o)
                             cd = evs_o
-                        entries = ledger_entries(self.rule, current, evs_o, self._proprio)
+                        entries = ledger_entries(rule_e, current, evs_o, self._proprio)
                     elif mode == "off":
                         entries = []                     # no entry = what the model sees before the first event
                     elif mode == "drop1":
                         entries = entries[:-1]           # the most recent event withheld: one event fewer counted
                     elif mode in ("dropfirst", "addmove"):
-                        entries = count_counterfactual(entries, mode)[-int(p.rule.event_max):]
+                        entries = count_counterfactual(entries, mode)[-emax:]
                     elif mode in ("addpress", "droppress"):      # 11-16: one press more / fewer (press_counterfactual)
-                        import dataclasses
                         full = ledger_entries(dataclasses.replace(self.rule, event_max=10 ** 6), current, evs, self._proprio)
-                        entries = press_counterfactual(full, mode)[-int(p.rule.event_max):]
+                        entries = press_counterfactual(full, mode)[-emax:]
                     elif mode.startswith("freeze") and mode[6:].isdigit():   # 11-15: freezeK (ledger stops at move K)
-                        import dataclasses
                         full = ledger_entries(dataclasses.replace(self.rule, event_max=10 ** 6), current, evs, self._proprio)
-                        entries = freeze_counterfactual(full, int(mode[6:]))[-int(p.rule.event_max):]
+                        entries = freeze_counterfactual(full, int(mode[6:]))[-emax:]
                     elif mode in ("ordplus1", "duppress"):      # 11-17 plan v13 E4: code + 1 / one more press, same code
-                        import dataclasses
                         from .history import ordinal_counterfactual
                         full = ledger_entries(dataclasses.replace(self.rule, event_max=10 ** 6), current, evs, self._proprio)
-                        entries = ordinal_counterfactual(full, mode)[-int(p.rule.event_max):]
+                        entries = ordinal_counterfactual(full, mode)[-emax:]
                     elif mode:
                         raise ValueError(f"unknown MWAM_LEDGER mode {mode!r} (off | drop1 | dropfirst | addmove | freezeK | "
                                          "addpress | droppress | ordplus1 | duppress | oracle)")
@@ -581,7 +585,10 @@ class FullSession:
                     if budget:
                         entries = entries[-budget:]
                     ledger = ledger_tensor(p.rule, entries, self._proprio,
-                                           proprio_dim=int(p.model.proprio_encoder.in_features))   # 11-28: 14 = as before
+                                           proprio_dim=int(p.model.proprio_encoder.in_features), cap=cap)   # 11-28: 14 = as before
+                    if per_task:
+                        from .data import ledger_slot_mask
+                        ledger = ledger + (ledger_slot_mask(p.rule, cap),)
             if p.rule.variant == "arclk":                       # 11-17 plan v13 E5: clock tokens (time-indexed)
                 from .data import check_ledger_slots, clock_tensor
                 from .history import clock_frames

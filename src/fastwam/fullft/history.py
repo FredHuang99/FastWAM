@@ -100,6 +100,13 @@ class HistoryRule:
     zoom_match: bool = False                  # 11-24 plan v20 card 7: the reference zoom frame = the MATCH frame
                                               # (fullft/match.py: frame 0's table crop, candidates brightened by their
                                               # similarity to the reference); needs zoom; its own zoom cache
+    # 12-01 plan v23 card 42 (joint9; arprop only): the record size per task, "task:N" strings (e.g.
+    # blocks_ranking_try:69); a task not listed keeps event_max. An episode of a task with size N keeps its last N
+    # entries, which occupy the last N text positions (its instruction must leave N padding positions, checked as
+    # before) = the last N of the ledger's `slots` = max(event_max, every N) token slots; the slots before them are
+    # masked (ledger_slots: they add nothing, not even the encoder's bias). () = off: every earlier export and run is
+    # bit-identical (slots = event_max, no mask, nothing else changes).
+    entries_by_task: Tuple[str, ...] = ()
 
     def __post_init__(self):
         if self.variant not in VARIANTS:
@@ -131,6 +138,17 @@ class HistoryRule:
         if self.count_mode and (self.variant != "arprop" or not int(self.ordinal) or float(self.repeat_theta) > 0.0
                                 or float(self.ledger_over_p) > 0.0):
             raise ValueError("history count_mode=remaining needs variant arprop, ordinal > 0, no repeat_theta / ledger_over_p")
+        if not isinstance(self.entries_by_task, tuple):       # a list from the config overrides
+            object.__setattr__(self, "entries_by_task", tuple(str(x) for x in self.entries_by_task))
+        if self.entries_by_task:
+            if self.variant != "arprop":
+                raise ValueError("history entries_by_task is a record size: only with variant arprop")
+            seen = set()
+            for x in self.entries_by_task:
+                t_, _, n_ = str(x).rpartition(":")
+                if not t_ or not n_.isdigit() or int(n_) < 1 or t_ in seen:
+                    raise ValueError(f"history entries_by_task items are distinct 'task:N' with N >= 1, got {x!r}")
+                seen.add(t_)
         if self.zoom:
             if self.variant not in FRAME_VARIANTS:
                 raise ValueError(f"history zoom adds history frames: only with {FRAME_VARIANTS}, got {self.variant!r}")
@@ -165,16 +183,31 @@ class HistoryRule:
             return int(self.anchor) + self.tw_max + len(self.recent)
         return 0
 
+    def cap(self, task: str = "") -> int:
+        """12-01 card 42: the record size of `task` (entries_by_task, else event_max)."""
+        for x in self.entries_by_task:
+            t_, _, n_ = str(x).rpartition(":")
+            if t_ == task:
+                return int(n_)
+        return int(self.event_max)
+
+    @property
+    def slots(self) -> int:
+        """Ledger token slots: event_max, or the largest per-task size when entries_by_task is set (12-01 card 42)."""
+        return max([int(self.event_max)] + [int(str(x).rpartition(":")[2]) for x in self.entries_by_task])
+
     @property
     def event_slots(self) -> int:
-        return self.event_max if self.variant in ("event", "prop", "arprop", "arclk") else 0
+        if self.variant == "arprop":
+            return self.slots                   # = event_max unless entries_by_task (12-01)
+        return self.event_max if self.variant in ("event", "prop", "arclk") else 0
 
     @property
     def ledger_features(self) -> int:
         """Input width of the ledger encoder (0 when the variant has no ledger)."""
         if self.variant == "arclk":
             return clock_dim()
-        return ledger_dim(self.event_max, self.ordinal) if self.variant == "arprop" else 0
+        return ledger_dim(self.slots, self.ordinal) if self.variant == "arprop" else 0
 
 
 def select(rule: HistoryRule, t: int, events: Sequence[int] = (), rng: Optional[random.Random] = None

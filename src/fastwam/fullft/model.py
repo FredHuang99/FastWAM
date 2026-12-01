@@ -216,12 +216,15 @@ class FullModel(nn.Module):
 
     # ------------------------------------------------------------------ inputs
     def context(self, text: torch.Tensor, proprio: torch.Tensor, extra: Optional[torch.Tensor] = None,
-                ledger: Optional[torch.Tensor] = None):
+                ledger: Optional[torch.Tensor] = None, ledger_slots: Optional[torch.Tensor] = None):
         """Released convention (FrozenBackbone.context / FastWAM._append_proprio_to_context): zero-padded text with
         an all-true mask, plus one proprio token. arprop: ledger [B, S, ledger_dim] features -> tokens added to the
-        last S text positions (padding zeros)."""
+        last S text positions (padding zeros). 12-01 card 42 (history.entries_by_task): ledger_slots [B, S] bool keeps
+        only each sample's own last slots (the others add nothing); None = exactly as before."""
         if ledger is not None and self.ledger is not None:
             tokens = self.ledger(ledger.to(text.dtype))
+            if ledger_slots is not None:
+                tokens = tokens * ledger_slots[..., None].to(tokens.dtype)
             n = tokens.shape[1]
             text = torch.cat((text[:, :-n], text[:, -n:] + tokens.to(text.dtype)), 1)
         token = self.proprio_encoder(proprio.to(text.dtype).unsqueeze(1))
@@ -382,7 +385,7 @@ class FullModel(nn.Module):
         noisy = self.action_scheduler.add_noise(actions, na, ta)
         target_action = self.action_scheduler.training_target(actions, na, ta)
         context, cmask = self.context(batch["text"].to(dtype), batch["proprio"], self.extra_feature(batch),
-                                      self.ledger_input(batch))
+                                      self.ledger_input(batch), batch.get("ledger_slots"))
         xv, t_v, mv, cv, cmv, fv, f, hh, ww, tpf = self.video.prepare(
             x=latents, timestep=tv, context=context, context_mask=cmask, fuse_vae_embedding_in_latents=True)
         xa, _, ma, ca, cma, fa = self.action.prepare(action_tokens=noisy, timestep=ta, context=context,
@@ -424,7 +427,7 @@ class FullModel(nn.Module):
         """Frame 0 of the clip (the current frame) prefilled with history (its queries see history as in training;
         it never sees future frames): per-layer K / V for the action expert, and the context."""
         context, cmask = self.context(batch["text"].to(self._dtype()), batch["proprio"], self.extra_feature(batch),
-                                      self.ledger_input(batch))
+                                      self.ledger_input(batch), batch.get("ledger_slots"))
         keys, values = self._prefill_with_context(batch["latent"], context, cmask, history)
         return keys, values, (context, cmask)
 

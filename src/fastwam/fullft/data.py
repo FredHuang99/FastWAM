@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import random
 from collections import OrderedDict
+from dataclasses import replace
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
@@ -105,11 +106,17 @@ def latent_valid(mask: torch.Tensor, polarity: str) -> torch.Tensor:
 
 
 def ledger_tensor(rule: HistoryRule, entries: Sequence[dict], proprio_of,
-                  proprio_dim: int = 14) -> Tuple[torch.Tensor, torch.Tensor]:
+                  proprio_dim: int = 14, cap: Optional[int] = None) -> Tuple[torch.Tensor, torch.Tensor]:
     """(features [event_max, ledger_dim], valid [event_max]) of ledger entries (ascending); proprio_of(frame) ->
     normalised proprio [proprio_dim] (14 RoboTwin; 11-28: 8 for the LIBERO base / RoboMME, the other features shift by
-    proprio_dim - 14; 14 = exactly as before). Slot j holds entry j; rank 0 = the most recent entry."""
-    slots = rule.event_max
+    proprio_dim - 14; 14 = exactly as before). Slot j holds entry j; rank 0 = the most recent entry.
+    12-01 card 42 (rule.entries_by_task): the tensor has rule.slots slots and, with cap = the episode's task size,
+    entry j sits in slot slots - cap + j (the task's last `cap` slots = its last `cap` text positions). cap None and
+    no entries_by_task = exactly as before (slots = event_max, offset 0)."""
+    slots = rule.slots
+    off = 0 if cap is None else slots - int(cap)
+    if off < 0 or len(entries) > slots - off:
+        raise ValueError(f"ledger: {len(entries)} entries for a task size {cap} in {slots} slots")
     dims = int(rule.ordinal)
     p = int(proprio_dim)
     feat = torch.zeros(slots, ledger_dim(slots, dims, p))
@@ -118,15 +125,23 @@ def ledger_tensor(rule: HistoryRule, entries: Sequence[dict], proprio_of,
     flag = rank0 + slots                                # the valid flag (= the last feature when dims == 0)
     n = len(entries)
     for j, e in enumerate(entries):
-        feat[j, :p] = proprio_of(int(e["frame"])).float()
-        feat[j, kind0 + LEDGER_KINDS.index(e["kind"])] = 1.0
-        feat[j, arm0 + int(e["arm"])] = 1.0
-        feat[j, rank0 + (n - 1 - j)] = 1.0
-        feat[j, flag] = 1.0
+        k = off + j
+        feat[k, :p] = proprio_of(int(e["frame"])).float()
+        feat[k, kind0 + LEDGER_KINDS.index(e["kind"])] = 1.0
+        feat[k, arm0 + int(e["arm"])] = 1.0
+        feat[k, rank0 + (n - 1 - j)] = 1.0
+        feat[k, flag] = 1.0
         if dims:                                        # 11-17 E4: KeyError if an entry carries no ordinal
-            feat[j, flag + 1:flag + 1 + dims] = torch.tensor(ordinal_code(int(e["ordinal"]), dims))
-        valid[j] = True
+            feat[k, flag + 1:flag + 1 + dims] = torch.tensor(ordinal_code(int(e["ordinal"]), dims))
+        valid[k] = True
     return feat, valid
+
+
+def ledger_slot_mask(rule: HistoryRule, cap: int) -> torch.Tensor:
+    """12-01 card 42: [rule.slots] bool, True on the task's last `cap` slots (model.context adds only those)."""
+    m = torch.zeros(rule.slots, dtype=torch.bool)
+    m[rule.slots - int(cap):] = True
+    return m
 
 
 NEXT_EVENT_CLASSES = 2 * len(LEDGER_KINDS) + 1          # plan v19 3.2 (2): 4 kinds x 2 arms + "no event left"
@@ -357,18 +372,29 @@ class Samples(torch.utils.data.Dataset):
             feat, valid = clock_tensor(self.rule, clock_frames(self.rule, a), lambda f: e["proprio"][f], proprio_dim=pdim)
             sample.update(ledger=feat, ledger_valid=valid)
         if self.rule.variant == "arprop":
+            per_task = bool(self.rule.entries_by_task)          # 12-01 card 42; off = exactly as before
+            cap = self.rule.cap(self._task_of(episode_id)) if per_task else None
+            rule_e = replace(self.rule, event_max=cap) if per_task else self.rule
             if episode_id not in self.checked_text:
-                check_ledger_slots(text, self.rule.event_max, f"in {episode_id}")
+                check_ledger_slots(text, rule_e.event_max, f"in {episode_id}")
                 self.checked_text.add(episode_id)
-            entries = ledger_entries(self.rule, a, self.events.get(episode_id, []), lambda f: e["proprio"][f])
+            entries = ledger_entries(rule_e, a, self.events.get(episode_id, []), lambda f: e["proprio"][f])
             if rng is not None and (float(self.rule.ledger_drop_p) > 0 or float(self.rule.ledger_over_p) > 0):
-                entries = augment_ledger(self.rule, a, self.events.get(episode_id, []), entries,
+                entries = augment_ledger(rule_e, a, self.events.get(episode_id, []), entries,
                                          lambda f: e["proprio"][f], rng)          # plan v19 3.2 (4), training only
             if rng is not None and float(self.rule.record_dropout) > 0 and rng.random() < float(self.rule.record_dropout):
                 entries = []                     # plan v21 card 24b: the empty record (training only)
-            feat, valid = ledger_tensor(self.rule, entries, lambda f: e["proprio"][f], proprio_dim=pdim)
+            feat, valid = ledger_tensor(self.rule, entries, lambda f: e["proprio"][f], proprio_dim=pdim, cap=cap)
             sample.update(ledger=feat, ledger_valid=valid)
+            if per_task:
+                sample["ledger_slots"] = ledger_slot_mask(self.rule, cap)
         return sample
+
+    def _task_of(self, episode_id: str) -> str:
+        """12-01 card 42: the task of an episode (its dense record)."""
+        if not hasattr(self, "_tasks"):
+            self._tasks = {r["episode_id"]: r["task"] for r in self.episodes.records}
+        return self._tasks[episode_id]
 
 
 def _zoom_of(self, episode_id: str, length: int) -> dict:

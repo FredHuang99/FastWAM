@@ -214,6 +214,52 @@ press_cd | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_
 #   s17, s18), stratified paired bootstrap over seeds and scenes (10,000, seed 0), 95 % CI, beside card 4's SESOI
 #   (+0.10); card 4's verdict stands.
 ranking_arprop_s18 | seed=18 data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_blocks_ranking_try_v1] data.tasks=[blocks_ranking_try] history.variant=arprop history.event_max=69 history.lag=4 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_blocks_ranking_try.json] schedule.export_at_epochs=[30] | bash scripts/fullft/ranking_ready.sh
+# Card 42 (plan v23, P0, a trial of the candidate final protocol; opens when its 200-update smoke passes and card 39
+# has not read LOSES / HARM): joint9 = one model for the nine RMBench tasks, the official 50 demos per task (45 for
+# training), body record with the timely writer for every task (events files by task_v3c_events.py with
+# rearr_joint3's thresholds), entries per task = that task's single-task cap (blocks_ranking_try as in ranking_v3a's
+# line, the others 32; history.entries_by_task [new; unset = bit-identical]; the value is filled in at registration),
+# no weighting, nothing privileged, seed 17, 30 frame-epochs (117,320 updates), exports e10 / e20 / e30, resume.pt
+# kept, H200 class.
+# Question: does one set of weights hold what the per-task and three-task models reached, and what does co-training
+# do to the tasks never co-trained (press_button, blocks_ranking_try, cover_blocks, battery_try, observe_and_pickup)?
+# Registered reading (before any joint9 episode; A40, official seed-42 scenes 1-100 per task, default noise, 8
+# executed steps):
+#   Per task, non-inferiority against the current cell of the same recipe family (paired by scene, paired bootstrap
+#   95 % CI, 10,000, seed 0): margin -0.05 for put_back_block (100), swap_blocks (100), cover_blocks (99) and
+#   battery_try (body record, 91; that cell was trained on the H100 class, so this one comparison crosses machine
+#   classes and is labelled so); margin -0.10 for rearrange_blocks (rearr_joint3, 96), swap_T (swapT_joint3, 85)
+#   and blocks_ranking_try (ranking_v3a, 91): CI lower > margin -> HOLDS; CI upper < margin -> LOSES; otherwise
+#   UNCERTAIN (pre-set extension: that task again with MWAM_NOISE_SALT=r2 for both arms, 200 pairs).
+#   Card verdict: UNIFIED MODEL HOLDS if no task reads LOSES and at most two read UNCERTAIN after the extension;
+#   otherwise LOSES <tasks>.
+#   press_button against press_fast e30 (26) and observe_and_pickup against obs_arprop e30 (16): card 39's MAIN rule
+#   (SESOI +0.15), reported beside (CO-TRAINING HELPS / NO HELP / UNCERTAIN).
+#   Described: e10 / e20 for the nine tasks (5090 development scenes first); the nine-task mean beside 83.0 / 83.3 /
+#   81.7 / 84.8 (self-reported, other protocols); the split classes of each task.
+#   Interference alarm, written before the run: at e20 any of put_back / swap / cover / battery below 80 on the A40.
+#   A single training: the verdict is about this checkpoint; the final protocol needs two trainings (rule R8).
+# 12-01 (Opus, registration; plan v23 upper 4.5 verbatim above, before any joint9 run or smoke; user 16:08 item C).
+# Filled in at registration: blocks_ranking_try's record size = 69 (ranking_v3a's line, history.event_max=69, gaas_queue.txt;
+# Status 11-22's "80" was replaced on 11-23 15:04 by "the largest that fits" = 69, check 27) -> history.event_max=32
+# history.entries_by_task=[blocks_ranking_try:69] (fullft/history.py 12-01; 5 unit tests in tests/test_entries_by_task.py,
+# all 102 fullft tests pass; unset = bit-identical). Machine classes of the reference cells (check 34): put_back /
+# swap (ar2_prop, 100 / 100) H200 class (old H200); rearrange (rearr_joint3, 96), swap_T (swapT_joint3, 85), cover
+# (cover_arprop, 99), ranking (ranking_v3a, 91) H200 class (new H200); battery (battery_arprop, 91) H100 class (as the
+# reading says); press_fast (26) and obs_arprop (16) H200 class (old H200). This run: H200 class (old H200).
+# Events file of blocks_ranking_try, stated as the prompt asks: joint9 uses events_blocks_ranking_try_v3c.json (the
+# timely writer with rearr_joint3's thresholds, delta 0.012 / min_path 0.015 / provisional 0.002; 5090 v20 prep,
+# relay diag/blocks_ranking_try_v3c), NOT ranking_v3a's events_blocks_ranking_try_v3a.json (rule A's thresholds
+# delta 0.015 / min_path 0.03 + provisional 0.002, user 11-24 18:32 option b). One model needs one set of thresholds
+# (fullft.data.load_events checks every file against the model's). The reading is unchanged.
+# Order on this machine (plan v23 tonight-doc 2.4, upper 1.3): ranking_arprop_s18 (training) -> smoke_joint9 (200
+# updates, about 07:30) -> robomme_r1_pick (registered above) -> joint9 once the smoke passed and R1 has ended; if the
+# smoke fails, joint9 waits here (Opus fixes it; then the new H200 after check 25) and Opus commits
+# GO_ranking_v3a_s18_h200o, which lets ranking_v3a_s18 (card 29, the same line as on the new H200) train here instead and
+# takes it off the new H200 (go/ranking_v3a_s18). One run never trains on two machines: joint9 has no go file on the new
+# H200 while GO_joint9_h200o exists. Readiness: joint9_ready.sh (the nine events files and caches fetched, each events
+# file checked against this machine's cache with its task's record size, as gaas_run.pbs does for arprop runs).
+smoke_joint9 | data.roots=[/workspace/FastWAM/outputs/s1_dense_joint_h100_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_blocks_ranking_try_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_cover_blocks_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_battery_try_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_swap_T_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_v1] data.tasks=[put_back_block,swap_blocks,rearrange_blocks,press_button,blocks_ranking_try,cover_blocks,battery_try,swap_T,observe_and_pickup] history.variant=arprop history.event_max=32 history.lag=0 history.event_delta=0.012 history.event_min_path=0.015 history.event_provisional=0.002 history.entries_by_task=[blocks_ranking_try:69] data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_put_back_block_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_rearrange_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_blocks_ranking_try_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_cover_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_battery_try_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_T_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_observe_and_pickup_v3c.json] | bash scripts/fullft/joint9_ready.sh
 # 12-01 12:5x (Opus; RoboMME R1, plan v19 3.5 "R1: the three-frame model through a closed loop on one counting task",
 # plan v22b 6.6; user 11-28 15:52 "你的默认我同意": the default "PickXtimes only, 10 epochs, old H200 after
 # ranking_arprop_s18" was stated in the 12-01 comparison doc with "registered at 12:50 unless you object"; no reply or
@@ -227,3 +273,8 @@ ranking_arprop_s18 | seed=18 data.roots=[/workspace/FastWAM-memory2/outputs/memo
 # pi0.5 43, best non-oracle 87, SimpleMemVLA 100). One training, one seed; engineering milestone R1, not a main-table
 # entry. Condition: the smoke's readiness check (GO file, cache dense_robomme_v1, LIBERO base), all already in place.
 robomme_r1_pick | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_robomme_v1] data.tasks=[PickXtimes] model.base=/workspace/FastWAM/resources/base/libero_optional_idm_2cam224.pt model.stats= schedule.frame_epochs=10 schedule.export_at_epochs=[10] | bash scripts/fullft/robomme_smoke_ready.sh
+# 12-01 (Opus; plan v23 card 42 / card 29 fallback): see the card 42 block above. joint9 waits for its smoke to pass
+# and for R1 to end; ranking_v3a_s18 (card 29, reading registered above its new-H200 line in gaas_queue.txt) runs here
+# only with GO_ranking_v3a_s18_h200o (committed by Opus if the joint9 smoke fails).
+joint9 | data.roots=[/workspace/FastWAM/outputs/s1_dense_joint_h100_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_blocks_ranking_try_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_cover_blocks_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_battery_try_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_swap_T_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_v1] data.tasks=[put_back_block,swap_blocks,rearrange_blocks,press_button,blocks_ranking_try,cover_blocks,battery_try,swap_T,observe_and_pickup] history.variant=arprop history.event_max=32 history.lag=0 history.event_delta=0.012 history.event_min_path=0.015 history.event_provisional=0.002 history.entries_by_task=[blocks_ranking_try:69] data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_put_back_block_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_rearrange_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_blocks_ranking_try_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_cover_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_battery_try_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_T_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_observe_and_pickup_v3c.json] | bash scripts/fullft/joint9_go.sh
+ranking_v3a_s18 | seed=18 data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_blocks_ranking_try_v1] data.tasks=[blocks_ranking_try] history.variant=arprop history.event_max=69 history.lag=0 history.event_provisional=0.002 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_blocks_ranking_try_v3a.json] schedule.export_at_epochs=[20,30] | bash scripts/fullft/joint9_go.sh fallback
