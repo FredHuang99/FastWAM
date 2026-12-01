@@ -762,6 +762,18 @@ obs_cf800_s18 | seed=18 data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2
 #   Single trainings: the verdict is about these two checkpoints; seed extension as in plan v21 5.5 item 6.
 #   A main-table entry from this run is marked "three tasks co-trained".
 rearr_joint3 | data.roots=[/workspace/FastWAM/outputs/s1_dense_joint_h100_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1] data.tasks=[put_back_block,swap_blocks,rearrange_blocks] history.variant=arprop history.event_max=32 history.lag=0 history.event_delta=0.012 history.event_min_path=0.015 history.event_provisional=0.002 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_put_back_block_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_rearrange_blocks_v3c.json] | test -f outputs/memory_v2/press/dense_rearrange_blocks_v1/.verified && test -f outputs/fullft/READY_arprop_events_put_back_block_v3c && test -f outputs/fullft/READY_arprop_events_swap_blocks_v3c && test -f outputs/fullft/READY_arprop_events_rearrange_blocks_v3c
+# 12-01 12:5x (Opus; user 11-28 15:52 "你的默认我同意"; the default "add seed 18 to co-trained rearrange" was stated in
+# the 12-01 comparison doc, section "需要你定的事", with "registered at 12:50 unless you object"; no reply or comment by
+# 12:50). rearr_joint3_s18 = rearr_joint3's exact line (card 32) with seed 18, export e30 only. H200 class.
+# Why: card 32 read CO-TRAINING HELPS REARRANGE (96 vs 47), one training; the same rearrange line trained twice with
+# one seed gave 93 / 63 and 61 / 86 (card 27 re-runs). Card 32's seed sentence (plan v21 5.5 item 6) is "not due"
+# (|D| >= 0.30), so this is an extra training beyond plan v22's new-H200 stop-loss budget (user's default rule).
+# Registered reading (12-01, before any rearr_joint3_s18 episode; A40, rearrange_blocks 1-100, default noise): described
+# only; no verdict. Success 1-100 at execute 8 (closed_loop/v22) and at execute 16 (closed_loop/d8) beside seed 17
+# (96 / 96), rearr_split.py classes. The main-table rearrange cell of this recipe becomes the mean of the two seeds at the
+# execution protocol with the higher two-seed mean (users 11-29 / 11-30 rule), marked "three tasks co-trained".
+# Card 32's verdict stands as a statement about its two checkpoints. put_back / swap of this run are not evaluated.
+rearr_joint3_s18 | seed=18 data.roots=[/workspace/FastWAM/outputs/s1_dense_joint_h100_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1] data.tasks=[put_back_block,swap_blocks,rearrange_blocks] history.variant=arprop history.event_max=32 history.lag=0 history.event_delta=0.012 history.event_min_path=0.015 history.event_provisional=0.002 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_put_back_block_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_rearrange_blocks_v3c.json] schedule.export_at_epochs=[30] | test -f outputs/memory_v2/press/dense_rearrange_blocks_v1/.verified && test -f outputs/fullft/READY_arprop_events_put_back_block_v3c && test -f outputs/fullft/READY_arprop_events_swap_blocks_v3c && test -f outputs/fullft/READY_arprop_events_rearrange_blocks_v3c
 
 #
 # 11-28 (Opus): plan v22 card 31 (approved by the user 11-28 15:52, decision A: a diagnostic, never a main-table entry),

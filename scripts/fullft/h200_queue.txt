@@ -214,3 +214,16 @@ press_cd | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_
 #   s17, s18), stratified paired bootstrap over seeds and scenes (10,000, seed 0), 95 % CI, beside card 4's SESOI
 #   (+0.10); card 4's verdict stands.
 ranking_arprop_s18 | seed=18 data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_blocks_ranking_try_v1] data.tasks=[blocks_ranking_try] history.variant=arprop history.event_max=69 history.lag=4 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_blocks_ranking_try.json] schedule.export_at_epochs=[30] | bash scripts/fullft/ranking_ready.sh
+# 12-01 12:5x (Opus; RoboMME R1, plan v19 3.5 "R1: the three-frame model through a closed loop on one counting task",
+# plan v22b 6.6; user 11-28 15:52 "你的默认我同意": the default "PickXtimes only, 10 epochs, old H200 after
+# ranking_arprop_s18" was stated in the 12-01 comparison doc with "registered at 12:50 unless you object"; no reply or
+# comment by 12:50). robomme_r1_pick = smoke_robomme's keys (= configs/fullft/robomme_ar.yaml: three frames, Fast-WAM's
+# LIBERO base, the RoboMME dense root with robomme_norm.py's statistics, seed 17) on PickXtimes only, 10 frame-epochs,
+# export e10. About 12.5 h here (the smoke measured 12.0 samples/s on this GPU).
+# Registered reading (12-01, before any R1 training): described only; no verdict. Closed loop on the 5090 with RoboMME's
+# own BenchmarkEnvBuilder (dataset "test", the official 50 test episodes 0-49, ee_pose actions, at most 1300 steps per
+# episode; robomme_closed_loop_5090.sh, execute 8 of 32): success out of 50, the episode status counts (success /
+# fail / timeout / error), success by the instructed count N; beside the published PickXtimes numbers (self-reported:
+# pi0.5 43, best non-oracle 87, SimpleMemVLA 100). One training, one seed; engineering milestone R1, not a main-table
+# entry. Condition: the smoke's readiness check (GO file, cache dense_robomme_v1, LIBERO base), all already in place.
+robomme_r1_pick | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_robomme_v1] data.tasks=[PickXtimes] model.base=/workspace/FastWAM/resources/base/libero_optional_idm_2cam224.pt model.stats= schedule.frame_epochs=10 schedule.export_at_epochs=[10] | bash scripts/fullft/robomme_smoke_ready.sh
