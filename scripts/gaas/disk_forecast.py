@@ -115,10 +115,13 @@ def main():
             print(f"  {tree_size(d) / GB:6.1f} GB  {d.name}")
     print("\nnext hand-overs (a finishing run's GPU goes to the next ready run of its slot list):")
     bad, f_now, picks = [], free, 0
+    # 12-01 20:3x: a run that is training but has not written its first resume.pt yet (joint4p at 20:18, 0 GB) writes
+    # one (~72 GB) long before the next hand-over; the first version left it out and showed ~72 GB too much margin
+    unwritten = [x["run"] for x in running if x["resume"] < 60 * GB]
     for k, x in enumerate(running[:2]):
         if not x["end"]:
             continue
-        f_k = f_now + sum(y["freed"] for y in running[:k + 1]) / GB - 72 * picks
+        f_k = f_now + sum(y["freed"] for y in running[:k + 1]) / GB - 72 * picks - 72 * len(unwritten)
         others = len(running) - 1
         need = max(160, 72 * (others + 1) + 40)
         hours = (x["end"] - now).total_seconds() / 3600
@@ -130,6 +133,8 @@ def main():
         picks += 1
     print("  assumptions: freed = resume.pt + export_final.pt (12 GB if not written yet) when AUTO_CLEAN applies; each "
           "new run writes one resume.pt (72 GB) before the next hand-over; caches a new run fetches are not counted.")
+    if unwritten:
+        print(f"  counted as 72 GB each (training, no resume.pt written yet): {', '.join(unwritten)}")
     print("\nFORECAST " + ("OK" if not bad else "BAD: " + "; ".join(bad)))
 
 
