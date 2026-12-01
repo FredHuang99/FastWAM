@@ -91,9 +91,21 @@ if [ ! -s $PR/GEN.json ]; then
   mkdir -p $G/probe; say "probe scenes: one per N1 in 1-8 from seed 31900000"
   gen $G/probe --start-seed 31900000 --episodes 8 --gen-press-probe --gen-max-tries 1000; say "probe gen exit $?"
 fi
-# ---- 3 checks (top-level pass only)
+# ---- 3 checks (top-level pass only). PRESS_CHECK_BUTTON=count (default, the 16:31 run) | cards (see press_gen_check.py
+# check 2 note). PRESS_GEN_DRY=1: the check only, into PRESS_GEN_CHECK_<mode>_DRY.json (no images check, no events file
+# kept, nothing cached or uploaded), then stop
+CHK=${PRESS_CHECK_BUTTON:-count}
+if [ "${PRESS_GEN_DRY:-0}" = 1 ]; then
+  mkdir -p $G/dry
+  $PY scripts/fullft/press_gen_check.py --train $TR --probe $PR --official $OFF --rule $F/PRESS_FAST_RULE.json \
+    --render $G/GEN_CHECK_RENDER.json --events-out $G/dry/events_dry.json --out $G/dry/PRESS_GEN_CHECK_${CHK}_DRY.json \
+    --check-button $CHK --no-images
+  cp -p $G/dry/PRESS_GEN_CHECK_${CHK}_DRY.json $F/PRESS_GEN_CHECK_$(echo $CHK | tr a-z A-Z)_DRY.json
+  say "dry check ($CHK) written; nothing cached or uploaded"
+  exit 0
+fi
 $PY scripts/fullft/press_gen_check.py --train $TR --probe $PR --official $OFF --rule $F/PRESS_FAST_RULE.json \
-  --render $G/GEN_CHECK_RENDER.json --events-out $EV --out $G/PRESS_GEN_CHECK.json
+  --render $G/GEN_CHECK_RENDER.json --events-out $EV --out $G/PRESS_GEN_CHECK.json --check-button $CHK
 cp -p $G/PRESS_GEN_CHECK.json $F/PRESS_GEN_CHECK.json 2>/dev/null; cp -p $G/GEN_CHECK_RENDER.json $F/PRESS_GEN_CHECK_RENDER.json 2>/dev/null
 $PY -c "import json,sys; sys.exit(0 if json.load(open('$G/PRESS_GEN_CHECK.json'))['pass'] is True else 1)" \
   || { say "PRESS GEN CHECK FAIL: nothing cached or uploaded (report)"; exit 1; }

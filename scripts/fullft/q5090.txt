@@ -202,11 +202,22 @@ probe-obs_cf800_e10-train | gpu1 | bash scripts/fullft/relay_has.sh obs_cf800_e1
 # in the record -> next button's first press). Written before: segment 1 changes >= 10 %, segment 2 < 2 %. About a
 # quarter of an hour; runs before the generation (the execution prompt's order).
 diag15b | gpu1 | test -s outputs/fullft/events/events_press_button_v3d.json && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); CUDA_VISIBLE_DEVICES=$GPU PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag15b_5090.py
+# 12-01 22:5x (Opus): the 20:34 run gave segment 2 no anchors (DIAG 15B PARTIAL): the events file never holds a
+# check-button press (the expert ends the demo AT that press, no rise, so rule A cannot confirm it; per_demo "3": 0 in all
+# 5 demos). Segment 2 now ends at the demo's last frame (= the check press); everything else as above. ~1 minute.
+diag15b-2 | gpu1 | test -f outputs/fullft/q5090/diag15b.failed && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); CUDA_VISIBLE_DEVICES=$GPU PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag15b_5090.py
 
 # 12-01 16:5x (Opus; plan v23 card 40 / tonight-doc 6.4, user 16:08 item A): generated press_button scenes (45 pairs x 8
 # + 8 probe scenes, seeds 31,000,000+), check 28 first, card 8's render gate, the generation checks, then the two caches
 # and the events file to the relays. GPU lines from now on wait for GPU1's power limit to read 450 W (power_ok.sh).
 press-gen | gpu1 | bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); bash scripts/fullft/press_gen_5090.sh
+# 12-01 22:5x (Opus): press-gen stopped at check 2 (19:48, nothing cached): 368 / 368 demos failed "one writer press on
+# the check button", which no expert demo can show (the check press ends the demo, no rise; events.py note of 11-03).
+# Tonight-doc 6.4 only asks that the presses counted from the events file equal the two card numbers. Read-only dry
+# check with that wording (CPU, no images, nothing cached or uploaded) -> PRESS_GEN_CHECK_CARDS_DRY.json, with the
+# writer's check presses and the terminal dips at the check button on the official 50 demos beside the generated ones.
+# The re-run that would build the caches is added only after the user approves (it re-runs check 2 in "cards" mode).
+press-gen-dry | cpu | test -f outputs/fullft/q5090/press-gen.failed | PRESS_CHECK_BUTTON=cards PRESS_GEN_DRY=1 bash scripts/fullft/press_gen_5090.sh
 
 # 12-01 17:3x (Opus; plan v23 automation item 7): RoboMME evaluations as 5090-queue tasks through the resident client
 # (robomme_daemon.py in robomme:582ab30, started ONCE by the user on the host: Status 13.7; it joins mwam5090's network).

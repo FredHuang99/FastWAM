@@ -9,6 +9,10 @@ Question: in the countdown model (card 31, press_cd e30), which segment reads th
     segment 1 = from the frame the first button-1 press enters the record (confirmed + lag) to the frame before the
       first button-2 press; segment 2 = from the frame the first button-2 press enters the record to the frame of the
       first check-button press. 9 anchors evenly in each.
+      12-01 22:50 fix (the 20:34 run gave segment 2 no anchors): the events file never holds a check-button press --
+      the expert ends the demo AT the check press, with no rise, so rule A cannot confirm it (events.py v2 / v3 note,
+      11-03; per_demo "3": 0 in all 5 demos). The frame of the check press is then the demo's last frame (n - 1);
+      the JSON says which end each demo used. Definition otherwise unchanged; nothing measured was chosen from.
   Conditions per segment of button b: the true countdown; every button-b entry's countdown replaced by 0; replaced by 5
     (the other button's entries untouched; the same anchors and the same fixed noise draws in all three).
   Per anchor: the action loss (mean over --noises fixed draws, train.fixed_noise), as diagnostic 7(c) / obs_probe.
@@ -159,9 +163,11 @@ def main():
         if b1 is not None and b2 is not None:
             s = int(b1.get("confirmed", b1["frame"])) + lag
             seg_items[1] += [(eid, x) for x in evenly(max(1, s), min(n - 1, int(b2["frame"]) - 1), a.anchors)]
-        if b2 is not None and b3 is not None:
+        row["segment_2_end"] = "first check-button event" if b3 is not None else "last frame (the check press ends the demo)"
+        if b2 is not None:
             s = int(b2.get("confirmed", b2["frame"])) + lag
-            seg_items[2] += [(eid, x) for x in evenly(max(1, s), min(n - 1, int(b3["frame"])), a.anchors)]
+            end2 = int(b3["frame"]) if b3 is not None else n - 1
+            seg_items[2] += [(eid, x) for x in evenly(max(1, s), min(n - 1, end2), a.anchors)]
         per_demo[eid] = row
     rep = {"run": "plan v23 diagnostic 15(b): press_cd e30, countdown replaced per segment, held-out demos (described)",
            "item": a.item, "from": str(d), "history": str(cfg.rule), "events": list(cfg.data.events),

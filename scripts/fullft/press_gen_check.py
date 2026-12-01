@@ -6,6 +6,14 @@ Only the TOP-LEVEL "pass" counts.
   2 presses: in every generated demo (training and probe) the events by press_fast's writer (PRESS_FAST_RULE.json,
     fullft.events.detect) give, per button (the button nearest the pressing end-effector at the press, 5 cm at most, as
     press_told_text.py), exactly N1 presses on the left button, N2 on the middle one and one on the check button
+    -- 12-01 22:50 note: "one on the check button" was Opus's addition to tonight-doc 6.4 ("the presses counted from
+    the events file equal the numbers on the cards") and cannot hold for any expert demo: the expert ends the episode
+    AT the check press with no rise afterwards, so rule A (a bottom is confirmed only after a rise) never sees it
+    (scripts/memory_v2/press/events.py v2 / v3 note, 11-03; the 16:31 run: 368 / 368 demos failed it, the ten it
+    printed all read [N1, N2, 0]).
+    --check-button cards checks 6.4's wording only (N1 left, N2 middle, no press near no button); both modes report,
+    for the generated and the official demos, the writer's check-button presses and the arms whose episode ends in a
+    dip at the check button (events.py terminal_press), described only
   3 frames: the frame count depends on N1 + N2, and the generated pairs are uniform while the official demos follow
     the environment's draw, so the medians are compared per N1 + N2 (each sum with >= 3 official demos): generated
     median within +-10 % of the official one in every such sum (card 8: +-10 % of the median)
@@ -65,7 +73,7 @@ def kept_pairs(folder: Path):
     return out, failed
 
 
-def presses(es, detect, rule, path):
+def presses(es, detect, rule, path, pm=None):
     grip, pos = es.read_demo(path)
     evs = detect(grip, pos, rule)
     n, problems = [0, 0, 0], []
@@ -77,6 +85,13 @@ def presses(es, detect, rule, path):
         if abs(x - BUTTON_X[k]) > UNCLEAR:
             problems.append(f"press at x {x:.3f} near no button")
         n[k] += 1
+    if pm is not None:      # described: arms whose episode ends in a dip (events.py v3 terminal press) at the check button
+        term = []
+        for arm in (0, 1):
+            t = pm.terminal_press(pos[:, arm, 2], pos[:, arm, :2])
+            if t is not None:
+                term.append(abs(float(t["xy"][0]) - BUTTON_X[2]) <= UNCLEAR)
+        return evs, n, problems, len(pos), (sum(term), len(term))
     return evs, n, problems, len(pos)
 
 
@@ -91,6 +106,9 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--quota", type=int, default=8)
     ap.add_argument("--no-images", action="store_true", help="tests only: skip check 5")
+    ap.add_argument("--check-button", choices=("count", "cards"), default="count",
+                    help="count (12-01 16:31 run): one writer press on the check button is required; cards: only the "
+                         "two card numbers (tonight-doc 6.4's wording) are required, the check press is described")
     args = ap.parse_args()
     from fastwam.fullft.events import EventRule, detect
     es = load("events_stats", REPO / "scripts/fullft/events_stats.py")
@@ -109,23 +127,36 @@ def main():
                          "pass": all(c.get(p, 0) == args.quota for p in PAIRS) and len(train) == 45 * args.quota
                          and sorted(pn1) == list(range(1, 9)) and len(probe) == 8}
 
+    pm = es.press_module()
     bad, frames_gen = [], defaultdict(list)
+    gen_check, gen_term = Counter(), Counter()
     for tag, rows in (("gen_pb", train), ("gen_pbp", probe)):
         for s, (n1, n2), f in rows:
-            evs, n, problems, length = presses(es, detect, rule, f)
+            evs, n, problems, length, term = presses(es, detect, rule, f, pm)
             episodes[f"press_button/{tag}_{s}"] = evs
+            gen_check[n[2]] += 1
+            gen_term[f"{term[0]} of {term[1]}"] += 1
             if tag == "gen_pb":
                 frames_gen[n1 + n2].append(length)
-            if problems or n != [n1, n2, 1]:
+            want = [n1, n2, 1] if args.check_button == "count" else [n1, n2, n[2]]
+            if problems or n != want:
                 bad.append({"seed": s, "card": [n1, n2], "presses_left_middle_check": n, "problems": problems[:3]})
-    checks["2_presses"] = {"demos": len(train) + len(probe), "mismatches": len(bad), "first": bad[:10],
-                           "pass": not bad and (len(train) + len(probe)) > 0}
 
     off_files = sorted((Path(args.official) / "data").glob("episode_*.hdf5"))
     frames_off, off_sum = defaultdict(list), {}
+    off_check, off_term = Counter(), Counter()
     for f in off_files:
-        _, n, _, length = presses(es, detect, rule, f)
+        _, n, _, length, term = presses(es, detect, rule, f, pm)
         frames_off[n[0] + n[1]].append(length)
+        off_check[n[2]] += 1
+        off_term[f"{term[0]} of {term[1]}"] += 1
+    checks["2_presses"] = {"demos": len(train) + len(probe), "mismatches": len(bad), "first": bad[:10],
+                           "check_button": args.check_button,
+                           "described_check_presses_by_the_writer": {"generated": {str(k): v for k, v in sorted(gen_check.items())},
+                                                                     "official": {str(k): v for k, v in sorted(off_check.items())}},
+                           "described_terminal_press_at_check_button": {"generated": dict(sorted(gen_term.items())),
+                                                                        "official": dict(sorted(off_term.items()))},
+                           "pass": not bad and (len(train) + len(probe)) > 0}
     per_sum, ok3 = {}, True
     for sm in sorted(frames_off):
         if len(frames_off[sm]) < 3:
