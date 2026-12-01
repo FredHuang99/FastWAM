@@ -24,8 +24,10 @@ jstate() { qstat -f "$1" 2>/dev/null | awk -F' = ' '/job_state/{print $2}'; }
 listed() { grep -q "^$1[[:space:]]*|" scripts/gaas/slots.txt; }
 qstat -u "$ME" -w 2>/dev/null | tail -n +4
 total_new=0
-for lane in "D D8 D9 D10 D11 D12 D13 D14 D15" "A A8 A9 A10 A11 A12 A13 A14 A15" "B B8 B9 B10 B11 B12 B13 B14 B15" \
-            "C C6 C7 C8 C9 C10 C11 C12 C13"; do
+for lane in "D D8 D9 D10 D11 D12 D13 D14 D15 D16 D17 D18 D19 D20 D21 D22 D23" \
+            "A A8 A9 A10 A11 A12 A13 A14 A15 A16 A17 A18 A19 A20 A21 A22 A23" \
+            "B B8 B9 B10 B11 B12 B13 B14 B15 B16 B17 B18 B19 B20 B21 B22 B23" \
+            "C C6 C7 C8 C9 C10 C11 C12 C13 C14 C15 C16 C17 C18 C19 C20 C21"; do
   set -- $lane; L=$1; shift
   last=""; lastslot=""; running=0; waiting=0
   for s in "$@"; do
