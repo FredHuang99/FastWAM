@@ -20264,6 +20264,7 @@ tasks:
   online_args: ["--execute", "8", "--limit", "1"]
   output: closed_loop/v22smoke
   env: {MWAM_TEXT_SOURCE: "cache"}
+  pass_if: "m.get('episodes', 0) >= 1"
 - id: A40-v22-obs_cf800_s18-e10-obs-s0
   lane: a40
   kind: closed_loop

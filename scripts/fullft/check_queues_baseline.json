@@ -1,0 +1,19 @@
+{
+ "note": "violations present when the check was introduced (12-01); new ones block a commit",
+ "violations": [
+  "T1 h100_queue.txt: battery_ar: no registered reading in the comment block above its line",
+  "T1 h100_queue.txt: rearrange_arprop: no registered reading in the comment block above its line",
+  "T1 h100_queue.txt: swapT_arprop: no registered reading in the comment block above its line",
+  "T1 h200_queue.txt: ar2_none: no registered reading in the comment block above its line",
+  "T1 h200_queue.txt: ar2_prop: no registered reading in the comment block above its line",
+  "T1 h200_queue.txt: obs_ar: no registered reading in the comment block above its line",
+  "T1 h200_queue.txt: press_ar: no registered reading in the comment block above its line",
+  "T1 h200_queue.txt: press_arprop: no registered reading in the comment block above its line",
+  "T2 gaas_queue.txt: rearr_ar_h2: no A40 / A100 task evaluates an export of it",
+  "T2 gaas_queue.txt: rearr_arprop_h2: no A40 / A100 task evaluates an export of it",
+  "T2 h100_queue.txt: h100_parity: no A40 / A100 task evaluates an export of it",
+  "T2 h200_queue.txt: press_noise500: no A40 / A100 task evaluates an export of it",
+  "T2 h200_queue.txt: put_arprop: no A40 / A100 task evaluates an export of it",
+  "T3 A100-E22h-pack-hid2: requires_pass on closed-loop shards ['A100-E22h-clock-p256-hid-swap-s0', 'A100-E22h-clock-p256-hid-swap-s1', 'A100-E22h-clock-p256-hid-swap-s2'] (they end DONE, never PASS)"
+ ]
+}
