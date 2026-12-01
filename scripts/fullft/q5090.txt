@@ -261,3 +261,9 @@ check32-official | cpu | - | /opt/mwam/bin/python scripts/fullft/check32.py offi
 # press_cd e30 (dev-press_cd_e30-cdcheck, 12-01 13:31-14:43: told counts, oracle record) -> outputs/fullft/V23_D15A.json
 # here (the A40 writes its own for the A40 episodes). CPU.
 d15a-dev | cpu | test -d outputs/memory_v2/closed_loop/dev7/press_cd_e30 | /opt/mwam/bin/python scripts/fullft/v23_verdict.py d15a dev7:press_cd_e30
+
+# 12-01 17:4x (Opus; card 42, a fact before its training): the timely writer gives cover_blocks 36-42 events per demo
+# (all 50 above the 32-entry record) and battery_try 22-40 (18 above 32; V23_EVENTS_5090.json). How many text positions
+# each task's instruction leaves free (the largest record that fits), and how many demos exceed it, for the v3c files
+# and the rule-A files of the single-task cells. Read-only, CPU, seconds.
+text-slots-v3c | cpu | test -s outputs/fullft/events/events_cover_blocks_v3c.json | for t in cover_blocks battery_try swap_T observe_and_pickup rearrange_blocks press_button blocks_ranking_try put_back_block swap_blocks; do case $t in put_back_block|swap_blocks) root=/workspace/FastWAM/outputs/s1_dense_joint_h100_v1;; *) root=outputs/memory_v2/press/dense_${t}_v1;; esac; for ev in events_${t}_v3c.json events_${t}.json; do [ -s outputs/fullft/events/$ev ] || { echo "$t $ev: not here"; continue; }; echo "== $t $ev"; PYTHONPATH=src CUDA_VISIBLE_DEVICES= /opt/mwam/bin/python scripts/fullft/text_slots.py --root $root --task $t --events outputs/fullft/events/$ev 2>&1 | tail -n 4; done; done
