@@ -213,3 +213,8 @@ press-gen | gpu1 | bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts
 # seed 18 (card 35) the same once its e30 is on the relay. After the generation.
 diag18b-swapT_joint3_e30 | gpu1 | test -f outputs/fullft/q5090/press-gen.done -o -f outputs/fullft/q5090/press-gen.failed && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUN=swapT_joint3 TAG=e30 FROM=51 bash scripts/fullft/swapT_desc_5090.sh
 diag18b-swapT_joint3_s18_e30 | gpu1 | test -f outputs/fullft/q5090/diag18b-swapT_joint3_e30.done -o -f outputs/fullft/q5090/diag18b-swapT_joint3_e30.failed && bash scripts/fullft/relay_has.sh swapT_joint3_s18_e30 && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUN=swapT_joint3_s18 TAG=e30 FROM=51 bash scripts/fullft/swapT_desc_5090.sh
+
+# 12-01 16:5x (Opus; plan v23 tonight-doc 5 step 4): the timely writer's events files of swap_T (card 41), battery_try,
+# cover_blocks, observe_and_pickup (card 42) with rearr_joint3's thresholds -> relay diag/<task>_v3c, with the v20-prep
+# checks (V23_EVENTS_5090.json). CPU, beside the GPU work.
+v23-events | cpu | - | bash scripts/fullft/v23_events_5090.sh
