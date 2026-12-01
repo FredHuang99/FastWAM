@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# mwam5090 (inside), 12-01 (Opus; plan v23 automation item 7): one RoboMME evaluation through the resident client
+# (robomme_daemon.py in RoboMME's own image, started once by the user; it shares mwam5090's network namespace). A 5090
+# queue task (gpu1): no host step. The closed loop itself is robomme_closed_loop_5090.sh's (the same policy server and
+# the same client code, robomme_client.py, which the server hands to the resident stub); only the launch differs.
+#   1 the resident client is up (robomme_presence.py: its ping on port PORT+1 within 30 s), else stop
+#   2 the export: CK, or RUN + TAG fetched from the relay (export_fetch.sh, sha256)
+#   3 the policy server with the job (task, dataset test, episodes, max_steps, label); the client connects, runs the
+#     episodes and sends each row back; the server writes outputs/robomme/closed_loop/<LABEL>/episodes.jsonl,
+#     SUMMARY.json, decisions.jsonl, policy.log and exits; no client within 20 min -> exit 4
+# Env: CK | RUN TAG; TASK (PickXtimes); EPISODES ("" = all test episodes; "0 1" for a smoke); MAXSTEPS (1300);
+#      EXECUTE (8); LABEL (<export folder>_<TASK>); PORT (47613); GPU (the queue's); NOISE_SALT (MWAM_NOISE_SALT, opt.)
+set -u
+R=/workspace/FastWAM-memory2
+F=$R/outputs/fullft
+cd $R
+PY=/opt/mwam/bin/python
+TASK=${TASK:-PickXtimes}; EPISODES=${EPISODES:-}; MAXSTEPS=${MAXSTEPS:-1300}; EXECUTE=${EXECUTE:-8}; PORT=${PORT:-47613}
+say() { echo "[robomme-eval] $(TZ=Asia/Shanghai date '+%F %T') $*"; }
+say "checkout $(git -c safe.directory='*' log --oneline -1 | cut -c1-60); GPU ${GPU:-?}"
+$PY scripts/robomme/robomme_presence.py --port $((PORT + 1)) --wait 30 \
+  || { say "the resident RoboMME client is not up (no ping on port $((PORT + 1)) in 30 s): the user starts it on the host (Status 13.7)"; exit 1; }
+say "resident client is up"
+if [ -z "${CK:-}" ]; then
+  RUN=${RUN:?CK or RUN + TAG}; TAG=${TAG:?TAG}
+  RUN=$RUN TAG=$TAG POLL=60 bash scripts/fullft/export_fetch.sh || { say "export $RUN $TAG not fetched"; exit 1; }
+  CK=$F/exports/${RUN}_${TAG}/export_${TAG}.pt
+fi
+[ -f "$CK" ] || { say "no export $CK"; exit 1; }
+LABEL=${LABEL:-$(basename "$(dirname "$CK")")_${TASK}}
+IN=$R/outputs/robomme/closed_loop/$LABEL
+mkdir -p $IN
+[ -s $IN/SUMMARY.json ] && { say "$LABEL already has SUMMARY.json: $(tr -d '\n ' < $IN/SUMMARY.json)"; exit 0; }
+rm -f $IN/episodes.jsonl
+JOB=$($PY -c 'import json, sys; e = sys.argv[3].split(); print(json.dumps({"task": sys.argv[1], "dataset": "test",
+"episodes": [int(x) for x in e] or None, "max_steps": int(sys.argv[2]), "label": sys.argv[4]}))' "$TASK" "$MAXSTEPS" "$EPISODES" "$LABEL")
+say "job $JOB; export $CK"
+env ${NOISE_SALT:+MWAM_NOISE_SALT=$NOISE_SALT} MWAM_RPC_KEY=mwam-robomme-resident CUDA_VISIBLE_DEVICES=${GPU:-1} PYTHONPATH=src \
+  PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True $PY -m fastwam.fullft.robomme_policy --checkpoint "$CK" \
+  --socket 127.0.0.1:$PORT --execute $EXECUTE --log $IN --job "$JOB" --accept-timeout 1200 > $IN/policy.log 2>&1
+rc=$?
+grep "\[robomme-policy\]" $IN/policy.log | tail -n 8
+[ $rc -eq 0 ] && [ -s $IN/SUMMARY.json ] || { say "FAILED (server exit $rc; $IN/policy.log)"; tail -n 20 $IN/policy.log; exit 1; }
+cp $IN/SUMMARY.json $F/ROBOMME_${LABEL}.json      # the results snapshot carries outputs/fullft/*.json
+say "SUMMARY $(tr -d '\n ' < $IN/SUMMARY.json)"

@@ -99,6 +99,39 @@ def run_episode(env, remote: Remote, task: str, episode: int, max_steps: int) ->
             "steps": steps, "seconds": round(time.monotonic() - t0, 1), "error": error}
 
 
+def run_job(conn, job: dict) -> dict:
+    """12-01 (plan v23 automation item 7): the resident client (robomme_daemon.py) got a job from the policy server over
+    an open connection; run it here and send each episode's row back ({"cmd": "result"}); the server writes
+    episodes.jsonl / SUMMARY.json on its side (mwam5090). Then close."""
+    from robomme.env_record_wrapper import BenchmarkEnvBuilder
+    remote = Remote(conn)
+    task, dataset, max_steps = job.get("task", "PickXtimes"), job.get("dataset", "test"), int(job.get("max_steps", 1300))
+    builder = BenchmarkEnvBuilder(env_id=task, dataset=dataset, action_space="ee_pose", max_steps=max_steps)
+    episodes = job.get("episodes") or list(range(builder.get_episode_num()))
+    n = ok = 0
+    try:
+        for ep in episodes:
+            env = builder.make_env_for_episode(int(ep))
+            try:
+                try:
+                    row = run_episode(env, remote, task, int(ep), max_steps)
+                except RuntimeError:
+                    raise
+                except Exception as e:                                      # noqa: BLE001 (a simulator error ends this episode only)
+                    row = {"task": task, "episode": int(ep), "goal": "", "success": False, "status": "error",
+                           "steps": 0, "seconds": 0.0, "error": f"client: {type(e).__name__}: {e}"[:300]}
+            finally:
+                env.close()
+            remote.call({"cmd": "result", "row": row})
+            n += 1
+            ok += bool(row["success"])
+            print(f"[robomme-client] {time.strftime('%F %T')} {task} episode {ep}: {row['status']} after {row['steps']} "
+                  f"steps ({row['seconds']} s){' ' + row['error'] if row['error'] else ''}", flush=True)
+    finally:
+        remote.call({"cmd": "close"})
+    return {"episodes": n, "success": ok}
+
+
 def main():
     from multiprocessing.connection import Client
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

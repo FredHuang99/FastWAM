@@ -208,6 +208,14 @@ diag15b | gpu1 | test -s outputs/fullft/events/events_press_button_v3d.json && b
 # and the events file to the relays. GPU lines from now on wait for GPU1's power limit to read 450 W (power_ok.sh).
 press-gen | gpu1 | bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); bash scripts/fullft/press_gen_5090.sh
 
+# 12-01 17:3x (Opus; plan v23 automation item 7): RoboMME evaluations as 5090-queue tasks through the resident client
+# (robomme_daemon.py in robomme:582ab30, started ONCE by the user on the host: Status 13.7; it joins mwam5090's network).
+# Same closed loop as robomme_closed_loop_5090.sh (same server, same client code, handed over by the server); only the
+# launch differs. The smoke: the untrained base export, PickXtimes test episode 0, at most 200 steps (plumbing only).
+# R1 (registered in h200_queue.txt above robomme_r1_pick): robomme_r1_pick e10 on the 50 official test episodes.
+robomme-resident-smoke | gpu1 | /opt/mwam/bin/python scripts/robomme/robomme_presence.py --port 47614 --wait 20 && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); CK=outputs/robomme/base_export/export_e0.pt TASK=PickXtimes EPISODES="0" MAXSTEPS=200 LABEL=resident_smoke_base bash scripts/robomme/robomme_eval_5090.sh
+robomme-r1-eval | gpu1 | test -f outputs/fullft/q5090/robomme-resident-smoke.done && bash scripts/fullft/relay_has.sh robomme_r1_pick_e10 && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUN=robomme_r1_pick TAG=e10 TASK=PickXtimes LABEL=robomme_r1_pick_e10_PickXtimes bash scripts/robomme/robomme_eval_5090.sh
+
 # 12-01 16:4x (Opus; plan v23 diagnostic 18(b), tonight-doc 6.5; described only): the T-block co-trained model on scenes
 # 51-100 with the object log, split with card 11's / diagnostic 12's classes (scenes 1-50 were swapdesc-swapT_joint3_e30);
 # seed 18 (card 35) the same once its e30 is on the relay. After the generation.

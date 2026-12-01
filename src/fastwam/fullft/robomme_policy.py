@@ -8,6 +8,12 @@ unpickles the other's numpy (the two images pin different numpy versions).
           front then the wrist image bytes (every frame since the last decision, contiguous from 0)
                                                                               -> {"ok": true, "actions": [[7] x execute]}
   request {"cmd": "close"}                                                     -> {"ok": true}; the server exits
+  12-01 (plan v23 automation item 7: a resident client, started once by the user, scripts/robomme/robomme_daemon.py):
+  request {"cmd": "job"}  -> {"ok": true, "job": the --job spec or null, "client_py": scripts/robomme/robomme_client.py's
+          source (the resident stub runs the current client code of this checkout)}
+  request {"cmd": "result", "row": {...}} -> {"ok": true}; the row is appended to <log>/episodes.jsonl; at "close" with a
+          job, <log>/SUMMARY.json (task, dataset, episodes, success, errors, status counts, max_steps).
+  --accept-timeout S: no client connects within S seconds -> exit 4 ("no RoboMME client: is the resident container up?").
 Per frame the training path (scripts/robomme/robomme_encode.py): libero_image (224 x 448, [-1, 1]) -> the eager
 single-frame VAE (memory_s1.encode_latent); proprio = eef_state (6) + gripper_state (2) normalised with the dense root's
 NORM_STATS.json (robomme_norm.py: min/max -> [-1, 1], clamp +-5). Text: the training cache's T5 features of a demo with
@@ -243,16 +249,37 @@ def endpoint(where: str):
     return str(where), "AF_UNIX"
 
 
-def serve(policy, socket: str, key: bytes, log_dir: Path):
+def summary_of(rows, job):
+    from collections import Counter
+    return {"task": job.get("task"), "dataset": job.get("dataset", "test"), "episodes": len(rows),
+            "success": sum(bool(r.get("success")) for r in rows), "errors": sum(r.get("status") == "error" for r in rows),
+            "status": dict(Counter(str(r.get("status")) for r in rows)), "max_steps": job.get("max_steps"),
+            "label": job.get("label")}
+
+
+def serve(policy, socket: str, key: bytes, log_dir: Path, job: Optional[dict] = None, accept_timeout: float = 0):
     from multiprocessing.connection import Listener
     log_dir.mkdir(parents=True, exist_ok=True)
     dec = (log_dir / "decisions.jsonl").open("a")
     address, family = endpoint(socket)
     if family == "AF_UNIX" and os.path.exists(address):
         os.unlink(address)
+    rows = []
     with Listener(address, family=family, authkey=key) as listener:
         print(f"[robomme-policy] {time.strftime('%F %T')} listening on {socket}", flush=True)
+        if accept_timeout:
+            import threading
+
+            def _watchdog():
+                time.sleep(accept_timeout)
+                if not rows and not getattr(policy, "_connected", False):
+                    print(f"[robomme-policy] {time.strftime('%F %T')} no RoboMME client connected within "
+                          f"{accept_timeout:.0f} s: is the resident container (robomme_daemon.py) up? exit 4", flush=True)
+                    os._exit(4)
+            threading.Thread(target=_watchdog, daemon=True).start()
         with listener.accept() as conn:
+            policy._connected = True
+            print(f"[robomme-policy] {time.strftime('%F %T')} client connected", flush=True)
             while True:
                 header, payload = unpack(conn.recv_bytes())
                 cmd = header.get("cmd")
@@ -267,7 +294,22 @@ def serve(policy, socket: str, key: bytes, log_dir: Path):
                                               "seconds": round(time.monotonic() - t0, 3), "actions": acts}) + "\n")
                         dec.flush()
                         reply = {"ok": True, "actions": acts}
+                    elif cmd == "job":
+                        src = Path(__file__).resolve().parents[3] / "scripts/robomme/robomme_client.py"
+                        reply = {"ok": True, "job": job, "client_py": src.read_text() if job else ""}
+                    elif cmd == "result":
+                        rows.append(dict(header["row"]))
+                        with (log_dir / "episodes.jsonl").open("a") as f:
+                            f.write(json.dumps(header["row"]) + "\n")
+                        r = header["row"]
+                        print(f"[robomme-policy] {time.strftime('%F %T')} {r.get('task')} episode {r.get('episode')}: "
+                              f"{r.get('status')} after {r.get('steps')} steps ({r.get('seconds')} s)", flush=True)
+                        reply = {"ok": True}
                     elif cmd == "close":
+                        if job is not None:
+                            sm = summary_of(rows, job)
+                            (log_dir / "SUMMARY.json").write_text(json.dumps(sm, indent=1) + "\n")
+                            print(f"[robomme-policy] SUMMARY {json.dumps(sm)}", flush=True)
                         conn.send_bytes(pack({"ok": True}))
                         print(f"[robomme-policy] {time.strftime('%F %T')} close", flush=True)
                         return 0
@@ -289,14 +331,18 @@ def main():
     ap.add_argument("--execute", type=int, default=8)
     ap.add_argument("--steps", type=int, default=0)
     ap.add_argument("--log", required=True)
+    ap.add_argument("--job", default="", help="12-01: JSON job spec handed to a resident client ({task, dataset, "
+                    "episodes (list or null = all), max_steps, label})")
+    ap.add_argument("--accept-timeout", type=float, default=0, help="12-01: exit 4 if no client connects within S s")
     a = ap.parse_args()
+    job = json.loads(a.job) if a.job else None
     policy = RoboMMEPolicy(a.checkpoint, a.root, "cuda", a.steps, a.execute)
     print(f"[robomme-policy] {a.checkpoint}: history {policy.rule.variant}, action dim {policy.action_dim}, "
           f"steps {policy.steps}, execute {policy.execute}, norm {policy.norm.sha[:16]}", flush=True)
     key = Path(a.key_file).read_bytes().strip() if a.key_file else os.environ.get("MWAM_RPC_KEY", "").encode()
     if not key:
         raise SystemExit("no key (--key-file or MWAM_RPC_KEY)")
-    return serve(policy, a.socket, key, Path(a.log))
+    return serve(policy, a.socket, key, Path(a.log), job=job, accept_timeout=a.accept_timeout)
 
 
 if __name__ == "__main__":
