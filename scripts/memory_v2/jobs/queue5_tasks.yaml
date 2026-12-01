@@ -19538,6 +19538,188 @@ tasks:
   hypothesis: "diagnostic 8 report with long17_x16 (DIAG_V22_DIAG8.json)"
   command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag8.py report"
   pass_if: "m['rc'] == 0"
+# 12-01 08:31 (Opus, round 16): obs_s1600 e10 at execute 8 moved up here (was near the end of the file, behind the
+# described diagnostics): it is a main-table candidate for find-same and the s1600_x16 gate needs these episodes.
+- id: A40-fs-obs_s1600-e10-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
+  requires_pass: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "find-same push (described): obs_s1600_e10 on observe_and_pickup 1-100; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
+  label: obs_s1600_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/v21
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-fs-obs_s1600-e10-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
+  requires_pass: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "find-same push (described): obs_s1600_e10 on observe_and_pickup 1-100; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
+  label: obs_s1600_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/v21
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-fs-obs_s1600-e10-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
+  requires_pass: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "find-same push (described): obs_s1600_e10 on observe_and_pickup 1-100; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
+  label: obs_s1600_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/v21
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-fs-obs_s1600-e10-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
+  requires_pass: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "find-same push (described): obs_s1600_e10 on observe_and_pickup 1-100; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
+  label: obs_s1600_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/v21
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-fs-obs_s1600-e10-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
+  requires_pass: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "find-same push (described): obs_s1600_e10 on observe_and_pickup 1-100; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
+  label: obs_s1600_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/v21
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-fs-obs_s1600-e10-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
+  requires_pass: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "find-same push (described): obs_s1600_e10 on observe_and_pickup 1-100; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
+  label: obs_s1600_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/v21
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-fs-obs_s1600-e10-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
+  requires_pass: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "find-same push (described): obs_s1600_e10 on observe_and_pickup 1-100; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
+  label: obs_s1600_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/v21
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-fs-obs_s1600-e10-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
+  requires_pass: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "find-same push (described): obs_s1600_e10 on observe_and_pickup 1-100; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
+  label: obs_s1600_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/v21
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-fs-obs_s1600-e10-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
+  requires_pass: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "find-same push (described): obs_s1600_e10 on observe_and_pickup 1-100; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
+  label: obs_s1600_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/v21
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-fs-obs_s1600-e10-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
+  requires_pass: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "find-same push (described): obs_s1600_e10 on observe_and_pickup 1-100; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
+  label: obs_s1600_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/v21
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-FS-report-obs_s1600-e10
+  lane: a40cpu
+  kind: shell
+  after: [A40-fs-obs_s1600-e10-s0, A40-fs-obs_s1600-e10-s1, A40-fs-obs_s1600-e10-s2, A40-fs-obs_s1600-e10-s3, A40-fs-obs_s1600-e10-s4, A40-fs-obs_s1600-e10-s5, A40-fs-obs_s1600-e10-s6, A40-fs-obs_s1600-e10-s7, A40-fs-obs_s1600-e10-s8, A40-fs-obs_s1600-e10-s9]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "find-same push: v21_verdict.py fs after obs_s1600_e10; log pushed"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v21_verdict.py fs"
+  pass_if: "m['rc'] == 0"
+
 - id: A40-d8x-s1600_x16-a0
   lane: a40
   kind: closed_loop
@@ -60252,186 +60434,6 @@ tasks:
   timeout_h: 120
   hypothesis: "fetch obs_s1600_e10 from the relay (find-same push (user 11-27 13:04), described; sha256 checked; waits until it is there)"
   command: "RUN=obs_s1600 TAG=e10 bash /workspace/FastWAM-memory2/scripts/fullft/export_fetch.sh"
-  pass_if: "m['rc'] == 0"
-
-- id: A40-fs-obs_s1600-e10-s0
-  lane: a40
-  kind: closed_loop
-  after: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
-  requires_pass: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
-  need_mib: 30000
-  timeout_h: 12
-  hypothesis: "find-same push (described): obs_s1600_e10 on observe_and_pickup 1-100; shard 0 of 10"
-  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
-  label: obs_s1600_e10
-  modes: ["on"]
-  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
-  tasks: [observe_and_pickup]
-  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
-  output: closed_loop/v21
-  env: {MWAM_TEXT_SOURCE: "cache"}
-
-- id: A40-fs-obs_s1600-e10-s1
-  lane: a40
-  kind: closed_loop
-  after: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
-  requires_pass: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
-  need_mib: 30000
-  timeout_h: 12
-  hypothesis: "find-same push (described): obs_s1600_e10 on observe_and_pickup 1-100; shard 1 of 10"
-  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
-  label: obs_s1600_e10
-  modes: ["on"]
-  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
-  tasks: [observe_and_pickup]
-  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
-  output: closed_loop/v21
-  env: {MWAM_TEXT_SOURCE: "cache"}
-
-- id: A40-fs-obs_s1600-e10-s2
-  lane: a40
-  kind: closed_loop
-  after: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
-  requires_pass: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
-  need_mib: 30000
-  timeout_h: 12
-  hypothesis: "find-same push (described): obs_s1600_e10 on observe_and_pickup 1-100; shard 2 of 10"
-  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
-  label: obs_s1600_e10
-  modes: ["on"]
-  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
-  tasks: [observe_and_pickup]
-  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
-  output: closed_loop/v21
-  env: {MWAM_TEXT_SOURCE: "cache"}
-
-- id: A40-fs-obs_s1600-e10-s3
-  lane: a40
-  kind: closed_loop
-  after: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
-  requires_pass: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
-  need_mib: 30000
-  timeout_h: 12
-  hypothesis: "find-same push (described): obs_s1600_e10 on observe_and_pickup 1-100; shard 3 of 10"
-  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
-  label: obs_s1600_e10
-  modes: ["on"]
-  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
-  tasks: [observe_and_pickup]
-  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
-  output: closed_loop/v21
-  env: {MWAM_TEXT_SOURCE: "cache"}
-
-- id: A40-fs-obs_s1600-e10-s4
-  lane: a40
-  kind: closed_loop
-  after: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
-  requires_pass: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
-  need_mib: 30000
-  timeout_h: 12
-  hypothesis: "find-same push (described): obs_s1600_e10 on observe_and_pickup 1-100; shard 4 of 10"
-  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
-  label: obs_s1600_e10
-  modes: ["on"]
-  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
-  tasks: [observe_and_pickup]
-  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
-  output: closed_loop/v21
-  env: {MWAM_TEXT_SOURCE: "cache"}
-
-- id: A40-fs-obs_s1600-e10-s5
-  lane: a40
-  kind: closed_loop
-  after: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
-  requires_pass: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
-  need_mib: 30000
-  timeout_h: 12
-  hypothesis: "find-same push (described): obs_s1600_e10 on observe_and_pickup 1-100; shard 5 of 10"
-  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
-  label: obs_s1600_e10
-  modes: ["on"]
-  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
-  tasks: [observe_and_pickup]
-  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
-  output: closed_loop/v21
-  env: {MWAM_TEXT_SOURCE: "cache"}
-
-- id: A40-fs-obs_s1600-e10-s6
-  lane: a40
-  kind: closed_loop
-  after: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
-  requires_pass: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
-  need_mib: 30000
-  timeout_h: 12
-  hypothesis: "find-same push (described): obs_s1600_e10 on observe_and_pickup 1-100; shard 6 of 10"
-  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
-  label: obs_s1600_e10
-  modes: ["on"]
-  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
-  tasks: [observe_and_pickup]
-  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
-  output: closed_loop/v21
-  env: {MWAM_TEXT_SOURCE: "cache"}
-
-- id: A40-fs-obs_s1600-e10-s7
-  lane: a40
-  kind: closed_loop
-  after: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
-  requires_pass: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
-  need_mib: 30000
-  timeout_h: 12
-  hypothesis: "find-same push (described): obs_s1600_e10 on observe_and_pickup 1-100; shard 7 of 10"
-  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
-  label: obs_s1600_e10
-  modes: ["on"]
-  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
-  tasks: [observe_and_pickup]
-  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
-  output: closed_loop/v21
-  env: {MWAM_TEXT_SOURCE: "cache"}
-
-- id: A40-fs-obs_s1600-e10-s8
-  lane: a40
-  kind: closed_loop
-  after: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
-  requires_pass: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
-  need_mib: 30000
-  timeout_h: 12
-  hypothesis: "find-same push (described): obs_s1600_e10 on observe_and_pickup 1-100; shard 8 of 10"
-  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
-  label: obs_s1600_e10
-  modes: ["on"]
-  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
-  tasks: [observe_and_pickup]
-  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
-  output: closed_loop/v21
-  env: {MWAM_TEXT_SOURCE: "cache"}
-
-- id: A40-fs-obs_s1600-e10-s9
-  lane: a40
-  kind: closed_loop
-  after: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
-  requires_pass: [A40-fetch-obs_s1600-e10, A40-prep2-observe_and_pickup]
-  need_mib: 30000
-  timeout_h: 12
-  hypothesis: "find-same push (described): obs_s1600_e10 on observe_and_pickup 1-100; shard 9 of 10"
-  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
-  label: obs_s1600_e10
-  modes: ["on"]
-  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
-  tasks: [observe_and_pickup]
-  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
-  output: closed_loop/v21
-  env: {MWAM_TEXT_SOURCE: "cache"}
-
-- id: A40-FS-report-obs_s1600-e10
-  lane: a40cpu
-  kind: shell
-  after: [A40-fs-obs_s1600-e10-s0, A40-fs-obs_s1600-e10-s1, A40-fs-obs_s1600-e10-s2, A40-fs-obs_s1600-e10-s3, A40-fs-obs_s1600-e10-s4, A40-fs-obs_s1600-e10-s5, A40-fs-obs_s1600-e10-s6, A40-fs-obs_s1600-e10-s7, A40-fs-obs_s1600-e10-s8, A40-fs-obs_s1600-e10-s9]
-  need_mib: 0
-  timeout_h: 2
-  hypothesis: "find-same push: v21_verdict.py fs after obs_s1600_e10; log pushed"
-  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v21_verdict.py fs"
   pass_if: "m['rc'] == 0"
 
 # 11-28 16:44 (Opus): plan v22 rev. 1 diagnostic 11 (seed 18 of the two-task body record: e30 put / swap 1-100, e10 swap 1-100; ar2_v3c's
