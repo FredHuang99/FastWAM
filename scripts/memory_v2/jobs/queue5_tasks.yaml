@@ -20967,6 +20967,15 @@ tasks:
   online_args: ["--execute", "16", "--limit", "100", "--shard", "9/10"]
   output: closed_loop/d8
   env: {MWAM_TEXT_SOURCE: "cache"}
+- id: A40-C33-h100s17-desc
+  lane: a40cpu
+  kind: shell
+  after: [A40-v22-rearr_pw_h100-e30-rearr-s0, A40-v22-rearr_pw_h100-e30-rearr-s1, A40-v22-rearr_pw_h100-e30-rearr-s2, A40-v22-rearr_pw_h100-e30-rearr-s3, A40-v22-rearr_pw_h100-e30-rearr-s4, A40-v22-rearr_pw_h100-e30-rearr-s5, A40-v22-rearr_pw_h100-e30-rearr-s6, A40-v22-rearr_pw_h100-e30-rearr-s7, A40-v22-rearr_pw_h100-e30-rearr-s8, A40-v22-rearr_pw_h100-e30-rearr-s9]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "card 33 (described only): rearr_pw_h100 e30 (rearr_pw's line, seed 17, H100 class) beside rearr_pw e30 (seed 17, H200 class) on rearrange 1-100 at execute 8 (V22_DESC_C33_H100S17.json); the training-level spread of the recipe across machine classes, asked for 12-01 13:0x"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v22_verdict.py desc rearrange_blocks v20:rearr_pw_e30 v22:rearr_pw_h100_e30 --name=c33_h100s17"
+  pass_if: "m['rc'] == 0"
 - id: A40-C32S18-report
   lane: a40cpu
   kind: shell
