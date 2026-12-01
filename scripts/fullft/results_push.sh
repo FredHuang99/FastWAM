@@ -156,6 +156,20 @@ h200n_part() {  # new H200 (GaaS): slot pick / run logs on the shared home, our 
     mv -f $C.tmp $C
   fi
   cp $C $S/report/DU_OURS.txt 2>/dev/null
+  # 12-01 plan v23 automation item 2: followers per lane (slot job files whose job is still queued / held); < 2 -> BAD
+  local q lane n st
+  q=$(qstat -u "$(id -un)" 2>/dev/null | tail -n +6)
+  for lane in A B C D; do
+    n=0
+    for f in $HOME/mwam/slots/$lane*.job; do
+      [ -f "$f" ] || continue
+      case "$(basename $f .job)" in $lane|$lane[0-9]*) ;; *) continue;; esac
+      st=$(echo "$q" | awk -v j="$(cut -d. -f1 $f)" '$1 ~ "^"j"[.]" {print $10}')
+      case "$st" in H|Q|W) n=$((n + 1));; esac
+    done
+    if [ $n -ge 2 ]; then echo "ok   lane $lane: $n followers waiting" >> $S/report/HEALTH.txt
+    else echo "BAD  lane $lane: only $n followers waiting (submit_v23.sh on the login node tops it up to 4)" >> $S/report/HEALTH.txt; fi
+  done
   # 12-01 plan v23 automation item 1: disk forecast for the next two hand-overs (read-only, seconds)
   local P=$HOME/mwam/envs/hf-tools/bin/python; [ -x $P ] || P=python3
   timeout 120 $P $R/scripts/gaas/disk_forecast.py --root $R > $S/report/DISK_FORECAST.txt 2>&1
