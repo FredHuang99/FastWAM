@@ -31,8 +31,11 @@ say "container $C, machine $M; code inside: $(inside "git -c safe.directory='*' 
 say "1 a training, an export upload or a cache fetch running inside $C?"
 # 11-28 code audit: a failed docker exec must not read as "nothing running"; uploads / fetches count too (their
 # exports would stay off the relay; relay_retry.sh, started by results_push.sh once, retries only what failed)
-procs=$(inside "ps -eo pid,etime,cmd | grep -aE '[f]astwam.fullft.train|[e]xport_watch|[e]xport_relay|[r]elay.py put|[c]ache_relay' | cut -c1-160") \
+procs=$(inside "ps -eo pid,etime,cmd | grep -aE '[f]astwam.fullft.train|[e]xport_relay|[r]elay.py put|[c]ache_relay' | cut -c1-160") \
   || { say "docker exec into $C failed: stop (nothing restarted)"; exit 1; }
+# 12-01: an export_watch.sh that only waits for a future export (no upload running: export_relay / relay.py put are
+# checked above) is not a reason to wait; the queue starts a new watcher when it resumes the run (resumable markers).
+w=$(inside "ps -eo pid,cmd | grep -a '[e]xport_watch' | cut -c1-120"); [ -n "$w" ] && { say "waiting export watchers (stopped by the restart, restarted with their runs):"; echo "$w"; }
 if [ -n "$procs" ]; then say "processes that a restart would kill, in $C (nothing restarted):"; echo "$procs"; exit 1; fi
 want=$([ $M = h200o ] && echo mwam2 || echo mwam-h100n)
 [ "$C" = "$want" ] || { say "container $C does not belong to machine $M (expected $want): stop"; exit 1; }
