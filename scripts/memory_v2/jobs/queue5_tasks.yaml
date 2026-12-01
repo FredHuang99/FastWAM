@@ -36950,6 +36950,588 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 
+# -------------------------------------------------------------------------------------------------------------------
+# 12-01 (Opus; plan v23 card 40, user 16:08 item A): press_g400 MAIN on the A40 (new archive). press_button 1-100,
+# seed-42 bank, default noise, execute 8, nothing privileged, closed_loop/v23. Verdict v23_verdict.py c40 (written and
+# synthetic-tested before any episode); pre-set r2 extension released by v23_verdict.py gate c40 - UNCERTAIN.
+
+- id: A40-fetch-press_g400-e10
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 240
+  hypothesis: "fetch press_g400_e10 from the relay (plan v23 card 40 (registered 12-01 in gaas_queue.txt above press_g400); sha256 checked; waits until it is there)"
+  command: "RUN=press_g400 TAG=e10 bash /workspace/FastWAM-memory2/scripts/fullft/export_fetch.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-fetch-press_g400-e5
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 240
+  hypothesis: "fetch press_g400_e5 from the relay (plan v23 card 40 (registered 12-01 in gaas_queue.txt above press_g400); sha256 checked; waits until it is there)"
+  command: "RUN=press_g400 TAG=e5 bash /workspace/FastWAM-memory2/scripts/fullft/export_fetch.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-v23-press_g400-e10-smoke
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-press_g400-e10, A40-prep2-press_button]
+  requires_pass: [A40-fetch-press_g400-e10, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 3
+  hypothesis: "smoke: press_g400_e10, press_button scene 1, one episode finishes on the A40 (closed_loop/v23smoke)"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10_smoke
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "1"]
+  output: closed_loop/v23smoke
+  env: {MWAM_TEXT_SOURCE: "cache"}
+  pass_if: "m.get('episodes', 0) >= 1"
+
+- id: A40-v23-press_g400-e10-press-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-press_g400-e10-smoke]
+  requires_pass: [A40-v23-press_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 card 40 (registered 12-01 in gaas_queue.txt above press_g400) MAIN: press_g400_e10 on press_button 1-100; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-press_g400-e10-press-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-press_g400-e10-smoke]
+  requires_pass: [A40-v23-press_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 card 40 (registered 12-01 in gaas_queue.txt above press_g400) MAIN: press_g400_e10 on press_button 1-100; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-press_g400-e10-press-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-press_g400-e10-smoke]
+  requires_pass: [A40-v23-press_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 card 40 (registered 12-01 in gaas_queue.txt above press_g400) MAIN: press_g400_e10 on press_button 1-100; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-press_g400-e10-press-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-press_g400-e10-smoke]
+  requires_pass: [A40-v23-press_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 card 40 (registered 12-01 in gaas_queue.txt above press_g400) MAIN: press_g400_e10 on press_button 1-100; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-press_g400-e10-press-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-press_g400-e10-smoke]
+  requires_pass: [A40-v23-press_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 card 40 (registered 12-01 in gaas_queue.txt above press_g400) MAIN: press_g400_e10 on press_button 1-100; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-press_g400-e10-press-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-press_g400-e10-smoke]
+  requires_pass: [A40-v23-press_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 card 40 (registered 12-01 in gaas_queue.txt above press_g400) MAIN: press_g400_e10 on press_button 1-100; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-press_g400-e10-press-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-press_g400-e10-smoke]
+  requires_pass: [A40-v23-press_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 card 40 (registered 12-01 in gaas_queue.txt above press_g400) MAIN: press_g400_e10 on press_button 1-100; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-press_g400-e10-press-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-press_g400-e10-smoke]
+  requires_pass: [A40-v23-press_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 card 40 (registered 12-01 in gaas_queue.txt above press_g400) MAIN: press_g400_e10 on press_button 1-100; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-press_g400-e10-press-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-press_g400-e10-smoke]
+  requires_pass: [A40-v23-press_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 card 40 (registered 12-01 in gaas_queue.txt above press_g400) MAIN: press_g400_e10 on press_button 1-100; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-press_g400-e10-press-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-press_g400-e10-smoke]
+  requires_pass: [A40-v23-press_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 card 40 (registered 12-01 in gaas_queue.txt above press_g400) MAIN: press_g400_e10 on press_button 1-100; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-V23-C40-verdict
+  lane: a40cpu
+  kind: shell
+  after: [A40-v23-press_g400-e10-press-s0, A40-v23-press_g400-e10-press-s1, A40-v23-press_g400-e10-press-s2, A40-v23-press_g400-e10-press-s3, A40-v23-press_g400-e10-press-s4, A40-v23-press_g400-e10-press-s5, A40-v23-press_g400-e10-press-s6, A40-v23-press_g400-e10-press-s7, A40-v23-press_g400-e10-press-s8, A40-v23-press_g400-e10-press-s9]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "plan v23 card 40 verdict: v23_verdict.py c40 (SESOI +0.15 against press_fast e30 = 26 -> COVERAGE HELPS PRESS / NOT COVERAGE-LIMITED AT 400 / UNCERTAIN)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v23_verdict.py c40"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-V23-C40-gate-r2
+  lane: a40cpu
+  kind: shell
+  after: [A40-V23-C40-verdict]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "card 40 pre-set extension gate: exit 0 only if the verdict reads UNCERTAIN at 100 pairs"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v23_verdict.py gate c40 - UNCERTAIN"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-v23r2-press_g400-e10-press-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C40-gate-r2]
+  requires_pass: [A40-V23-C40-gate-r2]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 40 pre-set extension: press_g400_e10 with r2; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-press_g400-e10-press-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C40-gate-r2]
+  requires_pass: [A40-V23-C40-gate-r2]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 40 pre-set extension: press_g400_e10 with r2; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-press_g400-e10-press-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C40-gate-r2]
+  requires_pass: [A40-V23-C40-gate-r2]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 40 pre-set extension: press_g400_e10 with r2; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-press_g400-e10-press-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C40-gate-r2]
+  requires_pass: [A40-V23-C40-gate-r2]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 40 pre-set extension: press_g400_e10 with r2; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-press_g400-e10-press-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C40-gate-r2]
+  requires_pass: [A40-V23-C40-gate-r2]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 40 pre-set extension: press_g400_e10 with r2; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-press_g400-e10-press-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C40-gate-r2]
+  requires_pass: [A40-V23-C40-gate-r2]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 40 pre-set extension: press_g400_e10 with r2; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-press_g400-e10-press-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C40-gate-r2]
+  requires_pass: [A40-V23-C40-gate-r2]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 40 pre-set extension: press_g400_e10 with r2; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-press_g400-e10-press-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C40-gate-r2]
+  requires_pass: [A40-V23-C40-gate-r2]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 40 pre-set extension: press_g400_e10 with r2; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-press_g400-e10-press-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C40-gate-r2]
+  requires_pass: [A40-V23-C40-gate-r2]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 40 pre-set extension: press_g400_e10 with r2; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-press_g400-e10-press-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C40-gate-r2]
+  requires_pass: [A40-V23-C40-gate-r2]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 40 pre-set extension: press_g400_e10 with r2; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c40ref-press_fast_e30-press-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C40-gate-r2]
+  requires_pass: [A40-V23-C40-gate-r2]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 40 pre-set extension: press_fast_e30 with r2; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_fast_e30/export_e30.pt
+  label: press_fast_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c40ref-press_fast_e30-press-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C40-gate-r2]
+  requires_pass: [A40-V23-C40-gate-r2]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 40 pre-set extension: press_fast_e30 with r2; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_fast_e30/export_e30.pt
+  label: press_fast_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c40ref-press_fast_e30-press-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C40-gate-r2]
+  requires_pass: [A40-V23-C40-gate-r2]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 40 pre-set extension: press_fast_e30 with r2; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_fast_e30/export_e30.pt
+  label: press_fast_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c40ref-press_fast_e30-press-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C40-gate-r2]
+  requires_pass: [A40-V23-C40-gate-r2]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 40 pre-set extension: press_fast_e30 with r2; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_fast_e30/export_e30.pt
+  label: press_fast_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c40ref-press_fast_e30-press-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C40-gate-r2]
+  requires_pass: [A40-V23-C40-gate-r2]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 40 pre-set extension: press_fast_e30 with r2; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_fast_e30/export_e30.pt
+  label: press_fast_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c40ref-press_fast_e30-press-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C40-gate-r2]
+  requires_pass: [A40-V23-C40-gate-r2]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 40 pre-set extension: press_fast_e30 with r2; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_fast_e30/export_e30.pt
+  label: press_fast_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c40ref-press_fast_e30-press-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C40-gate-r2]
+  requires_pass: [A40-V23-C40-gate-r2]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 40 pre-set extension: press_fast_e30 with r2; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_fast_e30/export_e30.pt
+  label: press_fast_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c40ref-press_fast_e30-press-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C40-gate-r2]
+  requires_pass: [A40-V23-C40-gate-r2]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 40 pre-set extension: press_fast_e30 with r2; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_fast_e30/export_e30.pt
+  label: press_fast_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c40ref-press_fast_e30-press-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C40-gate-r2]
+  requires_pass: [A40-V23-C40-gate-r2]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 40 pre-set extension: press_fast_e30 with r2; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_fast_e30/export_e30.pt
+  label: press_fast_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c40ref-press_fast_e30-press-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C40-gate-r2]
+  requires_pass: [A40-V23-C40-gate-r2]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 40 pre-set extension: press_fast_e30 with r2; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_fast_e30/export_e30.pt
+  label: press_fast_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-V23-C40-ext-verdict
+  lane: a40cpu
+  kind: shell
+  after: [A40-v23r2-press_g400-e10-press-s0, A40-v23r2-press_g400-e10-press-s1, A40-v23r2-press_g400-e10-press-s2, A40-v23r2-press_g400-e10-press-s3, A40-v23r2-press_g400-e10-press-s4, A40-v23r2-press_g400-e10-press-s5, A40-v23r2-press_g400-e10-press-s6, A40-v23r2-press_g400-e10-press-s7, A40-v23r2-press_g400-e10-press-s8, A40-v23r2-press_g400-e10-press-s9, A40-v23r2-c40ref-press_fast_e30-press-s0, A40-v23r2-c40ref-press_fast_e30-press-s1, A40-v23r2-c40ref-press_fast_e30-press-s2, A40-v23r2-c40ref-press_fast_e30-press-s3, A40-v23r2-c40ref-press_fast_e30-press-s4, A40-v23r2-c40ref-press_fast_e30-press-s5, A40-v23r2-c40ref-press_fast_e30-press-s6, A40-v23r2-c40ref-press_fast_e30-press-s7, A40-v23r2-c40ref-press_fast_e30-press-s8, A40-v23r2-c40ref-press_fast_e30-press-s9]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "card 40 verdict after the pre-set extension (200 pairs)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v23_verdict.py c40"
+  pass_if: "m['rc'] == 0"
+
+
 # 12-01 (Opus; plan v23 tonight-doc 6.5, diagnostics 16-18(a), described only; definitions and the expectations written
 # before are in diag_v23.py's docstring and Status 12.34; committed before any of their episodes). Order: after the new
 # runs' evaluations above (cards 28 / 33), d16 -> d17 -> d18(a).
@@ -37855,6 +38437,293 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 # 12-01 (Opus; plan v23): below this line, described evaluations of 10 / 20-epoch archives (A40 order item 4)
+
+# 12-01 (Opus; plan v23 card 40, described): press_g400 e5 on press_button 1-100; e10 with the record off at test
+# time (MWAM_LEDGER=off) on scenes 1-50 (closed_loop/v23off).
+
+- id: A40-v23-press_g400-e5-smoke
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-press_g400-e5, A40-prep2-press_button]
+  requires_pass: [A40-fetch-press_g400-e5, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 3
+  hypothesis: "smoke: press_g400_e5, press_button scene 1 (closed_loop/v23smoke)"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e5/export_e5.pt
+  label: press_g400_e5_smoke
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "1"]
+  output: closed_loop/v23smoke
+  env: {MWAM_TEXT_SOURCE: "cache"}
+  pass_if: "m.get('episodes', 0) >= 1"
+
+- id: A40-v23-press_g400-e5-press-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-press_g400-e5-smoke]
+  requires_pass: [A40-v23-press_g400-e5-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 card 40 (registered 12-01 in gaas_queue.txt above press_g400) described: press_g400_e5 on press_button 1-100; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e5/export_e5.pt
+  label: press_g400_e5
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-press_g400-e5-press-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-press_g400-e5-smoke]
+  requires_pass: [A40-v23-press_g400-e5-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 card 40 (registered 12-01 in gaas_queue.txt above press_g400) described: press_g400_e5 on press_button 1-100; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e5/export_e5.pt
+  label: press_g400_e5
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-press_g400-e5-press-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-press_g400-e5-smoke]
+  requires_pass: [A40-v23-press_g400-e5-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 card 40 (registered 12-01 in gaas_queue.txt above press_g400) described: press_g400_e5 on press_button 1-100; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e5/export_e5.pt
+  label: press_g400_e5
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-press_g400-e5-press-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-press_g400-e5-smoke]
+  requires_pass: [A40-v23-press_g400-e5-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 card 40 (registered 12-01 in gaas_queue.txt above press_g400) described: press_g400_e5 on press_button 1-100; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e5/export_e5.pt
+  label: press_g400_e5
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-press_g400-e5-press-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-press_g400-e5-smoke]
+  requires_pass: [A40-v23-press_g400-e5-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 card 40 (registered 12-01 in gaas_queue.txt above press_g400) described: press_g400_e5 on press_button 1-100; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e5/export_e5.pt
+  label: press_g400_e5
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-press_g400-e5-press-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-press_g400-e5-smoke]
+  requires_pass: [A40-v23-press_g400-e5-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 card 40 (registered 12-01 in gaas_queue.txt above press_g400) described: press_g400_e5 on press_button 1-100; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e5/export_e5.pt
+  label: press_g400_e5
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-press_g400-e5-press-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-press_g400-e5-smoke]
+  requires_pass: [A40-v23-press_g400-e5-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 card 40 (registered 12-01 in gaas_queue.txt above press_g400) described: press_g400_e5 on press_button 1-100; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e5/export_e5.pt
+  label: press_g400_e5
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-press_g400-e5-press-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-press_g400-e5-smoke]
+  requires_pass: [A40-v23-press_g400-e5-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 card 40 (registered 12-01 in gaas_queue.txt above press_g400) described: press_g400_e5 on press_button 1-100; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e5/export_e5.pt
+  label: press_g400_e5
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-press_g400-e5-press-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-press_g400-e5-smoke]
+  requires_pass: [A40-v23-press_g400-e5-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 card 40 (registered 12-01 in gaas_queue.txt above press_g400) described: press_g400_e5 on press_button 1-100; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e5/export_e5.pt
+  label: press_g400_e5
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-press_g400-e5-press-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-press_g400-e5-smoke]
+  requires_pass: [A40-v23-press_g400-e5-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 card 40 (registered 12-01 in gaas_queue.txt above press_g400) described: press_g400_e5 on press_button 1-100; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e5/export_e5.pt
+  label: press_g400_e5
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23off-press_g400-e10-press-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-press_g400-e10-smoke]
+  requires_pass: [A40-v23-press_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 card 40 (registered 12-01 in gaas_queue.txt above press_g400) described: press_g400_e10 with the record off at test time, press_button 1-50; shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10_off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "0/5"]
+  output: closed_loop/v23off
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "off"}
+
+- id: A40-v23off-press_g400-e10-press-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-press_g400-e10-smoke]
+  requires_pass: [A40-v23-press_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 card 40 (registered 12-01 in gaas_queue.txt above press_g400) described: press_g400_e10 with the record off at test time, press_button 1-50; shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10_off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "1/5"]
+  output: closed_loop/v23off
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "off"}
+
+- id: A40-v23off-press_g400-e10-press-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-press_g400-e10-smoke]
+  requires_pass: [A40-v23-press_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 card 40 (registered 12-01 in gaas_queue.txt above press_g400) described: press_g400_e10 with the record off at test time, press_button 1-50; shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10_off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "2/5"]
+  output: closed_loop/v23off
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "off"}
+
+- id: A40-v23off-press_g400-e10-press-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-press_g400-e10-smoke]
+  requires_pass: [A40-v23-press_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 card 40 (registered 12-01 in gaas_queue.txt above press_g400) described: press_g400_e10 with the record off at test time, press_button 1-50; shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10_off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "3/5"]
+  output: closed_loop/v23off
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "off"}
+
+- id: A40-v23off-press_g400-e10-press-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-press_g400-e10-smoke]
+  requires_pass: [A40-v23-press_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 card 40 (registered 12-01 in gaas_queue.txt above press_g400) described: press_g400_e10 with the record off at test time, press_button 1-50; shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10_off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "4/5"]
+  output: closed_loop/v23off
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "off"}
+
+- id: A40-V23-C40-report-e5-off
+  lane: a40cpu
+  kind: shell
+  after: [A40-v23-press_g400-e5-press-s0, A40-v23-press_g400-e5-press-s1, A40-v23-press_g400-e5-press-s2, A40-v23-press_g400-e5-press-s3, A40-v23-press_g400-e5-press-s4, A40-v23-press_g400-e5-press-s5, A40-v23-press_g400-e5-press-s6, A40-v23-press_g400-e5-press-s7, A40-v23-press_g400-e5-press-s8, A40-v23-press_g400-e5-press-s9, A40-v23off-press_g400-e10-press-s0, A40-v23off-press_g400-e10-press-s1, A40-v23off-press_g400-e10-press-s2, A40-v23off-press_g400-e10-press-s3, A40-v23off-press_g400-e10-press-s4]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "card 40 report with e5 and the record-off cells (described)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v23_verdict.py c40"
+  pass_if: "m['rc'] == 0"
+
 
 # 12-01 (Opus; plan v23 card 42, described): joint9 e20 on the other five tasks and e10 on the nine tasks, 1-100.
 

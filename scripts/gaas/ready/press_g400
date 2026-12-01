@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# 12-01 (Opus; plan v23 card 40): readiness of press_g400 on this machine's data, run by gaas_run.pbs in the container
+# (repository root) instead of the automatic arprop checks: ledger_ready.py over the official and the generated
+# press_button caches with press_fast's events file and the generated demos' events file read together: every dense
+# episode has its event list, the close frames agree with the commanded crossings (>= 95 % of episode-arms), the last
+# 32 text positions are padding -> outputs/fullft/READY_arprop_press_g400. The 5090 runs the same command first
+# (press_g400_precheck_5090.sh).
+P=/workspace/FastWAM-memory2/outputs/memory_v2/press
+E=/workspace/FastWAM-memory2/outputs/fullft/events
+PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/ledger_ready.py --variant arprop --tasks press_button \
+  --roots $P/dense_press_button_v1 $P/dense_press_button_g360_v1 \
+  --events $E/events_press_button_fast.json $E/events_press_button_fast_g360.json \
+  --event-max 32 --marker ${MARKER:-READY_arprop_press_g400} --skip-tests 2>&1 | grep -v '^\.\+$' | tail -n 8

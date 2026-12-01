@@ -201,6 +201,54 @@ def c41():
     return "\n".join(main) + "\n", "\n".join(desc) + "\n"
 
 
+def c40():
+    """Card 40 press_g400 (new H200, about 12-02 17:00 -> e5 about 12-03 19:30, e10 about 12-04 22:00). MAIN e10 on
+    press_button 1-100 (closed_loop/v23); verdict c40; pre-set r2 extension (gated); described e5 and record off at test
+    time on scenes 1-50 (MWAM_LEDGER=off, closed_loop/v23off, label press_g400_e10_off)."""
+    run, card, t = "press_g400", "plan v23 card 40 (registered 12-01 in gaas_queue.txt above press_g400)", "press_button"
+    ck = lambda tag: f"{EXP}/{run}_{tag}/export_{tag}.pt"                       # noqa: E731
+    main = ["# " + "-" * 115,
+            "# 12-01 (Opus; plan v23 card 40, user 16:08 item A): press_g400 MAIN on the A40 (new archive). press_button 1-100,",
+            "# seed-42 bank, default noise, execute 8, nothing privileged, closed_loop/v23. Verdict v23_verdict.py c40 (written and",
+            "# synthetic-tested before any episode); pre-set r2 extension released by v23_verdict.py gate c40 - UNCERTAIN.", ""]
+    for tag in ("e10", "e5"):
+        main.append(fetch(run, tag, card))
+    main.append(loop(f"A40-v23-{run}-e10-smoke", [f"A40-fetch-{run}-e10", "A40-prep2-press_button"],
+                     f"smoke: {run}_e10, press_button scene 1, one episode finishes on the A40 (closed_loop/v23smoke)",
+                     ck("e10"), f"{run}_e10_smoke", t, ["--execute", "8", "--limit", "1"], "closed_loop/v23smoke",
+                     timeout=3, smoke=True))
+    p_ = f"A40-v23-{run}-e10-press"
+    main += shards(p_, [f"A40-v23-{run}-e10-smoke"], f"{card} MAIN: {run}_e10 on {t} 1-100", ck("e10"), f"{run}_e10", t,
+                   "closed_loop/v23")
+    main.append(shell("A40-V23-C40-verdict", ids(p_),
+                      "plan v23 card 40 verdict: v23_verdict.py c40 (SESOI +0.15 against press_fast e30 = 26 -> COVERAGE HELPS "
+                      "PRESS / NOT COVERAGE-LIMITED AT 400 / UNCERTAIN)", f"{PY} scripts/fullft/v23_verdict.py c40"))
+    main.append(shell("A40-V23-C40-gate-r2", ["A40-V23-C40-verdict"],
+                      "card 40 pre-set extension gate: exit 0 only if the verdict reads UNCERTAIN at 100 pairs",
+                      f"{PY} scripts/fullft/v23_verdict.py gate c40 - UNCERTAIN"))
+    a = ids(f"A40-v23r2-{run}-e10-press") + ids("A40-v23r2-c40ref-press_fast_e30-press")
+    main += shards(f"A40-v23r2-{run}-e10-press", ["A40-V23-C40-gate-r2"], f"card 40 pre-set extension: {run}_e10 with r2",
+                   ck("e10"), f"{run}_e10", t, "closed_loop/r2", env={"MWAM_NOISE_SALT": "r2"})
+    main += shards("A40-v23r2-c40ref-press_fast_e30-press", ["A40-V23-C40-gate-r2"],
+                   "card 40 pre-set extension: press_fast_e30 with r2", f"{EXP}/press_fast_e30/export_e30.pt", "press_fast_e30", t,
+                   "closed_loop/r2", env={"MWAM_NOISE_SALT": "r2"})
+    main.append(shell("A40-V23-C40-ext-verdict", a, "card 40 verdict after the pre-set extension (200 pairs)",
+                      f"{PY} scripts/fullft/v23_verdict.py c40"))
+    desc = ["# 12-01 (Opus; plan v23 card 40, described): press_g400 e5 on press_button 1-100; e10 with the record off at test",
+            "# time (MWAM_LEDGER=off) on scenes 1-50 (closed_loop/v23off).", ""]
+    desc.append(loop(f"A40-v23-{run}-e5-smoke", [f"A40-fetch-{run}-e5", "A40-prep2-press_button"],
+                     f"smoke: {run}_e5, press_button scene 1 (closed_loop/v23smoke)", ck("e5"), f"{run}_e5_smoke", t,
+                     ["--execute", "8", "--limit", "1"], "closed_loop/v23smoke", timeout=3, smoke=True))
+    desc += shards(f"A40-v23-{run}-e5-press", [f"A40-v23-{run}-e5-smoke"], f"{card} described: {run}_e5 on {t} 1-100", ck("e5"),
+                   f"{run}_e5", t, "closed_loop/v23")
+    desc += shards(f"A40-v23off-{run}-e10-press", [f"A40-v23-{run}-e10-smoke"],
+                   f"{card} described: {run}_e10 with the record off at test time, {t} 1-50", ck("e10"), f"{run}_e10_off", t,
+                   "closed_loop/v23off", env={"MWAM_LEDGER": "off"}, n=5, limit=50)
+    desc.append(shell("A40-V23-C40-report-e5-off", ids(f"A40-v23-{run}-e5-press") + ids(f"A40-v23off-{run}-e10-press", 5),
+                      "card 40 report with e5 and the record-off cells (described)", f"{PY} scripts/fullft/v23_verdict.py c40"))
+    return "\n".join(main) + "\n", "\n".join(desc) + "\n"
+
+
 C42_SHORT = {"put_back_block": "put", "swap_blocks": "swap", "cover_blocks": "cover", "battery_try": "batt",
              "rearrange_blocks": "rearr", "swap_T": "swapT", "blocks_ranking_try": "rank", "press_button": "press",
              "observe_and_pickup": "obs"}
@@ -289,7 +337,7 @@ def c42():
     return "\n".join(main) + "\n", "\n".join(desc) + "\n"
 
 
-BLOCKS = {"c39": c39, "c38": c38, "c41": c41, "c42": c42}
+BLOCKS = {"c39": c39, "c38": c38, "c41": c41, "c42": c42, "c40": c40}
 
 
 def main():

@@ -238,3 +238,8 @@ dev-joint9_e20 | gpu1 | bash scripts/fullft/relay_has.sh joint9_e20 && bash scri
 # file into outputs/fullft (d53f190 added that). CPU copy so the results snapshot carries the 45 training demos' pairs
 # (scripts/fullft/press_train_pairs.json for v23_verdict.py c40 comes from it).
 press-check28-copy | cpu | test -s outputs/fullft/gen_press/CHECK28.json | cp -p outputs/fullft/gen_press/CHECK28.json outputs/fullft/PRESS_CHECK28.json && ls -la outputs/fullft/PRESS_CHECK28.json
+
+# 12-01 17:3x (Opus; plan v23 card 40, registered in gaas_queue.txt above press_g400): after the generation, the new
+# H200 job's own readiness check of press_g400 run here first (ledger_ready over both caches with both events files);
+# PASS -> diag/press_button_fast_g360/PRESS_G400_PRECHECK.json on the relay, which go/press_g400 waits for. CPU.
+press-g400-precheck | cpu | test -f outputs/fullft/q5090/press-gen.done | bash scripts/fullft/press_g400_precheck_5090.sh

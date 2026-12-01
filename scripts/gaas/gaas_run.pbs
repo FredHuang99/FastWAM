@@ -332,6 +332,19 @@ if [ "$RUN" != ar2_clock ] && echo " $SETS " | grep -q ' history.variant=arclk '
   [ -f $F/READY_$RUN ] || fail "READY_$RUN (ledger_ready.py above)"
 fi
 
+# 12-01 plan v23 card 40: a run with its own readiness script scripts/gaas/ready/<run> (a task with two caches and two
+# events files, e.g. press_g400 = official + generated press_button) runs it in the container instead of the automatic
+# arprop checks below; it must leave outputs/fullft/READY_arprop_<run> (ledger_ready.py --roots ... --events ...).
+OWN_READY=0
+if [ -f $R/scripts/gaas/ready/$RUN ]; then
+  OWN_READY=1
+  if [ ! -f $F/READY_arprop_$RUN ]; then
+    X bash -c "CUDA_VISIBLE_DEVICES= bash scripts/gaas/ready/$RUN" 2>&1 | tail -n 8
+    [ -f $F/READY_arprop_$RUN ] || fail "READY_arprop_$RUN (scripts/gaas/ready/$RUN above)"
+  fi
+  step "READY_arprop_$RUN ($(cat $F/READY_arprop_$RUN | cut -c1-120))"
+  SKIP_DEFAULT_EVENTS=1
+fi
 # 11-20 plan v16 (user 19:12: line A after ranking_ar trains cover's ledger version): any ledger run (history.variant=arprop)
 # gets READY_arprop_<task> here, CPU only, from the events file fetch_b3.sh put in outputs/fullft/events; cover and
 # rearrange use deviation 44's --check3 subset (rule A's 3 cm debounce drops real grasps there; alignment only).
@@ -339,7 +352,7 @@ fi
 # events_<task>.json (press_count's fast writer: events_press_button_fast.json, fetch_b4.sh) is checked on THAT file,
 # marker READY_arprop_<file stem>; runs with the default file keep the block below unchanged.
 EVF=$(echo "$SETS" | grep -o 'data.events=\[[^],]*\]' | sed 's/data.events=\[//; s/\]//')
-if [ -n "$EVF" ] && echo " $SETS " | grep -q ' history.variant=arprop '; then
+if [ "$OWN_READY" = 0 ] && [ -n "$EVF" ] && echo " $SETS " | grep -q ' history.variant=arprop '; then
   T=$(echo "$SETS" | grep -o 'data.tasks=\[[^]]*\]' | sed 's/data.tasks=\[//; s/\]//')
   STEM=$(basename "$EVF" .json)
   if [ "$STEM" != "events_$T" ] && [ ! -f $F/READY_arprop_$STEM ]; then
@@ -356,7 +369,7 @@ fi
 # 11-24 plan v20 (ar2_v3c): several events files, at least one not the task's default events_<task>.json -> each is
 # checked against its own task (task = the file stem without "events_" and a "_v3c" ending), marker READY_arprop_<stem>.
 EVS=$(echo "$SETS" | grep -o 'data.events=\[[^]]*,[^]]*\]' | sed 's/data.events=\[//; s/\]//' | tr ',' ' ')
-if [ -n "$EVS" ] && echo " $SETS " | grep -q ' history.variant=arprop ' && echo "$EVS" | grep -q '_v3c\.json'; then
+if [ "$OWN_READY" = 0 ] && [ -n "$EVS" ] && echo " $SETS " | grep -q ' history.variant=arprop ' && echo "$EVS" | grep -q '_v3c\.json'; then
   EMX=$(echo " $SETS " | grep -o ' history.event_max=[0-9]*' | cut -d= -f2)
   for EV in $EVS; do
     STEM=$(basename "$EV" .json); T=${STEM#events_}; T=${T%_v3c}

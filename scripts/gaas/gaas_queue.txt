@@ -839,6 +839,57 @@ joint4p | data.roots=[/workspace/FastWAM/outputs/s1_dense_joint_h100_v1,/workspa
 # rearr_joint3's three files. go/joint4 opens once the file is on the relay. Fact beside the reading: swapT_joint3
 # (card 9b, the swap_T reference 85) trained with the old writer (rule A events_swap_T.json, lag 4).
 joint4 | data.roots=[/workspace/FastWAM/outputs/s1_dense_joint_h100_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_swap_T_v1] data.tasks=[put_back_block,swap_blocks,rearrange_blocks,swap_T] history.variant=arprop history.event_max=32 history.lag=0 history.event_delta=0.012 history.event_min_path=0.015 history.event_provisional=0.002 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_put_back_block_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_rearrange_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_T_v3c.json] | test -f outputs/memory_v2/press/dense_rearrange_blocks_v1/.verified && test -f outputs/fullft/READY_arprop_events_put_back_block_v3c && test -f outputs/fullft/READY_arprop_events_swap_blocks_v3c && test -f outputs/fullft/READY_arprop_events_rearrange_blocks_v3c && test -f outputs/memory_v2/press/dense_swap_T_v1/.verified && test -f outputs/fullft/READY_arprop_events_swap_T_v3c
+#
+# Card 40 (plan v23, P0; a generated-scene result is listed apart from the 50-demo row, as for find-same):
+# press_g400 = press_fast's exact recipe (body record, fast writer, no count in the instruction, nothing privileged)
+# on the 45 official training demos + 360 generated scenes: the benchmark's own press_button environment and scripted
+# expert, new seeds from 31,000,000 on (disjoint from the evaluation seeds, the official demos' seeds and the 5090
+# development scenes), chosen so that each of the 45 admissible count pairs (N1 1-9, N2 1..10-N1) appears 8 times
+# (the pair is read from the environment after reset; nothing else is changed; no annotation); the events file by
+# press_fast's writer on the generated demos; card 8's render checks; 8 further scenes kept out of training as probe
+# scenes. 10 frame-epochs over the 405 demos (about 33,500 updates, 3 x press_fast's), exports e5 / e10, resume.pt
+# kept, seed 17, H200 class.
+# Why: with the count in the instruction and the true count in the record the second button is still over- or
+# under-pressed, and with a countdown the first button stops at zero (24/30) while the presses on the second do not
+# depend on N2 (CD_CHECK, 12-01). The 45 training demos hold K = 25 of the 45 count pairs (K is counted from the events
+# file and filled in at registration; earlier counts over the 50 demos gave 28 or 29), most once or twice: the
+# decision "enough" has almost no repeated example per count. In find-same the same recipe went 15 -> 49 -> 89 with
+# 200 -> 800 -> 1600 scenes.
+# Registered reading (before any press_g400 episode; A40, press_button 1-100, default noise, 8 executed steps):
+#   MAIN: D = success(press_g400 e10) - success(press_fast e30 = 26/100), paired by scene, paired bootstrap 95 % CI
+#   (10,000, seed 0); SESOI +0.15: CI lower > +0.15 -> COVERAGE HELPS PRESS; CI upper < +0.15 -> NOT COVERAGE-LIMITED
+#   AT 400; otherwise UNCERTAIN (pre-set extension: both again with MWAM_NOISE_SALT=r2, 200 pairs, the same rule).
+#   Described: e5; each button's over / right / under and the pressed-count x card-count table; the least-squares fit
+#   of the presses on button 2 on (N1, N2); success on the evaluation scenes whose count pair occurs in the 45
+#   training demos beside the others; success against 87 (pure-WAM best, self-reported); record off at test time
+#   (scenes 1-50).
+#   Written before the run: if the count decision is limited by coverage, button 1 is right in >= 80 scenes and
+#   button 2 in >= 60, success >= 45, and the pairs absent from the training demos are no worse than those present by
+#   more than 10 points; if not, success stays within 10 of 26.
+#   Confound stated before the run: the two arms differ in the number of updates (as in card 8); card 45 separates
+#   coverage from training length if this card reads COVERAGE HELPS PRESS.
+#   Single trainings: the verdict is about these two checkpoints; seed extension as in plan v21 5.5 item 6.
+#   A main-table entry from this run carries a dagger (generated scenes) and is listed apart from the 50-demo row.
+# 12-01 (Opus, registration; plan v23 upper 4.4 verbatim above, before any press_g400 run or episode; user 16:08 item A).
+# Filled in at registration: K = 25 (check 28, 5090 press_gen_5090.sh 16:31: the distinct (N1, N2) pairs among the 45
+# training demos of dense_press_button_v1, counts from press_told's TOLD_TEXT.json = each demo's own presses by the
+# button nearest the end-effector, split from RECORDS.json; over all 50 demos 28; the environment draws 45 pairs:
+# card_id_1 = randint(1, 10), card_id_2 = randint(1, 11 - card_id_1), envs/press_button.py load_actors). The 25 pairs
+# go to scripts/fullft/press_train_pairs.json for the described "pair present / absent" split.
+# Line = press_fast's line (h200_queue.txt, old H200; both H200 class, IDENTICAL; both runners use base_2task.yaml)
+# with the generated cache added to data.roots, the generated demos' events file added to data.events, and
+# schedule.frame_epochs=10 schedule.export_at_epochs=[5,10]; seed 17 = the default (press_fast's line sets none).
+# Data: dense_press_button_g360_v1 (360 scenes, val 0) from the cache relay; events_press_button_fast_g360.json
+# (press_gen_check.py with PRESS_FAST_RULE.json, the generation's check) from the relay diag/press_button_fast_g360;
+# press_fast's PRESS_FAST_RULE.json and events_press_button_fast.json from diag/press_fast (go/press_g400 fetches the
+# three files). Readiness: scripts/gaas/ready/press_g400 (ledger_ready.py over both caches with both events files,
+# marker READY_arprop_press_g400; the 5090 runs the same check first and puts PRESS_G400_PRECHECK.json on the relay,
+# which go/press_g400 waits for). The 8 probe scenes (dense_press_button_g8probe_v1) are never in data.roots.
+press_g400 | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_g360_v1] data.tasks=[press_button] history.variant=arprop history.event_max=32 history.lag=0 history.event_rule_from=/workspace/FastWAM-memory2/outputs/fullft/PRESS_FAST_RULE.json data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast_g360.json] schedule.frame_epochs=10 schedule.export_at_epochs=[5,10] | test -f outputs/memory_v2/press/dense_press_button_v1/.verified && test -f outputs/memory_v2/press/dense_press_button_g360_v1/.verified && test -f outputs/fullft/READY_arprop_press_g400
+# press_g400_20: card 40's "10 轮比 5 轮还高 10 分以上就从续训点接到 20 轮" (plan v23 upper 4.4; only if card 40 reads
+# COVERAGE HELPS PRESS; described only; its reading is written when it is opened). Kept here so that press_g400's
+# resume.pt survives AUTO_CLEAN; no go file, in no slot list (its schedule is checked again when it is opened).
+press_g400_20 | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_g360_v1] data.tasks=[press_button] history.variant=arprop history.event_max=32 history.lag=0 history.event_rule_from=/workspace/FastWAM-memory2/outputs/fullft/PRESS_FAST_RULE.json data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast_g360.json] schedule.frame_epochs=20 schedule.export_at_epochs=[15,20] schedule.resume_from=/workspace/FastWAM-memory2/outputs/fullft/press_g400/resume.pt | test -f outputs/fullft/press_g400/resume.pt
 
 #
 # 11-28 (Opus): plan v22 card 31 (approved by the user 11-28 15:52, decision A: a diagnostic, never a main-table entry),

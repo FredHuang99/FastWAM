@@ -47,7 +47,8 @@ def main():
     ap.add_argument("--tasks", nargs="+", required=True)
     ap.add_argument("--event-max", type=int, default=32)
     ap.add_argument("--skip-tests", action="store_true")
-    ap.add_argument("--events", default="", help="11-16: events file to check instead of outputs/fullft/events/events_<task>.json (one task only; e.g. events_press_button_fast.json for press_fast)")
+    ap.add_argument("--events", nargs="*", default=[], help="11-16: events file to check instead of outputs/fullft/events/events_<task>.json (one task only; e.g. events_press_button_fast.json for press_fast); 12-01: several files are read together (one task)")
+    ap.add_argument("--roots", nargs="*", default=[], help="12-01 (plan v23 card 40): dense caches of the one task to check instead of its default root (e.g. the official cache + a generated one); every episode of them needs an event list")
     ap.add_argument("--check3", choices=("equal", "subset"), default="equal",
                     help="11-17 deviation 44: subset = alignment only (see the docstring); default equal (>= 95 %%)")
     ap.add_argument("--marker", default="", help="11-17: marker file name under outputs/fullft (default READY_<variant>; plan v13 runs use READY_v13)")
@@ -55,8 +56,8 @@ def main():
                     help="11-19 plan v15 E24 (arclk on press_button, new H200, no event file there): skip checks 2 and 3 "
                          "(the event file); only for variants that do not read events (arclk)")
     args = ap.parse_args()
-    if args.events and len(args.tasks) != 1:
-        ap.error("--events goes with exactly one task")
+    if (args.events or args.roots) and len(args.tasks) != 1:
+        ap.error("--events / --roots go with exactly one task")
     if args.no_events and args.variant != "arclk":
         ap.error("--no-events only for --variant arclk (the clock tokens do not read the event file)")
     from fastwam.fullft.data import DenseEpisodes, load_events, match_events, check_ledger_slots
@@ -76,7 +77,9 @@ def main():
     mean, std = torch.tensor(stats["global_mean"]), torch.tensor(stats["global_std"]) + 1e-8
     for task in args.tasks:
         root = ROOTS.get(task, str(R / f"outputs/memory_v2/press/dense_{task}_v1"))
-        eps = DenseEpisodes([root], [task])
+        if args.roots:
+            root = ",".join(args.roots)
+        eps = DenseEpisodes(args.roots or [root], [task])
         ids = [r["episode_id"] for r in eps.records]
         if args.no_events:                       # check 4 only (the clock tokens use the last event_max text slots)
             bad_text = []
@@ -89,7 +92,7 @@ def main():
                   f"positions not padding in {len(bad_text)} episodes {bad_text[:3]}")
             ok &= bool(ids) and not bad_text
             continue
-        events = load_events([args.events or str(R / f"outputs/fullft/events/events_{task}.json")])
+        events = load_events(args.events or [str(R / f"outputs/fullft/events/events_{task}.json")])
         direct = sum(e in events for e in ids)
         matched = match_events(ids, events)
         print(f"[ready] {task}: {len(ids)} dense episodes (root {root}); event lists: {direct} by id, "
