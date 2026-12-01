@@ -227,9 +227,10 @@ press-gen-2 | gpu1 | test -f outputs/fullft/q5090/press-gen.failed && bash scrip
 # the events file never reached the relay. press-gen-events (CPU) puts the events file that press-gen-2's check 3 wrote
 # on the relay, so the precheck and card 40 do not wait for the reboot; press-gen-3 (GPU 1, after the reboot) re-runs
 # the script: the training cache is complete and on the relay (skipped), the probe cache is built and uploaded. It waits
-# until both GPUs are listed again (with GPU 0 off the bus a new CUDA process on GPU 1 fails), i.e. after the reboot.
+# until GPU 0 answers again (with GPU 0 off the bus a new CUDA process on GPU 1 fails), i.e. after the reboot. No '|' in
+# a condition: q5090.sh splits the line on '|'.
 press-gen-events | cpu | test -f outputs/fullft/q5090/press-gen-2.failed && test -s outputs/fullft/events/events_press_button_fast_g360.json && test -s outputs/memory_v2/press/dense_press_button_g360_v1/CACHE.json | H=/opt/hf-tools/bin/python; [ -x $H ] || H=/opt/mwam/bin/python; $H scripts/memory_v2/migrate/relay.py put outputs/fullft/events/events_press_button_fast_g360.json --prefix diag/press_button_fast_g360 2>&1 | tail -n 1; $H scripts/memory_v2/migrate/relay.py ls --prefix diag/press_button_fast_g360 2>/dev/null | grep -q '^events_press_button_fast_g360.json ' && echo "events file on the relay (sha256 $(sha256sum outputs/fullft/events/events_press_button_fast_g360.json | cut -c1-16))"
-press-gen-3 | gpu1 | test -f outputs/fullft/q5090/press-gen-2.failed && [ "$(nvidia-smi -L 2>/dev/null | grep -c '^GPU')" = 2 ] && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PRESS_CHECK_BUTTON=cards bash scripts/fullft/press_gen_5090.sh
+press-gen-3 | gpu1 | test -f outputs/fullft/q5090/press-gen-2.failed && [[ "$(nvidia-smi -i 0 --query-gpu=index --format=csv,noheader 2>/dev/null)" =~ ^[[:space:]]*0[[:space:]]*$ ]] && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PRESS_CHECK_BUTTON=cards bash scripts/fullft/press_gen_5090.sh
 
 # 12-01 17:3x (Opus; plan v23 automation item 7): RoboMME evaluations as 5090-queue tasks through the resident client
 # (robomme_daemon.py in robomme:582ab30, started ONCE by the user on the host: Status 13.7; it joins mwam5090's network).
