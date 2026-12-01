@@ -17,6 +17,9 @@ exec > >(tee -a "$LOG") 2>&1
 trap 'rc=$?; echo "[watch] $(date "+%F %T") finished, exit code $rc; log $LOG"' EXIT
 HFPY=/opt/hf-tools/bin/python; [ -x $HFPY ] || HFPY=/opt/mwam/bin/python
 cd $R
+# 12-01 (plan v23 card 38): the weight-averaging runs *_waNN export e21..e30; only e30 goes to the relay from here. The
+# side process (card 38) folds e21..e30 into two means, relays export_avg10 / export_avg3 itself and deletes e21..e29.
+case "$RUN" in *_wa[0-9][0-9]) [ -z "$TAGS" ] && TAGS="e30";; esac
 if [ -z "$TAGS" ]; then
   i=0; until [ -f $OUT/$RUN/run_config.json ] || [ $i -ge 60 ]; do sleep 60; i=$((i + 1)); done
   TAGS=$(/opt/mwam/bin/python -c 'import json, sys
