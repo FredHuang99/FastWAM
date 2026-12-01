@@ -1,0 +1,366 @@
+#!/usr/bin/env python3
+"""Plan v23 (Fable 12-01) verdicts, written 12-01 (Opus) before any episode of these runs; the readings are registered
+verbatim above the queue lines (card 38: h100_queue.txt, 77ddc51; card 39: gaas_queue.txt, 5f61d2c; card 40:
+gaas_queue.txt, at its registration). A40, official seed-42 banks, default noise, 8 executed steps; new runs' episodes in
+closed_loop/v23 (r2 noise in closed_loop/r2). Paired bootstrap as before (deed_verdict.compare: 10,000, seed 0).
+  c39   card 39 joint4p (four tasks co-trained, with press_button):
+        MAIN press_button: D = success(joint4p e30) - success(press_v3c e30, closed_loop/e17 = 17/100); SESOI +0.15:
+        CO-TRAINING HELPS PRESS / NO HELP / UNCERTAIN (pre-set extension: both e30 with r2, 200 pairs).
+        Beside (non-inferiority): rearrange against rearr_joint3 e30 (closed_loop/v22, 96), margin -0.10: HOLDS / LOSES /
+        UNCERTAIN; put_back / swap against rearr_joint3 e30 (100 / 99), margin -0.05: NO HARM / HARM / UNCERTAIN (each
+        the same extension). Described: per button over / right / under, pressed x card table, least squares of the
+        presses on button 2 on (N1, N2) (and with button 1's presses), success by N1 + N2, rearr_split classes, against
+        press_fast e30 (26) and 87, e10 / e20; the expectation written before.
+  c38   card 38 weight averaging (four H100-class runs rearr_pw_h100_wa19..22): MAIN pooled D = mean success(avg10) -
+        mean success(raw e30), paired by scene within a run, stratified bootstrap over runs and scenes; SESOI +0.05:
+        AVERAGING HELPS / NO GAIN / UNCERTAIN (pre-set extension: raw and avg10 of all four with r2, 200 pairs per run).
+        Described: per run success and classes of raw / avg10 (avg3 only if not NO GAIN); range and SD over the runs;
+        the worst run; the six raw H100-class trainings; the expectation written before.
+  c40   card 40 press_g400 (generated press_button scenes): MAIN D = success(press_g400 e10) - success(press_fast e30,
+        closed_loop/e17 = 26/100); SESOI +0.15: COVERAGE HELPS PRESS / NOT COVERAGE-LIMITED AT 400 / UNCERTAIN (pre-set
+        extension). Described: e5, per button, pressed x card, least squares on (N1, N2), success on the scenes whose
+        pair occurs in the 45 training demos (press_train_pairs.json, from check 28) beside the others, against 87,
+        record off (scenes 1-50, closed_loop/v23off); the expectation written before.
+  d15a  diagnostic 15(a) (described): least squares of the presses on button 2 on (N1, N2, presses on button 1) and of
+        button 1 on N1, with R^2, for press_cd / press_told / press_fast / press_v3c e30 (A40 episodes); on the 5090 the
+        30 development episodes of press_cd (python3 v23_verdict.py d15a dev7:press_cd_e30).
+  python3 scripts/fullft/v23_verdict.py c39 | c38 | c40 | d15a [folder:label ...]   -> outputs/fullft/V23_<NAME>.json
+  python3 scripts/fullft/v23_verdict.py gate c39 press UNCERTAIN   -> exit 0 if part 'press' of V23_C39.json reads
+        UNCERTAIN at 100 pairs (releases the pre-set r2 tasks through requires_pass), else exit 3
+  python3 scripts/fullft/v23_verdict.py gate c38 - NOT_NO_GAIN     -> exit 0 if card 38's verdict is settled and is not
+        NO GAIN (releases the avg3 evaluations)
+Each verdict is about these checkpoints (plan v21 5.5); a recipe-level statement needs two trainings (R8).
+"""
+from __future__ import annotations
+
+import importlib.util
+import json
+import statistics
+import sys
+from collections import Counter
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+F = Path("/workspace/FastWAM-memory2/outputs/fullft")
+
+
+def _module(name, file):
+    spec = importlib.util.spec_from_file_location(name, HERE / file)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+v20 = _module("v20_verdict", "v20_verdict.py")
+v22 = _module("v22_verdict", "v22_verdict.py")
+success, compare, three, with_extension = v20.success, v20.compare, v20.three, v20.with_extension
+NEW = "v23"
+
+
+# ----------------------------------------------------------------------------------------------- helpers
+def lstsq(rows, ycol, xcols):
+    """Ordinary least squares y ~ 1 + x... on dict rows (pure Python normal equations). -> coefficients, R^2, n."""
+    data = [(float(r[ycol]), [1.0] + [float(r[c]) for c in xcols]) for r in rows
+            if all(isinstance(r.get(c), (int, float)) for c in [ycol] + list(xcols))]
+    k = len(xcols) + 1
+    if len(data) < k + 2:
+        return {"n": len(data), "coef": None, "r2": None}
+    xtx = [[sum(x[i] * x[j] for _, x in data) for j in range(k)] for i in range(k)]
+    xty = [sum(x[i] * y for y, x in data) for i in range(k)]
+    m = [row[:] + [v] for row, v in zip(xtx, xty)]                 # Gauss-Jordan
+    for c in range(k):
+        p = max(range(c, k), key=lambda r: abs(m[r][c]))
+        if abs(m[p][c]) < 1e-12:
+            return {"n": len(data), "coef": None, "r2": None, "note": "singular"}
+        m[c], m[p] = m[p], m[c]
+        for r in range(k):
+            if r != c:
+                f = m[r][c] / m[c][c]
+                m[r] = [a - f * b for a, b in zip(m[r], m[c])]
+    beta = [m[i][k] / m[i][i] for i in range(k)]
+    ys = [y for y, _ in data]
+    my = sum(ys) / len(ys)
+    sst = sum((y - my) ** 2 for y in ys)
+    sse = sum((y - sum(b * xi for b, xi in zip(beta, x))) ** 2 for y, x in data)
+    names = ["intercept"] + list(xcols)
+    return {"n": len(data), "coef": {n: round(b, 3) for n, b in zip(names, beta)},
+            "r2": round(1 - sse / sst, 3) if sst else None}
+
+
+def press_described(folder, label, succ=None):
+    """Per button over / right / under, pressed x card, least squares, success by N1 + N2 (press_pair.stages rows)."""
+    dv = v20.dv
+    out = {}
+    try:
+        rows = dv.press_rows(folder, label)
+    except Exception as e:                                                  # noqa: BLE001
+        return {"error": f"{type(e).__name__}: {e}"}
+    if not rows:
+        return {"episodes": 0}
+    out.update(dv.per_button(rows))
+    try:
+        d4 = _module("diag_cpu_v21", "diag_cpu_v21.py")
+        out["pressed_x_card"] = d4.diag4a([f"{folder}:{label}"]).get("items", {}).get(f"{folder}:{label}")
+    except Exception as e:                                                  # noqa: BLE001
+        out["pressed_x_card"] = {"error": f"{type(e).__name__}: {e}"}
+    flat = [{"n1": v.get("n1"), "n2": v.get("n2"), "N1": v.get("card_1"), "N2": v.get("card_2")} for v in rows.values()]
+    out["lstsq_button2_on_N1_N2"] = lstsq(flat, "n2", ["N1", "N2"])
+    out["lstsq_button2_on_N1_N2_n1"] = lstsq(flat, "n2", ["N1", "N2", "n1"])
+    out["lstsq_button1_on_N1"] = lstsq(flat, "n1", ["N1"])
+    by = {}
+    for s_, v in rows.items():
+        c1, c2 = v.get("card_1"), v.get("card_2")
+        if c1 is not None and c2 is not None:
+            k = int(c1) + int(c2)
+            by.setdefault(k, [0, 0])
+            by[k][0] += int(bool(v.get("success") if succ is None else succ.get(s_)))
+            by[k][1] += 1
+    out["success_by_N1_plus_N2"] = {k: f"{a}/{b}" for k, (a, b) in sorted(by.items())}
+    out["_rows"] = rows
+    return out
+
+
+def non_inf(out, key, task, new_label, ref_label, ref_folder, margin, words=("NO HARM", "HARM")):
+    order, ref = success(ref_folder, ref_label, task)
+    _, new = success(NEW, new_label, task)
+    if len(new) < 100 or len(ref) < 100:
+        out[key] = {"verdict": f"WAIT ({len(new)} / {len(ref)} of 100)", "finished": {new_label: len(new), ref_label: len(ref)}}
+        return
+    yes, no = words
+
+    def rule(x):
+        lo, hi = x["ci95"]
+        return yes if lo > margin else no if hi < margin else "UNCERTAIN"
+    o = {"margin": margin}
+    with_extension(o, compare(new, ref, order), rule(compare(new, ref, order)), rule, task, new_label, NEW, ref_label, ref_folder)
+    out[key] = o
+
+
+def final_word(v):
+    return str(v).split("->")[-1].strip().split(" at ")[0].strip()
+
+
+# ----------------------------------------------------------------------------------------------- card 39
+def c39():
+    out = {"run": "card 39 joint4p (put_back + swap + rearrange + press_button co-trained) against single-task / three-task cells"}
+    press = {"sesoi": 0.15}
+    press, order, new, ref = v22._main_rule(press, "press_button", "joint4p_e30", NEW, "press_v3c_e30", "e17", 0.15,
+                                            "CO-TRAINING HELPS PRESS", "NO HELP")
+    out["press"] = press
+    non_inf(out, "rearrange", "rearrange_blocks", "joint4p_e30", "rearr_joint3_e30", "v22", -0.10, ("HOLDS", "LOSES"))
+    for t, k in (("put_back_block", "put_back"), ("swap_blocks", "swap")):
+        non_inf(out, k, t, "joint4p_e30", "rearr_joint3_e30", "v22", -0.05)
+    words = {k: out[k].get("verdict", "WAIT") for k in ("press", "rearrange", "put_back", "swap")}
+    out["verdict"] = "; ".join(f"{k}: {v}" for k, v in words.items())
+    fw = {k: final_word(v) for k, v in words.items()}
+    out["back_to_fable_condition_1"] = fw["rearrange"] == "LOSES" or "HARM" in (fw["put_back"], fw["swap"])
+    out["notify_user"] = out["back_to_fable_condition_1"]
+    desc = {}
+    jp = press_described(NEW, "joint4p_e30", new)
+    pv = press_described("e17", "press_v3c_e30")
+    for lab, d in (("joint4p_e30", jp), ("press_v3c_e30", pv)):
+        d.pop("_rows", None)
+        desc[lab] = d
+    if new:
+        _, pf = success("e17", "press_fast_e30", "press_button")
+        desc["against_press_fast_e30"] = compare(new, pf, order) if pf else None
+        desc["against_87"] = f"{sum(new.values())} vs 87 (pure-WAM best, self-reported)"
+        o1, o2 = (jp.get("n1_error") or {}).get("over"), (jp.get("n2_error") or {}).get("over")
+        sc = sum(new.values())
+        if len(new) >= 100 and o1 is not None and o2 is not None:
+            out["expectation_written_before"] = {
+                "enough_move_on (over < 30 on each button and success >= 35)": o1 < 30 and o2 < 30 and sc >= 35,
+                "count missing (success within 10 of 17)": abs(sc - 17) <= 10}
+    _, rj = success(NEW, "joint4p_e30", "rearrange_blocks")
+    if rj:
+        desc["rearrange_classes"] = dict(Counter(v20.rearr_classes(NEW, "joint4p_e30").values()))
+    for tag in ("e10", "e20"):
+        for t in ("press_button", "rearrange_blocks"):
+            o, x = success(NEW, f"joint4p_{tag}", t)
+            if x:
+                desc[f"{tag}_{t}"] = {"success": sum(x.values()), "finished": len(x)}
+    out["described"] = desc
+    v21 = _module("v21_verdict", "v21_verdict.py")
+    out["seed_extension_press"] = v21.seed_extension(press) if "main" in press else "not due"
+    return out
+
+
+# ----------------------------------------------------------------------------------------------- card 38
+C38_SEEDS = (19, 20, 21, 22)
+C38_RAW6 = [("v22", "rearr_pw_h100_e30"), ("v22", "rearr_pw_h100_s18_e30")]
+
+
+def c38():
+    task = "rearrange_blocks"
+    out = {"run": "card 38 weight averaging (rearr_pw on the H100 class, four runs): avg10 against raw e30", "sesoi": 0.05,
+           "runs": {}}
+    raw, avg, a3 = {}, {}, {}
+    for sd in C38_SEEDS:
+        run = f"rearr_pw_h100_wa{sd}"
+        order, raw[sd] = success(NEW, f"{run}_e30", task)
+        _, avg[sd] = success(NEW, f"{run}_avg10", task)
+        _, a3[sd] = success(NEW, f"{run}_avg3", task)
+        row = {}
+        for tag, x in (("raw_e30", raw[sd]), ("avg10", avg[sd]), ("avg3", a3[sd])):
+            if x:
+                lab = f"{run}_{'e30' if tag == 'raw_e30' else tag}"
+                row[tag] = {"finished": len(x), "success": sum(x.values()),
+                            "classes": dict(Counter(v20.rearr_classes(NEW, lab).values()))}
+        out["runs"][sd] = row
+    complete = all(len(raw[s]) >= 100 and len(avg[s]) >= 100 for s in C38_SEEDS)
+    if not complete:
+        out["verdict"] = f"WAIT ({sum(len(raw[s]) >= 100 and len(avg[s]) >= 100 for s in C38_SEEDS)} / 4 runs complete)"
+    else:
+        strata = [[(avg[s][x], raw[s][x]) for x in sorted(set(raw[s]) & set(avg[s]))] for s in C38_SEEDS]
+        d, ci = v22.strat_ci(strata)
+        main = {"D": d, "ci95": ci, "pairs_per_run": [len(p) for p in strata]}
+        out["main"] = main
+        word = three(main, 0.05, "AVERAGING HELPS", "NO GAIN")
+        out["verdict"] = word
+        if word == "UNCERTAIN":
+            r2r = {s: success("r2", f"rearr_pw_h100_wa{s}_e30", task)[1] for s in C38_SEEDS}
+            r2a = {s: success("r2", f"rearr_pw_h100_wa{s}_avg10", task)[1] for s in C38_SEEDS}
+            out["extension"] = {"r2_finished": {s: [len(r2r[s]), len(r2a[s])] for s in C38_SEEDS}}
+            if all(len(r2r[s]) >= 100 and len(r2a[s]) >= 100 for s in C38_SEEDS):
+                st2 = [[(avg[s][x], raw[s][x]) for x in sorted(set(raw[s]) & set(avg[s]))]
+                       + [(r2a[s][x], r2r[s][x]) for x in sorted(set(r2r[s]) & set(r2a[s]))] for s in C38_SEEDS]
+                d2, ci2 = v22.strat_ci(st2)
+                e = {"D": d2, "ci95": ci2, "pairs_per_run": [len(p) for p in st2]}
+                out["extension"].update(pooled=e, verdict=three(e, 0.05, "AVERAGING HELPS", "NO GAIN"))
+                out["verdict"] = f"UNCERTAIN at 100 pairs per run -> {out['extension']['verdict']} at 200 pairs per run (pre-set extension)"
+            else:
+                out["extension"]["verdict"] = "WAIT (r2 evaluations: the pre-set extension)"
+    rs = [sum(raw[s].values()) for s in C38_SEEDS if len(raw[s]) >= 100]
+    av = [sum(avg[s].values()) for s in C38_SEEDS if len(avg[s]) >= 100]
+    spread = {}
+    for name, v in (("raw_e30", rs), ("avg10", av)):
+        if v:
+            spread[name] = {"runs": len(v), "mean": round(statistics.mean(v), 2), "range": [min(v), max(v)],
+                            "sd": round(statistics.stdev(v), 2) if len(v) > 1 else None, "worst": min(v)}
+    out["spread"] = spread
+    six = {f"wa{s}": sum(raw[s].values()) for s in C38_SEEDS if len(raw[s]) >= 100}
+    for folder, lab in C38_RAW6:
+        _, x = success(folder, lab, task)
+        if len(x) >= 100:
+            six[lab] = sum(x.values())
+    out["six_raw_h100_trainings"] = six
+    if complete:
+        per = {s: sum(avg[s].values()) - sum(raw[s].values()) for s in C38_SEEDS}
+        out["expectation_written_before"] = {
+            "late oscillation (worst avg10 within 10 of best avg10 and mean avg10 >= mean raw + 5)":
+                (max(av) - min(av) <= 10) and (statistics.mean(av) >= statistics.mean(rs) + 5),
+            "set early (|avg10 - raw| <= 5 in every run)": all(abs(v) <= 5 for v in per.values()),
+            "avg10_minus_raw_per_run": per}
+    return out
+
+
+# ----------------------------------------------------------------------------------------------- card 40
+def train_pairs():
+    p = HERE / "press_train_pairs.json"
+    return {tuple(x) for x in json.loads(p.read_text())["train_pairs"]} if p.exists() else None
+
+
+def c40():
+    out = {"run": "card 40 press_g400 (45 official + 360 generated press_button scenes) against press_fast", "sesoi": 0.15}
+    out, order, new, ref = v22._main_rule(out, "press_button", "press_g400_e10", NEW, "press_fast_e30", "e17", 0.15,
+                                          "COVERAGE HELPS PRESS", "NOT COVERAGE-LIMITED AT 400")
+    desc = {}
+    g = press_described(NEW, "press_g400_e10", new)
+    rows = g.pop("_rows", {}) or {}
+    desc["press_g400_e10"] = g
+    pf = press_described("e17", "press_fast_e30")
+    pf.pop("_rows", None)
+    desc["press_fast_e30"] = pf
+    tp = train_pairs()
+    if tp is not None and rows:
+        cnt = {"present": [0, 0], "absent": [0, 0]}
+        for s_, v in rows.items():
+            c1, c2 = v.get("card_1"), v.get("card_2")
+            if c1 is None or c2 is None:
+                continue
+            k = "present" if (int(c1), int(c2)) in tp else "absent"
+            cnt[k][0] += int(bool(new.get(s_)))
+            cnt[k][1] += 1
+        desc["by_pair_in_training_demos"] = {k: {"success": a, "scenes": b, "rate": round(a / b, 3) if b else None}
+                                             for k, (a, b) in cnt.items()}
+        desc["K_train_pairs"] = len(tp)
+    for tag in ("e5",):
+        _, x = success(NEW, f"press_g400_{tag}", "press_button")
+        if x:
+            desc[f"described_{tag}"] = compare(x, ref, order)
+    o50 = order[:50]
+    _, off = success("v23off", "press_g400_e10_off", "press_button")
+    if off:
+        desc["record_off_1_50"] = compare({k: v for k, v in off.items() if k in set(o50)},
+                                          {k: v for k, v in new.items() if k in set(o50)}, o50)
+    if new:
+        desc["against_87"] = f"{sum(new.values())} vs 87 (pure-WAM best, self-reported)"
+    out["described"] = desc
+    if len(new) >= 100 and g.get("n1_error"):
+        r1, r2 = g["n1_error"]["right"], g["n2_error"]["right"]
+        sc = sum(new.values())
+        bp = desc.get("by_pair_in_training_demos", {})
+        gap = None
+        if bp.get("present", {}).get("rate") is not None and bp.get("absent", {}).get("rate") is not None:
+            gap = round(100 * (bp["present"]["rate"] - bp["absent"]["rate"]), 1)
+        out["expectation_written_before"] = {
+            "coverage-limited (button 1 right >= 80, button 2 right >= 60, success >= 45, absent pairs no worse by > 10)":
+                r1 >= 80 and r2 >= 60 and sc >= 45 and (gap is None or gap <= 10),
+            "not (success within 10 of 26)": abs(sc - 26) <= 10, "present_minus_absent_points": gap}
+    v21 = _module("v21_verdict", "v21_verdict.py")
+    out["seed_extension"] = v21.seed_extension(out)
+    return out
+
+
+# ----------------------------------------------------------------------------------------------- diagnostic 15(a)
+D15A = ["v22:press_cd_e30", "v20:press_told_e30", "e17:press_fast_e30", "e17:press_v3c_e30"]
+
+
+def d15a(items=None):
+    out = {"run": "plan v23 diagnostic 15(a) (described): what the presses on button 2 follow", "items": {}}
+    for it in items or D15A:
+        folder, label = it.split(":", 1)
+        d = press_described(folder, label)
+        d.pop("_rows", None)
+        out["items"][it] = {k: d.get(k) for k in ("lstsq_button2_on_N1_N2_n1", "lstsq_button2_on_N1_N2",
+                                                    "lstsq_button1_on_N1", "success", "error", "episodes") if k in d}
+    out["expectation_written_before"] = "the coefficient of N2 for button 2 far below 1"
+    out["verdict"] = "DESCRIBED" if any(v.get("lstsq_button2_on_N1_N2_n1", {}) and
+                                        (v.get("lstsq_button2_on_N1_N2_n1") or {}).get("coef") for v in out["items"].values()) else "PARTIAL"
+    return out
+
+
+# ----------------------------------------------------------------------------------------------- gate / main
+def gate(name, part, word):
+    f = F / f"V23_{name.upper()}.json"
+    d = json.loads(f.read_text()) if f.exists() else {}
+    src = d if part in ("-", "") else d.get(part, {})
+    v = str(src.get("verdict", ""))
+    if word == "NOT_NO_GAIN":
+        ok = bool(v) and not v.startswith("WAIT") and final_word(v) != "NO GAIN" and not (v.startswith("UNCERTAIN") and "->" not in v)
+    else:
+        ok = v.startswith(word) and "->" not in v
+    print(f"V23 GATE {name} {part} {word}: verdict '{v}' -> {'release' if ok else 'hold'}")
+    return 0 if ok else 3
+
+
+def main():
+    name = sys.argv[1] if len(sys.argv) > 1 else ""
+    if name == "gate":
+        return gate(sys.argv[2], sys.argv[3], sys.argv[4])
+    fns = {"c39": c39, "c38": c38, "c40": c40}
+    if name == "d15a":
+        out = d15a(sys.argv[2:] or None)
+    elif name in fns:
+        out = fns[name]()
+    else:
+        print(__doc__)
+        return 2
+    (F / f"V23_{name.upper()}.json").write_text(json.dumps(out, indent=1, default=str) + "\n")
+    print(json.dumps(out, default=str)[:4000])
+    print(f"V23 {name.upper()}: {out['verdict']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
