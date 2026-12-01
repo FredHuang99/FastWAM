@@ -71,6 +71,7 @@ print("[pgen] check 28:", json.dumps({k: v for k, v in out.items() if k != "trai
 PYEOF
   [ -s $G/CHECK28.json ] || { say "check 28 failed (RECORDS.json / TOLD_TEXT.json?): stop (report)"; exit 1; }
 fi
+cp -p $G/CHECK28.json $F/PRESS_CHECK28.json      # the results snapshot copies outputs/fullft/*.json
 # ---- 1 render gate (official seeds 0-2 with the current code)
 RS=$(cat $OFF/seed.txt | tr -s ' \n' ' ' | xargs -n1 | head -n 3 | tr '\n' ' ')
 if [ ! -s $G/GEN_CHECK_RENDER.json ]; then
@@ -93,6 +94,7 @@ fi
 # ---- 3 checks (top-level pass only)
 $PY scripts/fullft/press_gen_check.py --train $TR --probe $PR --official $OFF --rule $F/PRESS_FAST_RULE.json \
   --render $G/GEN_CHECK_RENDER.json --events-out $EV --out $G/PRESS_GEN_CHECK.json
+cp -p $G/PRESS_GEN_CHECK.json $F/PRESS_GEN_CHECK.json 2>/dev/null; cp -p $G/GEN_CHECK_RENDER.json $F/PRESS_GEN_CHECK_RENDER.json 2>/dev/null
 $PY -c "import json,sys; sys.exit(0 if json.load(open('$G/PRESS_GEN_CHECK.json'))['pass'] is True else 1)" \
   || { say "PRESS GEN CHECK FAIL: nothing cached or uploaded (report)"; exit 1; }
 say "PRESS GEN CHECK PASS"
