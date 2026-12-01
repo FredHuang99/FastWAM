@@ -218,3 +218,7 @@ diag18b-swapT_joint3_s18_e30 | gpu1 | test -f outputs/fullft/q5090/diag18b-swapT
 # cover_blocks, observe_and_pickup (card 42) with rearr_joint3's thresholds -> relay diag/<task>_v3c, with the v20-prep
 # checks (V23_EVENTS_5090.json). CPU, beside the GPU work.
 v23-events | cpu | - | bash scripts/fullft/v23_events_5090.sh
+
+# 12-01 (Opus; plan v23 card 41, described): joint4 e30's swap_T failure split, scenes 1-50, object log (card 11's
+# classes), once its e30 is on the relay.
+swapdesc-joint4_e30 | gpu1 | bash scripts/fullft/relay_has.sh joint4_e30 && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUN=joint4 TAG=e30 bash scripts/fullft/swapT_desc_5090.sh

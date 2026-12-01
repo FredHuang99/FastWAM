@@ -809,6 +809,36 @@ rearr_joint3_s18 | seed=18 data.roots=[/workspace/FastWAM/outputs/s1_dense_joint
 # code) and its thresholds read from PRESS_V3C_RULE.json (the same numbers 0.012 / 0.015 / 0.002); joint4p follows
 # rearr_joint3 (no ordinal), as the card says ("rearr_joint3's exact line + press_button").
 joint4p | data.roots=[/workspace/FastWAM/outputs/s1_dense_joint_h100_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1] data.tasks=[put_back_block,swap_blocks,rearrange_blocks,press_button] history.variant=arprop history.event_max=32 history.lag=0 history.event_delta=0.012 history.event_min_path=0.015 history.event_provisional=0.002 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_put_back_block_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_rearrange_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_v3c.json] | test -f outputs/memory_v2/press/dense_rearrange_blocks_v1/.verified && test -f outputs/fullft/READY_arprop_events_put_back_block_v3c && test -f outputs/fullft/READY_arprop_events_swap_blocks_v3c && test -f outputs/fullft/READY_arprop_events_rearrange_blocks_v3c && test -s outputs/fullft/events/events_press_button_v3c.json
+#
+# Card 41 (plan v23, P1): joint4 = rearr_joint3's exact line + swap_T as a fourth task (swap_T's data; events file
+# events_swap_T_v3c written by the timely writer with rearr_joint3's thresholds, task_v3c_events.py; no weighting,
+# 32 entries, seed 17, 30 frame-epochs, exports e10 / e20 / e30, H200 class). 35,787 updates.
+# Question: the two co-training verdicts come from two different three-task models (swapT_joint3: old writer;
+# rearr_joint3: timely writer). Can one model hold both tasks, with one writer?
+# Registered reading (12-01, before any joint4 episode; A40, official seed-42 scenes 1-100, default noise, 8 executed
+# steps; H200 class, seed 17):
+#   MAIN (non-inferiority, two tasks): swap_T against swapT_joint3 e30 (85) and rearrange_blocks against rearr_joint3
+#   e30 (96): D paired by scene, paired bootstrap 95 % CI (10,000, seed 0), margin -0.10 each: CI lower > -0.10 ->
+#   HOLDS; CI upper < -0.10 -> LOSES; otherwise UNCERTAIN (pre-set extension: both arms again with
+#   MWAM_NOISE_SALT=r2, 200 pairs, the same rule). Card verdict: ONE MODEL HOLDS BOTH if both read HOLDS; LOSES <task>
+#   if one reads LOSES; otherwise UNCERTAIN.
+#   Beside it: put_back_block and swap_blocks against rearr_joint3 e30, margin -0.05, card 2's rule.
+#   Described: swapT_split classes (5090, scenes 1-50) and rearr_split.py classes; swap_T success beside the number of
+#   co-trained tasks (1: 39-49; 3: 85; 4: this run); e10 / e20.
+#   Note written before the run: swap_T changes two things at once here (a fourth task and the timely writer);
+#   diagnostic 16 (record off on swapT_joint3) says whether swap_T reads the record at all.
+#   Written before the run: swap_T >= 80 and rearrange >= 90.
+#   Single trainings: the verdict is about these checkpoints; seed extension as in plan v21 5.5 item 6. A main-table
+#   entry from this run is marked "four tasks co-trained".
+# 12-01 (Opus, registration; plan v23 tonight-doc 6.3 verbatim above, before any joint4 run): line = rearr_joint3's line
+# with the swap_T cache added to data.roots, swap_T added to data.tasks and events_swap_T_v3c.json added to data.events;
+# config.load: rearr_joint3 -> joint4 differs only in data.roots / data.tasks / data.events (checked before commit).
+# events_swap_T_v3c.json: 5090 v23_events_5090.sh (task_v3c_events.py --relay -> diag/swap_T_v3c; demos / events per
+# demo / keys against rule A's file, and a ledger_ready pre-check there); the job fetches it (prepare_data) and checks
+# it against this machine's swap_T cache (ledger_ready.py, marker READY_arprop_events_swap_T_v3c), exactly as
+# rearr_joint3's three files. go/joint4 opens once the file is on the relay. Fact beside the reading: swapT_joint3
+# (card 9b, the swap_T reference 85) trained with the old writer (rule A events_swap_T.json, lag 4).
+joint4 | data.roots=[/workspace/FastWAM/outputs/s1_dense_joint_h100_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_swap_T_v1] data.tasks=[put_back_block,swap_blocks,rearrange_blocks,swap_T] history.variant=arprop history.event_max=32 history.lag=0 history.event_delta=0.012 history.event_min_path=0.015 history.event_provisional=0.002 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_put_back_block_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_rearrange_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_T_v3c.json] | test -f outputs/memory_v2/press/dense_rearrange_blocks_v1/.verified && test -f outputs/fullft/READY_arprop_events_put_back_block_v3c && test -f outputs/fullft/READY_arprop_events_swap_blocks_v3c && test -f outputs/fullft/READY_arprop_events_rearrange_blocks_v3c && test -f outputs/memory_v2/press/dense_swap_T_v1/.verified && test -f outputs/fullft/READY_arprop_events_swap_T_v3c
 
 #
 # 11-28 (Opus): plan v22 card 31 (approved by the user 11-28 15:52, decision A: a diagnostic, never a main-table entry),

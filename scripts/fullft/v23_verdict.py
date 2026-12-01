@@ -11,6 +11,9 @@ closed_loop/v23 (r2 noise in closed_loop/r2). Paired bootstrap as before (deed_v
         the same extension). Described: per button over / right / under, pressed x card table, least squares of the
         presses on button 2 on (N1, N2) (and with button 1's presses), success by N1 + N2, rearr_split classes, against
         press_fast e30 (26) and 87, e10 / e20; the expectation written before.
+  c41   card 41 joint4 (put_back + swap + rearrange + swap_T): MAIN non-inferiority, margin -0.10 each, swap_T against
+        swapT_joint3 e30 (v20, 85) and rearrange against rearr_joint3 e30 (v22, 96): HOLDS / LOSES / UNCERTAIN (pre-set
+        extension); card verdict ONE MODEL HOLDS BOTH / LOSES <task> / UNCERTAIN; beside put_back / swap -0.05.
   c38   card 38 weight averaging (four H100-class runs rearr_pw_h100_wa19..22): MAIN pooled D = mean success(avg10) -
         mean success(raw e30), paired by scene within a run, stratified bootstrap over runs and scenes; SESOI +0.05:
         AVERAGING HELPS / NO GAIN / UNCERTAIN (pre-set extension: raw and avg10 of all four with r2, 200 pairs per run).
@@ -185,6 +188,54 @@ def c39():
     return out
 
 
+# ----------------------------------------------------------------------------------------------- card 41
+def c41():
+    """Card 41 joint4 (put_back + swap + rearrange + swap_T, one model, timely writer), registered 12-01 above joint4:
+    MAIN non-inferiority, margin -0.10 each: swap_T against swapT_joint3 e30 (closed_loop/v20, 85), rearrange against
+    rearr_joint3 e30 (closed_loop/v22, 96): HOLDS / LOSES / UNCERTAIN (pre-set extension). Card verdict: ONE MODEL
+    HOLDS BOTH if both HOLDS; LOSES <task> if one LOSES; otherwise UNCERTAIN. Beside: put_back / swap against
+    rearr_joint3 e30, margin -0.05 (NO HARM / HARM / UNCERTAIN). Described: classes, swap_T beside the number of
+    co-trained tasks, e10 / e20, the expectation written before (swap_T >= 80 and rearrange >= 90)."""
+    out = {"run": "card 41 joint4 (put_back + swap + rearrange + swap_T, one model) against the three-task models"}
+    non_inf(out, "swap_T", "swap_T", "joint4_e30", "swapT_joint3_e30", "v20", -0.10, ("HOLDS", "LOSES"))
+    non_inf(out, "rearrange", "rearrange_blocks", "joint4_e30", "rearr_joint3_e30", "v22", -0.10, ("HOLDS", "LOSES"))
+    for t, k in (("put_back_block", "put_back"), ("swap_blocks", "swap")):
+        non_inf(out, k, t, "joint4_e30", "rearr_joint3_e30", "v22", -0.05)
+    w = {k: final_word(out[k].get("verdict", "WAIT")) for k in ("swap_T", "rearrange", "put_back", "swap")}
+    if any(x.startswith("WAIT") for x in (w["swap_T"], w["rearrange"])):
+        card = "WAIT"
+    elif w["swap_T"] == "HOLDS" and w["rearrange"] == "HOLDS":
+        card = "ONE MODEL HOLDS BOTH"
+    elif "LOSES" in (w["swap_T"], w["rearrange"]):
+        card = "LOSES " + " ".join(t for t in ("swap_T", "rearrange") if w[t] == "LOSES")
+    else:
+        card = "UNCERTAIN"
+    out["card_verdict"] = card
+    out["verdict"] = f"{card} (swap_T: {out['swap_T'].get('verdict')}; rearrange: {out['rearrange'].get('verdict')}; " \
+                     f"put_back: {out['put_back'].get('verdict')}; swap: {out['swap'].get('verdict')})"
+    out["back_to_fable_condition_1"] = w["rearrange"] == "LOSES" or "HARM" in (w["put_back"], w["swap"])
+    out["notify_user"] = out["back_to_fable_condition_1"]
+    out["fablequeue_swap_T_loses"] = w["swap_T"] == "LOSES"
+    desc = {}
+    _, st = success(NEW, "joint4_e30", "swap_T")
+    _, rr = success(NEW, "joint4_e30", "rearrange_blocks")
+    if rr:
+        desc["rearrange_classes"] = dict(Counter(v20.rearr_classes(NEW, "joint4_e30").values()))
+    if st:
+        desc["swap_T_by_number_of_cotrained_tasks"] = {"1": "39-49", "3": 85, "4": sum(st.values())}
+    for tag in ("e10", "e20"):
+        for tk in ("swap_T", "rearrange_blocks"):
+            _, x = success(NEW, f"joint4_{tag}", tk)
+            if x:
+                desc[f"{tag}_{tk}"] = {"success": sum(x.values()), "finished": len(x)}
+    out["described"] = desc
+    if len(st) >= 100 and len(rr) >= 100:
+        out["expectation_written_before"] = {"swap_T >= 80 and rearrange >= 90": sum(st.values()) >= 80 and sum(rr.values()) >= 90}
+    v21 = _module("v21_verdict", "v21_verdict.py")
+    out["seed_extension"] = {k: v21.seed_extension(out[k]) if "main" in out[k] else "not due" for k in ("swap_T", "rearrange")}
+    return out
+
+
 # ----------------------------------------------------------------------------------------------- card 38
 C38_SEEDS = (19, 20, 21, 22)
 C38_RAW6 = [("v22", "rearr_pw_h100_e30"), ("v22", "rearr_pw_h100_s18_e30")]
@@ -348,7 +399,7 @@ def main():
     name = sys.argv[1] if len(sys.argv) > 1 else ""
     if name == "gate":
         return gate(sys.argv[2], sys.argv[3], sys.argv[4])
-    fns = {"c39": c39, "c38": c38, "c40": c40}
+    fns = {"c39": c39, "c38": c38, "c40": c40, "c41": c41}
     if name == "d15a":
         out = d15a(sys.argv[2:] or None)
     elif name in fns:

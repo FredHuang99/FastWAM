@@ -147,7 +147,61 @@ def c38():
     return "\n".join(main) + "\n", ""
 
 
-BLOCKS = {"c39": c39, "c38": c38}
+def c41():
+    run, card = "joint4", "plan v23 card 41 (registered 12-01 in gaas_queue.txt above joint4)"
+    ck = lambda tag: f"{EXP}/{run}_{tag}/export_{tag}.pt"                       # noqa: E731
+    short = {"swap_T": "swapT", "rearrange_blocks": "rearr", "put_back_block": "put", "swap_blocks": "swap"}
+    part = {"swap_T": "swap_T", "rearrange_blocks": "rearrange", "put_back_block": "put_back", "swap_blocks": "swap"}
+    refs = {"swap_T": ("swapT_joint3_e30", f"{EXP}/swapT_joint3_e30/export_e30.pt"),
+            "rearrange_blocks": ("rearr_joint3_e30", f"{EXP}/rearr_joint3_e30/export_e30.pt"),
+            "put_back_block": ("rearr_joint3_e30", f"{EXP}/rearr_joint3_e30/export_e30.pt"),
+            "swap_blocks": ("rearr_joint3_e30", f"{EXP}/rearr_joint3_e30/export_e30.pt")}
+    main = ["# " + "-" * 115,
+            "# 12-01 (Opus; plan v23 card 41): joint4 MAIN on the A40 (new archive). swap_T / rearrange / put_back / swap 1-100,",
+            "# seed-42 banks, default noise, execute 8, closed_loop/v23. Verdict v23_verdict.py c41; pre-set r2 extension per part.", ""]
+    for tag in ("e30", "e10", "e20"):
+        main.append(fetch(run, tag, card))
+    main.append(loop(f"A40-v23-{run}-e30-smoke", [f"A40-fetch-{run}-e30", "A40-prep2-swap_T"],
+                     f"smoke: {run}_e30, swap_T scene 1, one episode finishes on the A40 (closed_loop/v23smoke)",
+                     ck("e30"), f"{run}_e30_smoke", "swap_T", ["--execute", "8", "--limit", "1"], "closed_loop/v23smoke",
+                     timeout=3, smoke=True))
+    allmain = []
+    for tk, s in short.items():
+        after = [f"A40-v23-{run}-e30-smoke"] + (["A40-prep2-rearrange_blocks"] if tk == "rearrange_blocks" else [])
+        p_ = f"A40-v23-{run}-e30-{s}"
+        main += shards(p_, after, f"{card} MAIN: {run}_e30 on {tk} 1-100", ck("e30"), f"{run}_e30", tk, "closed_loop/v23")
+        allmain += ids(p_)
+    main.append(shell("A40-V23-C41-verdict", allmain,
+                      "plan v23 card 41 verdict: v23_verdict.py c41 (swap_T / rearrange HOLDS / LOSES -0.10 -> ONE MODEL HOLDS "
+                      "BOTH / LOSES <task> / UNCERTAIN; put_back / swap -0.05; rearrange LOSES or HARM -> tell the user)",
+                      f"{PY} scripts/fullft/v23_verdict.py c41"))
+    for tk, s in short.items():
+        gid = f"A40-V23-C41-gate-r2-{s}"
+        main.append(shell(gid, ["A40-V23-C41-verdict"],
+                          f"card 41 pre-set extension gate ({part[tk]}): exit 0 only if that part reads UNCERTAIN at 100 pairs",
+                          f"{PY} scripts/fullft/v23_verdict.py gate c41 {part[tk]} UNCERTAIN"))
+        a = ids(f"A40-v23r2-{run}-e30-{s}") + ids(f"A40-v23r2-c41ref-{refs[tk][0]}-{s}")
+        main += shards(f"A40-v23r2-{run}-e30-{s}", [gid], f"card 41 pre-set extension: {run}_e30 on {tk} with r2",
+                       ck("e30"), f"{run}_e30", tk, "closed_loop/r2", env={"MWAM_NOISE_SALT": "r2"})
+        main += shards(f"A40-v23r2-c41ref-{refs[tk][0]}-{s}", [gid], f"card 41 pre-set extension: {refs[tk][0]} on {tk} with r2",
+                       refs[tk][1], refs[tk][0], tk, "closed_loop/r2", env={"MWAM_NOISE_SALT": "r2"})
+        main.append(shell(f"A40-V23-C41-ext-verdict-{s}", a, f"card 41 verdict after the {part[tk]} extension (200 pairs)",
+                          f"{PY} scripts/fullft/v23_verdict.py c41"))
+    desc = ["# 12-01 (Opus; plan v23 card 41, described): joint4 e10 / e20 on swap_T and rearrange_blocks 1-100.", ""]
+    for tag in ("e10", "e20"):
+        sm = f"A40-v23-{run}-{tag}-smoke"
+        desc.append(loop(sm, [f"A40-fetch-{run}-{tag}", "A40-prep2-swap_T"],
+                         f"smoke: {run}_{tag}, swap_T scene 1 (closed_loop/v23smoke)", ck(tag), f"{run}_{tag}_smoke",
+                         "swap_T", ["--execute", "8", "--limit", "1"], "closed_loop/v23smoke", timeout=3, smoke=True))
+        for tk in ("swap_T", "rearrange_blocks"):
+            desc += shards(f"A40-v23-{run}-{tag}-{short[tk]}", [sm] + (["A40-prep2-rearrange_blocks"] if tk == "rearrange_blocks" else []),
+                           f"{card} described: {run}_{tag} on {tk} 1-100", ck(tag), f"{run}_{tag}", tk, "closed_loop/v23")
+    desc.append(shell("A40-V23-C41-report-e10e20", sum([ids(f"A40-v23-{run}-{tg}-{x}") for tg in ("e10", "e20") for x in ("swapT", "rearr")], []),
+                      "card 41 report with the e10 / e20 cells (described)", f"{PY} scripts/fullft/v23_verdict.py c41"))
+    return "\n".join(main) + "\n", "\n".join(desc) + "\n"
+
+
+BLOCKS = {"c39": c39, "c38": c38, "c41": c41}
 
 
 def main():

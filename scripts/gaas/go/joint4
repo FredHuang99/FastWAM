@@ -1,0 +1,4 @@
+# 12-01 (Opus; plan v23 card 41): opens once the timely writer's swap_T events file is on the relay (5090
+# v23_events_5090.sh -> diag/swap_T_v3c); the job fetches it there (prepare_data: *_v3c -> diag/swap_T_v3c) and checks it
+# against this machine's swap_T cache (ledger_ready.py, READY_arprop_events_swap_T_v3c) before the condition.
+test -s outputs/fullft/events/events_swap_T_v3c.json || "${HFPY:-$HOME/mwam/envs/hf-tools/bin/python}" scripts/memory_v2/migrate/relay.py ls --prefix diag/swap_T_v3c 2>/dev/null | grep -q '^events_swap_T_v3c.json '
