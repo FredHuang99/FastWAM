@@ -10,7 +10,7 @@
 #   up     : after the reboot: GPUs listed; persistence mode + power limit 450 W on every GPU listed (user 11-30 17:57);
 #            docker start mwam5090; the tasks stopped by `save` and the queue pause cleared; auto_pull, results_push,
 #            q5090 started; docker restart mwam_robomme (it uses mwam5090's network); a power log
-#            ~/gpu_watch_5090_<date>.csv every 5 s (timestamp, index, power, temperature, SM clock, PCIe gen, Xid-free).
+#            ~/gpu_watch_5090_<date>.csv every 2 s (timestamp, index, power, temperature, SM clock, PCIe gen, Xid-free).
 # Run (save):   docker exec mwam5090 bash -c 'cd /workspace/FastWAM-memory2 && git -c safe.directory="*" pull -q --ff-only origin memory2' && bash -c "$(docker exec mwam5090 cat /workspace/FastWAM-memory2/scripts/fullft/gpu_drop_5090.sh)" _ save
 # Then:         bash ~/gpu_drop_5090.sh reboot        and after it:   bash ~/gpu_drop_5090.sh up
 set -u
@@ -88,8 +88,10 @@ up)
   for i in $(seq 0 $((n - 1))); do sudo nvidia-smi -i $i -pl 450 > /dev/null; done
   say "power limits now:"; nvidia-smi --query-gpu=index,power.limit,power.min_limit,power.max_limit --format=csv,noheader
   W=$HOME/gpu_watch_5090_$(date +%Y%m%d).csv
-  nohup nvidia-smi --query-gpu=timestamp,index,power.draw,temperature.gpu,clocks.sm,pcie.link.gen.current --format=csv,noheader -l 5 >> $W 2>&1 < /dev/null &
-  say "power log -> $W (pid $!)"
+  # 12-02: the 11-30 power log stopped at 18:58 the same day (1 h), so it had nothing at the 12-01 23:14 drop: own session,
+  # every 2 s
+  setsid nohup nvidia-smi --query-gpu=timestamp,index,power.draw,temperature.gpu,clocks.sm,pcie.link.gen.current --format=csv,noheader -l 2 >> $W 2>&1 < /dev/null &
+  sleep 3; say "power log -> $W ($(pgrep -fc 'query-gpu=timestamp,index,power.draw') writer running)"
   docker start $C > /dev/null; sleep 5
   inside "nvidia-smi --query-gpu=index,memory.used --format=csv,noheader"
   inside "cd $F && for id in \$(cat q5090/STOPPED_FOR_REBOOT 2>/dev/null); do rm -f q5090/\$id.failed q5090/\$id.running; echo cleared \$id; done; rm -f q5090/STOPPED_FOR_REBOOT Q5090_PAUSED Q5090_STOP"
