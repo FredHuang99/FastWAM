@@ -218,6 +218,10 @@ press-gen | gpu1 | bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts
 # writer's check presses and the terminal dips at the check button on the official 50 demos beside the generated ones.
 # The re-run that would build the caches is added only after the user approves (it re-runs check 2 in "cards" mode).
 press-gen-dry | cpu | test -f outputs/fullft/q5090/press-gen.failed | PRESS_CHECK_BUTTON=cards PRESS_GEN_DRY=1 bash scripts/fullft/press_gen_5090.sh
+# 12-01 22:4x: the user approved (22:44, "按照你打算的做即可"): check 2 with tonight-doc 6.4's wording (--check-button
+# cards); steps 0-2 are skipped (their files are there), check 3 re-runs, and only a top-level pass builds the two caches
+# and puts them and the events file on the relays (nothing else changed).
+press-gen-2 | gpu1 | test -f outputs/fullft/q5090/press-gen.failed && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PRESS_CHECK_BUTTON=cards bash scripts/fullft/press_gen_5090.sh
 
 # 12-01 17:3x (Opus; plan v23 automation item 7): RoboMME evaluations as 5090-queue tasks through the resident client
 # (robomme_daemon.py in robomme:582ab30, started ONCE by the user on the host: Status 13.7; it joins mwam5090's network).
@@ -261,7 +265,7 @@ press-check28-copy | cpu | test -s outputs/fullft/gen_press/CHECK28.json | cp -p
 # 12-01 17:3x (Opus; plan v23 card 40, registered in gaas_queue.txt above press_g400): after the generation, the new
 # H200 job's own readiness check of press_g400 run here first (ledger_ready over both caches with both events files);
 # PASS -> diag/press_button_fast_g360/PRESS_G400_PRECHECK.json on the relay, which go/press_g400 waits for. CPU.
-press-g400-precheck | cpu | test -f outputs/fullft/q5090/press-gen.done | bash scripts/fullft/press_g400_precheck_5090.sh
+press-g400-precheck | cpu | test -f outputs/fullft/q5090/press-gen.done -o -f outputs/fullft/q5090/press-gen-2.done | bash scripts/fullft/press_g400_precheck_5090.sh
 
 # 12-01 17:4x (Opus; plan v23 check 32 for diagnostic 19): the official demos' scene seeds of the nine tasks (seed.txt,
 # here) -> outputs/fullft/CHECK32_OFFICIAL.json (count, min, max, any >= 100,000), beside the A40's check of the seed-0
