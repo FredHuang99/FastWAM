@@ -17,6 +17,12 @@ so every later draw, stays the benchmark's) and only replaces the value it retur
 its objects and their poses are the seed's; the shelf shows candidate K; the expert picks candidate K. A seed whose table
 holds K or fewer candidates is skipped (no episode). Every setup writes one line to <save_path>/targets.jsonl
 (seed, forced K, the benchmark's own draw, number of candidates, phase).
+12-01 plan v23 card 40 (press_button only; default off = exactly as before): --press-quota Q keeps a seed only while its
+count pair (card_id_1, card_id_2, read from the environment after setup_demo; envs/press_button.py l.19-20 draw N1 in
+1-9, N2 in 1..10-N1) has fewer than Q expert-successful seeds; --press-probe keeps the first expert-successful seed of
+each N1 in 1-8 (N2 as drawn). Nothing in the environment is changed: a seed whose pair is full is set up, read and
+closed (skipped, no expert run). Every setup writes <save_path>/cards.jsonl (seed, n1, n2, kept / skipped / expert
+failed). --max-tries caps the seeds tried in phase 1 (then phase 2 saves what was kept).
 """
 from __future__ import annotations
 
@@ -86,13 +92,23 @@ def main():
     ap.add_argument("--episodes", type=int, default=None)
     ap.add_argument("--out", required=True)
     ap.add_argument("--target", type=int, default=None, help="11-27 card 25: force candidate K as the target")
+    ap.add_argument("--press-quota", type=int, default=0, help="12-01 card 40: seeds per (N1, N2) pair (press_button)")
+    ap.add_argument("--press-probe", action="store_true", help="12-01 card 40: one seed per N1 in 1-8 (probe scenes)")
+    ap.add_argument("--max-tries", type=int, default=0, help="12-01: at most this many seeds tried in phase 1 (0 = no cap)")
     args = ap.parse_args()
+    press = bool(args.press_quota) or bool(args.press_probe)
+    if press and args.task != "press_button":
+        raise SystemExit("--press-quota / --press-probe are for press_button only")
     if (args.start_seed is None) == (args.seeds is None):
         raise SystemExit("give exactly one of --start-seed / --seeds")
     cd = load_collect()
     if args.target is not None:
         install_target_hook(args.task, int(args.target))
-    want = len(args.seeds) if args.seeds is not None else int(args.episodes)
+    want = len(args.seeds) if args.seeds is not None else int(args.episodes or 0)
+    if args.press_quota:
+        want = 45 * int(args.press_quota)
+    elif args.press_probe:
+        want = 8
     UnStableError = getattr(cd, "UnStableError", Exception)
 
     def run_seeds(TASK_ENV, a):
@@ -111,8 +127,30 @@ def main():
         epid = (max(seed_list) + 1 if seed_list else args.start_seed) if queue is None else None
         tried = 0
         a["need_plan"] = True
+        cards_file = os.path.join(a["save_path"], "cards.jsonl")
+        pair_of = {}
+        if press and os.path.exists(cards_file):
+            for x in map(json.loads, open(cards_file).read().splitlines()):
+                if x.get("status") == "kept":
+                    pair_of[int(x["seed"])] = (int(x["n1"]), int(x["n2"]))
+
+        def key(n1, n2):
+            return n1 if args.press_probe else (n1, n2)
+
+        def full(n1, n2):
+            if args.press_probe and not 1 <= n1 <= 8:
+                return True
+            have = sum(1 for sd in seed_list if sd in pair_of and key(*pair_of[sd]) == key(n1, n2))
+            return have >= (1 if args.press_probe else int(args.press_quota))
+
+        def note_card(seed, n1, n2, status):
+            with open(cards_file, "a") as f:
+                f.write(json.dumps({"seed": int(seed), "n1": int(n1), "n2": int(n2), "status": status}) + "\n")
         # ---- phase 1: seeds whose expert succeeds (collect_data.run, seed loop changed only)
         while len(seed_list) < want:
+            if args.max_tries and tried >= int(args.max_tries):
+                print(f"[gen] max tries {args.max_tries} reached with {len(seed_list)} of {want}", flush=True)
+                break
             if queue is not None:
                 if not queue:
                     break
@@ -132,13 +170,26 @@ def main():
                         if queue is None:
                             epid += 1
                         continue
+                if press:
+                    n1, n2 = int(TASK_ENV.card_id_1), int(TASK_ENV.card_id_2)
+                    if full(n1, n2):
+                        note_card(epid, n1, n2, "skipped")
+                        TASK_ENV.close_env()
+                        if queue is None:
+                            epid += 1
+                        continue
                 TASK_ENV.play_once()
                 if TASK_ENV.plan_success and TASK_ENV.check_success():
                     print(f"[gen] seed {epid}: expert success -> episode {suc_num}", flush=True)
                     seed_list.append(epid)
                     TASK_ENV.save_traj_data(suc_num)
+                    if press:
+                        pair_of[epid] = (n1, n2)
+                        note_card(epid, n1, n2, "kept")
                 else:
                     print(f"[gen] seed {epid}: expert failed", flush=True)
+                    if press:
+                        note_card(epid, n1, n2, "expert failed")
                 TASK_ENV.close_env()
             except UnStableError as e:
                 print(f"[gen] seed {epid}: unstable ({e})", flush=True)

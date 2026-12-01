@@ -929,6 +929,12 @@ def cmd_gen(args):
                ["--start-seed", str(args.start_seed), "--episodes", str(args.episodes)]
         if int(getattr(args, "gen_target", -1)) >= 0:                      # 11-27 card 25 (off by default)
             cmd += ["--target", str(int(args.gen_target))]
+        if int(getattr(args, "gen_press_quota", 0)) > 0:                   # 12-01 card 40 (off by default)
+            cmd += ["--press-quota", str(int(args.gen_press_quota))]
+        if getattr(args, "gen_press_probe", False):
+            cmd += ["--press-probe"]
+        if int(getattr(args, "gen_max_tries", 0)) > 0:
+            cmd += ["--max-tries", str(int(args.gen_max_tries))]
         root = Path(spec.root) / sim_cfg["closed_loop"]["simulator_root"]
         print(f"[gen] {now()} {task}: {' '.join(cmd[3:])} (cwd {root}; simulator {cmd[0]})", flush=True)
         subprocess.run(cmd, cwd=root, env=env, check=True)
@@ -1310,6 +1316,9 @@ def main(argv=None):
     ap.add_argument("--gen-seeds", type=int, nargs="*", default=[], help="gen: exactly these seeds (render check)")
     ap.add_argument("--gen-target", type=int, default=-1, help="gen, 11-27 card 25: force candidate K as the target "
                     "(observe_and_pickup; -1 = off, the benchmark's own draw)")
+    ap.add_argument("--gen-press-quota", type=int, default=0, help="gen, 12-01 card 40: seeds per press_button count pair")
+    ap.add_argument("--gen-press-probe", action="store_true", help="gen, 12-01 card 40: one seed per N1 in 1-8")
+    ap.add_argument("--gen-max-tries", type=int, default=0, help="gen, 12-01: cap on the seeds tried in phase 1")
     ap.add_argument("--config", type=Path, default=Path("configs/memory_v2/train_v2_A.yaml"), help="only for --checkpoint init")
     ap.add_argument("--set", action="append", default=[], help="config override on top of the checkpoint's config")
     ap.add_argument("--checkpoint", default="init", help="memory_v2 checkpoint (.pt) or 'init'")

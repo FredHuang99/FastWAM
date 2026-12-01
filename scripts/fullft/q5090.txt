@@ -196,3 +196,8 @@ gen800b-2 | gpu | - | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); GE
 # because the train half of this script took GPU1 off the bus three times in a row (11-27, 11-30 00:41, 11-30 14:56).
 # Runs only once GPU1's power limit is <= 460 W (the user's cap at reboot; nvidia-smi reads it inside the container).
 probe-obs_cf800_e10-train | gpu1 | bash scripts/fullft/relay_has.sh obs_cf800_e10 && awk -v p="$(nvidia-smi -i 1 --query-gpu=power.limit --format=csv,noheader,nounits 2>/dev/null)" 'BEGIN{exit !(p != "" && p+0 <= 460)}' | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); SPLITS=train RUNS=obs_cf800 TAG=e10 bash scripts/fullft/card13b_5090.sh
+
+# 12-01 16:5x (Opus; plan v23 card 40 / tonight-doc 6.4, user 16:08 item A): generated press_button scenes (45 pairs x 8
+# + 8 probe scenes, seeds 31,000,000+), check 28 first, card 8's render gate, the generation checks, then the two caches
+# and the events file to the relays. GPU lines from now on wait for GPU1's power limit to read 450 W (power_ok.sh).
+press-gen | gpu1 | bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); bash scripts/fullft/press_gen_5090.sh
