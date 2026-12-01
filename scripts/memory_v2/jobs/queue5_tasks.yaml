@@ -23232,6 +23232,910 @@ tasks:
   command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v22_verdict.py desc rearrange_blocks e6:rearrange_ar_e30 v22:rearrange_ar_s18_e30 v22:rearrange_arprop_s18_e30 --name=c33"
   pass_if: "m['rc'] == 0"
 
+# 12-01 (Opus; plan v23 tonight-doc 6.5, diagnostics 16-18(a), described only; definitions and the expectations written
+# before are in diag_v23.py's docstring and Status 12.34; committed before any of their episodes). Order: after the new
+# runs' evaluations above (cards 28 / 33), d16 -> d17 -> d18(a).
+
+- id: A40-d16-rearr_joint3_e30-off-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-rearrange_blocks]
+  requires_pass: [A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 16 (described): rearr_joint3_e30 off on rearrange_blocks 1-50; shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30_off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "0/5"]
+  output: closed_loop/d16
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "off"}
+
+- id: A40-d16-rearr_joint3_e30-off-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-rearrange_blocks]
+  requires_pass: [A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 16 (described): rearr_joint3_e30 off on rearrange_blocks 1-50; shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30_off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "1/5"]
+  output: closed_loop/d16
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "off"}
+
+- id: A40-d16-rearr_joint3_e30-off-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-rearrange_blocks]
+  requires_pass: [A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 16 (described): rearr_joint3_e30 off on rearrange_blocks 1-50; shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30_off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "2/5"]
+  output: closed_loop/d16
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "off"}
+
+- id: A40-d16-rearr_joint3_e30-off-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-rearrange_blocks]
+  requires_pass: [A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 16 (described): rearr_joint3_e30 off on rearrange_blocks 1-50; shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30_off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "3/5"]
+  output: closed_loop/d16
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "off"}
+
+- id: A40-d16-rearr_joint3_e30-off-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-rearrange_blocks]
+  requires_pass: [A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 16 (described): rearr_joint3_e30 off on rearrange_blocks 1-50; shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30_off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "4/5"]
+  output: closed_loop/d16
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "off"}
+
+- id: A40-d16-rearr_joint3_e30-mfirst-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-rearrange_blocks]
+  requires_pass: [A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 16 (described): rearr_joint3_e30 mfirst on rearrange_blocks 1-50; shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30_mfirst
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "0/5"]
+  output: closed_loop/d16
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "first"}
+
+- id: A40-d16-rearr_joint3_e30-mfirst-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-rearrange_blocks]
+  requires_pass: [A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 16 (described): rearr_joint3_e30 mfirst on rearrange_blocks 1-50; shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30_mfirst
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "1/5"]
+  output: closed_loop/d16
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "first"}
+
+- id: A40-d16-rearr_joint3_e30-mfirst-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-rearrange_blocks]
+  requires_pass: [A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 16 (described): rearr_joint3_e30 mfirst on rearrange_blocks 1-50; shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30_mfirst
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "2/5"]
+  output: closed_loop/d16
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "first"}
+
+- id: A40-d16-rearr_joint3_e30-mfirst-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-rearrange_blocks]
+  requires_pass: [A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 16 (described): rearr_joint3_e30 mfirst on rearrange_blocks 1-50; shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30_mfirst
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "3/5"]
+  output: closed_loop/d16
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "first"}
+
+- id: A40-d16-rearr_joint3_e30-mfirst-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-rearrange_blocks]
+  requires_pass: [A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 16 (described): rearr_joint3_e30 mfirst on rearrange_blocks 1-50; shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30_mfirst
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "4/5"]
+  output: closed_loop/d16
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "first"}
+
+- id: A40-d16-rearr_joint3_e30-mnear-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-rearrange_blocks]
+  requires_pass: [A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 16 (described): rearr_joint3_e30 mnear on rearrange_blocks 1-50; shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30_mnear
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "0/5"]
+  output: closed_loop/d16
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "near"}
+
+- id: A40-d16-rearr_joint3_e30-mnear-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-rearrange_blocks]
+  requires_pass: [A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 16 (described): rearr_joint3_e30 mnear on rearrange_blocks 1-50; shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30_mnear
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "1/5"]
+  output: closed_loop/d16
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "near"}
+
+- id: A40-d16-rearr_joint3_e30-mnear-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-rearrange_blocks]
+  requires_pass: [A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 16 (described): rearr_joint3_e30 mnear on rearrange_blocks 1-50; shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30_mnear
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "2/5"]
+  output: closed_loop/d16
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "near"}
+
+- id: A40-d16-rearr_joint3_e30-mnear-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-rearrange_blocks]
+  requires_pass: [A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 16 (described): rearr_joint3_e30 mnear on rearrange_blocks 1-50; shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30_mnear
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "3/5"]
+  output: closed_loop/d16
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "near"}
+
+- id: A40-d16-rearr_joint3_e30-mnear-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-rearrange_blocks]
+  requires_pass: [A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 16 (described): rearr_joint3_e30 mnear on rearrange_blocks 1-50; shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30_mnear
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "4/5"]
+  output: closed_loop/d16
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "near"}
+
+- id: A40-d16-swapT_joint3_e30-off-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-swap_T]
+  requires_pass: [A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 16 (described): swapT_joint3_e30 off on swap_T 1-50; shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_joint3_e30/export_e30.pt
+  label: swapT_joint3_e30_off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "0/5"]
+  output: closed_loop/d16
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "off"}
+
+- id: A40-d16-swapT_joint3_e30-off-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-swap_T]
+  requires_pass: [A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 16 (described): swapT_joint3_e30 off on swap_T 1-50; shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_joint3_e30/export_e30.pt
+  label: swapT_joint3_e30_off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "1/5"]
+  output: closed_loop/d16
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "off"}
+
+- id: A40-d16-swapT_joint3_e30-off-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-swap_T]
+  requires_pass: [A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 16 (described): swapT_joint3_e30 off on swap_T 1-50; shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_joint3_e30/export_e30.pt
+  label: swapT_joint3_e30_off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "2/5"]
+  output: closed_loop/d16
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "off"}
+
+- id: A40-d16-swapT_joint3_e30-off-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-swap_T]
+  requires_pass: [A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 16 (described): swapT_joint3_e30 off on swap_T 1-50; shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_joint3_e30/export_e30.pt
+  label: swapT_joint3_e30_off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "3/5"]
+  output: closed_loop/d16
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "off"}
+
+- id: A40-d16-swapT_joint3_e30-off-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-swap_T]
+  requires_pass: [A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 16 (described): swapT_joint3_e30 off on swap_T 1-50; shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_joint3_e30/export_e30.pt
+  label: swapT_joint3_e30_off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "4/5"]
+  output: closed_loop/d16
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "off"}
+
+- id: A40-d16-swapT_joint3_e30-mfirst-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-swap_T]
+  requires_pass: [A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 16 (described): swapT_joint3_e30 mfirst on swap_T 1-50; shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_joint3_e30/export_e30.pt
+  label: swapT_joint3_e30_mfirst
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "0/5"]
+  output: closed_loop/d16
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "first"}
+
+- id: A40-d16-swapT_joint3_e30-mfirst-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-swap_T]
+  requires_pass: [A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 16 (described): swapT_joint3_e30 mfirst on swap_T 1-50; shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_joint3_e30/export_e30.pt
+  label: swapT_joint3_e30_mfirst
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "1/5"]
+  output: closed_loop/d16
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "first"}
+
+- id: A40-d16-swapT_joint3_e30-mfirst-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-swap_T]
+  requires_pass: [A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 16 (described): swapT_joint3_e30 mfirst on swap_T 1-50; shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_joint3_e30/export_e30.pt
+  label: swapT_joint3_e30_mfirst
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "2/5"]
+  output: closed_loop/d16
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "first"}
+
+- id: A40-d16-swapT_joint3_e30-mfirst-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-swap_T]
+  requires_pass: [A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 16 (described): swapT_joint3_e30 mfirst on swap_T 1-50; shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_joint3_e30/export_e30.pt
+  label: swapT_joint3_e30_mfirst
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "3/5"]
+  output: closed_loop/d16
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "first"}
+
+- id: A40-d16-swapT_joint3_e30-mfirst-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-swap_T]
+  requires_pass: [A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 16 (described): swapT_joint3_e30 mfirst on swap_T 1-50; shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_joint3_e30/export_e30.pt
+  label: swapT_joint3_e30_mfirst
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "4/5"]
+  output: closed_loop/d16
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "first"}
+
+- id: A40-d16-swapT_joint3_e30-mnear-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-swap_T]
+  requires_pass: [A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 16 (described): swapT_joint3_e30 mnear on swap_T 1-50; shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_joint3_e30/export_e30.pt
+  label: swapT_joint3_e30_mnear
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "0/5"]
+  output: closed_loop/d16
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "near"}
+
+- id: A40-d16-swapT_joint3_e30-mnear-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-swap_T]
+  requires_pass: [A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 16 (described): swapT_joint3_e30 mnear on swap_T 1-50; shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_joint3_e30/export_e30.pt
+  label: swapT_joint3_e30_mnear
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "1/5"]
+  output: closed_loop/d16
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "near"}
+
+- id: A40-d16-swapT_joint3_e30-mnear-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-swap_T]
+  requires_pass: [A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 16 (described): swapT_joint3_e30 mnear on swap_T 1-50; shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_joint3_e30/export_e30.pt
+  label: swapT_joint3_e30_mnear
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "2/5"]
+  output: closed_loop/d16
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "near"}
+
+- id: A40-d16-swapT_joint3_e30-mnear-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-swap_T]
+  requires_pass: [A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 16 (described): swapT_joint3_e30 mnear on swap_T 1-50; shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_joint3_e30/export_e30.pt
+  label: swapT_joint3_e30_mnear
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "3/5"]
+  output: closed_loop/d16
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "near"}
+
+- id: A40-d16-swapT_joint3_e30-mnear-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-swap_T]
+  requires_pass: [A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 16 (described): swapT_joint3_e30 mnear on swap_T 1-50; shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_joint3_e30/export_e30.pt
+  label: swapT_joint3_e30_mnear
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "4/5"]
+  output: closed_loop/d16
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "near"}
+
+- id: A40-d16-report
+  lane: a40cpu
+  kind: shell
+  after: [A40-d16-rearr_joint3_e30-off-s0, A40-d16-rearr_joint3_e30-off-s1, A40-d16-rearr_joint3_e30-off-s2, A40-d16-rearr_joint3_e30-off-s3, A40-d16-rearr_joint3_e30-off-s4, A40-d16-rearr_joint3_e30-mfirst-s0, A40-d16-rearr_joint3_e30-mfirst-s1, A40-d16-rearr_joint3_e30-mfirst-s2, A40-d16-rearr_joint3_e30-mfirst-s3, A40-d16-rearr_joint3_e30-mfirst-s4, A40-d16-rearr_joint3_e30-mnear-s0, A40-d16-rearr_joint3_e30-mnear-s1, A40-d16-rearr_joint3_e30-mnear-s2, A40-d16-rearr_joint3_e30-mnear-s3, A40-d16-rearr_joint3_e30-mnear-s4, A40-d16-swapT_joint3_e30-off-s0, A40-d16-swapT_joint3_e30-off-s1, A40-d16-swapT_joint3_e30-off-s2, A40-d16-swapT_joint3_e30-off-s3, A40-d16-swapT_joint3_e30-off-s4, A40-d16-swapT_joint3_e30-mfirst-s0, A40-d16-swapT_joint3_e30-mfirst-s1, A40-d16-swapT_joint3_e30-mfirst-s2, A40-d16-swapT_joint3_e30-mfirst-s3, A40-d16-swapT_joint3_e30-mfirst-s4, A40-d16-swapT_joint3_e30-mnear-s0, A40-d16-swapT_joint3_e30-mnear-s1, A40-d16-swapT_joint3_e30-mnear-s2, A40-d16-swapT_joint3_e30-mnear-s3, A40-d16-swapT_joint3_e30-mnear-s4]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "plan v23 diagnostic 16 report (diag_v23.py d16)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag_v23.py d16"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-d17-obs_s1600_e10-mfirst-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-observe_and_pickup]
+  requires_pass: [A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 17 (described): obs_s1600_e10 first frame masked, observe_and_pickup 1-50; shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
+  label: obs_s1600_e10_mfirst
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "0/5"]
+  output: closed_loop/d17
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "first"}
+
+- id: A40-d17-obs_s1600_e10-mfirst-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-observe_and_pickup]
+  requires_pass: [A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 17 (described): obs_s1600_e10 first frame masked, observe_and_pickup 1-50; shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
+  label: obs_s1600_e10_mfirst
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "1/5"]
+  output: closed_loop/d17
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "first"}
+
+- id: A40-d17-obs_s1600_e10-mfirst-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-observe_and_pickup]
+  requires_pass: [A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 17 (described): obs_s1600_e10 first frame masked, observe_and_pickup 1-50; shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
+  label: obs_s1600_e10_mfirst
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "2/5"]
+  output: closed_loop/d17
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "first"}
+
+- id: A40-d17-obs_s1600_e10-mfirst-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-observe_and_pickup]
+  requires_pass: [A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 17 (described): obs_s1600_e10 first frame masked, observe_and_pickup 1-50; shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
+  label: obs_s1600_e10_mfirst
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "3/5"]
+  output: closed_loop/d17
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "first"}
+
+- id: A40-d17-obs_s1600_e10-mfirst-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-observe_and_pickup]
+  requires_pass: [A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 17 (described): obs_s1600_e10 first frame masked, observe_and_pickup 1-50; shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
+  label: obs_s1600_e10_mfirst
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "4/5"]
+  output: closed_loop/d17
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "first"}
+
+- id: A40-d17-obs_cf800_e10_x16-mfirst-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-observe_and_pickup]
+  requires_pass: [A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 17 (described): obs_cf800_e10_x16 first frame masked, observe_and_pickup 1-50; shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_e10/export_e10.pt
+  label: obs_cf800_e10_x16_mfirst
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "16", "--limit", "50", "--shard", "0/5"]
+  output: closed_loop/d17
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "first"}
+
+- id: A40-d17-obs_cf800_e10_x16-mfirst-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-observe_and_pickup]
+  requires_pass: [A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 17 (described): obs_cf800_e10_x16 first frame masked, observe_and_pickup 1-50; shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_e10/export_e10.pt
+  label: obs_cf800_e10_x16_mfirst
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "16", "--limit", "50", "--shard", "1/5"]
+  output: closed_loop/d17
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "first"}
+
+- id: A40-d17-obs_cf800_e10_x16-mfirst-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-observe_and_pickup]
+  requires_pass: [A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 17 (described): obs_cf800_e10_x16 first frame masked, observe_and_pickup 1-50; shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_e10/export_e10.pt
+  label: obs_cf800_e10_x16_mfirst
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "16", "--limit", "50", "--shard", "2/5"]
+  output: closed_loop/d17
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "first"}
+
+- id: A40-d17-obs_cf800_e10_x16-mfirst-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-observe_and_pickup]
+  requires_pass: [A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 17 (described): obs_cf800_e10_x16 first frame masked, observe_and_pickup 1-50; shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_e10/export_e10.pt
+  label: obs_cf800_e10_x16_mfirst
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "16", "--limit", "50", "--shard", "3/5"]
+  output: closed_loop/d17
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "first"}
+
+- id: A40-d17-obs_cf800_e10_x16-mfirst-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-observe_and_pickup]
+  requires_pass: [A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 17 (described): obs_cf800_e10_x16 first frame masked, observe_and_pickup 1-50; shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf800_e10/export_e10.pt
+  label: obs_cf800_e10_x16_mfirst
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "16", "--limit", "50", "--shard", "4/5"]
+  output: closed_loop/d17
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "first"}
+
+- id: A40-d17-report
+  lane: a40cpu
+  kind: shell
+  after: [A40-d17-obs_s1600_e10-mfirst-s0, A40-d17-obs_s1600_e10-mfirst-s1, A40-d17-obs_s1600_e10-mfirst-s2, A40-d17-obs_s1600_e10-mfirst-s3, A40-d17-obs_s1600_e10-mfirst-s4, A40-d17-obs_cf800_e10_x16-mfirst-s0, A40-d17-obs_cf800_e10_x16-mfirst-s1, A40-d17-obs_cf800_e10_x16-mfirst-s2, A40-d17-obs_cf800_e10_x16-mfirst-s3, A40-d17-obs_cf800_e10_x16-mfirst-s4]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "plan v23 diagnostic 17 report (diag_v23.py d17; >= 20/50 -> tell the user)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag_v23.py d17"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-d18-swapT_joint3-s50-a0
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-swap_T]
+  requires_pass: [A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 18(a) (described): swapT_joint3_e30 with 50 denoising steps, swap_T 1-50; shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_joint3_e30/export_e30.pt
+  label: swapT_joint3_e30_s50
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "50", "--shard", "0/5"]
+  output: closed_loop/d18
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d18-swapT_joint3-s50-a1
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-swap_T]
+  requires_pass: [A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 18(a) (described): swapT_joint3_e30 with 50 denoising steps, swap_T 1-50; shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_joint3_e30/export_e30.pt
+  label: swapT_joint3_e30_s50
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "50", "--shard", "1/5"]
+  output: closed_loop/d18
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d18-swapT_joint3-s50-a2
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-swap_T]
+  requires_pass: [A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 18(a) (described): swapT_joint3_e30 with 50 denoising steps, swap_T 1-50; shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_joint3_e30/export_e30.pt
+  label: swapT_joint3_e30_s50
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "50", "--shard", "2/5"]
+  output: closed_loop/d18
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d18-swapT_joint3-s50-a3
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-swap_T]
+  requires_pass: [A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 18(a) (described): swapT_joint3_e30 with 50 denoising steps, swap_T 1-50; shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_joint3_e30/export_e30.pt
+  label: swapT_joint3_e30_s50
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "50", "--shard", "3/5"]
+  output: closed_loop/d18
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d18-swapT_joint3-s50-a4
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-swap_T]
+  requires_pass: [A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 18(a) (described): swapT_joint3_e30 with 50 denoising steps, swap_T 1-50; shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_joint3_e30/export_e30.pt
+  label: swapT_joint3_e30_s50
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "50", "--shard", "4/5"]
+  output: closed_loop/d18
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d18-gate
+  lane: a40cpu
+  kind: shell
+  after: [A40-d18-swapT_joint3-s50-a0, A40-d18-swapT_joint3-s50-a1, A40-d18-swapT_joint3-s50-a2, A40-d18-swapT_joint3-s50-a3, A40-d18-swapT_joint3-s50-a4]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "plan v23 diagnostic 18(a) gate: >= 8 more successes than the unmodified episodes on 1-50 -> 51-100 (diag_v23.py d18gate)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag_v23.py d18gate"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-d18-swapT_joint3-s50-b0
+  lane: a40
+  kind: closed_loop
+  after: [A40-d18-gate]
+  requires_pass: [A40-d18-gate]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 18(a) (described): swapT_joint3_e30 with 50 denoising steps, swap_T 51-100 (released by the +8 gate); shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_joint3_e30/export_e30.pt
+  label: swapT_joint3_e30_s50
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--from-scene", "51", "--limit", "50", "--shard", "0/5"]
+  output: closed_loop/d18
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d18-swapT_joint3-s50-b1
+  lane: a40
+  kind: closed_loop
+  after: [A40-d18-gate]
+  requires_pass: [A40-d18-gate]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 18(a) (described): swapT_joint3_e30 with 50 denoising steps, swap_T 51-100 (released by the +8 gate); shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_joint3_e30/export_e30.pt
+  label: swapT_joint3_e30_s50
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--from-scene", "51", "--limit", "50", "--shard", "1/5"]
+  output: closed_loop/d18
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d18-swapT_joint3-s50-b2
+  lane: a40
+  kind: closed_loop
+  after: [A40-d18-gate]
+  requires_pass: [A40-d18-gate]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 18(a) (described): swapT_joint3_e30 with 50 denoising steps, swap_T 51-100 (released by the +8 gate); shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_joint3_e30/export_e30.pt
+  label: swapT_joint3_e30_s50
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--from-scene", "51", "--limit", "50", "--shard", "2/5"]
+  output: closed_loop/d18
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d18-swapT_joint3-s50-b3
+  lane: a40
+  kind: closed_loop
+  after: [A40-d18-gate]
+  requires_pass: [A40-d18-gate]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 18(a) (described): swapT_joint3_e30 with 50 denoising steps, swap_T 51-100 (released by the +8 gate); shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_joint3_e30/export_e30.pt
+  label: swapT_joint3_e30_s50
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--from-scene", "51", "--limit", "50", "--shard", "3/5"]
+  output: closed_loop/d18
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d18-swapT_joint3-s50-b4
+  lane: a40
+  kind: closed_loop
+  after: [A40-d18-gate]
+  requires_pass: [A40-d18-gate]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v23 diagnostic 18(a) (described): swapT_joint3_e30 with 50 denoising steps, swap_T 51-100 (released by the +8 gate); shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_joint3_e30/export_e30.pt
+  label: swapT_joint3_e30_s50
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--from-scene", "51", "--limit", "50", "--shard", "4/5"]
+  output: closed_loop/d18
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d18-report
+  lane: a40cpu
+  kind: shell
+  after: [A40-d18-swapT_joint3-s50-a0, A40-d18-swapT_joint3-s50-a1, A40-d18-swapT_joint3-s50-a2, A40-d18-swapT_joint3-s50-a3, A40-d18-swapT_joint3-s50-a4]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "plan v23 diagnostic 18(a) report on 1-50 (diag_v23.py d18)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag_v23.py d18"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-d18-report100
+  lane: a40cpu
+  kind: shell
+  after: [A40-d18-swapT_joint3-s50-b0, A40-d18-swapT_joint3-s50-b1, A40-d18-swapT_joint3-s50-b2, A40-d18-swapT_joint3-s50-b3, A40-d18-swapT_joint3-s50-b4]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "plan v23 diagnostic 18(a) report on 1-100 after the gated half (diag_v23.py d18; reaches the line -> tell the user)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag_v23.py d18"
+  pass_if: "m['rc'] == 0"
+
 - id: A40-fetch-ranking_v3a_s18-e30
   lane: a40cpu
   kind: shell
