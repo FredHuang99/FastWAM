@@ -248,3 +248,8 @@ press-g400-precheck | cpu | test -f outputs/fullft/q5090/press-gen.done | bash s
 # here) -> outputs/fullft/CHECK32_OFFICIAL.json (count, min, max, any >= 100,000), beside the A40's check of the seed-0
 # banks against every other bank there and every generated seed. CPU, seconds.
 check32-official | cpu | - | /opt/mwam/bin/python scripts/fullft/check32.py official
+
+# 12-01 17:5x (Opus; plan v23 diagnostic 15(a), described): the same least squares on the 30 development episodes of
+# press_cd e30 (dev-press_cd_e30-cdcheck, 12-01 13:31-14:43: told counts, oracle record) -> outputs/fullft/V23_D15A.json
+# here (the A40 writes its own for the A40 episodes). CPU.
+d15a-dev | cpu | test -d outputs/memory_v2/closed_loop/dev7/press_cd_e30 | /opt/mwam/bin/python scripts/fullft/v23_verdict.py d15a dev7:press_cd_e30

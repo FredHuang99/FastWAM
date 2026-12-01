@@ -39171,6 +39171,17 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 
+# 12-01 (Opus; plan v23 diagnostic 15(a), described): what the presses on button 2 follow (least squares on N1, N2 and
+# the presses on button 1) for press_cd / press_told / press_fast / press_v3c e30 (A40 episodes). CPU, minutes.
+- id: A40-d15a
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "plan v23 diagnostic 15(a) (described): v23_verdict.py d15a -> outputs/fullft/V23_D15A.json; written before: the coefficient of N2 for button 2 far below 1"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v23_verdict.py d15a"
+  pass_if: "m['rc'] == 0"
+
 # 12-01 (Opus; plan v23): below this line, described evaluations of 10 / 20-epoch archives (A40 order item 4)
 
 # 12-01 (Opus; plan v23 card 40, described): press_g400 e5 on press_button 1-100; e10 with the record off at test
