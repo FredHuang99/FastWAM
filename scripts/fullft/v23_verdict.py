@@ -24,6 +24,13 @@ closed_loop/v23 (r2 noise in closed_loop/r2). Paired bootstrap as before (deed_v
         extension). Described: e5, per button, pressed x card, least squares on (N1, N2), success on the scenes whose
         pair occurs in the 45 training demos (press_train_pairs.json, from check 28) beside the others, against 87,
         record off (scenes 1-50, closed_loop/v23off); the expectation written before.
+  c42   card 42 joint9 (one model, nine tasks; h200_queue.txt, eea765d): per task non-inferiority of joint9 e30 against
+        the current cell (put_back / swap ar2_prop g1, cover / battery arprop e6: margin -0.05; rearrange rearr_joint3
+        v22, swap_T swapT_joint3 v20, ranking ranking_v3a v20: margin -0.10): HOLDS / LOSES / UNCERTAIN (pre-set r2
+        extension per task); card verdict UNIFIED MODEL HOLDS (no LOSES, at most two UNCERTAIN after the extension) /
+        LOSES <tasks>; press_button / observe_and_pickup against press_fast / obs_arprop e30 with card 39's MAIN rule,
+        beside; interference alarm at e20 (put_back / swap / cover / battery below 80); e10 / e20 and the nine-task mean
+        described.
   d15a  diagnostic 15(a) (described): least squares of the presses on button 2 on (N1, N2, presses on button 1) and of
         button 1 on N1, with R^2, for press_cd / press_told / press_fast / press_v3c e30 (A40 episodes); on the 5090 the
         30 development episodes of press_cd (python3 v23_verdict.py d15a dev7:press_cd_e30).
@@ -236,6 +243,95 @@ def c41():
     return out
 
 
+# ----------------------------------------------------------------------------------------------- card 42
+# reference cells (h200_queue.txt card 42 block, registered 12-01 eea765d; machine classes = check 34)
+C42_REF = {"put_back_block": ("ar2_prop_e30", "g1", -0.05, "H200 (old)"),
+           "swap_blocks": ("ar2_prop_e30", "g1", -0.05, "H200 (old)"),
+           "cover_blocks": ("cover_arprop_e30", "e6", -0.05, "H200 (new)"),
+           "battery_try": ("battery_arprop_e30", "e6", -0.05, "H100 - crosses machine classes (labelled, as registered)"),
+           "rearrange_blocks": ("rearr_joint3_e30", "v22", -0.10, "H200 (new)"),
+           "swap_T": ("swapT_joint3_e30", "v20", -0.10, "H200 (new)"),
+           "blocks_ranking_try": ("ranking_v3a_e30", "v20", -0.10, "H200 (new)")}
+C42_BESIDE = {"press_button": ("press_fast_e30", "e17"), "observe_and_pickup": ("obs_arprop_e30", "e6")}
+C42_ALARM = ("put_back_block", "swap_blocks", "cover_blocks", "battery_try")
+C42_BARS = "83.0 / 83.3 / 81.7 / 84.8 (self-reported, other protocols)"
+
+
+def c42():
+    """Card 42 joint9 (one model, nine RMBench tasks), registered 12-01 in h200_queue.txt above smoke_joint9 / joint9:
+    per task non-inferiority of joint9 e30 against the current cell (C42_REF; margin -0.05 / -0.10): HOLDS / LOSES /
+    UNCERTAIN (pre-set r2 extension per task, 200 pairs). Card verdict: UNIFIED MODEL HOLDS if no task reads LOSES and at
+    most two read UNCERTAIN after the extension; otherwise LOSES <tasks>. press_button / observe_and_pickup against
+    press_fast / obs_arprop e30 with card 39's MAIN rule (SESOI +0.15), beside. Interference alarm (written before the
+    run): at e20 any of put_back / swap / cover / battery below 80 on the A40. Described: e10 / e20 of the nine tasks,
+    the nine-task mean beside the published means, rearrange classes, press per button."""
+    run = "joint9"
+    out = {"run": "card 42 joint9 (one model for the nine RMBench tasks; a single training, rule R8)", "tasks": {}}
+    for t, (lab, folder, margin, cls) in C42_REF.items():
+        non_inf(out["tasks"], t, t, f"{run}_e30", lab, folder, margin, ("HOLDS", "LOSES"))
+        out["tasks"][t]["reference"] = f"{folder}:{lab}, machine class {cls}"
+    for t, (lab, folder) in C42_BESIDE.items():
+        o = {"sesoi": 0.15, "rule": "card 39's MAIN rule, reported beside"}
+        o, _, _, _ = v22._main_rule(o, t, f"{run}_e30", NEW, lab, folder, 0.15, "CO-TRAINING HELPS", "NO HELP")
+        out["tasks"][t] = o
+    w = {t: final_word(out["tasks"][t].get("verdict", "WAIT")) for t in C42_REF}
+    pending = [t for t, v in w.items() if v.startswith("WAIT") or (v == "UNCERTAIN" and "->" not in str(out["tasks"][t].get("verdict")))]
+    loses = [t for t, v in w.items() if v == "LOSES"]
+    unc = [t for t, v in w.items() if v == "UNCERTAIN" and t not in pending]
+    if pending:
+        card = f"WAIT ({', '.join(pending)})"
+    elif not loses and len(unc) <= 2:
+        card = "UNIFIED MODEL HOLDS"
+    elif loses:
+        card = "LOSES " + " ".join(loses)
+    else:
+        card = "LOSES (no task reads LOSES; UNCERTAIN after the extension: " + ", ".join(unc) + ")"
+    out["card_verdict"] = card
+    out["uncertain_after_extension"] = unc
+    out["verdict"] = card + " | " + "; ".join(f"{t}: {out['tasks'][t].get('verdict')}" for t in list(C42_REF) + list(C42_BESIDE))
+    # interference alarm at e20 (switch-back condition 7, first half)
+    alarm = {"rule": "at e20 any of put_back / swap / cover / battery below 80 on the A40 (scenes 1-100)"}
+    fired, complete = [], True
+    for t in C42_ALARM:
+        _, x = success(NEW, f"{run}_e20", t)
+        s, n = sum(x.values()), len(x)
+        alarm[t] = {"success": s, "finished": n}
+        if n - s > 20:                       # more than 20 failures: below 80 whatever the rest does
+            fired.append(t)
+        elif n < 100:
+            complete = False
+    alarm["fired"] = fired
+    alarm["state"] = "FIRED" if fired else ("NOT FIRED" if complete else "WAIT")
+    out["interference_alarm_e20"] = alarm
+    out["back_to_fable_condition_7"] = bool(fired) or len(loses) >= 3
+    out["back_to_fable_condition_9"] = not card.startswith("WAIT")
+    out["notify_user"] = out["back_to_fable_condition_7"] or out["back_to_fable_condition_9"]
+    desc = {"per_task_success": {}}
+    tasks9 = list(C42_REF) + list(C42_BESIDE)
+    for tag in ("e30", "e20", "e10"):
+        row = {}
+        for t in tasks9:
+            _, x = success(NEW, f"{run}_{tag}", t)
+            if x:
+                row[t] = {"success": sum(x.values()), "finished": len(x)}
+        if row:
+            desc["per_task_success"][tag] = row
+            if len(row) == 9 and all(v["finished"] >= 100 for v in row.values()):
+                desc[f"nine_task_mean_{tag}"] = round(sum(v["success"] for v in row.values()) / 9, 1)
+    if "nine_task_mean_e30" in desc:
+        desc["beside"] = C42_BARS
+    _, rr = success(NEW, f"{run}_e30", "rearrange_blocks")
+    if rr:
+        desc["rearrange_classes"] = dict(Counter(v20.rearr_classes(NEW, f"{run}_e30").values()))
+    _, pb = success(NEW, f"{run}_e30", "press_button")
+    if pb:
+        jp = press_described(NEW, f"{run}_e30", pb)
+        jp.pop("_rows", None)
+        desc["press_button"] = jp
+    out["described"] = desc
+    return out
+
+
 # ----------------------------------------------------------------------------------------------- card 38
 C38_SEEDS = (19, 20, 21, 22)
 C38_RAW6 = [("v22", "rearr_pw_h100_e30"), ("v22", "rearr_pw_h100_s18_e30")]
@@ -385,7 +481,7 @@ def d15a(items=None):
 def gate(name, part, word):
     f = F / f"V23_{name.upper()}.json"
     d = json.loads(f.read_text()) if f.exists() else {}
-    src = d if part in ("-", "") else d.get(part, {})
+    src = d if part in ("-", "") else (d.get(part) or d.get("tasks", {}).get(part, {}))
     v = str(src.get("verdict", ""))
     if word == "NOT_NO_GAIN":
         ok = bool(v) and not v.startswith("WAIT") and final_word(v) != "NO GAIN" and not (v.startswith("UNCERTAIN") and "->" not in v)
@@ -399,7 +495,7 @@ def main():
     name = sys.argv[1] if len(sys.argv) > 1 else ""
     if name == "gate":
         return gate(sys.argv[2], sys.argv[3], sys.argv[4])
-    fns = {"c39": c39, "c38": c38, "c40": c40, "c41": c41}
+    fns = {"c39": c39, "c38": c38, "c40": c40, "c41": c41, "c42": c42}
     if name == "d15a":
         out = d15a(sys.argv[2:] or None)
     elif name in fns:

@@ -222,3 +222,14 @@ v23-events | cpu | - | bash scripts/fullft/v23_events_5090.sh
 # 12-01 (Opus; plan v23 card 41, described): joint4 e30's swap_T failure split, scenes 1-50, object log (card 11's
 # classes), once its e30 is on the relay.
 swapdesc-joint4_e30 | gpu1 | bash scripts/fullft/relay_has.sh joint4_e30 && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUN=joint4 TAG=e30 bash scripts/fullft/swapT_desc_5090.sh
+
+# 12-01 17:xx (Opus; plan v23 cards 39 / 41 / 42, described only): early looks at e10 / e20 on the 30 development scenes
+# (seed-7 banks; 5090 only, never a verdict or a main-table number). Card 42's registration says "e10 / e20 for the nine
+# tasks (5090 development scenes first)". Each line waits for its export on the relay; at the end of the file (after
+# the generation and the diagnostics).
+dev-joint4p_e10 | gpu1 | bash scripts/fullft/relay_has.sh joint4p_e10 && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="joint4p_e10:press_button joint4p_e10:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh
+dev-joint4_e10 | gpu1 | bash scripts/fullft/relay_has.sh joint4_e10 && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="joint4_e10:swap_T joint4_e10:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh
+dev-joint4p_e20 | gpu1 | bash scripts/fullft/relay_has.sh joint4p_e20 && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="joint4p_e20:press_button joint4p_e20:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh
+dev-joint4_e20 | gpu1 | bash scripts/fullft/relay_has.sh joint4_e20 && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="joint4_e20:swap_T joint4_e20:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh
+dev-joint9_e10 | gpu1 | bash scripts/fullft/relay_has.sh joint9_e10 && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="joint9_e10:put_back_block joint9_e10:swap_blocks joint9_e10:cover_blocks joint9_e10:battery_try joint9_e10:rearrange_blocks joint9_e10:swap_T joint9_e10:press_button joint9_e10:observe_and_pickup joint9_e10:blocks_ranking_try" bash scripts/fullft/dev_eval_5090.sh
+dev-joint9_e20 | gpu1 | bash scripts/fullft/relay_has.sh joint9_e20 && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="joint9_e20:put_back_block joint9_e20:swap_blocks joint9_e20:cover_blocks joint9_e20:battery_try joint9_e20:rearrange_blocks joint9_e20:swap_T joint9_e20:press_button joint9_e20:observe_and_pickup joint9_e20:blocks_ranking_try" bash scripts/fullft/dev_eval_5090.sh

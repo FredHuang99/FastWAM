@@ -201,7 +201,95 @@ def c41():
     return "\n".join(main) + "\n", "\n".join(desc) + "\n"
 
 
-BLOCKS = {"c39": c39, "c38": c38, "c41": c41}
+C42_SHORT = {"put_back_block": "put", "swap_blocks": "swap", "cover_blocks": "cover", "battery_try": "batt",
+             "rearrange_blocks": "rearr", "swap_T": "swapT", "blocks_ranking_try": "rank", "press_button": "press",
+             "observe_and_pickup": "obs"}
+C42_REF = {"put_back_block": "ar2_prop_e30", "swap_blocks": "ar2_prop_e30", "cover_blocks": "cover_arprop_e30",
+           "battery_try": "battery_arprop_e30", "rearrange_blocks": "rearr_joint3_e30", "swap_T": "swapT_joint3_e30",
+           "blocks_ranking_try": "ranking_v3a_e30", "press_button": "press_fast_e30", "observe_and_pickup": "obs_arprop_e30"}
+C42_ALARM = ("put_back_block", "swap_blocks", "cover_blocks", "battery_try")
+PREP2 = {"rearrange_blocks", "press_button", "blocks_ranking_try", "cover_blocks", "observe_and_pickup", "battery_try", "swap_T"}
+
+
+def c42():
+    """Card 42 joint9 (old H200, after R1; e10 about 12-05, e30 about 12-12). MAIN e30 nine tasks and the e20 interference
+    alarm (put_back / swap / cover / battery) go first (verdict evaluations); the other e20 cells and e10 are described
+    (after ANCHOR_DESC). Smokes: put_back scene 1 per archive; blocks_ranking_try scene 1 on e30 as well (the per-task
+    record size 69 runs only there) gates the ranking shards."""
+    run, card = "joint9", "plan v23 card 42 (registered 12-01 in h200_queue.txt above smoke_joint9, eea765d)"
+    ck = lambda tag: f"{EXP}/{run}_{tag}/export_{tag}.pt"                       # noqa: E731
+
+    def smoke(tag, task):
+        s = C42_SHORT[task]
+        return loop(f"A40-v23-{run}-{tag}-smoke-{s}", [f"A40-fetch-{run}-{tag}"] + ([f"A40-prep2-{task}"] if task in PREP2 else []),
+                    f"smoke: {run}_{tag}, {task} scene 1, one episode finishes on the A40 (closed_loop/v23smoke)", ck(tag),
+                    f"{run}_{tag}_smoke", task, ["--execute", "8", "--limit", "1"], "closed_loop/v23smoke", timeout=4, smoke=True)
+
+    def after_of(tag, task):
+        sm = f"A40-v23-{run}-{tag}-smoke-" + ("rank" if (tag == "e30" and task == "blocks_ranking_try") else "put")
+        return [sm] + ([f"A40-prep2-{task}"] if task in PREP2 else [])
+
+    main = ["# " + "-" * 115,
+            "# 12-01 (Opus; plan v23 card 42, user 16:08 item C): joint9 (one model, nine tasks) on the A40. MAIN e30 on the",
+            "# nine tasks 1-100 and the e20 interference alarm (put_back / swap / cover / battery below 80 -> switch-back",
+            "# condition 7) first; seed-42 banks, default noise, execute 8, closed_loop/v23. Verdict v23_verdict.py c42 (written",
+            "# and synthetic-tested before any episode); pre-set r2 extension per task, released by v23_verdict.py gate c42.", ""]
+    for tag in ("e30", "e20", "e10"):
+        main.append(fetch(run, tag, card))
+    main.append(smoke("e30", "put_back_block"))
+    main.append(smoke("e30", "blocks_ranking_try"))
+    allmain = []
+    for t, s in C42_SHORT.items():
+        p_ = f"A40-v23-{run}-e30-{s}"
+        main += shards(p_, after_of("e30", t), f"{card} MAIN: {run}_e30 on {t} 1-100", ck("e30"), f"{run}_e30", t, "closed_loop/v23")
+        allmain += ids(p_)
+    main.append(shell("A40-V23-C42-verdict", allmain,
+                      "plan v23 card 42 verdict: v23_verdict.py c42 (seven tasks HOLDS / LOSES at -0.05 / -0.10 -> UNIFIED MODEL "
+                      "HOLDS / LOSES <tasks>; press / find-same beside with card 39's MAIN rule; switch-back conditions 7 and 9)",
+                      f"{PY} scripts/fullft/v23_verdict.py c42"))
+    for t, s in C42_SHORT.items():
+        gid = f"A40-V23-C42-gate-r2-{s}"
+        ref = C42_REF[t]
+        main.append(shell(gid, ["A40-V23-C42-verdict"],
+                          f"card 42 pre-set extension gate ({t}): exit 0 only if that task reads UNCERTAIN at 100 pairs",
+                          f"{PY} scripts/fullft/v23_verdict.py gate c42 {t} UNCERTAIN"))
+        a = ids(f"A40-v23r2-{run}-e30-{s}") + ids(f"A40-v23r2-c42ref-{ref}-{s}")
+        main += shards(f"A40-v23r2-{run}-e30-{s}", [gid], f"card 42 pre-set extension: {run}_e30 on {t} with r2",
+                       ck("e30"), f"{run}_e30", t, "closed_loop/r2", env={"MWAM_NOISE_SALT": "r2"})
+        main += shards(f"A40-v23r2-c42ref-{ref}-{s}", [gid], f"card 42 pre-set extension: {ref} on {t} with r2",
+                       f"{EXP}/{ref}/export_e30.pt", ref, t, "closed_loop/r2", env={"MWAM_NOISE_SALT": "r2"})
+        main.append(shell(f"A40-V23-C42-ext-verdict-{s}", a, f"card 42 verdict after the {t} extension (200 pairs)",
+                          f"{PY} scripts/fullft/v23_verdict.py c42"))
+    main.append(smoke("e20", "put_back_block"))
+    alarm = []
+    for t in C42_ALARM:
+        p_ = f"A40-v23-{run}-e20-{C42_SHORT[t]}"
+        main += shards(p_, after_of("e20", t), f"{card} interference alarm: {run}_e20 on {t} 1-100", ck("e20"), f"{run}_e20", t,
+                       "closed_loop/v23")
+        alarm += ids(p_)
+    main.append(shell("A40-V23-C42-alarm-e20", alarm,
+                      "card 42 interference alarm (registered before the run): e20 put_back / swap / cover / battery below 80 "
+                      "-> switch-back condition 7, tell the user (v23_verdict.py c42, interference_alarm_e20)",
+                      f"{PY} scripts/fullft/v23_verdict.py c42"))
+    desc = ["# 12-01 (Opus; plan v23 card 42, described): joint9 e20 on the other five tasks and e10 on the nine tasks, 1-100.", ""]
+    rest = []
+    for t in C42_SHORT:
+        if t in C42_ALARM:
+            continue
+        p_ = f"A40-v23-{run}-e20-{C42_SHORT[t]}"
+        desc += shards(p_, after_of("e20", t), f"{card} described: {run}_e20 on {t} 1-100", ck("e20"), f"{run}_e20", t, "closed_loop/v23")
+        rest += ids(p_)
+    desc.append(smoke("e10", "put_back_block"))
+    for t, s in C42_SHORT.items():
+        p_ = f"A40-v23-{run}-e10-{s}"
+        desc += shards(p_, after_of("e10", t), f"{card} described: {run}_e10 on {t} 1-100", ck("e10"), f"{run}_e10", t, "closed_loop/v23")
+        rest += ids(p_)
+    desc.append(shell("A40-V23-C42-report-e10e20", rest, "card 42 report with the e10 / e20 cells (described)",
+                      f"{PY} scripts/fullft/v23_verdict.py c42"))
+    return "\n".join(main) + "\n", "\n".join(desc) + "\n"
+
+
+BLOCKS = {"c39": c39, "c38": c38, "c41": c41, "c42": c42}
 
 
 def main():
