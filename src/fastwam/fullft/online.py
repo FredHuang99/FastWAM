@@ -528,6 +528,7 @@ class FullSession:
             if sorted(self.raw) != list(range(current + 1)):
                 raise ValueError("Missing contiguous observations")
             known, ledger, entries = [], None, []
+            cd = None                    # 12-01: card 31 countdown annotations, logged (count_mode remaining only)
             if p.rule.variant in ("event", "prop", "arprop", "arev"):
                 from .data import check_ledger_slots, ledger_tensor
                 from .events import event_frames
@@ -545,12 +546,14 @@ class FullSession:
                     mode = os.environ.get("MWAM_LEDGER", "").strip().lower()      # 11-14: test-time ablations
                     if getattr(self.rule, "count_mode", "") == "remaining":      # 11-28 plan v22 card 31
                         evs = self._countdown(evs)
+                        cd = evs
                     entries = ledger_entries(self.rule, current, evs, self._proprio)
                     if mode == "oracle":                 # 11-21 plan v18 Z0: zero-delay write of the TRUE presses
                         evs_o = [e for e in evs if e.get("kind") != "bottom"] + visible_events(
                             oracle_presses(self.raw, current), self.hide_after)        # Z1b blind: hidden as well
                         if getattr(self.rule, "count_mode", "") == "remaining":
                             evs_o = self._countdown(evs_o)
+                            cd = evs_o
                         entries = ledger_entries(self.rule, current, evs_o, self._proprio)
                     elif mode == "off":
                         entries = []                     # no entry = what the model sees before the first event
@@ -623,7 +626,12 @@ class FullSession:
                        for e in entries],
             "event_rule": [float(self.rule.event_delta), float(self.rule.event_min_path), int(self.rule.lag),
                            float(self.rule.event_provisional)],
-            **({"hide_after": int(self.hide_after)} if self.hide_after is not None else {})})
+            **({"hide_after": int(self.hide_after)} if self.hide_after is not None else {}),
+            # 12-01 (Opus): card 31 check -- per press entry [frame, arm, kind, button (nearest BUTTON_X), remaining,
+            # oracle button (the simulator's counter; None for detector entries)]; logged only with count_mode remaining
+            **({"countdown": [[int(e["frame"]), int(e["arm"]), e.get("kind"), e.get("button"), e.get("remaining"),
+                                e.get("oracle")] for e in cd if e.get("kind") in ("bottom", "top")]}
+               if cd is not None else {})})
         if self.decisions % 4 == 0:
             print(f"[decide] {now()} {self.tag} frame={current}/{self.limit} hist={len(out['ids'])} "
                   f"policy={seconds:.1f}s elapsed={time.monotonic() - self.started:.0f}s", flush=True)

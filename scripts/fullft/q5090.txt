@@ -16,6 +16,11 @@ press-cd-events | cpu | - | PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/p
 # 11-28 17:24: the first run stopped (before 16:59) on 'top' entries 6-10 cm beside every button; a top now takes the button and
 # count of its arm's latest press (history.annotate_remaining fix); the same checks.
 press-cd-events-2 | cpu | - | PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/press_cd_events.py --relay
+# 12-01 13:3x (Opus; user 13:19 "做完你切fable前的工作"): card 31 check before the Fable switch. press_cd_e30 on the
+# 30 dev scenes with the same switches as its A40 MAIN (told counts + oracle presses), online.py now logging the countdown
+# it read per press entry; then cd_check.py: button read from the end-effector x vs the simulator's own button, and
+# whether each button's countdown stays consistent. Read-only, described only; never a verdict.
+dev-press_cd_e30-cdcheck | gpu1 | bash scripts/fullft/relay_has.sh press_cd_e30 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="press_cd_e30:press_button:MWAM_TOLD_COUNTS=1,MWAM_LEDGER=oracle" bash scripts/fullft/dev_eval_5090.sh && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/cd_check.py outputs/memory_v2/closed_loop/dev7/press_cd_e30 --out outputs/fullft/CD_CHECK.json
 # plan v22 decision D (user 11-28 15:52): relay auto-clean of intermediate exports with a checked copy here and no
 # pending task, above 75 %, hourly until 12-01 12:00 (hf_prune_d.py; nothing below 75 %).
 hf-prune-d-loop | cpu | - | bash scripts/fullft/hf_prune_d_loop.sh
