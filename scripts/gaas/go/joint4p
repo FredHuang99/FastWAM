@@ -1,0 +1,5 @@
+# 12-01 (Opus; plan v23 card 39, user 16:08 item A): press_v3c's events file must be here (D2 fetched it 11-24); if it
+# is not, fetch it from the relay (diag/press_v3c, as submit_deed.sh) and accept it only with the v3c rule field.
+E=outputs/fullft/events/events_press_button_v3c.json; IN=outputs/fullft/relay_in/press_v3c
+test -s $E || { mkdir -p $IN $(dirname $E) && "${HFPY:-$HOME/mwam/envs/hf-tools/bin/python}" scripts/memory_v2/migrate/relay.py get --prefix diag/press_v3c --out $IN && grep -q "provisional=0.002" $IN/events_press_button_v3c.json && cp $IN/events_press_button_v3c.json $E; }
+test -s $E && grep -q "provisional=0.002" $E

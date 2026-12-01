@@ -774,6 +774,41 @@ rearr_joint3 | data.roots=[/workspace/FastWAM/outputs/s1_dense_joint_h100_v1,/wo
 # execution protocol with the higher two-seed mean (users 11-29 / 11-30 rule), marked "three tasks co-trained".
 # Card 32's verdict stands as a statement about its two checkpoints. put_back / swap of this run are not evaluated.
 rearr_joint3_s18 | seed=18 data.roots=[/workspace/FastWAM/outputs/s1_dense_joint_h100_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1] data.tasks=[put_back_block,swap_blocks,rearrange_blocks] history.variant=arprop history.event_max=32 history.lag=0 history.event_delta=0.012 history.event_min_path=0.015 history.event_provisional=0.002 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_put_back_block_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_rearrange_blocks_v3c.json] schedule.export_at_epochs=[30] | test -f outputs/memory_v2/press/dense_rearrange_blocks_v1/.verified && test -f outputs/fullft/READY_arprop_events_put_back_block_v3c && test -f outputs/fullft/READY_arprop_events_swap_blocks_v3c && test -f outputs/fullft/READY_arprop_events_rearrange_blocks_v3c
+#
+# Card 39 (plan v23, P0): joint4p = rearr_joint3's exact line + press_button as a fourth task with press_v3c's data
+# and events file (timely writer for all four tasks, no pre-event weighting, no count in the instruction, nothing
+# privileged, 32 entries, seed 17, 30 frame-epochs, exports e10 / e20 / e30, H200 class). 39,713 updates.
+# Question: cards 9b and 32 read CO-TRAINING HELPS for two tasks whose decisive action occurs once per demo. In
+# press_button the decision "this button has been pressed enough, move on" occurs twice per demo, and the single-press
+# tasks contain the same decision with a count of one (rearr_joint3: "pressed twice" 27 -> 4 without weighting). Does
+# co-training with them reduce over-pressing under the official 50-demo protocol? And does a fourth task leave
+# rearrange / put_back / swap where the three-task model had them?
+# Registered reading (12-01, before any joint4p episode; A40, official seed-42 scenes 1-100, default noise, 8 executed
+# steps; all arms H200 class, seed 17):
+#   MAIN (press_button): D = success(joint4p e30) - success(press_v3c e30 = 17/100, the same writer, single task),
+#   paired by scene, paired bootstrap 95 % CI (10,000, seed 0); SESOI +0.15: CI lower > +0.15 -> CO-TRAINING HELPS
+#   PRESS; CI upper < +0.15 -> NO HELP; otherwise UNCERTAIN (pre-set extension: both e30 again with
+#   MWAM_NOISE_SALT=r2, 200 pairs, the same rule).
+#   Beside it (non-inferiority, the same bootstrap): rearrange_blocks against rearr_joint3 e30 (96), margin -0.10:
+#   CI lower > -0.10 -> HOLDS; CI upper < -0.10 -> LOSES; otherwise UNCERTAIN (the same extension). put_back_block and
+#   swap_blocks against rearr_joint3 e30 (100 / 99), margin -0.05, card 2's rule (NO HARM / HARM / UNCERTAIN).
+#   Described: each button's over / right / under and the pressed-count x card-count table (D2's definitions); the
+#   least-squares fit of the presses on button 2 on (N1, N2) as in diagnostic 15; success by N1 + N2; rearr_split.py
+#   classes; against press_fast e30 (26, the current main-table cell) and 87 (pure-WAM best, self-reported);
+#   e10 / e20.
+#   Written before the run: if "enough, move on" is what the single-press tasks teach, "over" falls below 30 on each
+#   button (20 / 61 in press_v3c) and success reaches 35 or more; if the count itself is the missing part, success
+#   stays within 10 of 17.
+#   Single trainings: the verdicts are about these checkpoints (plan v21 5.5); seed extension as in plan v21 5.5
+#   item 6. A main-table entry from this run is marked "four tasks co-trained".
+# 12-01 (Opus, registration; user 16:08 approved item A of plan v23 1.12): line = rearr_joint3's line with the press
+# cache added to data.roots, press_button added to data.tasks and events_press_button_v3c.json (press_v3c's events
+# file, on this machine since D2 11-24; go file fetches it from diag/press_v3c if missing) added to data.events;
+# config.load: rearr_joint3 -> joint4p differs only in data.roots / data.tasks / data.events (checked before commit).
+# Facts beside the reading (not part of it): press_v3c itself trained with history.ordinal=16 (the press-count ordinal
+# code) and its thresholds read from PRESS_V3C_RULE.json (the same numbers 0.012 / 0.015 / 0.002); joint4p follows
+# rearr_joint3 (no ordinal), as the card says ("rearr_joint3's exact line + press_button").
+joint4p | data.roots=[/workspace/FastWAM/outputs/s1_dense_joint_h100_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1] data.tasks=[put_back_block,swap_blocks,rearrange_blocks,press_button] history.variant=arprop history.event_max=32 history.lag=0 history.event_delta=0.012 history.event_min_path=0.015 history.event_provisional=0.002 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_put_back_block_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_rearrange_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_v3c.json] | test -f outputs/memory_v2/press/dense_rearrange_blocks_v1/.verified && test -f outputs/fullft/READY_arprop_events_put_back_block_v3c && test -f outputs/fullft/READY_arprop_events_swap_blocks_v3c && test -f outputs/fullft/READY_arprop_events_rearrange_blocks_v3c && test -s outputs/fullft/events/events_press_button_v3c.json
 
 #
 # 11-28 (Opus): plan v22 card 31 (approved by the user 11-28 15:52, decision A: a diagnostic, never a main-table entry),
