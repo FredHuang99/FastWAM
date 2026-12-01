@@ -233,3 +233,8 @@ dev-joint4p_e20 | gpu1 | bash scripts/fullft/relay_has.sh joint4p_e20 && bash sc
 dev-joint4_e20 | gpu1 | bash scripts/fullft/relay_has.sh joint4_e20 && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="joint4_e20:swap_T joint4_e20:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh
 dev-joint9_e10 | gpu1 | bash scripts/fullft/relay_has.sh joint9_e10 && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="joint9_e10:put_back_block joint9_e10:swap_blocks joint9_e10:cover_blocks joint9_e10:battery_try joint9_e10:rearrange_blocks joint9_e10:swap_T joint9_e10:press_button joint9_e10:observe_and_pickup joint9_e10:blocks_ranking_try" bash scripts/fullft/dev_eval_5090.sh
 dev-joint9_e20 | gpu1 | bash scripts/fullft/relay_has.sh joint9_e20 && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="joint9_e20:put_back_block joint9_e20:swap_blocks joint9_e20:cover_blocks joint9_e20:battery_try joint9_e20:rearrange_blocks joint9_e20:swap_T joint9_e20:press_button joint9_e20:observe_and_pickup joint9_e20:blocks_ranking_try" bash scripts/fullft/dev_eval_5090.sh
+
+# 12-01 17:0x (Opus; card 40 registration): press-gen started 16:31 on 4827032, whose script did not yet copy check 28's
+# file into outputs/fullft (d53f190 added that). CPU copy so the results snapshot carries the 45 training demos' pairs
+# (scripts/fullft/press_train_pairs.json for v23_verdict.py c40 comes from it).
+press-check28-copy | cpu | test -s outputs/fullft/gen_press/CHECK28.json | cp -p outputs/fullft/gen_press/CHECK28.json outputs/fullft/PRESS_CHECK28.json && ls -la outputs/fullft/PRESS_CHECK28.json
