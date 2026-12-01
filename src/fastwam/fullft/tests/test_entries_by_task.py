@@ -110,3 +110,68 @@ def test_context_mask_drops_the_bias_outside_the_task_slots():
     assert torch.equal(c1[0, 4:6], torch.zeros(2, D))                         # masked slots add nothing
     assert torch.equal(c1[0, 6:10], c0[0, 6:10])
     assert torch.equal(ledger_slot_mask(HistoryRule("arprop", event_max=4, entries_by_task=("t:6",)), 4), mask[0])
+
+
+def test_session_decide_per_task(tmp_path):
+    """Online (FullSession.decide) with entries_by_task: the episode's task size picks the entries, their slots and the
+    mask; equals decide_encoded on the same (features, valid, mask); the text check uses the task's size."""
+    import sys
+    import types
+    import numpy as np
+    try:
+        import h5py  # noqa: F401
+    except ImportError:
+        sys.modules["h5py"] = types.ModuleType("h5py")
+    from fastwam.fullft.events import detect
+    from fastwam.fullft.online import FrameCache, FullSession, decide_encoded
+    from fastwam.fullft.tests.test_fullft import _model
+    from fastwam.memory_s1.common import seed_for
+    from fastwam.memory_s1.sim_bridge import diagnostic_action_noise
+    rule = HistoryRule("arprop", event_max=4, lag=4, entries_by_task=("blocks_ranking_try:6",))
+    m = _model("arprop", event_slots=rule.event_slots, ledger_features=rule.ledger_features)
+    with torch.no_grad():
+        m.hist_gate.fill_(0.5)
+        m.ledger.weight.normal_(0, 0.3)
+        m.ledger.bias.normal_(0, 0.3)                  # a non-zero bias: the mask must keep it off the real text
+    g = torch.Generator().manual_seed(3)
+    lat = {i: torch.randn(48, 1, 8, 6, generator=g) for i in range(80)}
+    text = torch.cat((torch.randn(1, 2, TEXT, generator=g), torch.zeros(1, 4, TEXT)), 1)   # 4 padding positions
+    identity = types.SimpleNamespace(normalize=lambda x, kind: x, denormalize=lambda x: x)
+    policy = types.SimpleNamespace(rule=rule, model=m, normaliser=identity, device=torch.device("cpu"),
+                                   dense_cfg={"seed": 42}, encode_text=lambda s: (text, None))
+    session = FullSession(policy, tmp_path, "on", 3, 1.0, False, tag="t", limit=80)
+
+    def fake_encode(ids):
+        for i in ids:
+            r = session.raw[i]
+            session.encoded[i] = (lat[i], torch.tensor(r["proprio"], dtype=torch.float32))
+    session._encode = fake_encode
+    grip = np.ones(80)
+    grip[12:] = 0.0
+    pos = np.zeros((80, 2, 3))
+    pos[:, 0, 0] = np.arange(80) * 0.01
+    obs = []
+    for i in range(80):
+        p = [0.1 * (i % 7)] * 14
+        p[6], p[13] = float(grip[i]), 1.0
+        obs.append({"frame_id": i, "proprio": p, "endpose": {"left": list(pos[i, 0]) + [1, 0, 0, 0],
+                                                            "right": list(pos[i, 1]) + [1, 0, 0, 0]}})
+    ref_cache, ref_encoded, last = FrameCache(), {}, -1
+    r4 = HistoryRule("arprop", event_max=4, lag=4)
+    for current in (0, 16, 40):
+        req = {"current_id": current, "instruction": "x", "episode_seed": 5, "task": "put_back_block",
+               "observations": obs[last + 1:current + 1]}
+        last = current
+        out = session.decide(req)
+        noise = diagnostic_action_noise(seed_for(42, 5, current, "closed-loop-noise")).to(torch.bfloat16).float()
+        for i in range(current + 1):
+            ref_encoded.setdefault(i, (lat[i], torch.tensor(obs[i]["proprio"], dtype=torch.float32)))
+        evs = detect(np.stack([grip[:current + 1], np.ones(current + 1)], 1), pos[:current + 1])
+        feat, valid = ledger_tensor(rule, ledger_entries(r4, current, evs, lambda f: ref_encoded[f][1]),
+                                    lambda f: ref_encoded[f][1], cap=4)
+        assert feat.shape[0] == 6 and not valid[:2].any()
+        ref = decide_encoded(m, rule, ref_cache, ref_encoded, current, text, noise, 3, [],
+                             (feat, valid, ledger_slot_mask(rule, 4)))
+        want = ref["normalised"].clone()
+        want[:, [6, 13]] = want[:, [6, 13]].clamp(0, 1)
+        assert np.allclose(out, want.numpy(), atol=1e-5)
