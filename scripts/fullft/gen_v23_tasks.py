@@ -336,6 +336,55 @@ def c42():
                       f"{PY} scripts/fullft/v23_verdict.py c42"))
     return "\n".join(main) + "\n", "\n".join(desc) + "\n"
 
+D19 = [("rearrange_blocks", "rearr_joint3_e30", "e30"), ("swap_T", "swapT_joint3_e30", "e30"),
+       ("observe_and_pickup", "obs_s1600_e10", "e10"), ("observe_and_pickup", "obs_ar_e30", "e30")]
+D19_SHORT = {"rearr_joint3_e30": "rearr", "swapT_joint3_e30": "swapT", "obs_s1600_e10": "obs1600", "obs_ar_e30": "obsar"}
+
+
+def d19():
+    """Diagnostic 19 (plan v23 tonight-doc 6.5; user 16:08 item D): the evaluation-seed-0 bank (official rule, seed 0 ->
+    scene seeds from 100,000; the first 100 expert-feasible) for rearrange / swap_T / observe_and_pickup, check 32
+    (check32.py bank; any overlap holds the evaluations), then the four cells 1-100 at each one's main-table setting
+    (execute 8) -> closed_loop/d19, labels <label>_s0; report diag_v23.py d19. Placed at the end of the diagnostics
+    (after diagnostic 18), before the described e10 / e20 evaluations. Returns the block for ANCHOR_DESC (inserted
+    BEFORE it)."""
+    out = ["# " + "-" * 115,
+           "# 12-01 (Opus; plan v23 diagnostic 19, user 16:08 item D; described only): the evaluation-seed-0 bank and four",
+           "# cells on it. The bank is only reported, never used to choose anything (automation item 9). Check 32 first.", ""]
+    banks = []
+    for t in sorted({x[0] for x in D19}):
+        bid = f"A40-BANK-seed0-{t}"
+        banks.append(bid)
+        out.append(f"""- id: {bid}
+  lane: a40
+  kind: shell
+  after: [A40-d18-report100]
+  need_mib: 8000
+  timeout_h: 10
+  hypothesis: {q(f"plan v23 diagnostic 19: the evaluation-seed-0 bank of {t} (official eval_policy rule, st_seed = 100000 x (1 + 0); the first 100 expert-feasible seeds; a seed whose expert raises is skipped as the official evaluation does) -> closed_loop/scenes_seed0_n100_{t}; only reported, never used to choose")}
+  command: "C={{O}}/closed_loop; P=/opt/mwam/bin/python; S=/workspace/FastWAM-memory2/scripts/memory_v2/official_scenes.py; t={t}; B=$C/scenes_seed0_n100_$t; cd /workspace/FastWAM-memory2; for i in $(seq 1 60); do $P $S complete $B $t 100 && break; PYTHONPATH=src CUDA_VISIBLE_DEVICES={{GPU}} $P -m fastwam.memory_v2.online plan --seed 0 --episodes 100 --tasks $t --output $B && continue; $P $S skip-expert-error $B $t; rc=$?; [ $rc -eq 1 ] && exit 1; done; $P $S complete $B $t 100"
+  pass_if: "m['rc'] == 0"
+""")
+    out.append(shell("A40-check32", banks,
+                     "plan v23 check 32: the seed-0 banks against the official demos' seeds (seed.txt where present; the 5090 "
+                     "reports the rest), every other bank here and every generated seed (>= 10M); exit 0 only without overlap "
+                     "(1-10 overlapping: drop and refill by hand; > 10: ask the user)",
+                     f"{PY} scripts/fullft/check32.py bank " + " ".join(sorted({x[0] for x in D19}))))
+    alls = []
+    for t, lab, tag in D19:
+        p_ = f"A40-d19-{D19_SHORT[lab]}"
+        for k in range(10):
+            txt = loop(f"{p_}-s{k}", ["A40-check32", f"A40-prep2-{t}"],
+                       f"plan v23 diagnostic 19 (described): {lab} on {t}, evaluation-seed-0 bank 1-100, execute 8 (its "
+                       f"main-table setting); shard {k} of 10", f"{EXP}/{lab}/export_{tag}.pt", f"{lab}_s0", t,
+                       ["--execute", "8", "--limit", "100", "--shard", f"{k}/10"], "closed_loop/d19")
+            out.append(txt.replace(f"closed_loop/scenes_seed42_n100_{t}", f"closed_loop/scenes_seed0_n100_{t}"))
+        alls += ids(p_)
+    out.append(shell("A40-d19-report", alls,
+                     "plan v23 diagnostic 19 report: diag_v23.py d19 (each cell beside its seed-42 number; any cell 10 or more "
+                     "points apart -> switch-back condition 6, tell the user)", f"{PY} scripts/fullft/diag_v23.py d19"))
+    return "\n".join(out) + "\n"
+
 
 BLOCKS = {"c39": c39, "c38": c38, "c41": c41, "c42": c42, "c40": c40}
 
@@ -350,6 +399,15 @@ def main():
         j = text.index("\n\n", i) + 2
         text = text[:j] + ANCHOR_DESC + "\n\n" + text[j:]
     for name in names:
+        if name == "d19":
+            blk = d19()
+            new_ids = [ln.split("id: ", 1)[1].strip() for ln in blk.splitlines() if ln.startswith("- id: ")]
+            dup = [x for x in new_ids if f"- id: {x}\n" in text]
+            if dup:
+                raise SystemExit(f"d19: ids already in the file: {dup[:5]}")
+            text = text.replace(ANCHOR_DESC, blk + "\n" + ANCHOR_DESC, 1)
+            print(f"d19: {len(new_ids)} tasks")
+            continue
         main_txt, desc_txt = BLOCKS[name]()
         new_ids = [ln.split("id: ", 1)[1].strip() for ln in (main_txt + desc_txt).splitlines() if ln.startswith("- id: ")]
         dup = [x for x in new_ids if f"- id: {x}\n" in text]
