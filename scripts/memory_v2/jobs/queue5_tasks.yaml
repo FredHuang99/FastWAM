@@ -84421,7 +84421,7 @@ tasks:
   command: "cd /workspace/FastWAM-memory2 && test -f outputs/memory_v2/press/dense_robomme_v1/.verified && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_root_audit.py --root outputs/memory_v2/press/dense_robomme_v1"
   pass_if: "m['rc'] == 0"
 
-# 12-02 22:34 (Opus): the same read-only audit again under a name the results snapshot copies (*check*.log); the first
+# 12-02 22:31 (Opus): the same read-only audit again under a name the results snapshot copies (*check*.log); the first
 # run's log (A40-robomme-root-audit, 19:43 PASS) is not in the snapshot.
 - id: A40-robomme-root-audit-check
   lane: a40cpu
