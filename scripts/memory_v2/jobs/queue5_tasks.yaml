@@ -84420,3 +84420,14 @@ tasks:
   hypothesis: "described: RECORDS entries, cache files / mtimes and encodings keys of episodes 0-11 per task (are 0-5 built differently?)"
   command: "cd /workspace/FastWAM-memory2 && test -f outputs/memory_v2/press/dense_robomme_v1/.verified && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_root_audit.py --root outputs/memory_v2/press/dense_robomme_v1"
   pass_if: "m['rc'] == 0"
+
+# 12-02 22:34 (Opus): the same read-only audit again under a name the results snapshot copies (*check*.log); the first
+# run's log (A40-robomme-root-audit, 19:43 PASS) is not in the snapshot.
+- id: A40-robomme-root-audit-check
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "described: as A40-robomme-root-audit (log copied by the snapshot)"
+  command: "cd /workspace/FastWAM-memory2 && test -f outputs/memory_v2/press/dense_robomme_v1/.verified && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_root_audit.py --root outputs/memory_v2/press/dense_robomme_v1"
+  pass_if: "m['rc'] == 0"
