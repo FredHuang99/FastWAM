@@ -181,6 +181,34 @@ h200n_part() {  # new H200 (GaaS): slot pick / run logs on the shared home, our 
   esac
 }
 
+h100_part() {  # 12-02 14:4x: the H100 queue left GPU 2 idle for ~45 min (12-02 11:5x-12:4x Beijing) with card 38
+  # (rearr_pw_h100_wa19) next in h100_queue.txt; why a line does not start, read-only: the markers its condition reads,
+  # freezes / claims / QUEUE_GPU files, and each unfinished line's condition exit code (the same test the queue runs).
+  local S=$1 f run sets cond rc
+  {
+    echo "h100 queue state $(date '+%F %T') (container clock)"
+    for f in $OUT/READY_rearr_v3c $OUT/events/events_rearrange_blocks_v3c.json \
+             $R/outputs/memory_v2/press/dense_rearrange_blocks_v1/.verified $OUT/H100_MB $OUT/QUEUE_STOP_H100; do
+      [ -e "$f" ] && echo "present  $f" || echo "missing  $f"
+    done
+    ls -la --time-style=+%F_%T $OUT/H100_HOLD_* $OUT/H100_CLAIM_* 2>/dev/null
+    for f in $OUT/*/QUEUE_GPU; do [ -f "$f" ] && echo "QUEUE_GPU $f: $(cat "$f")"; done
+    echo "dispatcher pid file: $(cat $OUT/H100_QUEUE.pid 2>/dev/null) (alive: $(kill -0 "$(cat $OUT/H100_QUEUE.pid 2>/dev/null)" 2>/dev/null && echo yes || echo no))"
+    echo "-- unfinished lines of h100_queue.txt, in file order (condition exit code; 0 = runnable):"
+    ( cd $R
+    while IFS='|' read -r run sets cond; do
+      case "$run" in [[:space:]]*\#*|\#*) continue;; esac
+      run=$(echo "$run" | xargs); cond=$(echo "${cond:-}" | xargs)
+      [ -z "$run" ] && continue
+      [ -f $OUT/$run/SUMMARY.json ] && continue
+      if [ -f $OUT/$run/QUEUE_FAILED ]; then echo "  $run: FAILED earlier"; continue; fi
+      if [ -n "$cond" ]; then timeout 120 bash -c "$cond" > /dev/null 2>&1; rc=$?; else rc=0; fi
+      echo "  $run: condition exit $rc"
+    done < <(grep -v '^[[:space:]]*$' $R/scripts/fullft/h100_queue.txt) )
+    echo "-- REARR_V3C_READY.log (tail):"; tail -n 12 $OUT/REARR_V3C_READY.log 2>/dev/null
+  } > $S/report/H100_QUEUE_STATE.txt 2>&1
+}
+
 snapshot() {
   local S=$W/snap
   rm -rf $S; mkdir -p $S
@@ -190,6 +218,7 @@ snapshot() {
     a100) pool5_part $S A100;;
     g5090) g5090_part $S; hf_report $S;;
     h200n) h200n_part $S;;
+    h100) h100_part $S;;
   esac
 }
 
