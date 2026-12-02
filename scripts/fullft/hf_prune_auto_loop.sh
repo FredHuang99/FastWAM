@@ -18,7 +18,8 @@ while [ "$(date +%s)" -lt "$END" ]; do
     echo "[autoprune-loop] $(TZ=Asia/Shanghai date '+%F %T') usage refresh + check"
     timeout 1200 $HFPY scripts/fullft/hf_usage.py > /dev/null 2>&1 || echo "[autoprune-loop] hf_usage.py failed (exit $?)"
     echo "[autoprune-loop] $(TZ=Asia/Shanghai date '+%F %T') usage refreshed; prune check"
-    timeout 5400 $HFPY scripts/fullft/hf_prune_auto.py 2>&1 | tail -n 20 || echo "[autoprune-loop] hf_prune_auto.py failed"
+    timeout 5400 $HFPY scripts/fullft/hf_prune_auto.py ${PRUNE_FINALS:+--finals} 2>&1 | tail -n 20 \
+      || echo "[autoprune-loop] hf_prune_auto.py failed"     # PRUNE_FINALS=1 only with the user's approval (12-03)
     echo "[autoprune-loop] $(TZ=Asia/Shanghai date '+%F %T') next check in 60 min"
   } 2>&1 | tee -a $LOG
   sleep 3600

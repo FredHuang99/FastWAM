@@ -84431,3 +84431,16 @@ tasks:
   hypothesis: "described: as A40-robomme-root-audit (log copied by the snapshot)"
   command: "cd /workspace/FastWAM-memory2 && test -f outputs/memory_v2/press/dense_robomme_v1/.verified && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_root_audit.py --root outputs/memory_v2/press/dense_robomme_v1"
   pass_if: "m['rc'] == 0"
+
+# 12-03 06:48 (Opus): relay 87.0 %, and by 12-04 ~07:00 about +144 GB arrives (joint4 e10, joint4p e20, rearr_joint3_s18
+# e30, card 38's three runs x e30 / avg10 / avg3) -> over the 1000 GB quota. The 11-27 rule deletes only intermediates
+# (none eligible now). Read-only listing for the user's decision: which FINAL exports have a sha256-checked A40 copy, are
+# fully evaluated on the A40, are not named by the 5090 queue and are > 24 h old (nothing is deleted: --dry --list).
+- id: A40-HF-finals-dry-check
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "read-only: final exports that the 11-27 rule's guards 2-5 would allow (A40 copy, evaluated, not in q5090, > 24 h) and their total size"
+  command: "cd /workspace/FastWAM-memory2 && /opt/hf-tools/bin/python scripts/fullft/hf_prune_auto.py --dry --list --finals --out HF_PRUNE_FINALS_DRY.json"
+  pass_if: "m['rc'] == 0"

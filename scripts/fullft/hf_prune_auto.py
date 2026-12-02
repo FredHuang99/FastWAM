@@ -14,7 +14,12 @@ exports/<run>_<tag>/ of hhyfred/memwam-fullft is deleted only when ALL hold:
     least 12-03, so its early looks / probes on new exports had not run; an export a 5090 line names is kept
 Oldest first, until the projected usage is at most 80 %. One commit, then super_squash_history (the quota reflects it
 within 36 h; an export deleted once is never counted again). Writes outputs/fullft/HF_PRUNE_AUTO.json.
-  /opt/hf-tools/bin/python scripts/fullft/hf_prune_auto.py [--dry]
+--finals (12-03, OFF by default; only with the user's explicit approval -- the 11-27 rule excludes final exports): also
+  final exports (the run's last export, e.g. e30 / e60) under guards 2-5 unchanged; the A40 keeps its sha256-checked
+  copy, so the relay copy can be put back from there. Averaged files (exports/<run>_avg10 / _avg3) are never touched.
+--list (with --dry): every candidate and its size, without the sha256 pass and without stopping at the target.
+--out: the JSON written (default HF_PRUNE_AUTO.json; a dry listing goes elsewhere so the loop's file stays its own).
+  /opt/hf-tools/bin/python scripts/fullft/hf_prune_auto.py [--dry [--list]] [--finals] [--out NAME]
 """
 from __future__ import annotations
 
@@ -85,14 +90,18 @@ def evaluated(ckpt: str):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--finals", action="store_true")
+    ap.add_argument("--list", action="store_true")
+    ap.add_argument("--out", default="HF_PRUNE_AUTO.json")
     args = ap.parse_args()
-    out = {"time": time.strftime("%F %T"), "rule": "user 11-27 13:19 (see the docstring)", "deleted": [], "skipped": {}}
+    out = {"time": time.strftime("%F %T"), "rule": "user 11-27 13:19 (see the docstring)" + (" + finals" if args.finals else ""),
+           "deleted": [], "skipped": {}}
     use = json.loads((OUT / "HF_USAGE.json").read_text())
     frac, quota = float(use["used_fraction"]), float(use["quota_gb"]) * 1e9
     out["used_fraction"] = frac
     if frac <= START:
         out["action"] = f"none: {frac:.1%} <= 85 %"
-        (OUT / "HF_PRUNE_AUTO.json").write_text(json.dumps(out, indent=1) + "\n")
+        (OUT / args.out).write_text(json.dumps(out, indent=1) + "\n")
         print(f"HF PRUNE AUTO: {frac:.1%} <= 85 %, nothing to do")
         return 0
     from huggingface_hub import CommitOperationDelete, HfApi, hf_hub_download
@@ -117,8 +126,9 @@ def main():
         if run not in last:
             out["skipped"][name] = "run in no queue file"
             continue
-        if tag >= 30 or tag >= last[run]:
-            continue                                            # final exports are never touched
+        final = tag >= 30 or tag >= last[run]
+        if final and not args.finals:
+            continue                                            # final exports are never touched (without --finals)
         if re.search(rf"\b{re.escape(name)}\b", q5090):
             out["skipped"][name] = "named in q5090.txt (guard 5)"
             continue
@@ -142,6 +152,15 @@ def main():
             continue
         cands.append((when, name, tag, local, int(f.size or 0)))
     cands.sort()
+    if args.dry and args.list:
+        out["candidates"] = [{"name": n, "final": t >= 30 or t >= last[n.rsplit('_e', 1)[0]], "gb": round(sz / 1e9, 2),
+                              "a40_copy_age_h": round((now - w) / 3600, 1)} for w, n, t, _, sz in cands]
+        out["candidates_gb"] = round(sum(c[4] for c in cands) / 1e9, 1)
+        out["projected_if_all"] = round((frac * quota - sum(c[4] for c in cands)) / quota, 4)
+        out["action"] = f"dry listing: {len(cands)} candidates, {out['candidates_gb']} GB (sha256 not checked)"
+        (OUT / args.out).write_text(json.dumps(out, indent=1) + "\n")
+        print(f"HF PRUNE AUTO: {out['action']}; usage {frac:.1%} -> {out['projected_if_all']:.1%} if all went")
+        return 0
     used_b, target, ok = frac * quota, STOP * quota, []
     for _, name, tag, local, size in cands:
         if used_b <= target:
@@ -158,11 +177,11 @@ def main():
     out["projected_fraction_after"] = round(used_b / quota, 4)
     if ok and not args.dry:
         api.create_commit(REPO, repo_type="model", operations=[CommitOperationDelete(path_in_repo=f"exports/{n}/") for n in ok],
-                          commit_message=f"auto-prune {len(ok)} intermediate exports kept on the A40 (user rule 11-27 13:19)")
+                          commit_message=f"auto-prune {len(ok)} {'' if args.finals else 'intermediate '}exports kept on the A40 (user rule 11-27 13:19{' + finals' if args.finals else ''})")
         api.super_squash_history(repo_id=REPO, repo_type="model")
         out["deleted"] = ok
     out["action"] = ("dry run: would delete " if args.dry else "deleted ") + str(ok)
-    (OUT / "HF_PRUNE_AUTO.json").write_text(json.dumps(out, indent=1) + "\n")
+    (OUT / args.out).write_text(json.dumps(out, indent=1) + "\n")
     print(f"HF PRUNE AUTO: {out['action']}; projected {out['projected_fraction_after']:.1%}")
     return 0
 
