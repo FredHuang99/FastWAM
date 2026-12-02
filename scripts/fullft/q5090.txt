@@ -24,6 +24,10 @@ dev-press_cd_e30-cdcheck | gpu1 | bash scripts/fullft/relay_has.sh press_cd_e30 
 # plan v22 decision D (user 11-28 15:52): relay auto-clean of intermediate exports with a checked copy here and no
 # pending task, above 75 %, hourly until 12-01 12:00 (hf_prune_d.py; nothing below 75 %).
 hf-prune-d-loop | cpu | - | bash scripts/fullft/hf_prune_d_loop.sh
+# 12-02 10:5x (Opus): the loop above ended with plan v22 (12-01 12:00); the relay was 82.2 % at 12-02 10:04 with ~70 GB
+# of exports a day still coming. Same rule (user 11-28 15:52, decision D: only above 75 %, intermediate exports with a
+# sha256-checked copy on this machine and no pending task), now to the end of plan v23.
+hf-prune-d-loop2 | cpu | - | PRUNE_END='2026-12-15 23:59' bash scripts/fullft/hf_prune_d_loop.sh
 diag12-first | cpu | - | PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/swapT_diag5_5090.py e --first 10
 # 11-28 17:25: diagnostic 12's classes fixed from diag12-first (swapT_diag5_5090.py CLASSES_12; Status 12.11); the full
 # run on card 11's episodes (CPU)
