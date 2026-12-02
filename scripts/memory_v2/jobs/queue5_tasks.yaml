@@ -84399,7 +84399,7 @@ tasks:
   command: "bash /workspace/FastWAM-memory2/scripts/robomme/robomme_v3c_a40.sh"
   pass_if: "m['rc'] in (0, 1)"
 
-# 12-02 18:45 (Opus): check 30 read 94 / 100 at the common offset in both RoboMME tasks (line >= 95 %) -> per plan v23
+# 12-02 18:33 (Opus): check 30 read 94 / 100 at the common offset in both RoboMME tasks (line >= 95 %) -> per plan v23
 # "对不上 -> 先报告，不训身体记录一臂". Before reporting to the user: what the 6 extra closes per task are (described only,
 # after the count; changes no reading).
 - id: A40-robomme-v3c-offdemos

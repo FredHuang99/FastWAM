@@ -1,4 +1,4 @@
-"""RoboMME R2 check 30, the demos off the common offset (12-02 18:4x, Opus; DESCRIBED only, after the check's count).
+"""RoboMME R2 check 30, the demos off the common offset (12-02 18:33, Opus; DESCRIBED only, after the check's count).
 Check 30 (robomme_events.check30, written before any count) read PickXtimes and BinFill closes - N = +1 in 94 / 100
 demos each, 6 each at +2 -> 'matches' False (the line was >= 95 %). This report says what the extra close is, so the user
 can decide; it changes no reading. For every demo of the two tasks (the same events: robomme_events.episode_events, V3C):
