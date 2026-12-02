@@ -84410,3 +84410,13 @@ tasks:
   hypothesis: "described: the demos whose closes - N is off the common +1 (6 per task): each close's lift and the gripper command runs"
   command: "cd /workspace/FastWAM-memory2 && test -f outputs/memory_v2/press/dense_robomme_v1/.verified && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_events_offdemos.py --root outputs/memory_v2/press/dense_robomme_v1"
   pass_if: "m['rc'] == 0"
+
+# 12-02 19:39 (Opus): check 30's off demos are exactly episodes 0-5 of both tasks; read-only audit of how those were built.
+- id: A40-robomme-root-audit
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "described: RECORDS entries, cache files / mtimes and encodings keys of episodes 0-11 per task (are 0-5 built differently?)"
+  command: "cd /workspace/FastWAM-memory2 && test -f outputs/memory_v2/press/dense_robomme_v1/.verified && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_root_audit.py --root outputs/memory_v2/press/dense_robomme_v1"
+  pass_if: "m['rc'] == 0"
