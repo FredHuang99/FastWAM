@@ -25,9 +25,14 @@ the inverse min/max map, the gripper clipped to [-1, 1], and the first --execute
 + RPY 3 + gripper 1, RoboMME's ee_pose action space).
 Noise: per decision, torch.Generator seeded from (episode, frame[, MWAM_NOISE_SALT]) -> [1, 32, action_dim] standard
 normal (the same draws for every checkpoint on the same episode and frame).
-Variants: none / ar (no events needed). Variants that read body events (arprop, prop, event, arev) are refused here
-until the single-arm online event writer exists (RoboMME's events are those of robomme_convert.py: gripper command of the
-executed action, end-effector height).
+Variants: none / ar (no events needed); 12-02 (plan v23 card 43, R2): arprop (the body record) and arclk (the clock).
+arprop streams fullft.robomme_events.EventStream -- the same reading as the training events files
+(scripts/robomme/robomme_events_v3c.py): the gripper command in force at a frame = the gripper of the last action this
+policy handed out for an earlier frame, the height = the frame's end-effector z, the model's own thresholds
+(events.rule_for) -- and builds the record exactly as fullft.online.FullSession does (history.ledger_entries with the
+model's lag, provisional entries from the detector's pending(), data.ledger_tensor with the 8-number proprio).
+arclk: history.clock_frames / data.clock_tensor. Per-frame proprio is kept for the whole episode (the record and the
+clock read it at past frames). MWAM_LEDGER=off: no entry (diagnostics only). prop / event / arev stay refused.
   CUDA_VISIBLE_DEVICES=<g> PYTHONPATH=src /opt/mwam/bin/python -m fastwam.fullft.robomme_policy --checkpoint X \\
       --root outputs/robomme/dense_robomme_v1 --socket DIR/rpc.sock --key-file DIR/rpc.key --execute 8 --log DIR
 """
@@ -116,7 +121,7 @@ def noise_for(episode: int, frame: int, action_dim: int, salt: str = "") -> torc
 
 # ----------------------------------------------------------------------------- the policy
 class RoboMMEPolicy:
-    EVENT_VARIANTS = ("arprop", "prop", "event", "arev")
+    EVENT_VARIANTS = ("prop", "event", "arev")       # 12-02: arprop and arclk are supported (card 43)
 
     def __init__(self, checkpoint: str, root: str, device: str = "cuda", steps: int = 0, execute: int = 8):
         from fastwam.models.wan22.helpers.loader import _load_registered_model
@@ -126,7 +131,7 @@ class RoboMMEPolicy:
         self.model, self.cfg, _ = load_export(checkpoint, device)
         self.rule = self.cfg.rule
         if self.rule.variant in self.EVENT_VARIANTS:
-            raise ValueError(f"history '{self.rule.variant}' needs the single-arm online event writer (not written yet)")
+            raise ValueError(f"history '{self.rule.variant}' is not supported on RoboMME (none / ar / arprop / arclk)")
         self.action_dim = None
         self.steps = int(steps or getattr(self.cfg.model, "sample_steps", 10) or 10)
         self.execute = int(execute)
@@ -193,6 +198,12 @@ class RoboMMEPolicy:
         self.text = None
         self.decisions = 0
         self.seen_upto = -1
+        self.prop: Dict[int, "np.ndarray"] = {}         # frame -> raw eef (6) + gripper widths (2), whole episode
+        self.stream = None
+        if self.rule.variant == "arprop":
+            from .events import rule_for
+            from .robomme_events import EventStream
+            self.stream = EventStream(rule_for(self.rule))
         if goal:
             self.text = self._text(goal).to(self.device)
 
@@ -219,24 +230,75 @@ class RoboMMEPolicy:
         if not got or got != list(range(self.seen_upto + 1, self.seen_upto + 1 + len(got))):
             raise ValueError(f"frames {got[:3]}... do not continue from {self.seen_upto} contiguously")
         for f, front, wrist in frames:
-            self.raw[int(f["frame"])] = (np.array(front), np.array(wrist), np.asarray(f["eef"], np.float64),
-                                         np.asarray(f["grip"], np.float64))
+            j = int(f["frame"])
+            eef, grip = np.asarray(f["eef"], np.float64), np.asarray(f["grip"], np.float64)
+            self.raw[j] = (np.array(front), np.array(wrist), eef, grip)
+            self.prop[j] = np.concatenate([eef, grip])
+            if self.stream is not None:
+                self.stream.step(j, eef[:3])
         self.seen_upto = current = got[-1]
-        ids, _ = select(self.rule, current, [])
+        known, ledger, entries = self._memory(current)
+        ids, _ = select(self.rule, current, known)
         self._encode(sorted(set(ids) | {current}))
         noise = noise_for(self.episode, current, self.action_dim, self.salt).to(torch.bfloat16).float()
         out = decide_encoded(self.model, self.rule, self.cache, self.encoded, current, self.text, noise, self.steps,
-                             [], None)
+                             known, ledger)
         actions = self.norm.actions(out["normalised"])
         if not bool(torch.isfinite(actions).all()):
             raise ValueError("Non-finite action")
-        keep = keep_set(self.rule, current, [])
+        handed = actions[: self.execute]
+        if self.stream is not None:                    # the commands executed from this frame on (card 43 reading)
+            self.stream.executed(current, [float(a[-1]) for a in handed])
+        keep = keep_set(self.rule, current, known)
         for i in [i for i in self.raw if i not in keep and i != current]:
             del self.raw[i]
             self.encoded.pop(i, None)
-        self.last = {"frame": current, "history_ids": list(out["ids"]), "normalised": out["normalised"].float().cpu().tolist()}
+        self.last = {"frame": current, "history_ids": list(out["ids"]), "normalised": out["normalised"].float().cpu().tolist(),
+                     "ledger": [[int(e["frame"]), int(e["arm"]), e["kind"], int(e.get("confirmed", e["frame"]))]
+                                for e in entries]}
         self.decisions += 1
-        return actions[: self.execute].tolist()
+        return handed.tolist()
+
+    def _proprio_of(self, frame: int) -> torch.Tensor:
+        """Normalised 8-number proprio of an observed frame (as the dense root's 'proprio' key)."""
+        return self.norm.proprio(torch.tensor(self.prop[int(frame)], dtype=torch.float32))
+
+    def _memory(self, current: int):
+        """(known event frames, ledger tensors or None, entries) for this decision; fullft.online.FullSession's arprop
+        and arclk paths with the RoboMME event stream and proprio."""
+        from .data import check_ledger_slots, clock_tensor, ledger_tensor
+        from .events import event_frames
+        from .history import clock_frames, ledger_entries
+        rule, dim = self.rule, int(self.model.proprio_encoder.in_features)
+        if rule.variant == "arprop":
+            import dataclasses
+            if getattr(rule, "count_mode", ""):
+                raise ValueError("RoboMME closed loop: history count_mode is not supported")
+            per_task = bool(getattr(rule, "entries_by_task", ()))         # card 42 record sizes, as FullSession
+            cap = rule.cap(self.task) if per_task else None
+            rule_e = dataclasses.replace(rule, event_max=cap) if per_task else rule
+            if self.decisions == 0:
+                check_ledger_slots(self.text[0], cap if per_task else int(rule.event_max), "(online instruction)")
+            seen = list(self.stream.events)
+            known = event_frames(seen, before=current, known_by=current - int(rule.lag))
+            evs = seen + self.stream.pending()
+            entries = ledger_entries(rule_e, current, evs, self._proprio_of)
+            if os.environ.get("MWAM_LEDGER", "").strip().lower() == "off":
+                entries = []
+            elif os.environ.get("MWAM_LEDGER", "").strip():
+                raise ValueError("RoboMME closed loop: MWAM_LEDGER supports only 'off'")
+            ledger = ledger_tensor(rule, entries, self._proprio_of, proprio_dim=dim, cap=cap)
+            if per_task:
+                from .data import ledger_slot_mask
+                ledger = ledger + (ledger_slot_mask(rule, cap),)
+            return known, ledger, entries
+        if rule.variant == "arclk":
+            if self.decisions == 0:
+                check_ledger_slots(self.text[0], int(rule.event_max), "(online instruction)")
+            fr = clock_frames(rule, current)
+            entries = [{"frame": f, "arm": -1, "kind": "clock", "confirmed": f} for f in fr]
+            return [], clock_tensor(rule, fr, self._proprio_of, 1.0, mode="", current=current, proprio_dim=dim), entries
+        return [], None, []
 
 
 # ----------------------------------------------------------------------------- server

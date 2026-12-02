@@ -11,7 +11,8 @@ R=/workspace/FastWAM-memory2
 cd $R
 HFPY=/opt/hf-tools/bin/python; [ -x $HFPY ] || HFPY=/opt/mwam/bin/python
 LOG=$R/outputs/fullft/HF_PRUNE_AUTO.log
-END=$(TZ=Asia/Shanghai date -d '2026-11-28 14:00' +%s)
+PRUNE_END=${PRUNE_END:-2026-11-28 14:00}      # 12-02: A40-HF-autoprune-loop3 runs it to 12-15 23:59 (the 5090's rule-D loop
+END=$(TZ=Asia/Shanghai date -d "$PRUNE_END" +%s)   # cannot run while the 5090 is down; same 11-27 rule, guard 5 added)
 while [ "$(date +%s)" -lt "$END" ]; do
   {
     echo "[autoprune-loop] $(TZ=Asia/Shanghai date '+%F %T') usage refresh + check"
@@ -22,4 +23,4 @@ while [ "$(date +%s)" -lt "$END" ]; do
   } 2>&1 | tee -a $LOG
   sleep 3600
 done
-echo "[autoprune-loop] $(TZ=Asia/Shanghai date '+%F %T') window over (11-28 14:00)" | tee -a $LOG
+echo "[autoprune-loop] $(TZ=Asia/Shanghai date '+%F %T') window over ($PRUNE_END)" | tee -a $LOG

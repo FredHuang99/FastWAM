@@ -10,6 +10,8 @@ exports/<run>_<tag>/ of hhyfred/memwam-fullft is deleted only when ALL hold:
   3 evaluated on the A40: at least one queue5 task uses that checkpoint, and every such task not on hold is done
   4 the relay copy is older than 24 h (the 5090's early looks / probes fetch new exports from the relay); measured
     by the A40 copy's mtime (11-28: a history squash resets the relay's commit dates)
+  5 (12-02, stricter only) not named in any line of scripts/fullft/q5090.txt: the 5090 was down from 12-01 23:14 to at
+    least 12-03, so its early looks / probes on new exports had not run; an export a 5090 line names is kept
 Oldest first, until the projected usage is at most 80 %. One commit, then super_squash_history (the quota reflects it
 within 36 h; an export deleted once is never counted again). Writes outputs/fullft/HF_PRUNE_AUTO.json.
   /opt/hf-tools/bin/python scripts/fullft/hf_prune_auto.py [--dry]
@@ -57,6 +59,14 @@ def last_exports() -> dict:
     return out
 
 
+def named_by_5090() -> str:
+    """The non-comment text of scripts/fullft/q5090.txt (guard 5: an export named there is kept)."""
+    p = R / "scripts/fullft/q5090.txt"
+    if not p.exists():
+        return ""
+    return "\n".join(l for l in p.read_text().splitlines() if not l.lstrip().startswith("#"))
+
+
 def evaluated(ckpt: str):
     """(used, all_done) over the queue5 tasks whose checkpoint is ckpt (held tasks ignored)."""
     import yaml
@@ -96,6 +106,7 @@ def main():
         if hasattr(x, "size"):
             files[x.path] = x
     last = last_exports()
+    q5090 = named_by_5090()
     now = time.time()
     cands = []
     for path, f in files.items():
@@ -108,6 +119,9 @@ def main():
             continue
         if tag >= 30 or tag >= last[run]:
             continue                                            # final exports are never touched
+        if re.search(rf"\b{re.escape(name)}\b", q5090):
+            out["skipped"][name] = "named in q5090.txt (guard 5)"
+            continue
         local = OUT / "exports" / name / f"export_e{tag}.pt"
         # 11-28 03:40: super_squash_history rewrites every file's last commit to the squash time, so after the 22:07 prune
         # every export looked about 4 h old and all were skipped (HF_PRUNE_AUTO.json 23:10-02:11). The age is now the A40

@@ -84375,3 +84375,26 @@ tasks:
   hypothesis: "E22a verdict with the re-run hidden arm (registered reading in e22_verdict.py --part a, unchanged; --hid-suffix hid2 --out E22A_VERDICT_HID2.json)"
   command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/e22_verdict.py --part a --hid-suffix hid2 --out E22A_VERDICT_HID2.json"
   pass_if: "m['rc'] == 0"
+
+# 12-02 14:45 (Opus; user 12-02 14:38: the 5090 stays down today, "把任务offload或者rescheudle一下"). Two 5090 CPU jobs
+# move here. (1) Relay auto-clean: the 5090's rule-D loop (75 % -> 70 %) cannot run, and the relay stood at 84.6 %
+# (14:10); the A40 loop runs the 11-27 rule (user 11-27 13:19: above 85 % -> 80 %, intermediate exports only, A40 copy
+# sha256-checked, A40 evaluations done, relay copy > 24 h) plus guard 5 (stricter only: never a name in q5090.txt),
+# hourly until 12-15 23:59. (2) RoboMME R2 (plan v23 card 43): the record arm's events files (V3C) and check 30.
+- id: A40-HF-autoprune-loop3
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 330
+  hypothesis: "hourly until 12-15 23:59: hf_usage.py then hf_prune_auto.py (11-27 rule + guard 5; nothing at <= 85 %); log outputs/fullft/HF_PRUNE_AUTO.log and the job log"
+  command: "PRUNE_END='2026-12-15 23:59' bash /workspace/FastWAM-memory2/scripts/fullft/hf_prune_auto_loop.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-robomme-v3c-events-check
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 4
+  hypothesis: "RoboMME R2 record arm: events files (timely writer V3C, one-arm reading of robomme_events.py) and check 30 for PickXtimes + BinFill; report ROBOMME_EVENTS_V3C.json -> relay diag/robomme_v3c (exit 0 PASS / 1 FAIL are both a finished reading; 2 = fetch failed)"
+  command: "bash /workspace/FastWAM-memory2/scripts/robomme/robomme_v3c_a40.sh"
+  pass_if: "m['rc'] in (0, 1)"
