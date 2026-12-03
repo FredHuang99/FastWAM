@@ -84469,3 +84469,17 @@ tasks:
   hypothesis: "card 39 joint4p e10 described early (press_button, rearrange_blocks); no verdict"
   command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v23_describe.py v23 joint4p_e10 press_button rearrange_blocks"
   pass_if: "m['rc'] == 0"
+
+# 12-03 08:50 (Opus; DESCRIBED only): the T-block co-training seed 18 (swapT_joint3_s18 e30) on swap_T 1-100 finished at
+# 07:20; its put_back / swap slices stopped with the A40 GPU fault (07:51). This reads swap_T alone so v23b part 5 sec 3
+# ("T 块 co-train seed 18 < 70 -> switch condition 2") can be checked now. The registered report still runs later.
+
+- id: A40-v22-swapT_joint3_s18-e30-desc-check
+  lane: a40cpu
+  kind: shell
+  after: [A40-v22-swapT_joint3_s18-e30-swapT-s0, A40-v22-swapT_joint3_s18-e30-swapT-s9]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "T block co-training seed 18 e30 on swap_T 1-100, described early"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v23_describe.py v22 swapT_joint3_s18_e30 swap_T"
+  pass_if: "m['rc'] == 0"
