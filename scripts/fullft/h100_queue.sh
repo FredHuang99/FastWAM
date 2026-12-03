@@ -34,13 +34,14 @@ trap 'rc=$?; echo "[h100q] $(date "+%F %T") dispatcher finished, exit code $rc; 
 cd $R
 export PYTHONPATH=$R/src PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True OMP_NUM_THREADS=8
 PY=${PY:-/opt/mwam/bin/python}
-echo "[h100q] $(date '+%F %T') start; checkout $(git -c safe.directory='*' log --oneline -1 | cut -c1-60); queue $QF; GPUs $GPUS"
+echo "[h100q] $(date '+%F %T') start; at most $( { tr -dc '0-9' < $R/scripts/fullft/H100_MAX_GPUS; } 2>/dev/null || echo 4) GPUs of ours; checkout $(git -c safe.directory='*' log --oneline -1 | cut -c1-60); queue $QF; GPUs $GPUS"
 
 used() { nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits -i $1 | tr -d ' '; }
 live() { kill -0 "$1" 2>/dev/null && [ "$(awk '{print $3}' /proc/$1/stat 2>/dev/null)" != Z ]; }   # a zombie (exited, not reaped: 11-20 yield) is not alive
 alive() { [ -f "$1" ] && live "$(cut -d' ' -f2 "$1")"; }
 ours_on() { local f; for f in $OUT/*/QUEUE_GPU; do alive "$f" && [ "$(cut -d' ' -f1 "$f")" = "$1" ] && return 0; done; return 1; }
 running() { local f n=0; for f in $OUT/*/QUEUE_GPU; do alive "$f" && n=$((n + 1)); done; echo $n; }
+max_gpus() { local m; m=$( { tr -dc '0-9' < $R/scripts/fullft/H100_MAX_GPUS; } 2>/dev/null ); echo ${m:-4}; }
 held() {          # GPU $1 is frozen for another user (explicit h100_yield.sh hold) until H100_HOLD_<gpu>; expired go
   local f=$OUT/H100_HOLD_$1 u
   [ -f $f ] || return 1
@@ -66,7 +67,12 @@ free_gpu() {      # prints the first free GPU (1-minute rule) and CLAIMS it, els
   # GPU three times within a minute and both trainers ran out of memory (rearrange_arprop, swapT_arprop lost). The
   # claim is an atomic mkdir after the looks: the second picker fails the mkdir and goes on to the next GPU. It lapses
   # after 10 min (the trainer holds > 1000 MiB long before that, and QUEUE_GPU marks it ours).
-  local g k
+  local g k n=0
+  # 12-04 00:13 (user 00:13: "后面我们暂时最多只用3个卡"): at most MAX GPUs of ours at a time (trainers alive + claims
+  # being started), MAX from scripts/fullft/H100_MAX_GPUS in the repository (a number; missing -> 4). Which GPUs is not
+  # fixed: the queue still takes free GPUs by the 1-minute rule, only never more than MAX.
+  for g in $GPUS; do { ours_on $g || claimed $g; } && n=$((n + 1)); done
+  [ $n -ge $(max_gpus) ] && return 1
   for g in $GPUS; do
     ours_on $g && continue
     held $g && continue
