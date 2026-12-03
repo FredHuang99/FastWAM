@@ -20,7 +20,7 @@ press-cd-events-2 | cpu | - | PYTHONPATH=src /opt/mwam/bin/python scripts/fullft
 # 30 dev scenes with the same switches as its A40 MAIN (told counts + oracle presses), online.py now logging the countdown
 # it read per press entry; then cd_check.py: button read from the end-effector x vs the simulator's own button, and
 # whether each button's countdown stays consistent. Read-only, described only; never a verdict.
-dev-press_cd_e30-cdcheck | gpu1 | bash scripts/fullft/relay_has.sh press_cd_e30 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="press_cd_e30:press_button:MWAM_TOLD_COUNTS=1,MWAM_LEDGER=oracle" bash scripts/fullft/dev_eval_5090.sh && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/cd_check.py outputs/memory_v2/closed_loop/dev7/press_cd_e30 --out outputs/fullft/CD_CHECK.json
+dev-press_cd_e30-cdcheck | gpu0 | bash scripts/fullft/relay_has.sh press_cd_e30 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="press_cd_e30:press_button:MWAM_TOLD_COUNTS=1,MWAM_LEDGER=oracle" bash scripts/fullft/dev_eval_5090.sh && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/cd_check.py outputs/memory_v2/closed_loop/dev7/press_cd_e30 --out outputs/fullft/CD_CHECK.json
 # plan v22 decision D (user 11-28 15:52): relay auto-clean of intermediate exports with a checked copy here and no
 # pending task, above 75 %, hourly until 12-01 12:00 (hf_prune_d.py; nothing below 75 %).
 hf-prune-d-loop | cpu | - | bash scripts/fullft/hf_prune_d_loop.sh
@@ -33,15 +33,15 @@ diag12-first | cpu | - | PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/swap
 # run on card 11's episodes (CPU)
 diag12-full | cpu | - | PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/swapT_diag5_5090.py e
 diag13 | cpu | - | PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag13_5090.py
-swapdesc-swapT_joint3_e30 | gpu1 | bash scripts/fullft/relay_has.sh swapT_joint3_e30 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUN=swapT_joint3 TAG=e30 bash scripts/fullft/swapT_desc_5090.sh
-card30-gen | gpu1 | - | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); bash scripts/fullft/card30_5090.sh
+swapdesc-swapT_joint3_e30 | gpu0 | bash scripts/fullft/relay_has.sh swapT_joint3_e30 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUN=swapT_joint3 TAG=e30 bash scripts/fullft/swapT_desc_5090.sh
+card30-gen | gpu0 | - | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); bash scripts/fullft/card30_5090.sh
 # 11-28 20:34: card30-gen stopped at 59 complete groups (a batching bug in card30_5090.sh, fixed: each batch now passes
 # every seed from 30,000,000 on); the 59 groups generated stay and are reused; the checks are unchanged
-card30-gen-2 | gpu1 | - | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); bash scripts/fullft/card30_5090.sh
-dev-rearr_pw_s18_e30 | gpu1 | bash scripts/fullft/relay_has.sh rearr_pw_s18_e30 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="rearr_pw_s18_e30:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh
+card30-gen-2 | gpu0 | - | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); bash scripts/fullft/card30_5090.sh
+dev-rearr_pw_s18_e30 | gpu0 | bash scripts/fullft/relay_has.sh rearr_pw_s18_e30 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="rearr_pw_s18_e30:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh
 # plan v22 diagnostic 7(c): rearrange press-window action loss of 13 checkpoints on the 5 held-out demos (GPU 1, read-only;
 # a checkpoint found nowhere is skipped, never waited for); the closed-loop counts are put beside it at reading time.
-diag7c | gpu1 | test -s outputs/fullft/events/events_rearrange_blocks_v3c.json | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); CUDA_VISIBLE_DEVICES=$GPU PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag7c_5090.py
+diag7c | gpu0 | test -s outputs/fullft/events/events_rearrange_blocks_v3c.json | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); CUDA_VISIBLE_DEVICES=$GPU PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag7c_5090.py
 # RoboMME step 2 (plan v22 6.6): normalised proprio / actions keys in the RoboMME dense root (min/max from its train
 # split, absolute actions; stops before writing anything if an orientation angle wraps). CPU.
 robomme-norm | cpu | test -s outputs/robomme/dense_robomme_v1/RECORDS.json | PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_norm.py
@@ -57,7 +57,7 @@ robomme-norm-2 | cpu | test -s outputs/robomme/dense_robomme_v1/RECORDS.json | P
 robomme-base-export | cpu | test -f /workspace/FastWAM/resources/base/libero_optional_idm_2cam224.pt | mkdir -p outputs/robomme/base_export && PYTHONPATH=src /opt/mwam/bin/python -m fastwam.fullft.train export --config configs/fullft/robomme_ar.yaml --out outputs/robomme/base_export/export_e0.pt
 # the normalised RoboMME root to the cache relay (for the H100 training; fetched there with cache_ready.sh)
 robomme-cache-put | cpu | test -f outputs/robomme/dense_robomme_v1/CACHE.json | /opt/hf-tools/bin/python scripts/fullft/cache_relay.py put outputs/robomme/dense_robomme_v1 --name dense_robomme_v1
-c25desc-close-obs_s800_e10 | gpu1 | bash scripts/fullft/relay_has.sh obs_s800_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PART=close RUN=obs_s800 TAG=e10 bash scripts/fullft/card25desc_5090.sh
+c25desc-close-obs_s800_e10 | gpu0 | bash scripts/fullft/relay_has.sh obs_s800_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PART=close RUN=obs_s800 TAG=e10 bash scripts/fullft/card25desc_5090.sh
 # plan v22 diagnostic 11 needs ar2_prop_s18_e10 on the A40: it was moved here by offload batch 2 (user 14:45); put it
 # back on the relay (sha256 checked first; the A40 task A40-fetch-ar2_prop_s18-e10 waits for it).
 ar2s18-e10-relay | cpu | test -f outputs/fullft/exports_hf_backup/exports/ar2_prop_s18_e10/export_e10.pt | D=outputs/fullft/exports_hf_backup/exports/ar2_prop_s18_e10; (cd $D && sha256sum -c --quiet export_e10.pt.sha256) && /opt/hf-tools/bin/python scripts/memory_v2/migrate/relay.py put $D/export_e10.pt $D/export_e10.pt.sha256 --prefix exports/ar2_prop_s18_e10 --repo hhyfred/memwam-fullft
@@ -73,19 +73,19 @@ gen600-build | gpu0 | grep -q '"finished"' outputs/fullft/gen_obs/gen600/demo_cl
 # 11-27 21:30: the kernel log (user, after the reboot) puts GPU 0's loss at 09:57:03, in the middle of probe-obs_s800_e10:
 # its held-out split finished (wait +14.4 %, onset +8.4 %), its training split died (CUDA launch failure) although the
 # script said exit code 0 (fixed in card13b_5090.sh). Again, first (about 5 min):
-probe-obs_s800_e10-2 | gpu1 | bash scripts/fullft/relay_has.sh obs_s800_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUNS=obs_s800 TAG=e10 bash scripts/fullft/card13b_5090.sh
-gen800b-3 | gpu1 | - | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); GEN_GPU=$GPU GEN_GATE=background GEN_MORE=gen800b:800 bash scripts/fullft/gen_obs_5090.sh
-probe-obs_cf200_e10 | gpu1 | bash scripts/fullft/relay_has.sh obs_cf200_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUNS=obs_cf200 TAG=e10 bash scripts/fullft/card13b_5090.sh
+probe-obs_s800_e10-2 | gpu0 | bash scripts/fullft/relay_has.sh obs_s800_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUNS=obs_s800 TAG=e10 bash scripts/fullft/card13b_5090.sh
+gen800b-3 | gpu0 | - | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); GEN_GPU=$GPU GEN_GATE=background GEN_MORE=gen800b:800 bash scripts/fullft/gen_obs_5090.sh
+probe-obs_cf200_e10 | gpu0 | bash scripts/fullft/relay_has.sh obs_cf200_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUNS=obs_cf200 TAG=e10 bash scripts/fullft/card13b_5090.sh
 # 11-28 08:50 (Opus, round 4/5): plan v21 card 25 described items not written before (card25desc_5090.sh): the
 # frame-0 swap probe on the 10 held-out generated probe-group demos (obs_cf200 e10 / e30, obs_s200 e30) and the
 # first-close-on-target rate (object record, official scenes 1-50, beside a3diag obs_ar e30).
-c25desc-probe-e10 | gpu1 | bash scripts/fullft/relay_has.sh obs_cf200_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PART=probe RUNS="obs_cf200:e10 obs_s200:e30" bash scripts/fullft/card25desc_5090.sh
-c25desc-close-e10 | gpu1 | bash scripts/fullft/relay_has.sh obs_cf200_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PART=close RUN=obs_cf200 TAG=e10 bash scripts/fullft/card25desc_5090.sh
-c25desc-probe-e30 | gpu1 | bash scripts/fullft/relay_has.sh obs_cf200_e30 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PART=probe RUNS="obs_cf200:e30" bash scripts/fullft/card25desc_5090.sh
-c25desc-close-e30 | gpu1 | bash scripts/fullft/relay_has.sh obs_cf200_e30 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PART=close RUN=obs_cf200 TAG=e30 bash scripts/fullft/card25desc_5090.sh
-probe-obs_s800_20_e10 | gpu1 | bash scripts/fullft/relay_has.sh obs_s800_20_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUNS=obs_s800_20 TAG=e10 bash scripts/fullft/card13b_5090.sh
-probe-obs_s800_s18_e10 | gpu1 | bash scripts/fullft/relay_has.sh obs_s800_s18_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); SPLITS=val RUNS=obs_s800_s18 TAG=e10 bash scripts/fullft/card13b_5090.sh
-probe-obs_cf200_e30 | gpu1 | bash scripts/fullft/relay_has.sh obs_cf200_e30 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUNS=obs_cf200 TAG=e30 bash scripts/fullft/card13b_5090.sh
+c25desc-probe-e10 | gpu0 | bash scripts/fullft/relay_has.sh obs_cf200_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PART=probe RUNS="obs_cf200:e10 obs_s200:e30" bash scripts/fullft/card25desc_5090.sh
+c25desc-close-e10 | gpu0 | bash scripts/fullft/relay_has.sh obs_cf200_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PART=close RUN=obs_cf200 TAG=e10 bash scripts/fullft/card25desc_5090.sh
+c25desc-probe-e30 | gpu0 | bash scripts/fullft/relay_has.sh obs_cf200_e30 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PART=probe RUNS="obs_cf200:e30" bash scripts/fullft/card25desc_5090.sh
+c25desc-close-e30 | gpu0 | bash scripts/fullft/relay_has.sh obs_cf200_e30 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PART=close RUN=obs_cf200 TAG=e30 bash scripts/fullft/card25desc_5090.sh
+probe-obs_s800_20_e10 | gpu0 | bash scripts/fullft/relay_has.sh obs_s800_20_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUNS=obs_s800_20 TAG=e10 bash scripts/fullft/card13b_5090.sh
+probe-obs_s800_s18_e10 | gpu0 | bash scripts/fullft/relay_has.sh obs_s800_s18_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); SPLITS=val RUNS=obs_s800_s18 TAG=e10 bash scripts/fullft/card13b_5090.sh
+probe-obs_cf200_e30 | gpu0 | bash scripts/fullft/relay_has.sh obs_cf200_e30 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUNS=obs_cf200 TAG=e30 bash scripts/fullft/card13b_5090.sh
 # 11-29 16:50 (Opus, patrol round 6; the 5090 had no ready work since about 05:35): card 30 (obs_cf800) DESCRIBED items
 # registered above its gaas_queue.txt line but never queued here -- the frame-0 swap at the onset and in the wait window
 # on its held-out generated probe groups (cf10probe2, card30_5090.sh) and on held-out official demos, the onset action
@@ -93,25 +93,25 @@ probe-obs_cf200_e30 | gpu1 | bash scripts/fullft/relay_has.sh obs_cf200_e30 | ex
 # e10 (c25desc-close-obs_s800_e10, done 11-29 01:55); e5 is an early look. Plus the frame-0 probes Status 11-27 10.8 put
 # on every export of the find-same push runs that were not queued yet: obs_s800_20 e20, obs_s1600 e5 / e10.
 # All read-only, descriptive; each waits for its export on the relay.
-c30desc-probe-e5 | gpu1 | bash scripts/fullft/relay_has.sh obs_cf800_e5 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PART=probe PROBE=cf10probe2 RUNS="obs_cf800:e5" bash scripts/fullft/card25desc_5090.sh
-probe-obs_cf800_e5 | gpu1 | bash scripts/fullft/relay_has.sh obs_cf800_e5 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUNS=obs_cf800 TAG=e5 bash scripts/fullft/card13b_5090.sh
-probe-obs_s1600_e5 | gpu1 | bash scripts/fullft/relay_has.sh obs_s1600_e5 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUNS=obs_s1600 TAG=e5 bash scripts/fullft/card13b_5090.sh
+c30desc-probe-e5 | gpu0 | bash scripts/fullft/relay_has.sh obs_cf800_e5 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PART=probe PROBE=cf10probe2 RUNS="obs_cf800:e5" bash scripts/fullft/card25desc_5090.sh
+probe-obs_cf800_e5 | gpu0 | bash scripts/fullft/relay_has.sh obs_cf800_e5 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUNS=obs_cf800 TAG=e5 bash scripts/fullft/card13b_5090.sh
+probe-obs_s1600_e5 | gpu0 | bash scripts/fullft/relay_has.sh obs_s1600_e5 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUNS=obs_s1600 TAG=e5 bash scripts/fullft/card13b_5090.sh
 # 11-30 14:04 (Opus): GPU1 dropped off (Q5090_STATE 11-30 13:35 "GPU1 No devices were found"); probe-obs_s1600_e5 failed
 # 11-30 00:41 with "CUDA unknown error" at CUDA init (not the probe itself). Retry under a new id after the user's reboot.
-probe-obs_s1600_e5-2 | gpu1 | bash scripts/fullft/relay_has.sh obs_s1600_e5 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); SPLITS=val RUNS=obs_s1600 TAG=e5 bash scripts/fullft/card13b_5090.sh
-c30desc-probe-e10 | gpu1 | bash scripts/fullft/relay_has.sh obs_cf800_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PART=probe PROBE=cf10probe2 RUNS="obs_cf800:e10" bash scripts/fullft/card25desc_5090.sh
-c30desc-close-e10 | gpu1 | bash scripts/fullft/relay_has.sh obs_cf800_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PART=close RUN=obs_cf800 TAG=e10 bash scripts/fullft/card25desc_5090.sh
-probe-obs_cf800_e10 | gpu1 | bash scripts/fullft/relay_has.sh obs_cf800_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); SPLITS=val RUNS=obs_cf800 TAG=e10 bash scripts/fullft/card13b_5090.sh
-probe-obs_s800_20_e20 | gpu1 | bash scripts/fullft/relay_has.sh obs_s800_20_e20 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); SPLITS=val RUNS=obs_s800_20 TAG=e20 bash scripts/fullft/card13b_5090.sh
-probe-obs_s1600_e10 | gpu1 | bash scripts/fullft/relay_has.sh obs_s1600_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); SPLITS=val RUNS=obs_s1600 TAG=e10 bash scripts/fullft/card13b_5090.sh
-dev-rearr_pw_s18_e10 | gpu1 | bash scripts/fullft/relay_has.sh rearr_pw_s18_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="rearr_pw_s18_e10:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh
-dev-rearr_pw_s18_e20 | gpu1 | bash scripts/fullft/relay_has.sh rearr_pw_s18_e20 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="rearr_pw_s18_e20:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh
-dev-rearr_ar_pw_e10-2 | gpu1 | bash scripts/fullft/relay_has.sh rearr_ar_pw_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="rearr_ar_pw_e10:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh
-dev-rearr_arprop_pw_e10-2 | gpu1 | bash scripts/fullft/relay_has.sh rearr_arprop_pw_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="rearr_arprop_pw_e10:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh
-dev-rearr_ar_pw_e20-2 | gpu1 | bash scripts/fullft/relay_has.sh rearr_ar_pw_e20 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="rearr_ar_pw_e20:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh
-dev-rearr_arprop_pw_e20-2 | gpu1 | bash scripts/fullft/relay_has.sh rearr_arprop_pw_e20 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="rearr_arprop_pw_e20:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh
-dev-swapT_joint3_e10-2 | gpu1 | bash scripts/fullft/relay_has.sh swapT_joint3_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="swapT_joint3_e10:swap_T" bash scripts/fullft/dev_eval_5090.sh
-dev-swapT_joint3_e20 | gpu1 | bash scripts/fullft/relay_has.sh swapT_joint3_e20 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="swapT_joint3_e20:swap_T" bash scripts/fullft/dev_eval_5090.sh
+probe-obs_s1600_e5-2 | gpu0 | bash scripts/fullft/relay_has.sh obs_s1600_e5 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); SPLITS=val RUNS=obs_s1600 TAG=e5 bash scripts/fullft/card13b_5090.sh
+c30desc-probe-e10 | gpu0 | bash scripts/fullft/relay_has.sh obs_cf800_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PART=probe PROBE=cf10probe2 RUNS="obs_cf800:e10" bash scripts/fullft/card25desc_5090.sh
+c30desc-close-e10 | gpu0 | bash scripts/fullft/relay_has.sh obs_cf800_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PART=close RUN=obs_cf800 TAG=e10 bash scripts/fullft/card25desc_5090.sh
+probe-obs_cf800_e10 | gpu0 | bash scripts/fullft/relay_has.sh obs_cf800_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); SPLITS=val RUNS=obs_cf800 TAG=e10 bash scripts/fullft/card13b_5090.sh
+probe-obs_s800_20_e20 | gpu0 | bash scripts/fullft/relay_has.sh obs_s800_20_e20 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); SPLITS=val RUNS=obs_s800_20 TAG=e20 bash scripts/fullft/card13b_5090.sh
+probe-obs_s1600_e10 | gpu0 | bash scripts/fullft/relay_has.sh obs_s1600_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); SPLITS=val RUNS=obs_s1600 TAG=e10 bash scripts/fullft/card13b_5090.sh
+dev-rearr_pw_s18_e10 | gpu0 | bash scripts/fullft/relay_has.sh rearr_pw_s18_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="rearr_pw_s18_e10:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh
+dev-rearr_pw_s18_e20 | gpu0 | bash scripts/fullft/relay_has.sh rearr_pw_s18_e20 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="rearr_pw_s18_e20:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh
+dev-rearr_ar_pw_e10-2 | gpu0 | bash scripts/fullft/relay_has.sh rearr_ar_pw_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="rearr_ar_pw_e10:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh
+dev-rearr_arprop_pw_e10-2 | gpu0 | bash scripts/fullft/relay_has.sh rearr_arprop_pw_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="rearr_arprop_pw_e10:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh
+dev-rearr_ar_pw_e20-2 | gpu0 | bash scripts/fullft/relay_has.sh rearr_ar_pw_e20 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="rearr_ar_pw_e20:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh
+dev-rearr_arprop_pw_e20-2 | gpu0 | bash scripts/fullft/relay_has.sh rearr_arprop_pw_e20 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="rearr_arprop_pw_e20:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh
+dev-swapT_joint3_e10-2 | gpu0 | bash scripts/fullft/relay_has.sh swapT_joint3_e10 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="swapT_joint3_e10:swap_T" bash scripts/fullft/dev_eval_5090.sh
+dev-swapT_joint3_e20 | gpu0 | bash scripts/fullft/relay_has.sh swapT_joint3_e20 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="swapT_joint3_e20:swap_T" bash scripts/fullft/dev_eval_5090.sh
 #
 # HF relay at 99 % (11-25 14:55): the 12 intermediate exports that exist only on the relay -> this disk, verified, then
 # deleted on the relay one by one (user 14:55: "download them to the 5090, then delete; automatic, one by one")
@@ -199,22 +199,22 @@ gen800b-2 | gpu | - | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); GE
 # 11-30 16:33 (Opus): the train half of card 30's registered probe ("trained vs held-out onset loss"), split off
 # because the train half of this script took GPU1 off the bus three times in a row (11-27, 11-30 00:41, 11-30 14:56).
 # Runs only once GPU1's power limit is <= 460 W (the user's cap at reboot; nvidia-smi reads it inside the container).
-probe-obs_cf800_e10-train | gpu1 | bash scripts/fullft/relay_has.sh obs_cf800_e10 && awk -v p="$(nvidia-smi -i 1 --query-gpu=power.limit --format=csv,noheader,nounits 2>/dev/null)" 'BEGIN{exit !(p != "" && p+0 <= 460)}' | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); SPLITS=train RUNS=obs_cf800 TAG=e10 bash scripts/fullft/card13b_5090.sh
+probe-obs_cf800_e10-train | gpu0 | bash scripts/fullft/relay_has.sh obs_cf800_e10 && awk -v p="$(nvidia-smi -i 1 --query-gpu=power.limit --format=csv,noheader,nounits 2>/dev/null)" 'BEGIN{exit !(p != "" && p+0 <= 460)}' | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); SPLITS=train RUNS=obs_cf800 TAG=e10 bash scripts/fullft/card13b_5090.sh
 
 # 12-01 16:4x (Opus; plan v23 diagnostic 15(b), tonight-doc 6.5; described only): press_cd e30 on the 5 held-out
 # press_button demos, the countdown of every button-b entry replaced by 0 / by 5 in button b's segment (first press of b
 # in the record -> next button's first press). Written before: segment 1 changes >= 10 %, segment 2 < 2 %. About a
 # quarter of an hour; runs before the generation (the execution prompt's order).
-diag15b | gpu1 | test -s outputs/fullft/events/events_press_button_v3d.json && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); CUDA_VISIBLE_DEVICES=$GPU PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag15b_5090.py
+diag15b | gpu0 | test -s outputs/fullft/events/events_press_button_v3d.json && bash scripts/fullft/power_ok.sh 0 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); CUDA_VISIBLE_DEVICES=$GPU PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag15b_5090.py
 # 12-01 22:5x (Opus): the 20:34 run gave segment 2 no anchors (DIAG 15B PARTIAL): the events file never holds a
 # check-button press (the expert ends the demo AT that press, no rise, so rule A cannot confirm it; per_demo "3": 0 in all
 # 5 demos). Segment 2 now ends at the demo's last frame (= the check press); everything else as above. ~1 minute.
-diag15b-2 | gpu1 | test -f outputs/fullft/q5090/diag15b.failed && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); CUDA_VISIBLE_DEVICES=$GPU PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag15b_5090.py
+diag15b-2 | gpu0 | test -f outputs/fullft/q5090/diag15b.failed && bash scripts/fullft/power_ok.sh 0 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); CUDA_VISIBLE_DEVICES=$GPU PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag15b_5090.py
 
 # 12-01 16:5x (Opus; plan v23 card 40 / tonight-doc 6.4, user 16:08 item A): generated press_button scenes (45 pairs x 8
 # + 8 probe scenes, seeds 31,000,000+), check 28 first, card 8's render gate, the generation checks, then the two caches
 # and the events file to the relays. GPU lines from now on wait for GPU1's power limit to read 450 W (power_ok.sh).
-press-gen | gpu1 | bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); bash scripts/fullft/press_gen_5090.sh
+press-gen | gpu0 | bash scripts/fullft/power_ok.sh 0 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); bash scripts/fullft/press_gen_5090.sh
 # 12-01 22:5x (Opus): press-gen stopped at check 2 (19:48, nothing cached): 368 / 368 demos failed "one writer press on
 # the check button", which no expert demo can show (the check press ends the demo, no rise; events.py note of 11-03).
 # Tonight-doc 6.4 only asks that the presses counted from the events file equal the two card numbers. Read-only dry
@@ -225,7 +225,7 @@ press-gen-dry | cpu | test -f outputs/fullft/q5090/press-gen.failed | PRESS_CHEC
 # 12-01 22:4x: the user approved (22:44, "按照你打算的做即可"): check 2 with tonight-doc 6.4's wording (--check-button
 # cards); steps 0-2 are skipped (their files are there), check 3 re-runs, and only a top-level pass builds the two caches
 # and puts them and the events file on the relays (nothing else changed).
-press-gen-2 | gpu1 | test -f outputs/fullft/q5090/press-gen.failed && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PRESS_CHECK_BUTTON=cards bash scripts/fullft/press_gen_5090.sh
+press-gen-2 | gpu0 | test -f outputs/fullft/q5090/press-gen.failed && bash scripts/fullft/power_ok.sh 0 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PRESS_CHECK_BUTTON=cards bash scripts/fullft/press_gen_5090.sh
 # 12-02 02:4x (Opus): press-gen-2 built and uploaded the training cache dense_press_button_g360_v1 (02:16:21) and then
 # failed on the 8-scene probe cache in 21 s (GPU 0 had dropped off the bus; CUDA on GPU 1 fails until the reboot), so
 # the events file never reached the relay. press-gen-events (CPU) puts the events file that press-gen-2's check 3 wrote
@@ -234,31 +234,34 @@ press-gen-2 | gpu1 | test -f outputs/fullft/q5090/press-gen.failed && bash scrip
 # until GPU 0 answers again (with GPU 0 off the bus a new CUDA process on GPU 1 fails), i.e. after the reboot. No '|' in
 # a condition: q5090.sh splits the line on '|'.
 press-gen-events | cpu | test -f outputs/fullft/q5090/press-gen-2.failed && test -s outputs/fullft/events/events_press_button_fast_g360.json && test -s outputs/memory_v2/press/dense_press_button_g360_v1/CACHE.json | H=/opt/hf-tools/bin/python; [ -x $H ] || H=/opt/mwam/bin/python; $H scripts/memory_v2/migrate/relay.py put outputs/fullft/events/events_press_button_fast_g360.json --prefix diag/press_button_fast_g360 2>&1 | tail -n 1; $H scripts/memory_v2/migrate/relay.py ls --prefix diag/press_button_fast_g360 2>/dev/null | grep -q '^events_press_button_fast_g360.json ' && echo "events file on the relay (sha256 $(sha256sum outputs/fullft/events/events_press_button_fast_g360.json | cut -c1-16))"
-press-gen-3 | gpu1 | test -f outputs/fullft/q5090/press-gen-2.failed && [[ "$(nvidia-smi -i 0 --query-gpu=index --format=csv,noheader 2>/dev/null)" =~ ^[[:space:]]*0[[:space:]]*$ ]] && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PRESS_CHECK_BUTTON=cards bash scripts/fullft/press_gen_5090.sh
+press-gen-3 | gpu0 | test -f outputs/fullft/q5090/press-gen-2.failed && [[ "$(nvidia-smi -i 0 --query-gpu=index --format=csv,noheader 2>/dev/null)" =~ ^[[:space:]]*0[[:space:]]*$ ]] && bash scripts/fullft/power_ok.sh 0 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PRESS_CHECK_BUTTON=cards bash scripts/fullft/press_gen_5090.sh
 
 # 12-01 17:3x (Opus; plan v23 automation item 7): RoboMME evaluations as 5090-queue tasks through the resident client
 # (robomme_daemon.py in robomme:582ab30, started ONCE by the user on the host: Status 13.7; it joins mwam5090's network).
 # Same closed loop as robomme_closed_loop_5090.sh (same server, same client code, handed over by the server); only the
 # launch differs. The smoke: the untrained base export, PickXtimes test episode 0, at most 200 steps (plumbing only).
 # R1 (registered in h200_queue.txt above robomme_r1_pick): robomme_r1_pick e10 on the 50 official test episodes.
-robomme-resident-smoke | gpu1 | /opt/mwam/bin/python scripts/robomme/robomme_presence.py --port 47614 --wait 20 && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); CK=outputs/robomme/base_export/export_e0.pt TASK=PickXtimes EPISODES="0" MAXSTEPS=200 LABEL=resident_smoke_base bash scripts/robomme/robomme_eval_5090.sh
-robomme-r1-eval | gpu1 | test -f outputs/fullft/q5090/robomme-resident-smoke.done && bash scripts/fullft/relay_has.sh robomme_r1_pick_e10 && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUN=robomme_r1_pick TAG=e10 TASK=PickXtimes LABEL=robomme_r1_pick_e10_PickXtimes bash scripts/robomme/robomme_eval_5090.sh
+robomme-resident-smoke | gpu0 | /opt/mwam/bin/python scripts/robomme/robomme_presence.py --port 47614 --wait 20 && bash scripts/fullft/power_ok.sh 0 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); CK=outputs/robomme/base_export/export_e0.pt TASK=PickXtimes EPISODES="0" MAXSTEPS=200 LABEL=resident_smoke_base bash scripts/robomme/robomme_eval_5090.sh
+robomme-r1-eval | gpu0 | test -f outputs/fullft/q5090/robomme-resident-smoke.done && bash scripts/fullft/relay_has.sh robomme_r1_pick_e10 && bash scripts/fullft/power_ok.sh 0 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUN=robomme_r1_pick TAG=e10 TASK=PickXtimes LABEL=robomme_r1_pick_e10_PickXtimes bash scripts/robomme/robomme_eval_5090.sh
 # 12-03 09:16 (Opus; card 47, user 12-03 09:1x "T 块、排序生成示范"): generated training scenes, 400 each, after the R1
 # evaluation in file order (card 40's precheck and R1 first); render gate + card 8's statistics before any cache;
 # caches -> the cache relay. Used for training only when the task is still more than 2 points behind (plan v23c).
-card47-gen-swapT | gpu1 | bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); TASK=swap_T START=40000000 N=400 bash scripts/fullft/task_gen_5090.sh
+card47-gen-swapT | gpu0 | bash scripts/fullft/power_ok.sh 0 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); TASK=swap_T START=40000000 N=400 bash scripts/fullft/task_gen_5090.sh
 # 12-03 18:32 (Opus): card47-gen-swapT stopped at the cache build (18:22, exit 1) when GPU1 fell off the bus again
 # (18:27 snapshot: GPU1 'No devices were found'). Render gate and card 8's statistics had passed (400 scenes). The
 # script is resumable (skips the gate / generation, re-reads the statistics, the build continues from finished
 # episodes): run again after the reboot. The ranking generation waits for this one.
-card47-gen-swapT-2 | gpu1 | bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); TASK=swap_T START=40000000 N=400 bash scripts/fullft/task_gen_5090.sh
-card47-gen-ranking | gpu1 | test -f outputs/fullft/q5090/card47-gen-swapT-2.done -o -f outputs/fullft/q5090/card47-gen-swapT-2.failed && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); TASK=blocks_ranking_try START=41000000 N=400 bash scripts/fullft/task_gen_5090.sh
+card47-gen-swapT-2 | gpu0 | bash scripts/fullft/power_ok.sh 0 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); TASK=swap_T START=40000000 N=400 bash scripts/fullft/task_gen_5090.sh
+# 12-03 19:56 (Opus; user 19:55 "改成用gpu0吧"): GPU1 fell off the bus again 4 min into the T-block cache build
+# (19:40-19:44, no power cap); every GPU line of this file now runs on GPU0 (nvidia-smi index 0; cuda_ordinal.sh maps it).
+card47-gen-swapT-3 | gpu0 | bash scripts/fullft/power_ok.sh 0 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); TASK=swap_T START=40000000 N=400 bash scripts/fullft/task_gen_5090.sh
+card47-gen-ranking | gpu0 | test -f outputs/fullft/q5090/card47-gen-swapT-3.done -o -f outputs/fullft/q5090/card47-gen-swapT-3.failed && bash scripts/fullft/power_ok.sh 0 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); TASK=blocks_ranking_try START=41000000 N=400 bash scripts/fullft/task_gen_5090.sh
 
 # 12-01 16:4x (Opus; plan v23 diagnostic 18(b), tonight-doc 6.5; described only): the T-block co-trained model on scenes
 # 51-100 with the object log, split with card 11's / diagnostic 12's classes (scenes 1-50 were swapdesc-swapT_joint3_e30);
 # seed 18 (card 35) the same once its e30 is on the relay. After the generation.
-diag18b-swapT_joint3_e30 | gpu1 | test -f outputs/fullft/q5090/press-gen.done -o -f outputs/fullft/q5090/press-gen.failed && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUN=swapT_joint3 TAG=e30 FROM=51 bash scripts/fullft/swapT_desc_5090.sh
-diag18b-swapT_joint3_s18_e30 | gpu1 | test -f outputs/fullft/q5090/diag18b-swapT_joint3_e30.done -o -f outputs/fullft/q5090/diag18b-swapT_joint3_e30.failed && bash scripts/fullft/relay_has.sh swapT_joint3_s18_e30 && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUN=swapT_joint3_s18 TAG=e30 FROM=51 bash scripts/fullft/swapT_desc_5090.sh
+diag18b-swapT_joint3_e30 | gpu0 | test -f outputs/fullft/q5090/press-gen.done -o -f outputs/fullft/q5090/press-gen.failed && bash scripts/fullft/power_ok.sh 0 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUN=swapT_joint3 TAG=e30 FROM=51 bash scripts/fullft/swapT_desc_5090.sh
+diag18b-swapT_joint3_s18_e30 | gpu0 | test -f outputs/fullft/q5090/diag18b-swapT_joint3_e30.done -o -f outputs/fullft/q5090/diag18b-swapT_joint3_e30.failed && bash scripts/fullft/relay_has.sh swapT_joint3_s18_e30 && bash scripts/fullft/power_ok.sh 0 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUN=swapT_joint3_s18 TAG=e30 FROM=51 bash scripts/fullft/swapT_desc_5090.sh
 
 # 12-01 16:5x (Opus; plan v23 tonight-doc 5 step 4): the timely writer's events files of swap_T (card 41), battery_try,
 # cover_blocks, observe_and_pickup (card 42) with rearr_joint3's thresholds -> relay diag/<task>_v3c, with the v20-prep
@@ -267,18 +270,18 @@ v23-events | cpu | - | bash scripts/fullft/v23_events_5090.sh
 
 # 12-01 (Opus; plan v23 card 41, described): joint4 e30's swap_T failure split, scenes 1-50, object log (card 11's
 # classes), once its e30 is on the relay.
-swapdesc-joint4_e30 | gpu1 | bash scripts/fullft/relay_has.sh joint4_e30 && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUN=joint4 TAG=e30 bash scripts/fullft/swapT_desc_5090.sh
+swapdesc-joint4_e30 | gpu0 | bash scripts/fullft/relay_has.sh joint4_e30 && bash scripts/fullft/power_ok.sh 0 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUN=joint4 TAG=e30 bash scripts/fullft/swapT_desc_5090.sh
 
 # 12-01 17:xx (Opus; plan v23 cards 39 / 41 / 42, described only): early looks at e10 / e20 on the 30 development scenes
 # (seed-7 banks; 5090 only, never a verdict or a main-table number). Card 42's registration says "e10 / e20 for the nine
 # tasks (5090 development scenes first)". Each line waits for its export on the relay; at the end of the file (after
 # the generation and the diagnostics).
-dev-joint4p_e10 | gpu1 | bash scripts/fullft/relay_has.sh joint4p_e10 && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="joint4p_e10:press_button joint4p_e10:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh
-dev-joint4_e10 | gpu1 | bash scripts/fullft/relay_has.sh joint4_e10 && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="joint4_e10:swap_T joint4_e10:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh
-dev-joint4p_e20 | gpu1 | bash scripts/fullft/relay_has.sh joint4p_e20 && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="joint4p_e20:press_button joint4p_e20:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh
-dev-joint4_e20 | gpu1 | bash scripts/fullft/relay_has.sh joint4_e20 && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="joint4_e20:swap_T joint4_e20:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh
-dev-joint9_e10 | gpu1 | bash scripts/fullft/relay_has.sh joint9_e10 && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="joint9_e10:put_back_block joint9_e10:swap_blocks joint9_e10:cover_blocks joint9_e10:battery_try joint9_e10:rearrange_blocks joint9_e10:swap_T joint9_e10:press_button joint9_e10:observe_and_pickup joint9_e10:blocks_ranking_try" bash scripts/fullft/dev_eval_5090.sh
-dev-joint9_e20 | gpu1 | bash scripts/fullft/relay_has.sh joint9_e20 && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="joint9_e20:put_back_block joint9_e20:swap_blocks joint9_e20:cover_blocks joint9_e20:battery_try joint9_e20:rearrange_blocks joint9_e20:swap_T joint9_e20:press_button joint9_e20:observe_and_pickup joint9_e20:blocks_ranking_try" bash scripts/fullft/dev_eval_5090.sh
+dev-joint4p_e10 | gpu0 | bash scripts/fullft/relay_has.sh joint4p_e10 && bash scripts/fullft/power_ok.sh 0 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="joint4p_e10:press_button joint4p_e10:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh
+dev-joint4_e10 | gpu0 | bash scripts/fullft/relay_has.sh joint4_e10 && bash scripts/fullft/power_ok.sh 0 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="joint4_e10:swap_T joint4_e10:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh
+dev-joint4p_e20 | gpu0 | bash scripts/fullft/relay_has.sh joint4p_e20 && bash scripts/fullft/power_ok.sh 0 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="joint4p_e20:press_button joint4p_e20:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh
+dev-joint4_e20 | gpu0 | bash scripts/fullft/relay_has.sh joint4_e20 && bash scripts/fullft/power_ok.sh 0 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="joint4_e20:swap_T joint4_e20:rearrange_blocks" bash scripts/fullft/dev_eval_5090.sh
+dev-joint9_e10 | gpu0 | bash scripts/fullft/relay_has.sh joint9_e10 && bash scripts/fullft/power_ok.sh 0 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="joint9_e10:put_back_block joint9_e10:swap_blocks joint9_e10:cover_blocks joint9_e10:battery_try joint9_e10:rearrange_blocks joint9_e10:swap_T joint9_e10:press_button joint9_e10:observe_and_pickup joint9_e10:blocks_ranking_try" bash scripts/fullft/dev_eval_5090.sh
+dev-joint9_e20 | gpu0 | bash scripts/fullft/relay_has.sh joint9_e20 && bash scripts/fullft/power_ok.sh 0 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); PF_GPUS=$GPU DEV_RUNS="joint9_e20:put_back_block joint9_e20:swap_blocks joint9_e20:cover_blocks joint9_e20:battery_try joint9_e20:rearrange_blocks joint9_e20:swap_T joint9_e20:press_button joint9_e20:observe_and_pickup joint9_e20:blocks_ranking_try" bash scripts/fullft/dev_eval_5090.sh
 
 # 12-01 17:0x (Opus; card 40 registration): press-gen started 16:31 on 4827032, whose script did not yet copy check 28's
 # file into outputs/fullft (d53f190 added that). CPU copy so the results snapshot carries the 45 training demos' pairs
