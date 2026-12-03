@@ -84444,3 +84444,15 @@ tasks:
   hypothesis: "read-only: final exports that the 11-27 rule's guards 2-5 would allow (A40 copy, evaluated, not in q5090, > 24 h) and their total size"
   command: "cd /workspace/FastWAM-memory2 && /opt/hf-tools/bin/python scripts/fullft/hf_prune_auto.py --dry --list --finals --out HF_PRUNE_FINALS_DRY.json"
   pass_if: "m['rc'] == 0"
+
+# 12-03 08:27 (Opus): user 12-03 08:25 "按默认的删除" -> the relay auto-clean also takes FINAL exports, guards 2-5 unchanged
+# (A40 sha256-checked copy kept, A40 evaluations all done, not named in q5090.txt, > 24 h), oldest first, down to 80 %.
+# The dry listing (A40-HF-finals-dry-check, 06:48) found 30 such exports, 361 GB. loop3 (intermediates only) keeps running.
+- id: A40-HF-autoprune-loop4
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 330
+  hypothesis: "hourly until 12-15 23:59: hf_usage.py then hf_prune_auto.py --finals (user 12-03 08:25); log outputs/fullft/HF_PRUNE_AUTO.log"
+  command: "PRUNE_FINALS=1 PRUNE_END='2026-12-15 23:59' bash /workspace/FastWAM-memory2/scripts/fullft/hf_prune_auto_loop.sh"
+  pass_if: "m['rc'] == 0"

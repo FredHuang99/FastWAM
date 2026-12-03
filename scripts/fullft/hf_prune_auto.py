@@ -17,6 +17,9 @@ within 36 h; an export deleted once is never counted again). Writes outputs/full
 --finals (12-03, OFF by default; only with the user's explicit approval -- the 11-27 rule excludes final exports): also
   final exports (the run's last export, e.g. e30 / e60) under guards 2-5 unchanged; the A40 keeps its sha256-checked
   copy, so the relay copy can be put back from there. Averaged files (exports/<run>_avg10 / _avg3) are never touched.
+  APPROVED: user 12-03 08:25 "按默认的删除" (to the 06:4x message: allow the A40 auto-clean to also delete final exports
+  that have a sha256-checked A40 copy, whose A40 evaluations are all done, that no 5090 line names and that are > 24 h
+  old, down to 80 %; the A40 copies stay; averaged files never). Run by A40-HF-autoprune-loop4 (PRUNE_FINALS=1).
 --list (with --dry): every candidate and its size, without the sha256 pass and without stopping at the target.
 --out: the JSON written (default HF_PRUNE_AUTO.json; a dry listing goes elsewhere so the loop's file stays its own).
   /opt/hf-tools/bin/python scripts/fullft/hf_prune_auto.py [--dry [--list]] [--finals] [--out NAME]
