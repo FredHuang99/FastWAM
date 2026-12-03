@@ -247,7 +247,12 @@ robomme-r1-eval | gpu1 | test -f outputs/fullft/q5090/robomme-resident-smoke.don
 # evaluation in file order (card 40's precheck and R1 first); render gate + card 8's statistics before any cache;
 # caches -> the cache relay. Used for training only when the task is still more than 2 points behind (plan v23c).
 card47-gen-swapT | gpu1 | bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); TASK=swap_T START=40000000 N=400 bash scripts/fullft/task_gen_5090.sh
-card47-gen-ranking | gpu1 | test -f outputs/fullft/q5090/card47-gen-swapT.done -o -f outputs/fullft/q5090/card47-gen-swapT.failed && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); TASK=blocks_ranking_try START=41000000 N=400 bash scripts/fullft/task_gen_5090.sh
+# 12-03 18:32 (Opus): card47-gen-swapT stopped at the cache build (18:22, exit 1) when GPU1 fell off the bus again
+# (18:27 snapshot: GPU1 'No devices were found'). Render gate and card 8's statistics had passed (400 scenes). The
+# script is resumable (skips the gate / generation, re-reads the statistics, the build continues from finished
+# episodes): run again after the reboot. The ranking generation waits for this one.
+card47-gen-swapT-2 | gpu1 | bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); TASK=swap_T START=40000000 N=400 bash scripts/fullft/task_gen_5090.sh
+card47-gen-ranking | gpu1 | test -f outputs/fullft/q5090/card47-gen-swapT-2.done -o -f outputs/fullft/q5090/card47-gen-swapT-2.failed && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); TASK=blocks_ranking_try START=41000000 N=400 bash scripts/fullft/task_gen_5090.sh
 
 # 12-01 16:4x (Opus; plan v23 diagnostic 18(b), tonight-doc 6.5; described only): the T-block co-trained model on scenes
 # 51-100 with the object log, split with card 11's / diagnostic 12's classes (scenes 1-50 were swapdesc-swapT_joint3_e30);
