@@ -84456,3 +84456,16 @@ tasks:
   hypothesis: "hourly until 12-15 23:59: hf_usage.py then hf_prune_auto.py --finals (user 12-03 08:25); log outputs/fullft/HF_PRUNE_AUTO.log"
   command: "PRUNE_FINALS=1 PRUNE_END='2026-12-15 23:59' bash /workspace/FastWAM-memory2/scripts/fullft/hf_prune_auto_loop.sh"
   pass_if: "m['rc'] == 0"
+
+# 12-03 08:50 (Opus; plan v23 card 39, DESCRIBED only, not a verdict): joint4p e10 on press_button and rearrange_blocks,
+# read early for the user's 08:42 question ("按按钮为什么差这么多"). Writes V23_DESC_joint4p_e10.json, not V23_C39.json.
+
+- id: A40-v23-joint4p-e10-desc-check
+  lane: a40cpu
+  kind: shell
+  after: [A40-v23-joint4p-e10-press-s0, A40-v23-joint4p-e10-press-s9, A40-v23-joint4p-e10-rearr-s0, A40-v23-joint4p-e10-rearr-s9]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "card 39 joint4p e10 described early (press_button, rearrange_blocks); no verdict"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v23_describe.py v23 joint4p_e10 press_button rearrange_blocks"
+  pass_if: "m['rc'] == 0"
