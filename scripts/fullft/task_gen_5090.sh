@@ -72,10 +72,19 @@ $PY -c "import json,sys; sys.exit(0 if json.load(open('$G/GEN_CHECK_RENDER.json'
 summary render '"PASS"'
 # ---- 2 generation
 TR=$G/train/demo_clean/$T/aloha_agilex
-if [ ! -s $TR/GEN.json ]; then
-  mkdir -p $G/train; say "training scenes: $N from seed $START"
-  gen $G/train --start-seed $START --episodes $N; say "training gen exit $?; $(ls $TR/data/*.hdf5 2>/dev/null | wc -l) hdf5"
-fi
+# 12-03 19:34 (user 19:32: "运行一段时间，休息休息，散散热"): in chunks of CHUNK scenes (50), the GPU idle for
+# CHUNK_REST_MIN minutes (15) between chunks (the generator exits between chunks; gen_demos.py resumes from seed.txt and
+# the hdf5 already written, so the scenes and seeds are the same as one long run).
+nh() { ls $TR/data/*.hdf5 2>/dev/null | wc -l; }
+mkdir -p $G/train
+while [ "$(nh)" -lt $N ]; do
+  want=$(( $(nh) + ${CHUNK:-50} )); [ $want -gt $N ] && want=$N
+  say "training scenes: up to $want of $N from seed $START"
+  gen $G/train --start-seed $START --episodes $want; rc=$?
+  say "training gen exit $rc; $(nh) hdf5"
+  [ $rc = 0 ] || { say "generation failed (exit $rc): stop (report)"; exit 1; }
+  [ "$(nh)" -lt $N ] && { say "rest ${CHUNK_REST_MIN:-15} min"; sleep $(( ${CHUNK_REST_MIN:-15} * 60 )); }
+done
 [ -s $TR/GEN.json ] || { say "no GEN.json (generation did not finish): stop (report)"; exit 1; }
 # ---- 3 card 8's overall statistics
 $PY scripts/fullft/gen_stats.py --task $T --gen $TR --official $OFF 2>&1 | grep -v "Warning\|warn("

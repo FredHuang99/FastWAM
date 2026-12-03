@@ -16,6 +16,8 @@
 #   11-26 18:20 (user 18:07, after GPU0 dropped off the bus again: "set a run-time limit, stop and rest for a while, then
 #   run"): after every GPU task, that GPU rests REST_MIN minutes (20) before it gets the next one, LONG_REST_MIN (45) after a
 #   task that ran longer than 3 h (outputs/fullft/q5090/gpu<N>.rest_until; rm it to end a rest early).
+#   12-03 19:34 (user 19:32: "运行一段时间，休息休息，散散热"): REST_MIN 20 -> 30, LONG_REST_MIN 45 -> 60 after a task
+#   longer than 2 h (was 3 h); the generator (task_gen_5090.sh) also rests between chunks of scenes.
 #   docker exec mwam5090 bash /workspace/FastWAM-memory2/scripts/fullft/q5090.sh start | status | stop
 # Own log: outputs/fullft/Q5090.log ; state outputs/fullft/Q5090_STATE.txt (rewritten every round)
 set -u
@@ -44,7 +46,7 @@ launch() {      # id where gpu command
   local id=$1 where=$2 g=$3 cmd=$4
   ( t0=$(date +%s); cd $R && GPU=$g setsid bash -c "$cmd" > $QD/$id.log 2>&1 < /dev/null; rc=$?
     rm -f $QD/$id.running
-    if [ -n "$g" ]; then d=$(( $(date +%s) - t0 )); r=$(( ${REST_MIN:-20} * 60 )); [ $d -gt 10800 ] && r=$(( ${LONG_REST_MIN:-45} * 60 ))
+    if [ -n "$g" ]; then d=$(( $(date +%s) - t0 )); r=$(( ${REST_MIN:-30} * 60 )); [ $d -gt 7200 ] && r=$(( ${LONG_REST_MIN:-60} * 60 ))
       echo $(( $(date +%s) + r )) > $QD/gpu$g.rest_until; fi
     if [ $rc = 0 ]; then echo "$(TZ=Asia/Shanghai date '+%F %T')" > $QD/$id.done; else echo "exit $rc $(TZ=Asia/Shanghai date '+%F %T')" > $QD/$id.failed; fi
     echo "[q5090] $(TZ=Asia/Shanghai date '+%F %T') $id finished, exit code $rc" >> $LOG ) &

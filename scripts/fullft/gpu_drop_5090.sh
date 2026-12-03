@@ -85,7 +85,13 @@ up)
   n=$(timeout 30 nvidia-smi -L 2>/dev/null | grep -c '^GPU')
   [ "$n" = 2 ] || say "WARNING: $n GPU(s) listed, not 2 (q5090 runs on the second card); continuing so the logs come back"
   sudo nvidia-smi -pm 1 > /dev/null
-  for i in $(seq 0 $((n - 1))); do sudo nvidia-smi -i $i -pl 450 > /dev/null; done
+  # 12-03 19:34 (user 19:32: "功率就不限了，感觉没用"): no cap by default (a reboot restores the card's default limit);
+  # PL=450 sets one again on every GPU listed.
+  if [ -n "${PL:-}" ] && [ "${PL}" != none ]; then
+    for i in $(seq 0 $((n - 1))); do sudo nvidia-smi -i $i -pl $PL > /dev/null; done; say "power limit set to $PL W"
+  else
+    say "no power limit set (default after the reboot)"
+  fi
   say "power limits now:"; nvidia-smi --query-gpu=index,power.limit,power.min_limit,power.max_limit --format=csv,noheader
   W=$HOME/gpu_watch_5090_$(date +%Y%m%d).csv
   # 12-02: the 11-30 power log stopped at 18:58 the same day (1 h), so it had nothing at the 12-01 23:14 drop: own session.
