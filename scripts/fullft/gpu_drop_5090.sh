@@ -89,7 +89,7 @@ up)
   say "power limits now:"; nvidia-smi --query-gpu=index,power.limit,power.min_limit,power.max_limit --format=csv,noheader
   W=$HOME/gpu_watch_5090_$(date +%Y%m%d).csv
   # 12-02: the 11-30 power log stopped at 18:58 the same day (1 h), so it had nothing at the 12-01 23:14 drop: own session.
-  # 12-03 18:52 (user: "频繁的log可能也是一个问题"): one nvidia-smi -l process, every WATCH_S seconds (default 10, was 2);
+  # 12-03 18:50 (user: "频繁的log可能也是一个问题"): one nvidia-smi -l process, every WATCH_S seconds (default 10, was 2);
   # WATCH_S=0 -> no power log. 7 of the 8 drops so far happened with no logger running, so this is caution, not a fix.
   WS=${WATCH_S:-10}
   if [ "$WS" != 0 ]; then
