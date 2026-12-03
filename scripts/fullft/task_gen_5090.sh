@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+# mwam5090, 12-03 (Opus; card 47, user 12-03 09:1x authorized "T 块、排序生成示范"): generated training scenes for one
+# RMBench task (TASK=swap_T | blocks_ranking_try), the find-same / press_button way: the benchmark's own environment and
+# scripted expert (gen_demos.py through `online gen`, collect_data.py unmodified), N expert-successful seeds from START on.
+# Nothing in the environment is changed; no annotation. Seed ranges (set here, before any generated scene of these tasks):
+#   swap_T 40,000,000+, blocks_ranking_try 41,000,000+ -- disjoint from the seed-42 evaluation bank (4.3M+), the seed-0
+#   bank (0.1M+), the 5090 development banks (0.8M+, 1.8-2.1M), the official demos' seeds (< 1000) and every earlier
+#   generated scene (find-same 10M / 20M / 30M+, press_button 31M+).
+# Steps (resumable; each writes its file and is skipped when the file is there):
+#   1 card 8's render gate: the official seeds 0-2 re-generated with the current code vs the official demos
+#     (gen_check.py --gate background, the gate the user approved for generated scenes on 11-24)
+#   2 generation: N training scenes
+#   3 gen_stats.py (card 8's overall statistics, set 11-24 before any generated scene: frames per episode within +-10 %
+#     of the official median; expert success rate within +-10 points; head-camera frame-0 brightness inside the official
+#     [min, max]). Render gate or statistics FAIL -> stop: nothing cached or uploaded (report)
+#   4 the dense cache dense_<task>_g<N>_v1 (episode ids gen_<seed>, never clashing with the official ones) -> the cache
+#     relay. The events files (which writer) are made when a training line is registered (card 47: the line follows the
+#     task's current best recipe), from this cache, on the CPU.
+# A generated-scene result is listed apart from the 50-demo row (as find-same / press_button).
+#   q5090.txt: card47-gen-swapT | gpu1 | ... | TASK=swap_T START=40000000 N=400 bash scripts/fullft/task_gen_5090.sh
+# Own log: outputs/fullft/TASK_GEN_<task>_<time>.txt ; summary outputs/fullft/TASK_GEN_<task>.json
+set -u
+R=/workspace/FastWAM-memory2
+F=$R/outputs/fullft
+P=$R/outputs/memory_v2/press
+T=${TASK:?TASK=swap_T or blocks_ranking_try}
+START=${START:?START seed}
+N=${N:-400}
+G=$F/gen_$T
+LOG=$F/TASK_GEN_${T}_$(date +%Y%m%d_%H%M).txt
+mkdir -p $G
+exec > >(tee -a "$LOG") 2>&1
+trap 'rc=$?; echo "[tgen] $(date "+%F %T") finished, exit code $rc; log $LOG"' EXIT
+cd $R
+export PYTHONPATH=$R/src PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True MWAM_OIDN_LIB=/opt/oidn-2.0.1-sass120/lib
+PY=/opt/mwam/bin/python
+HFPY=/opt/hf-tools/bin/python; [ -x $HFPY ] || HFPY=$PY
+GPU=${GPU:-1}
+NAME=dense_${T}_g${N}_v1
+say() { echo "[tgen] $(date '+%F %T') $T: $*"; }
+say "checkout $(git -c safe.directory='*' log --oneline -1 | cut -c1-60); GPU $GPU; seeds from $START, $N scenes"
+gen() {     # out, extra args...
+  local out=$1; shift
+  CUDA_VISIBLE_DEVICES=$GPU $PY -m fastwam.memory_v2.online gen --tasks $T --output $out "$@" >> $out.log 2>&1
+}
+OFF=""
+for d in /workspace/FastWAM/resources/RMBench/data/demo_clean/$T/aloha_agilex $P/demo_clean/$T/aloha_agilex; do
+  [ -f $d/seed.txt ] && [ -d $d/data ] && { OFF=$d; break; }
+done
+[ -n "$OFF" ] || { say "no official seed.txt / data: stop (report)"; exit 1; }
+summary() {   # key, json value
+  $PY - "$F/TASK_GEN_$T.json" "$1" "$2" <<'PYEOF'
+import json, sys
+from pathlib import Path
+p = Path(sys.argv[1]); d = json.loads(p.read_text()) if p.exists() else {}
+d[sys.argv[2]] = json.loads(sys.argv[3]); p.write_text(json.dumps(d, indent=1) + "\n")
+PYEOF
+}
+summary seeds "{\"start\": $START, \"n\": $N}"
+# ---- 1 render gate (official seeds 0-2 with the current code)
+RS=$(cat $OFF/seed.txt | tr -s ' \n' ' ' | xargs -n1 | head -n 3 | tr '\n' ' ')
+if [ ! -s $G/GEN_CHECK_RENDER.json ]; then
+  if [ ! -f $G/render/demo_clean/$T/aloha_agilex/data/episode_0000002.hdf5 ]; then
+    mkdir -p $G/render; gen $G/render --gen-seeds $RS; say "render seeds $RS: gen exit $?"
+  fi
+  $PY scripts/fullft/gen_check.py --task $T --gen $G/render/demo_clean/$T/aloha_agilex/data --official $OFF/data --n 3 \
+    --gate background --out $G/GEN_CHECK_RENDER.json; say "card 8's render gate (background): exit $?"
+fi
+cp -p $G/GEN_CHECK_RENDER.json $F/TASK_GEN_${T}_RENDER.json 2>/dev/null
+$PY -c "import json,sys; sys.exit(0 if json.load(open('$G/GEN_CHECK_RENDER.json')).get('pass') is True else 1)" \
+  || { say "RENDER GATE FAIL: nothing generated, cached or uploaded (report)"; summary render '"FAIL"'; exit 1; }
+summary render '"PASS"'
+# ---- 2 generation
+TR=$G/train/demo_clean/$T/aloha_agilex
+if [ ! -s $TR/GEN.json ]; then
+  mkdir -p $G/train; say "training scenes: $N from seed $START"
+  gen $G/train --start-seed $START --episodes $N; say "training gen exit $?; $(ls $TR/data/*.hdf5 2>/dev/null | wc -l) hdf5"
+fi
+[ -s $TR/GEN.json ] || { say "no GEN.json (generation did not finish): stop (report)"; exit 1; }
+# ---- 3 card 8's overall statistics
+$PY scripts/fullft/gen_stats.py --task $T --gen $TR --official $OFF 2>&1 | grep -v "Warning\|warn("
+cp -p $TR/GEN_STATS.json $F/TASK_GEN_${T}_STATS.json 2>/dev/null
+$PY -c "import json,sys; sys.exit(0 if json.load(open('$TR/GEN_STATS.json')).get('pass') is True else 1)" \
+  || { say "GEN STATS FAIL: nothing cached or uploaded (report)"; summary stats '"FAIL"'; exit 1; }
+summary stats '"PASS"'
+# ---- 4 the dense cache -> the cache relay
+L=$G/links; rm -rf $L; mkdir -p $L/data $L/instruction
+i=0
+for s in $(cat $TR/seed.txt); do
+  f=$(printf "%s/data/episode_%07d.hdf5" $TR $i); [ -f $f ] && ln -s $f $L/data/gen_${s}.hdf5
+  j=$(printf "%s/instruction/episode_%d.json" $TR $i); [ -f $j ] && cp $j $L/instruction/gen_${s}.json
+  i=$((i + 1))
+done
+say "$NAME: $(ls $L/data | wc -l) episodes -> build_dense (val 0)"
+if [ ! -f $P/$NAME/CACHE.json ]; then
+  CUDA_VISIBLE_DEVICES=$GPU $PY scripts/memory_v2/press/build_dense.py build --task $T --raw $L/data --out $P/$NAME --val 0 \
+    > $G/build_$NAME.log 2>&1; say "build exit $? ($(tail -n 1 $G/build_$NAME.log | cut -c1-160))"
+fi
+[ -f $P/$NAME/CACHE.json ] || { say "$NAME: no CACHE.json: stop (report)"; exit 1; }
+if ! $HFPY scripts/fullft/cache_relay.py ls 2>/dev/null | grep -qx $NAME; then
+  $HFPY scripts/fullft/cache_relay.py put $P/$NAME 2>&1 | tail -n 2
+fi
+$HFPY scripts/fullft/cache_relay.py ls 2>/dev/null | grep -qx $NAME || { say "$NAME: UPLOAD FAILED"; summary cache '"UPLOAD FAILED"'; exit 1; }
+summary cache "\"$NAME on the cache relay ($(du -sh $P/$NAME | cut -f1))\""
+say "done: $NAME on the cache relay"

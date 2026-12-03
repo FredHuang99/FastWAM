@@ -243,6 +243,11 @@ press-gen-3 | gpu1 | test -f outputs/fullft/q5090/press-gen-2.failed && [[ "$(nv
 # R1 (registered in h200_queue.txt above robomme_r1_pick): robomme_r1_pick e10 on the 50 official test episodes.
 robomme-resident-smoke | gpu1 | /opt/mwam/bin/python scripts/robomme/robomme_presence.py --port 47614 --wait 20 && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); CK=outputs/robomme/base_export/export_e0.pt TASK=PickXtimes EPISODES="0" MAXSTEPS=200 LABEL=resident_smoke_base bash scripts/robomme/robomme_eval_5090.sh
 robomme-r1-eval | gpu1 | test -f outputs/fullft/q5090/robomme-resident-smoke.done && bash scripts/fullft/relay_has.sh robomme_r1_pick_e10 && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); RUN=robomme_r1_pick TAG=e10 TASK=PickXtimes LABEL=robomme_r1_pick_e10_PickXtimes bash scripts/robomme/robomme_eval_5090.sh
+# 12-03 09:3x (Opus; card 47, user 12-03 09:1x "T 块、排序生成示范"): generated training scenes, 400 each, after the R1
+# evaluation in file order (card 40's precheck and R1 first); render gate + card 8's statistics before any cache;
+# caches -> the cache relay. Used for training only when the task is still more than 2 points behind (plan v23c).
+card47-gen-swapT | gpu1 | bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); TASK=swap_T START=40000000 N=400 bash scripts/fullft/task_gen_5090.sh
+card47-gen-ranking | gpu1 | test -f outputs/fullft/q5090/card47-gen-swapT.done -o -f outputs/fullft/q5090/card47-gen-swapT.failed && bash scripts/fullft/power_ok.sh 1 | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); TASK=blocks_ranking_try START=41000000 N=400 bash scripts/fullft/task_gen_5090.sh
 
 # 12-01 16:4x (Opus; plan v23 diagnostic 18(b), tonight-doc 6.5; described only): the T-block co-trained model on scenes
 # 51-100 with the object log, split with card 11's / diagnostic 12's classes (scenes 1-50 were swapdesc-swapT_joint3_e30);
