@@ -64,9 +64,9 @@ save)
   for w in $D/gpu_watch_5090*.csv; do
     [ -f "$w" ] || continue
     echo "-- power log $(basename $w): $(wc -l < $w) lines; header / first line:"; head -n 1 "$w" | sed 's/^/   /'
-    echo "   last 12 readings of GPU index 0 (the one that dropped):"
+    echo "   last 12 readings of GPU index 0 (after a drop the dropped card repeats its last values):"
     awk -F', *' '$2 == "0"' "$w" | tail -n 12 | sed 's/^/   /'
-    echo "   last 3 readings of GPU index 1:"; awk -F', *' '$2 == "1"' "$w" | tail -n 3 | sed 's/^/   /'
+    echo "   last 12 readings of GPU index 1:"; awk -F', *' '$2 == "1"' "$w" | tail -n 12 | sed 's/^/   /'
     echo "   last 4 lines of the file as written:"; tail -n 4 "$w" | cut -c1-200 | sed 's/^/   /'
   done
   echo "-- saved:"; ls -la $D | sed 's/^/   /'
@@ -88,10 +88,16 @@ up)
   for i in $(seq 0 $((n - 1))); do sudo nvidia-smi -i $i -pl 450 > /dev/null; done
   say "power limits now:"; nvidia-smi --query-gpu=index,power.limit,power.min_limit,power.max_limit --format=csv,noheader
   W=$HOME/gpu_watch_5090_$(date +%Y%m%d).csv
-  # 12-02: the 11-30 power log stopped at 18:58 the same day (1 h), so it had nothing at the 12-01 23:14 drop: own session,
-  # every 2 s
-  setsid nohup nvidia-smi --query-gpu=timestamp,index,power.draw,temperature.gpu,clocks.sm,pcie.link.gen.current --format=csv,noheader -l 2 >> $W 2>&1 < /dev/null &
-  sleep 3; say "power log -> $W ($(pgrep -fc 'query-gpu=timestamp,index,power.draw') writer running)"
+  # 12-02: the 11-30 power log stopped at 18:58 the same day (1 h), so it had nothing at the 12-01 23:14 drop: own session.
+  # 12-03 18:52 (user: "频繁的log可能也是一个问题"): one nvidia-smi -l process, every WATCH_S seconds (default 10, was 2);
+  # WATCH_S=0 -> no power log. 7 of the 8 drops so far happened with no logger running, so this is caution, not a fix.
+  WS=${WATCH_S:-10}
+  if [ "$WS" != 0 ]; then
+    setsid nohup nvidia-smi --query-gpu=timestamp,index,power.draw,temperature.gpu,clocks.sm,pcie.link.gen.current --format=csv,noheader -l $WS >> $W 2>&1 < /dev/null &
+    sleep 3; say "power log -> $W every $WS s ($(pgrep -fc 'query-gpu=timestamp,index,power.draw') writer running)"
+  else
+    say "no power log (WATCH_S=0)"
+  fi
   docker start $C > /dev/null; sleep 5
   inside "nvidia-smi --query-gpu=index,memory.used --format=csv,noheader"
   inside "cd $F && for id in \$(cat q5090/STOPPED_FOR_REBOOT 2>/dev/null); do rm -f q5090/\$id.failed q5090/\$id.running; echo cleared \$id; done; rm -f q5090/STOPPED_FOR_REBOOT Q5090_PAUSED Q5090_STOP"
