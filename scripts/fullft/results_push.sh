@@ -85,6 +85,12 @@ common() {      # every machine
     if grep -qiE "Failed to initialize NVML|NVIDIA-SMI has failed|couldn't communicate with the NVIDIA driver" $S/report/gpus.txt 2>/dev/null; then
       echo "BAD  nvidia-smi fails inside the container: $(grep -iE 'NVML|NVIDIA-SMI|driver' $S/report/gpus.txt | head -1 | cut -c1-100) -- fix: scripts/fullft/container_restart.sh (user, on the host)"
     fi
+    # 12-04 02:33: the 5090's GPU0 fell off the bus at ~23:24 (12-03, idle) and HEALTH said nothing: nvidia-smi simply
+    # listed GPU 1 alone. A machine whose GPUs are all ours to watch must list them all.
+    local want have
+    want=$(case $MACHINE in g5090) echo 2;; h100) echo 4;; *) echo 0;; esac)
+    have=$(awk -F', ' 'NF >= 5 && $1 ~ /^[0-9]+$/' $S/report/gpus.txt 2>/dev/null | wc -l)
+    [ "$want" -gt 0 ] && [ "$have" -lt "$want" ] && echo "BAD  nvidia-smi lists $have of $want GPUs (one fell off the bus?)"
     awk -F', ' 'NF >= 5 && $1 ~ /^[0-9]+$/ {u = $5; gsub(/[^0-9]/, "", u); m = $3; gsub(/[^0-9]/, "", m);
       printf "%s  GPU %s: %s MiB, %s %%\n", (u + 0 == 0 && m + 0 < 1500 ? "idle" : "ok  "), $1, m, u}' $S/report/gpus.txt
     awk '{p = $5; gsub("%", "", p); if (p + 0 >= 90) print "BAD  disk " $6 " " $5 " used (" $4 " free)"; else print "ok   disk " $6 " " $5 " used (" $4 " free)"}' $S/report/disk.txt
