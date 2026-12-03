@@ -84445,7 +84445,7 @@ tasks:
   command: "cd /workspace/FastWAM-memory2 && /opt/hf-tools/bin/python scripts/fullft/hf_prune_auto.py --dry --list --finals --out HF_PRUNE_FINALS_DRY.json"
   pass_if: "m['rc'] == 0"
 
-# 12-03 08:27 (Opus): user 12-03 08:25 "按默认的删除" -> the relay auto-clean also takes FINAL exports, guards 2-5 unchanged
+# 12-03 08:26 (Opus): user 12-03 08:25 "按默认的删除" -> the relay auto-clean also takes FINAL exports, guards 2-5 unchanged
 # (A40 sha256-checked copy kept, A40 evaluations all done, not named in q5090.txt, > 24 h), oldest first, down to 80 %.
 # The dry listing (A40-HF-finals-dry-check, 06:48) found 30 such exports, 361 GB. loop3 (intermediates only) keeps running.
 - id: A40-HF-autoprune-loop4
