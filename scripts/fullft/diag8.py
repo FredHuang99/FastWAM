@@ -80,6 +80,11 @@ SETTINGS = {
     # training-level spread at the protocol the main table uses. Described only.
     "rp18_x16": ("rearrange_blocks", "rearr_pw_s18_rp_e30_x16", "rearr_pw_s18_rp_e30", "v22"),
     "rp17_x16": ("rearrange_blocks", "rearr_pw_rp_e30_x16", "rearr_pw_rp_e30", "v22"),
+    # 12-04 06:33 (Opus, round of 06:30): rearr_joint3_s18 (seed 18 of the three-task co-trained rearrange line) at
+    # execute 16 beside execute 8, split into scenes 1-50 / 51-100. ADDED AFTER both 1-100 totals were known (execute 8
+    # 73, execute 16 90; V22_DESC_C32S18_X8 / _X16): a split of finished episodes for the protocol question (plan v23
+    # 1.10 "16 only if +8 on 1-50" vs the card's registered "higher two-seed mean"), not a choice and not a verdict.
+    "rj3s18_x16": ("rearrange_blocks", "rearr_joint3_s18_e30_x16", "rearr_joint3_s18_e30", "v22"),
 }
 LINE = 8          # "8 or more successes more than the original on scenes 1-50"
 

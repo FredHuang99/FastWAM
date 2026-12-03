@@ -20995,6 +20995,15 @@ tasks:
   hypothesis: "rearr_joint3_s18 (rearr_joint3 with seed 18; registered 12-01 12:5x, user default): seed 18 beside seed 17 at execute 16 (V22_DESC_C32S18_X16.json; described; seed 17's 1-100 at execute 16 = diagnostic 8's rj3_x16 a / b shards)"
   command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v22_verdict.py desc rearrange_blocks d8:rearr_joint3_e30_x16 d8:rearr_joint3_s18_e30_x16 --name=c32s18_x16"
   pass_if: "m['rc'] == 0"
+- id: A40-d8-rj3s18-split
+  lane: a40cpu
+  kind: shell
+  after: [A40-C32S18-report, A40-C32S18-report-x16]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "12-04 06:33 (Opus): rearr_joint3_s18 at execute 16 vs execute 8 split into scenes 1-50 / 51-100 (diag8.py rj3s18_x16; seed 17 = rj3_x16), added after the 1-100 totals (73 / 90) were known; described only, for the protocol question (plan v23 1.10 vs the card's registered higher-two-seed-mean rule)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag8.py report"
+  pass_if: "m['rc'] == 0"
 - id: A40-d8x-report
   lane: a40cpu
   kind: shell
