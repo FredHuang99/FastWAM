@@ -386,7 +386,63 @@ def d19():
     return "\n".join(out) + "\n"
 
 
-BLOCKS = {"c39": c39, "c38": c38, "c41": c41, "c42": c42, "c40": c40}
+def c46():
+    run, card = "rank_joint4", "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x)"
+    ck = lambda tag: f"{EXP}/{run}_{tag}/export_{tag}.pt"                       # noqa: E731
+    short = {"blocks_ranking_try": "rank", "rearrange_blocks": "rearr", "put_back_block": "put", "swap_blocks": "swap"}
+    part = {"blocks_ranking_try": "ranking", "rearrange_blocks": "rearrange", "put_back_block": "put_back", "swap_blocks": "swap"}
+    refs = {"blocks_ranking_try": ("ranking_v3a_e30", f"{EXP}/ranking_v3a_e30/export_e30.pt"),
+            "rearrange_blocks": ("rearr_joint3_e30", f"{EXP}/rearr_joint3_e30/export_e30.pt"),
+            "put_back_block": ("rearr_joint3_e30", f"{EXP}/rearr_joint3_e30/export_e30.pt"),
+            "swap_blocks": ("rearr_joint3_e30", f"{EXP}/rearr_joint3_e30/export_e30.pt")}
+    prep = {"blocks_ranking_try": ["A40-prep2-blocks_ranking_try"], "rearrange_blocks": ["A40-prep2-rearrange_blocks"]}
+    main = ["# " + "-" * 115,
+            "# 12-03 (Opus; card 46, user 09:1x): rank_joint4 MAIN on the A40 (new archive). ranking / rearrange / put_back /",
+            "# swap 1-100, seed-42 banks, default noise, execute 8, closed_loop/v23. Verdict v23_verdict.py c46; pre-set r2 per part.", ""]
+    for tag in ("e30", "e10", "e20"):
+        main.append(fetch(run, tag, card))
+    main.append(loop(f"A40-v23-{run}-e30-smoke", [f"A40-fetch-{run}-e30"] + prep["blocks_ranking_try"],
+                     f"smoke: {run}_e30, blocks_ranking_try scene 1, one episode finishes on the A40 (closed_loop/v23smoke)",
+                     ck("e30"), f"{run}_e30_smoke", "blocks_ranking_try", ["--execute", "8", "--limit", "1"],
+                     "closed_loop/v23smoke", timeout=4, smoke=True))
+    allmain = []
+    for tk, s in short.items():
+        p_ = f"A40-v23-{run}-e30-{s}"
+        main += shards(p_, [f"A40-v23-{run}-e30-smoke"] + prep.get(tk, []), f"{card} MAIN: {run}_e30 on {tk} 1-100",
+                       ck("e30"), f"{run}_e30", tk, "closed_loop/v23")
+        allmain += ids(p_)
+    main.append(shell("A40-V23-C46-verdict", allmain,
+                      "card 46 verdict: v23_verdict.py c46 (ranking HELPS / NO HELP, SESOI +0.05; rearrange HOLDS / LOSES "
+                      "-0.10; put_back / swap NO HARM / HARM -0.05; rearrange LOSES or HARM -> tell the user)",
+                      f"{PY} scripts/fullft/v23_verdict.py c46"))
+    for tk, s in short.items():
+        gid = f"A40-V23-C46-gate-r2-{s}"
+        main.append(shell(gid, ["A40-V23-C46-verdict"],
+                          f"card 46 pre-set extension gate ({part[tk]}): exit 0 only if that part reads UNCERTAIN at 100 pairs",
+                          f"{PY} scripts/fullft/v23_verdict.py gate c46 {part[tk]} UNCERTAIN"))
+        a = ids(f"A40-v23r2-{run}-e30-{s}") + ids(f"A40-v23r2-c46ref-{refs[tk][0]}-{s}")
+        main += shards(f"A40-v23r2-{run}-e30-{s}", [gid] + prep.get(tk, []), f"card 46 pre-set extension: {run}_e30 on {tk} with r2",
+                       ck("e30"), f"{run}_e30", tk, "closed_loop/r2", env={"MWAM_NOISE_SALT": "r2"})
+        main += shards(f"A40-v23r2-c46ref-{refs[tk][0]}-{s}", [gid] + prep.get(tk, []),
+                       f"card 46 pre-set extension: {refs[tk][0]} on {tk} with r2",
+                       refs[tk][1], refs[tk][0], tk, "closed_loop/r2", env={"MWAM_NOISE_SALT": "r2"})
+        main.append(shell(f"A40-V23-C46-ext-verdict-{s}", a, f"card 46 verdict after the {part[tk]} extension (200 pairs)",
+                          f"{PY} scripts/fullft/v23_verdict.py c46"))
+    desc = ["# 12-03 (Opus; card 46, described): rank_joint4 e10 / e20 on blocks_ranking_try and rearrange_blocks 1-100.", ""]
+    for tag in ("e10", "e20"):
+        sm = f"A40-v23-{run}-{tag}-smoke"
+        desc.append(loop(sm, [f"A40-fetch-{run}-{tag}"] + prep["blocks_ranking_try"],
+                         f"smoke: {run}_{tag}, blocks_ranking_try scene 1 (closed_loop/v23smoke)", ck(tag), f"{run}_{tag}_smoke",
+                         "blocks_ranking_try", ["--execute", "8", "--limit", "1"], "closed_loop/v23smoke", timeout=4, smoke=True))
+        for tk in ("blocks_ranking_try", "rearrange_blocks"):
+            desc += shards(f"A40-v23-{run}-{tag}-{short[tk]}", [sm] + prep.get(tk, []),
+                           f"{card} described: {run}_{tag} on {tk} 1-100", ck(tag), f"{run}_{tag}", tk, "closed_loop/v23")
+    desc.append(shell("A40-V23-C46-report-e10e20", sum([ids(f"A40-v23-{run}-{tg}-{x}") for tg in ("e10", "e20") for x in ("rank", "rearr")], []),
+                      "card 46 report with the e10 / e20 cells (described)", f"{PY} scripts/fullft/v23_verdict.py c46"))
+    return "\n".join(main) + "\n", "\n".join(desc) + "\n"
+
+
+BLOCKS = {"c39": c39, "c38": c38, "c41": c41, "c42": c42, "c40": c40, "c46": c46}
 
 
 def main():

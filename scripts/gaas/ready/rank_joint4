@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# 12-03 (Opus; card 46 rank_joint4): readiness on this machine's data, run by gaas_run.pbs in the container (repository
+# root) instead of the automatic arprop checks: per events file of the line, ledger_ready.py against this machine's cache
+# of its task with THAT task's record size (history.entries_by_task: blocks_ranking_try 69, the others event_max 32) and
+# deviation 44's --check3 subset for rearrange (as joint9_ready.sh on the old H200) -> READY_rank_joint4_<stem>_n<size>;
+# all four -> outputs/fullft/READY_arprop_rank_joint4.
+R=/workspace/FastWAM-memory2
+F=$R/outputs/fullft
+LINE=$(grep "^rank_joint4 |" scripts/gaas/gaas_queue.txt | head -n 1)
+SETS=$(echo "$LINE" | cut -d'|' -f2)
+EVS=$(echo "$SETS" | grep -o 'data.events=\[[^]]*\]' | sed 's/data.events=\[//; s/\]//' | tr ',' ' ')
+EMX=$(echo " $SETS " | grep -o ' history.event_max=[0-9]*' | cut -d= -f2); EMX=${EMX:-32}
+BYT=$(echo " $SETS " | grep -o ' history.entries_by_task=\[[^]]*\]' | sed 's/.*=\[//; s/\]//' | tr ',' ' ')
+capof() { local t=$1 c=$EMX x; for x in $BYT; do [ "${x%:*}" = "$t" ] && c=${x##*:}; done; echo $c; }
+ok=1
+for ev in $EVS; do
+  E=$R/${ev#/workspace/FastWAM-memory2/}; STEM=$(basename $E .json); T=${STEM#events_}; T=${T%_v3c}
+  cap=$(capof $T); M=READY_rank_joint4_${STEM}_n$cap
+  [ -f $F/$M ] && continue
+  [ -s $E ] || { echo "[ready] $STEM: no events file"; ok=0; continue; }
+  c3=""; case "$T" in cover_blocks|rearrange_blocks) c3="--check3 subset";; esac
+  echo "[ready] $STEM: ledger_ready.py --tasks $T --event-max $cap $c3"
+  PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/ledger_ready.py --variant arprop --tasks $T \
+    --events $E --event-max $cap $c3 --marker $M --skip-tests 2>&1 | grep -v '^\.\+$' | tail -n 6
+  [ -f $F/$M ] || { echo "[ready] $STEM: NOT READY"; ok=0; }
+done
+[ $ok = 1 ] && echo "four events files checked ($(TZ=Asia/Shanghai date '+%F %T'))" > $F/READY_arprop_rank_joint4
+[ $ok = 1 ]

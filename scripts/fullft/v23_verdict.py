@@ -24,6 +24,9 @@ closed_loop/v23 (r2 noise in closed_loop/r2). Paired bootstrap as before (deed_v
         extension). Described: e5, per button, pressed x card, least squares on (N1, N2), success on the scenes whose
         pair occurs in the 45 training demos (press_train_pairs.json, from check 28) beside the others, against 87,
         record off (scenes 1-50, closed_loop/v23off); the expectation written before.
+  c46   card 46 rank_joint4 (12-03, user 09:1x): MAIN ranking against ranking_v3a e30 (91), SESOI +0.05 (CI lower > 0
+        and D >= +0.05 -> CO-TRAINING HELPS RANKING; CI upper < +0.05 -> NO HELP; else UNCERTAIN, pre-set r2
+        extension); beside rearrange -0.10 (HOLDS / LOSES), put_back / swap -0.05; ranking classes described.
   c42   card 42 joint9 (one model, nine tasks; h200_queue.txt, eea765d): per task non-inferiority of joint9 e30 against
         the current cell (put_back / swap ar2_prop g1, cover / battery arprop e6: margin -0.05; rearrange rearr_joint3
         v22, swap_T swapT_joint3 v20, ranking ranking_v3a v20: margin -0.10): HOLDS / LOSES / UNCERTAIN (pre-set r2
@@ -240,6 +243,82 @@ def c41():
         out["expectation_written_before"] = {"swap_T >= 80 and rearrange >= 90": sum(st.values()) >= 80 and sum(rr.values()) >= 90}
     v21 = _module("v21_verdict", "v21_verdict.py")
     out["seed_extension"] = {k: v21.seed_extension(out[k]) if "main" in out[k] else "not due" for k in ("swap_T", "rearrange")}
+    return out
+
+
+# ----------------------------------------------------------------------------------------------- card 46
+def ranking_described(folder, label):
+    """ranking_split.py classes and success by the sorted order's position in the expert's walk (diag 1's table)."""
+    rs = _module("ranking_split", "ranking_split.py")
+    root = rs.O / folder / label / "on" / rs.TASK
+    eps = sorted(d for d in root.glob("seed_*") if d.is_dir() and (d / "result.json").exists()
+                 and (d / "executed_actions.jsonl").exists())
+    cls, pos = Counter(), {}
+    for d in eps:
+        try:
+            c, info = rs.episode(d)
+        except Exception:                                                  # noqa: BLE001
+            c, info = "unreadable", {}
+        cls[c] += 1
+        k = info.get("expert_position_of_sorted")
+        if k is not None:
+            a = pos.setdefault(int(k) + 1, [0, 0])
+            a[0] += int(c == "success")
+            a[1] += 1
+    return {"episodes": len(eps), "classes": dict(cls),
+            "success_by_expert_position": {str(k): f"{v[0]}/{v[1]}" for k, v in sorted(pos.items())}}
+
+
+def c46():
+    """Card 46 rank_joint4 (put_back + swap + rearrange + ranking, one model, timely writer, ranking record 69),
+    registered 12-03 above rank_joint4 in gaas_queue.txt (user 12-03 09:1x). MAIN blocks_ranking_try: D =
+    success(rank_joint4 e30) - success(ranking_v3a e30, closed_loop/v20, 91), paired bootstrap; SESOI +0.05: CI lower > 0
+    and D >= +0.05 -> CO-TRAINING HELPS RANKING; CI upper < +0.05 -> NO HELP; otherwise UNCERTAIN (pre-set r2
+    extension). Beside: rearrange against rearr_joint3 e30 (v22, 96), margin -0.10 (HOLDS / LOSES); put_back / swap
+    against rearr_joint3 e30, margin -0.05 (NO HARM / HARM). Described: ranking classes and success by the sorted
+    order's position (beside ranking_v3a), e10 / e20, against 100; the expectation written before (ranking >= 95 and
+    rearrange >= 90)."""
+    out = {"run": "card 46 rank_joint4 (put_back + swap + rearrange + ranking, one model) against ranking_v3a / rearr_joint3"}
+    sesoi = 0.05
+
+    def rule(x):
+        lo, hi = x["ci95"]
+        if lo > 0 and x["D"] >= sesoi:
+            return "CO-TRAINING HELPS RANKING"
+        return "NO HELP" if hi < sesoi else "UNCERTAIN"
+    rk = {"sesoi": sesoi, "rule": "CI lower > 0 and D >= +0.05 -> HELPS; CI upper < +0.05 -> NO HELP; else UNCERTAIN"}
+    order, ref = success("v20", "ranking_v3a_e30", "blocks_ranking_try")
+    _, new = success(NEW, "rank_joint4_e30", "blocks_ranking_try")
+    rk["finished"] = {"rank_joint4_e30": len(new), "ranking_v3a_e30": len(ref)}
+    if len(new) < 100 or len(ref) < 100:
+        rk["verdict"] = f"WAIT ({len(new)} / {len(ref)} of 100)"
+    else:
+        c = compare(new, ref, order)
+        with_extension(rk, c, rule(c), rule, "blocks_ranking_try", "rank_joint4_e30", NEW, "ranking_v3a_e30", "v20")
+    out["ranking"] = rk
+    non_inf(out, "rearrange", "rearrange_blocks", "rank_joint4_e30", "rearr_joint3_e30", "v22", -0.10, ("HOLDS", "LOSES"))
+    for t, k in (("put_back_block", "put_back"), ("swap_blocks", "swap")):
+        non_inf(out, k, t, "rank_joint4_e30", "rearr_joint3_e30", "v22", -0.05)
+    w = {k: final_word(out[k].get("verdict", "WAIT")) for k in ("ranking", "rearrange", "put_back", "swap")}
+    out["verdict"] = "; ".join(f"{k}: {out[k].get('verdict')}" for k in ("ranking", "rearrange", "put_back", "swap"))
+    out["back_to_fable_condition_1"] = w["rearrange"] == "LOSES" or "HARM" in (w["put_back"], w["swap"])
+    out["notify_user"] = out["back_to_fable_condition_1"]
+    desc = {}
+    if new:
+        desc["rank_joint4_e30"] = ranking_described(NEW, "rank_joint4_e30")
+        desc["ranking_v3a_e30"] = ranking_described("v20", "ranking_v3a_e30")
+        desc["against_100"] = f"{sum(new.values())} vs 100 (pure-WAM best, self-reported)"
+    for tag in ("e10", "e20"):
+        for t in ("blocks_ranking_try", "rearrange_blocks"):
+            _, x = success(NEW, f"rank_joint4_{tag}", t)
+            if x:
+                desc[f"{tag}_{t}"] = {"success": sum(x.values()), "finished": len(x)}
+    out["described"] = desc
+    _, rr = success(NEW, "rank_joint4_e30", "rearrange_blocks")
+    if len(new) >= 100 and len(rr) >= 100:
+        out["expectation_written_before"] = {"ranking >= 95 and rearrange >= 90": sum(new.values()) >= 95 and sum(rr.values()) >= 90}
+    v21 = _module("v21_verdict", "v21_verdict.py")
+    out["seed_extension"] = {k: v21.seed_extension(out[k]) if "main" in out[k] else "not due" for k in ("ranking", "rearrange")}
     return out
 
 
@@ -495,7 +574,7 @@ def main():
     name = sys.argv[1] if len(sys.argv) > 1 else ""
     if name == "gate":
         return gate(sys.argv[2], sys.argv[3], sys.argv[4])
-    fns = {"c39": c39, "c38": c38, "c40": c40, "c41": c41, "c42": c42}
+    fns = {"c39": c39, "c38": c38, "c40": c40, "c41": c41, "c42": c42, "c46": c46}
     if name == "d15a":
         out = d15a(sys.argv[2:] or None)
     elif name in fns:

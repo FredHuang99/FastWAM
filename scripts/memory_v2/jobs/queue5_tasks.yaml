@@ -37533,6 +37533,2186 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 
+# -------------------------------------------------------------------------------------------------------------------
+# 12-03 (Opus; card 46, user 09:1x): rank_joint4 MAIN on the A40 (new archive). ranking / rearrange / put_back /
+# swap 1-100, seed-42 banks, default noise, execute 8, closed_loop/v23. Verdict v23_verdict.py c46; pre-set r2 per part.
+
+- id: A40-fetch-rank_joint4-e30
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 240
+  hypothesis: "fetch rank_joint4_e30 from the relay (card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x); sha256 checked; waits until it is there)"
+  command: "RUN=rank_joint4 TAG=e30 bash /workspace/FastWAM-memory2/scripts/fullft/export_fetch.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-fetch-rank_joint4-e10
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 240
+  hypothesis: "fetch rank_joint4_e10 from the relay (card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x); sha256 checked; waits until it is there)"
+  command: "RUN=rank_joint4 TAG=e10 bash /workspace/FastWAM-memory2/scripts/fullft/export_fetch.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-fetch-rank_joint4-e20
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 240
+  hypothesis: "fetch rank_joint4_e20 from the relay (card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x); sha256 checked; waits until it is there)"
+  command: "RUN=rank_joint4 TAG=e20 bash /workspace/FastWAM-memory2/scripts/fullft/export_fetch.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-v23-rank_joint4-e30-smoke
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-rank_joint4-e30, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-fetch-rank_joint4-e30, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 4
+  hypothesis: "smoke: rank_joint4_e30, blocks_ranking_try scene 1, one episode finishes on the A40 (closed_loop/v23smoke)"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30_smoke
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "1"]
+  output: closed_loop/v23smoke
+  env: {MWAM_TEXT_SOURCE: "cache"}
+  pass_if: "m.get('episodes', 0) >= 1"
+
+- id: A40-v23-rank_joint4-e30-rank-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on blocks_ranking_try 1-100; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-rank-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on blocks_ranking_try 1-100; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-rank-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on blocks_ranking_try 1-100; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-rank-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on blocks_ranking_try 1-100; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-rank-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on blocks_ranking_try 1-100; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-rank-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on blocks_ranking_try 1-100; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-rank-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on blocks_ranking_try 1-100; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-rank-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on blocks_ranking_try 1-100; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-rank-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on blocks_ranking_try 1-100; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-rank-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on blocks_ranking_try 1-100; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-rearr-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on rearrange_blocks 1-100; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-rearr-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on rearrange_blocks 1-100; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-rearr-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on rearrange_blocks 1-100; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-rearr-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on rearrange_blocks 1-100; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-rearr-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on rearrange_blocks 1-100; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-rearr-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on rearrange_blocks 1-100; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-rearr-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on rearrange_blocks 1-100; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-rearr-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on rearrange_blocks 1-100; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-rearr-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on rearrange_blocks 1-100; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-rearr-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on rearrange_blocks 1-100; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-put-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on put_back_block 1-100; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-put-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on put_back_block 1-100; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-put-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on put_back_block 1-100; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-put-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on put_back_block 1-100; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-put-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on put_back_block 1-100; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-put-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on put_back_block 1-100; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-put-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on put_back_block 1-100; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-put-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on put_back_block 1-100; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-put-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on put_back_block 1-100; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-put-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on put_back_block 1-100; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-swap-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on swap_blocks 1-100; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-swap-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on swap_blocks 1-100; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-swap-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on swap_blocks 1-100; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-swap-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on swap_blocks 1-100; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-swap-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on swap_blocks 1-100; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-swap-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on swap_blocks 1-100; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-swap-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on swap_blocks 1-100; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-swap-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on swap_blocks 1-100; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-swap-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on swap_blocks 1-100; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e30-swap-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e30-smoke]
+  requires_pass: [A40-v23-rank_joint4-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) MAIN: rank_joint4_e30 on swap_blocks 1-100; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-V23-C46-verdict
+  lane: a40cpu
+  kind: shell
+  after: [A40-v23-rank_joint4-e30-rank-s0, A40-v23-rank_joint4-e30-rank-s1, A40-v23-rank_joint4-e30-rank-s2, A40-v23-rank_joint4-e30-rank-s3, A40-v23-rank_joint4-e30-rank-s4, A40-v23-rank_joint4-e30-rank-s5, A40-v23-rank_joint4-e30-rank-s6, A40-v23-rank_joint4-e30-rank-s7, A40-v23-rank_joint4-e30-rank-s8, A40-v23-rank_joint4-e30-rank-s9, A40-v23-rank_joint4-e30-rearr-s0, A40-v23-rank_joint4-e30-rearr-s1, A40-v23-rank_joint4-e30-rearr-s2, A40-v23-rank_joint4-e30-rearr-s3, A40-v23-rank_joint4-e30-rearr-s4, A40-v23-rank_joint4-e30-rearr-s5, A40-v23-rank_joint4-e30-rearr-s6, A40-v23-rank_joint4-e30-rearr-s7, A40-v23-rank_joint4-e30-rearr-s8, A40-v23-rank_joint4-e30-rearr-s9, A40-v23-rank_joint4-e30-put-s0, A40-v23-rank_joint4-e30-put-s1, A40-v23-rank_joint4-e30-put-s2, A40-v23-rank_joint4-e30-put-s3, A40-v23-rank_joint4-e30-put-s4, A40-v23-rank_joint4-e30-put-s5, A40-v23-rank_joint4-e30-put-s6, A40-v23-rank_joint4-e30-put-s7, A40-v23-rank_joint4-e30-put-s8, A40-v23-rank_joint4-e30-put-s9, A40-v23-rank_joint4-e30-swap-s0, A40-v23-rank_joint4-e30-swap-s1, A40-v23-rank_joint4-e30-swap-s2, A40-v23-rank_joint4-e30-swap-s3, A40-v23-rank_joint4-e30-swap-s4, A40-v23-rank_joint4-e30-swap-s5, A40-v23-rank_joint4-e30-swap-s6, A40-v23-rank_joint4-e30-swap-s7, A40-v23-rank_joint4-e30-swap-s8, A40-v23-rank_joint4-e30-swap-s9]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "card 46 verdict: v23_verdict.py c46 (ranking HELPS / NO HELP, SESOI +0.05; rearrange HOLDS / LOSES -0.10; put_back / swap NO HARM / HARM -0.05; rearrange LOSES or HARM -> tell the user)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v23_verdict.py c46"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-V23-C46-gate-r2-rank
+  lane: a40cpu
+  kind: shell
+  after: [A40-V23-C46-verdict]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "card 46 pre-set extension gate (ranking): exit 0 only if that part reads UNCERTAIN at 100 pairs"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v23_verdict.py gate c46 ranking UNCERTAIN"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-v23r2-rank_joint4-e30-rank-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on blocks_ranking_try with r2; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-rank-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on blocks_ranking_try with r2; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-rank-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on blocks_ranking_try with r2; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-rank-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on blocks_ranking_try with r2; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-rank-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on blocks_ranking_try with r2; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-rank-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on blocks_ranking_try with r2; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-rank-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on blocks_ranking_try with r2; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-rank-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on blocks_ranking_try with r2; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-rank-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on blocks_ranking_try with r2; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-rank-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on blocks_ranking_try with r2; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-ranking_v3a_e30-rank-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: ranking_v3a_e30 on blocks_ranking_try with r2; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/ranking_v3a_e30/export_e30.pt
+  label: ranking_v3a_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-ranking_v3a_e30-rank-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: ranking_v3a_e30 on blocks_ranking_try with r2; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/ranking_v3a_e30/export_e30.pt
+  label: ranking_v3a_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-ranking_v3a_e30-rank-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: ranking_v3a_e30 on blocks_ranking_try with r2; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/ranking_v3a_e30/export_e30.pt
+  label: ranking_v3a_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-ranking_v3a_e30-rank-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: ranking_v3a_e30 on blocks_ranking_try with r2; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/ranking_v3a_e30/export_e30.pt
+  label: ranking_v3a_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-ranking_v3a_e30-rank-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: ranking_v3a_e30 on blocks_ranking_try with r2; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/ranking_v3a_e30/export_e30.pt
+  label: ranking_v3a_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-ranking_v3a_e30-rank-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: ranking_v3a_e30 on blocks_ranking_try with r2; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/ranking_v3a_e30/export_e30.pt
+  label: ranking_v3a_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-ranking_v3a_e30-rank-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: ranking_v3a_e30 on blocks_ranking_try with r2; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/ranking_v3a_e30/export_e30.pt
+  label: ranking_v3a_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-ranking_v3a_e30-rank-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: ranking_v3a_e30 on blocks_ranking_try with r2; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/ranking_v3a_e30/export_e30.pt
+  label: ranking_v3a_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-ranking_v3a_e30-rank-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: ranking_v3a_e30 on blocks_ranking_try with r2; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/ranking_v3a_e30/export_e30.pt
+  label: ranking_v3a_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-ranking_v3a_e30-rank-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-V23-C46-gate-r2-rank, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: ranking_v3a_e30 on blocks_ranking_try with r2; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/ranking_v3a_e30/export_e30.pt
+  label: ranking_v3a_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-V23-C46-ext-verdict-rank
+  lane: a40cpu
+  kind: shell
+  after: [A40-v23r2-rank_joint4-e30-rank-s0, A40-v23r2-rank_joint4-e30-rank-s1, A40-v23r2-rank_joint4-e30-rank-s2, A40-v23r2-rank_joint4-e30-rank-s3, A40-v23r2-rank_joint4-e30-rank-s4, A40-v23r2-rank_joint4-e30-rank-s5, A40-v23r2-rank_joint4-e30-rank-s6, A40-v23r2-rank_joint4-e30-rank-s7, A40-v23r2-rank_joint4-e30-rank-s8, A40-v23r2-rank_joint4-e30-rank-s9, A40-v23r2-c46ref-ranking_v3a_e30-rank-s0, A40-v23r2-c46ref-ranking_v3a_e30-rank-s1, A40-v23r2-c46ref-ranking_v3a_e30-rank-s2, A40-v23r2-c46ref-ranking_v3a_e30-rank-s3, A40-v23r2-c46ref-ranking_v3a_e30-rank-s4, A40-v23r2-c46ref-ranking_v3a_e30-rank-s5, A40-v23r2-c46ref-ranking_v3a_e30-rank-s6, A40-v23r2-c46ref-ranking_v3a_e30-rank-s7, A40-v23r2-c46ref-ranking_v3a_e30-rank-s8, A40-v23r2-c46ref-ranking_v3a_e30-rank-s9]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "card 46 verdict after the ranking extension (200 pairs)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v23_verdict.py c46"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-V23-C46-gate-r2-rearr
+  lane: a40cpu
+  kind: shell
+  after: [A40-V23-C46-verdict]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "card 46 pre-set extension gate (rearrange): exit 0 only if that part reads UNCERTAIN at 100 pairs"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v23_verdict.py gate c46 rearrange UNCERTAIN"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-v23r2-rank_joint4-e30-rearr-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on rearrange_blocks with r2; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-rearr-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on rearrange_blocks with r2; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-rearr-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on rearrange_blocks with r2; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-rearr-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on rearrange_blocks with r2; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-rearr-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on rearrange_blocks with r2; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-rearr-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on rearrange_blocks with r2; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-rearr-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on rearrange_blocks with r2; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-rearr-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on rearrange_blocks with r2; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-rearr-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on rearrange_blocks with r2; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-rearr-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on rearrange_blocks with r2; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-rearr_joint3_e30-rearr-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rearr_joint3_e30 on rearrange_blocks with r2; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-rearr_joint3_e30-rearr-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rearr_joint3_e30 on rearrange_blocks with r2; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-rearr_joint3_e30-rearr-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rearr_joint3_e30 on rearrange_blocks with r2; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-rearr_joint3_e30-rearr-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rearr_joint3_e30 on rearrange_blocks with r2; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-rearr_joint3_e30-rearr-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rearr_joint3_e30 on rearrange_blocks with r2; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-rearr_joint3_e30-rearr-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rearr_joint3_e30 on rearrange_blocks with r2; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-rearr_joint3_e30-rearr-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rearr_joint3_e30 on rearrange_blocks with r2; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-rearr_joint3_e30-rearr-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rearr_joint3_e30 on rearrange_blocks with r2; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-rearr_joint3_e30-rearr-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rearr_joint3_e30 on rearrange_blocks with r2; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-rearr_joint3_e30-rearr-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-V23-C46-gate-r2-rearr, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rearr_joint3_e30 on rearrange_blocks with r2; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-V23-C46-ext-verdict-rearr
+  lane: a40cpu
+  kind: shell
+  after: [A40-v23r2-rank_joint4-e30-rearr-s0, A40-v23r2-rank_joint4-e30-rearr-s1, A40-v23r2-rank_joint4-e30-rearr-s2, A40-v23r2-rank_joint4-e30-rearr-s3, A40-v23r2-rank_joint4-e30-rearr-s4, A40-v23r2-rank_joint4-e30-rearr-s5, A40-v23r2-rank_joint4-e30-rearr-s6, A40-v23r2-rank_joint4-e30-rearr-s7, A40-v23r2-rank_joint4-e30-rearr-s8, A40-v23r2-rank_joint4-e30-rearr-s9, A40-v23r2-c46ref-rearr_joint3_e30-rearr-s0, A40-v23r2-c46ref-rearr_joint3_e30-rearr-s1, A40-v23r2-c46ref-rearr_joint3_e30-rearr-s2, A40-v23r2-c46ref-rearr_joint3_e30-rearr-s3, A40-v23r2-c46ref-rearr_joint3_e30-rearr-s4, A40-v23r2-c46ref-rearr_joint3_e30-rearr-s5, A40-v23r2-c46ref-rearr_joint3_e30-rearr-s6, A40-v23r2-c46ref-rearr_joint3_e30-rearr-s7, A40-v23r2-c46ref-rearr_joint3_e30-rearr-s8, A40-v23r2-c46ref-rearr_joint3_e30-rearr-s9]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "card 46 verdict after the rearrange extension (200 pairs)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v23_verdict.py c46"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-V23-C46-gate-r2-put
+  lane: a40cpu
+  kind: shell
+  after: [A40-V23-C46-verdict]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "card 46 pre-set extension gate (put_back): exit 0 only if that part reads UNCERTAIN at 100 pairs"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v23_verdict.py gate c46 put_back UNCERTAIN"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-v23r2-rank_joint4-e30-put-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-put]
+  requires_pass: [A40-V23-C46-gate-r2-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on put_back_block with r2; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-put-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-put]
+  requires_pass: [A40-V23-C46-gate-r2-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on put_back_block with r2; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-put-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-put]
+  requires_pass: [A40-V23-C46-gate-r2-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on put_back_block with r2; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-put-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-put]
+  requires_pass: [A40-V23-C46-gate-r2-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on put_back_block with r2; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-put-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-put]
+  requires_pass: [A40-V23-C46-gate-r2-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on put_back_block with r2; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-put-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-put]
+  requires_pass: [A40-V23-C46-gate-r2-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on put_back_block with r2; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-put-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-put]
+  requires_pass: [A40-V23-C46-gate-r2-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on put_back_block with r2; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-put-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-put]
+  requires_pass: [A40-V23-C46-gate-r2-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on put_back_block with r2; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-put-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-put]
+  requires_pass: [A40-V23-C46-gate-r2-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on put_back_block with r2; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-put-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-put]
+  requires_pass: [A40-V23-C46-gate-r2-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on put_back_block with r2; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-rearr_joint3_e30-put-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-put]
+  requires_pass: [A40-V23-C46-gate-r2-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rearr_joint3_e30 on put_back_block with r2; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-rearr_joint3_e30-put-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-put]
+  requires_pass: [A40-V23-C46-gate-r2-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rearr_joint3_e30 on put_back_block with r2; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-rearr_joint3_e30-put-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-put]
+  requires_pass: [A40-V23-C46-gate-r2-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rearr_joint3_e30 on put_back_block with r2; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-rearr_joint3_e30-put-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-put]
+  requires_pass: [A40-V23-C46-gate-r2-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rearr_joint3_e30 on put_back_block with r2; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-rearr_joint3_e30-put-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-put]
+  requires_pass: [A40-V23-C46-gate-r2-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rearr_joint3_e30 on put_back_block with r2; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-rearr_joint3_e30-put-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-put]
+  requires_pass: [A40-V23-C46-gate-r2-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rearr_joint3_e30 on put_back_block with r2; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-rearr_joint3_e30-put-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-put]
+  requires_pass: [A40-V23-C46-gate-r2-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rearr_joint3_e30 on put_back_block with r2; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-rearr_joint3_e30-put-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-put]
+  requires_pass: [A40-V23-C46-gate-r2-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rearr_joint3_e30 on put_back_block with r2; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-rearr_joint3_e30-put-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-put]
+  requires_pass: [A40-V23-C46-gate-r2-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rearr_joint3_e30 on put_back_block with r2; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-rearr_joint3_e30-put-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-put]
+  requires_pass: [A40-V23-C46-gate-r2-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rearr_joint3_e30 on put_back_block with r2; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-V23-C46-ext-verdict-put
+  lane: a40cpu
+  kind: shell
+  after: [A40-v23r2-rank_joint4-e30-put-s0, A40-v23r2-rank_joint4-e30-put-s1, A40-v23r2-rank_joint4-e30-put-s2, A40-v23r2-rank_joint4-e30-put-s3, A40-v23r2-rank_joint4-e30-put-s4, A40-v23r2-rank_joint4-e30-put-s5, A40-v23r2-rank_joint4-e30-put-s6, A40-v23r2-rank_joint4-e30-put-s7, A40-v23r2-rank_joint4-e30-put-s8, A40-v23r2-rank_joint4-e30-put-s9, A40-v23r2-c46ref-rearr_joint3_e30-put-s0, A40-v23r2-c46ref-rearr_joint3_e30-put-s1, A40-v23r2-c46ref-rearr_joint3_e30-put-s2, A40-v23r2-c46ref-rearr_joint3_e30-put-s3, A40-v23r2-c46ref-rearr_joint3_e30-put-s4, A40-v23r2-c46ref-rearr_joint3_e30-put-s5, A40-v23r2-c46ref-rearr_joint3_e30-put-s6, A40-v23r2-c46ref-rearr_joint3_e30-put-s7, A40-v23r2-c46ref-rearr_joint3_e30-put-s8, A40-v23r2-c46ref-rearr_joint3_e30-put-s9]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "card 46 verdict after the put_back extension (200 pairs)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v23_verdict.py c46"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-V23-C46-gate-r2-swap
+  lane: a40cpu
+  kind: shell
+  after: [A40-V23-C46-verdict]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "card 46 pre-set extension gate (swap): exit 0 only if that part reads UNCERTAIN at 100 pairs"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v23_verdict.py gate c46 swap UNCERTAIN"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-v23r2-rank_joint4-e30-swap-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-swap]
+  requires_pass: [A40-V23-C46-gate-r2-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on swap_blocks with r2; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-swap-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-swap]
+  requires_pass: [A40-V23-C46-gate-r2-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on swap_blocks with r2; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-swap-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-swap]
+  requires_pass: [A40-V23-C46-gate-r2-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on swap_blocks with r2; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-swap-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-swap]
+  requires_pass: [A40-V23-C46-gate-r2-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on swap_blocks with r2; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-swap-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-swap]
+  requires_pass: [A40-V23-C46-gate-r2-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on swap_blocks with r2; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-swap-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-swap]
+  requires_pass: [A40-V23-C46-gate-r2-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on swap_blocks with r2; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-swap-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-swap]
+  requires_pass: [A40-V23-C46-gate-r2-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on swap_blocks with r2; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-swap-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-swap]
+  requires_pass: [A40-V23-C46-gate-r2-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on swap_blocks with r2; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-swap-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-swap]
+  requires_pass: [A40-V23-C46-gate-r2-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on swap_blocks with r2; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-rank_joint4-e30-swap-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-swap]
+  requires_pass: [A40-V23-C46-gate-r2-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rank_joint4_e30 on swap_blocks with r2; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e30/export_e30.pt
+  label: rank_joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-rearr_joint3_e30-swap-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-swap]
+  requires_pass: [A40-V23-C46-gate-r2-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rearr_joint3_e30 on swap_blocks with r2; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-rearr_joint3_e30-swap-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-swap]
+  requires_pass: [A40-V23-C46-gate-r2-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rearr_joint3_e30 on swap_blocks with r2; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-rearr_joint3_e30-swap-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-swap]
+  requires_pass: [A40-V23-C46-gate-r2-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rearr_joint3_e30 on swap_blocks with r2; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-rearr_joint3_e30-swap-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-swap]
+  requires_pass: [A40-V23-C46-gate-r2-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rearr_joint3_e30 on swap_blocks with r2; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-rearr_joint3_e30-swap-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-swap]
+  requires_pass: [A40-V23-C46-gate-r2-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rearr_joint3_e30 on swap_blocks with r2; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-rearr_joint3_e30-swap-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-swap]
+  requires_pass: [A40-V23-C46-gate-r2-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rearr_joint3_e30 on swap_blocks with r2; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-rearr_joint3_e30-swap-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-swap]
+  requires_pass: [A40-V23-C46-gate-r2-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rearr_joint3_e30 on swap_blocks with r2; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-rearr_joint3_e30-swap-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-swap]
+  requires_pass: [A40-V23-C46-gate-r2-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rearr_joint3_e30 on swap_blocks with r2; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-rearr_joint3_e30-swap-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-swap]
+  requires_pass: [A40-V23-C46-gate-r2-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rearr_joint3_e30 on swap_blocks with r2; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-v23r2-c46ref-rearr_joint3_e30-swap-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-V23-C46-gate-r2-swap]
+  requires_pass: [A40-V23-C46-gate-r2-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 pre-set extension: rearr_joint3_e30 on swap_blocks with r2; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rearr_joint3_e30/export_e30.pt
+  label: rearr_joint3_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/r2
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_NOISE_SALT: "r2"}
+
+- id: A40-V23-C46-ext-verdict-swap
+  lane: a40cpu
+  kind: shell
+  after: [A40-v23r2-rank_joint4-e30-swap-s0, A40-v23r2-rank_joint4-e30-swap-s1, A40-v23r2-rank_joint4-e30-swap-s2, A40-v23r2-rank_joint4-e30-swap-s3, A40-v23r2-rank_joint4-e30-swap-s4, A40-v23r2-rank_joint4-e30-swap-s5, A40-v23r2-rank_joint4-e30-swap-s6, A40-v23r2-rank_joint4-e30-swap-s7, A40-v23r2-rank_joint4-e30-swap-s8, A40-v23r2-rank_joint4-e30-swap-s9, A40-v23r2-c46ref-rearr_joint3_e30-swap-s0, A40-v23r2-c46ref-rearr_joint3_e30-swap-s1, A40-v23r2-c46ref-rearr_joint3_e30-swap-s2, A40-v23r2-c46ref-rearr_joint3_e30-swap-s3, A40-v23r2-c46ref-rearr_joint3_e30-swap-s4, A40-v23r2-c46ref-rearr_joint3_e30-swap-s5, A40-v23r2-c46ref-rearr_joint3_e30-swap-s6, A40-v23r2-c46ref-rearr_joint3_e30-swap-s7, A40-v23r2-c46ref-rearr_joint3_e30-swap-s8, A40-v23r2-c46ref-rearr_joint3_e30-swap-s9]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "card 46 verdict after the swap extension (200 pairs)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v23_verdict.py c46"
+  pass_if: "m['rc'] == 0"
+
+
 # 12-01 (Opus; plan v23 tonight-doc 6.5, diagnostics 16-18(a), described only; definitions and the expectations written
 # before are in diag_v23.py's docstring and Status 12.34; committed before any of their episodes). Order: after the new
 # runs' evaluations above (cards 28 / 33), d16 -> d17 -> d18(a).
@@ -39184,6 +41364,735 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 # 12-01 (Opus; plan v23): below this line, described evaluations of 10 / 20-epoch archives (A40 order item 4)
+
+# 12-03 (Opus; card 46, described): rank_joint4 e10 / e20 on blocks_ranking_try and rearrange_blocks 1-100.
+
+- id: A40-v23-rank_joint4-e10-smoke
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-rank_joint4-e10, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-fetch-rank_joint4-e10, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 4
+  hypothesis: "smoke: rank_joint4_e10, blocks_ranking_try scene 1 (closed_loop/v23smoke)"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e10/export_e10.pt
+  label: rank_joint4_e10_smoke
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "1"]
+  output: closed_loop/v23smoke
+  env: {MWAM_TEXT_SOURCE: "cache"}
+  pass_if: "m.get('episodes', 0) >= 1"
+
+- id: A40-v23-rank_joint4-e10-rank-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e10-smoke, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-v23-rank_joint4-e10-smoke, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e10 on blocks_ranking_try 1-100; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e10/export_e10.pt
+  label: rank_joint4_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e10-rank-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e10-smoke, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-v23-rank_joint4-e10-smoke, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e10 on blocks_ranking_try 1-100; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e10/export_e10.pt
+  label: rank_joint4_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e10-rank-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e10-smoke, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-v23-rank_joint4-e10-smoke, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e10 on blocks_ranking_try 1-100; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e10/export_e10.pt
+  label: rank_joint4_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e10-rank-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e10-smoke, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-v23-rank_joint4-e10-smoke, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e10 on blocks_ranking_try 1-100; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e10/export_e10.pt
+  label: rank_joint4_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e10-rank-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e10-smoke, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-v23-rank_joint4-e10-smoke, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e10 on blocks_ranking_try 1-100; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e10/export_e10.pt
+  label: rank_joint4_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e10-rank-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e10-smoke, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-v23-rank_joint4-e10-smoke, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e10 on blocks_ranking_try 1-100; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e10/export_e10.pt
+  label: rank_joint4_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e10-rank-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e10-smoke, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-v23-rank_joint4-e10-smoke, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e10 on blocks_ranking_try 1-100; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e10/export_e10.pt
+  label: rank_joint4_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e10-rank-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e10-smoke, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-v23-rank_joint4-e10-smoke, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e10 on blocks_ranking_try 1-100; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e10/export_e10.pt
+  label: rank_joint4_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e10-rank-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e10-smoke, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-v23-rank_joint4-e10-smoke, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e10 on blocks_ranking_try 1-100; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e10/export_e10.pt
+  label: rank_joint4_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e10-rank-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e10-smoke, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-v23-rank_joint4-e10-smoke, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e10 on blocks_ranking_try 1-100; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e10/export_e10.pt
+  label: rank_joint4_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e10-rearr-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e10-smoke, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-v23-rank_joint4-e10-smoke, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e10 on rearrange_blocks 1-100; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e10/export_e10.pt
+  label: rank_joint4_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e10-rearr-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e10-smoke, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-v23-rank_joint4-e10-smoke, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e10 on rearrange_blocks 1-100; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e10/export_e10.pt
+  label: rank_joint4_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e10-rearr-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e10-smoke, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-v23-rank_joint4-e10-smoke, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e10 on rearrange_blocks 1-100; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e10/export_e10.pt
+  label: rank_joint4_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e10-rearr-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e10-smoke, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-v23-rank_joint4-e10-smoke, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e10 on rearrange_blocks 1-100; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e10/export_e10.pt
+  label: rank_joint4_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e10-rearr-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e10-smoke, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-v23-rank_joint4-e10-smoke, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e10 on rearrange_blocks 1-100; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e10/export_e10.pt
+  label: rank_joint4_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e10-rearr-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e10-smoke, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-v23-rank_joint4-e10-smoke, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e10 on rearrange_blocks 1-100; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e10/export_e10.pt
+  label: rank_joint4_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e10-rearr-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e10-smoke, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-v23-rank_joint4-e10-smoke, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e10 on rearrange_blocks 1-100; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e10/export_e10.pt
+  label: rank_joint4_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e10-rearr-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e10-smoke, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-v23-rank_joint4-e10-smoke, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e10 on rearrange_blocks 1-100; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e10/export_e10.pt
+  label: rank_joint4_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e10-rearr-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e10-smoke, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-v23-rank_joint4-e10-smoke, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e10 on rearrange_blocks 1-100; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e10/export_e10.pt
+  label: rank_joint4_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e10-rearr-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e10-smoke, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-v23-rank_joint4-e10-smoke, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e10 on rearrange_blocks 1-100; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e10/export_e10.pt
+  label: rank_joint4_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e20-smoke
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-rank_joint4-e20, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-fetch-rank_joint4-e20, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 4
+  hypothesis: "smoke: rank_joint4_e20, blocks_ranking_try scene 1 (closed_loop/v23smoke)"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20_smoke
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "1"]
+  output: closed_loop/v23smoke
+  env: {MWAM_TEXT_SOURCE: "cache"}
+  pass_if: "m.get('episodes', 0) >= 1"
+
+- id: A40-v23-rank_joint4-e20-rank-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e20-smoke, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-v23-rank_joint4-e20-smoke, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e20 on blocks_ranking_try 1-100; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e20-rank-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e20-smoke, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-v23-rank_joint4-e20-smoke, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e20 on blocks_ranking_try 1-100; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e20-rank-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e20-smoke, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-v23-rank_joint4-e20-smoke, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e20 on blocks_ranking_try 1-100; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e20-rank-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e20-smoke, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-v23-rank_joint4-e20-smoke, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e20 on blocks_ranking_try 1-100; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e20-rank-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e20-smoke, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-v23-rank_joint4-e20-smoke, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e20 on blocks_ranking_try 1-100; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e20-rank-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e20-smoke, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-v23-rank_joint4-e20-smoke, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e20 on blocks_ranking_try 1-100; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e20-rank-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e20-smoke, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-v23-rank_joint4-e20-smoke, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e20 on blocks_ranking_try 1-100; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e20-rank-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e20-smoke, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-v23-rank_joint4-e20-smoke, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e20 on blocks_ranking_try 1-100; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e20-rank-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e20-smoke, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-v23-rank_joint4-e20-smoke, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e20 on blocks_ranking_try 1-100; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e20-rank-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e20-smoke, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-v23-rank_joint4-e20-smoke, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e20 on blocks_ranking_try 1-100; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e20-rearr-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e20-smoke, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-v23-rank_joint4-e20-smoke, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e20 on rearrange_blocks 1-100; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e20-rearr-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e20-smoke, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-v23-rank_joint4-e20-smoke, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e20 on rearrange_blocks 1-100; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e20-rearr-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e20-smoke, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-v23-rank_joint4-e20-smoke, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e20 on rearrange_blocks 1-100; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e20-rearr-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e20-smoke, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-v23-rank_joint4-e20-smoke, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e20 on rearrange_blocks 1-100; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e20-rearr-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e20-smoke, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-v23-rank_joint4-e20-smoke, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e20 on rearrange_blocks 1-100; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e20-rearr-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e20-smoke, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-v23-rank_joint4-e20-smoke, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e20 on rearrange_blocks 1-100; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e20-rearr-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e20-smoke, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-v23-rank_joint4-e20-smoke, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e20 on rearrange_blocks 1-100; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e20-rearr-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e20-smoke, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-v23-rank_joint4-e20-smoke, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e20 on rearrange_blocks 1-100; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e20-rearr-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e20-smoke, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-v23-rank_joint4-e20-smoke, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e20 on rearrange_blocks 1-100; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v23-rank_joint4-e20-rearr-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-rank_joint4-e20-smoke, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-v23-rank_joint4-e20-smoke, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 46 (registered 12-03 in gaas_queue.txt above rank_joint4; user 12-03 09:1x) described: rank_joint4_e20 on rearrange_blocks 1-100; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-V23-C46-report-e10e20
+  lane: a40cpu
+  kind: shell
+  after: [A40-v23-rank_joint4-e10-rank-s0, A40-v23-rank_joint4-e10-rank-s1, A40-v23-rank_joint4-e10-rank-s2, A40-v23-rank_joint4-e10-rank-s3, A40-v23-rank_joint4-e10-rank-s4, A40-v23-rank_joint4-e10-rank-s5, A40-v23-rank_joint4-e10-rank-s6, A40-v23-rank_joint4-e10-rank-s7, A40-v23-rank_joint4-e10-rank-s8, A40-v23-rank_joint4-e10-rank-s9, A40-v23-rank_joint4-e10-rearr-s0, A40-v23-rank_joint4-e10-rearr-s1, A40-v23-rank_joint4-e10-rearr-s2, A40-v23-rank_joint4-e10-rearr-s3, A40-v23-rank_joint4-e10-rearr-s4, A40-v23-rank_joint4-e10-rearr-s5, A40-v23-rank_joint4-e10-rearr-s6, A40-v23-rank_joint4-e10-rearr-s7, A40-v23-rank_joint4-e10-rearr-s8, A40-v23-rank_joint4-e10-rearr-s9, A40-v23-rank_joint4-e20-rank-s0, A40-v23-rank_joint4-e20-rank-s1, A40-v23-rank_joint4-e20-rank-s2, A40-v23-rank_joint4-e20-rank-s3, A40-v23-rank_joint4-e20-rank-s4, A40-v23-rank_joint4-e20-rank-s5, A40-v23-rank_joint4-e20-rank-s6, A40-v23-rank_joint4-e20-rank-s7, A40-v23-rank_joint4-e20-rank-s8, A40-v23-rank_joint4-e20-rank-s9, A40-v23-rank_joint4-e20-rearr-s0, A40-v23-rank_joint4-e20-rearr-s1, A40-v23-rank_joint4-e20-rearr-s2, A40-v23-rank_joint4-e20-rearr-s3, A40-v23-rank_joint4-e20-rearr-s4, A40-v23-rank_joint4-e20-rearr-s5, A40-v23-rank_joint4-e20-rearr-s6, A40-v23-rank_joint4-e20-rearr-s7, A40-v23-rank_joint4-e20-rearr-s8, A40-v23-rank_joint4-e20-rearr-s9]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "card 46 report with the e10 / e20 cells (described)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v23_verdict.py c46"
+  pass_if: "m['rc'] == 0"
+
 
 # 12-01 (Opus; plan v23 card 40, described): press_g400 e5 on press_button 1-100; e10 with the record off at test
 # time (MWAM_LEDGER=off) on scenes 1-50 (closed_loop/v23off).

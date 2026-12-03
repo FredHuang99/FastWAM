@@ -926,3 +926,33 @@ press_cd | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_
 # press_cd_long: card 31's "MAIN 之后视情况接着训" (plan v22 6.2, described only, not another of the two trainings): kept
 # here so that press_cd's resume.pt survives AUTO_CLEAN; no go file, in no slot list; opened only by a later decision.
 press_cd_long | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1] data.tasks=[press_button] data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_v3d.json] history.variant=arprop history.event_max=32 history.lag=0 history.ordinal=16 history.event_delta=0.012 history.event_min_path=0.015 history.event_provisional=0.002 history.count_mode=remaining data.text_table=/workspace/FastWAM-memory2/outputs/fullft/press_told/TOLD_TEXT.pt schedule.frame_epochs=60 schedule.export_at_epochs=[45,60] schedule.resume_from=/workspace/FastWAM-memory2/outputs/fullft/press_cd/resume.pt | test -f outputs/fullft/press_cd/resume.pt
+
+#
+# Card 46 (12-03, Opus; user 12-03 09:1x authorized "排序进四任务合训" and chose the four-task version at about 94 h:
+# "四任务，照原样（推荐）"; user goal 12-03 08:42: ranking within 2 points of the pure-WAM best, 100).
+# rank_joint4 = joint4's line with swap_T replaced by blocks_ranking_try: put_back + swap + rearrange + ranking, one
+# model, body record with the timely writer (v3c thresholds 0.012 / 0.015 / 0.002, lag 0) as rearr_joint3 / joint4 /
+# joint9; the ranking record holds 69 entries (history.entries_by_task, the largest that fits the ranking instruction,
+# as card 42), the others 32; seed 17, 30 frame-epochs, exports e10 / e20 / e30, H200 class. About 60,056 updates
+# (put + swap 20,077 + rearrange 8,478 + ranking 31,501) -> about 94 h on one new-H200 card [estimate, 636 updates/h].
+# Question: does co-training lift ranking (91 single-task, ranking_v3a e30) as it lifted rearrange (47 -> 96, card 32)
+# and swap_T (39 -> 85, card 9b)?
+# Registered reading (12-03, before any rank_joint4 step; A40, official seed-42 scenes 1-100, default noise, 8 executed
+# steps; H200 class, seed 17):
+#   MAIN blocks_ranking_try: D = success(rank_joint4 e30) - success(ranking_v3a e30, closed_loop/v20 = 91), paired by
+#   scene, paired bootstrap 95 % CI (10,000, seed 0); SESOI +0.05 (the room above 91 is 9): CI lower > 0 and D >= +0.05
+#   -> CO-TRAINING HELPS RANKING; CI upper < +0.05 -> NO HELP; otherwise UNCERTAIN (pre-set extension: both e30 again
+#   with MWAM_NOISE_SALT=r2, 200 pairs, the same rule).
+#   Beside it (non-inferiority, card 41's rule): rearrange_blocks against rearr_joint3 e30 (closed_loop/v22, 96), margin
+#   -0.10: HOLDS / LOSES / UNCERTAIN; put_back_block and swap_blocks against rearr_joint3 e30, margin -0.05: NO HARM /
+#   HARM / UNCERTAIN (each with the same pre-set extension).
+#   Described: ranking_split classes and success by the sorted order's position in the expert's walk (diag 1's table,
+#   ranking_v3a: 19/19, 24/26, 12/14, 16/17, 20/24); e10 / e20; against 100 (pure-WAM best, self-reported).
+#   Note written before the run: two things change at once against ranking_v3a (three more tasks, and the v3c event
+#   thresholds instead of rule A's thresholds with the timely writer); the verdict is about these checkpoints. One
+#   training (R7); a main-table entry from it is marked "four tasks co-trained".
+#   Written before the run: ranking >= 95 and rearrange >= 90.
+# Readiness: scripts/gaas/ready/rank_joint4 (ledger_ready.py per events file with that task's record size, as
+# joint9_ready.sh) -> READY_arprop_rank_joint4. The events files come from the relay (diag/<task>_v3c, the files card 42
+# uses). go/rank_joint4 opens once the ranking v3c file is here or on the relay.
+rank_joint4 | data.roots=[/workspace/FastWAM/outputs/s1_dense_joint_h100_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_blocks_ranking_try_v1] data.tasks=[put_back_block,swap_blocks,rearrange_blocks,blocks_ranking_try] history.variant=arprop history.event_max=32 history.lag=0 history.event_delta=0.012 history.event_min_path=0.015 history.event_provisional=0.002 history.entries_by_task=[blocks_ranking_try:69] data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_put_back_block_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_rearrange_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_blocks_ranking_try_v3c.json] | test -f outputs/memory_v2/press/dense_rearrange_blocks_v1/.verified && test -f outputs/memory_v2/press/dense_blocks_ranking_try_v1/.verified && test -f outputs/fullft/READY_arprop_rank_joint4
