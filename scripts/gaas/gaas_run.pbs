@@ -170,6 +170,11 @@ if [ "${RUN#@}" != "$RUN" ]; then
       if [ -s $R/scripts/gaas/go/$c ] && ! (cd $R && bash $R/scripts/gaas/go/$c) > /dev/null 2>&1; then
         echo "[pick] $c: go test not met ($(head -c 160 $R/scripts/gaas/go/$c))"; continue; fi
       [ -f $F/$c/SUMMARY.json ] && { echo "[pick] $c: finished already"; continue; }
+      # 12-04 08:11 (Opus): a run that failed in a job during the last 6 h (fail() appends to <run>/GAAS_FAILED: readiness,
+      # data, the trainer twice) is skipped, so the chained slot jobs pass to the next candidate instead of each failing
+      # on the same run in turn; after 6 h it is tried again.
+      if [ -n "$(find $F/$c/GAAS_FAILED -mmin -360 2>/dev/null)" ]; then
+        echo "[pick] $c: failed in a job within 6 h ($(tail -n 1 $F/$c/GAAS_FAILED | cut -c1-120)): skipped"; continue; fi
       cj=$(cat $F/$c/.claimed_by 2>/dev/null)
       if [ -n "$cj" ] && [ "$cj" != "${PBS_JOBID:-none}" ] && qstat "$cj" 2>/dev/null | grep -q " R "; then
         echo "[pick] $c: running in job $cj"; continue; fi
