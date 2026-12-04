@@ -87595,6 +87595,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A100-v23-j9e10-prep-put
+  hold: true  # 12-04 18:35: replaced by A100-v23-j9e10-prep2-put (no per-task text relay for put / swap)
   lane: cpu
   kind: shell
   need_mib: 0
@@ -87603,11 +87604,20 @@ tasks:
   command: "cd /workspace/FastWAM-memory2 && D=outputs/fullft/bank_put_back_block_a40 && C=outputs/memory_v2/closed_loop && mkdir -p $D && until /opt/hf-tools/bin/python scripts/memory_v2/migrate/relay.py get --prefix diag/bank_put_back_block_a40 --out $D && [ -s $D/bank_put_back_block_a40.tgz.sha256 ]; do echo \"waiting for diag/bank_put_back_block_a40 $(date '+%F %T')\"; sleep 300; done && (cd $D && sha256sum -c bank_put_back_block_a40.tgz.sha256) && if [ -d $C/scenes_seed42_n100_put_back_block ]; then mkdir -p $D/x && tar xzf $D/bank_put_back_block_a40.tgz -C $D/x && diff -r -q $D/x/scenes_seed42_n100_put_back_block $C/scenes_seed42_n100_put_back_block; else tar xzf $D/bank_put_back_block_a40.tgz -C $C; fi && bash scripts/fullft/a40_prep_task.sh put_back_block"
   pass_if: "m['rc'] == 0"
 
+- id: A100-v23-j9e10-prep2-put
+  lane: cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 48
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23): the A40's put_back_block scene bank from relay diag/bank_put_back_block_a40 (sha256), unpacked (an existing bank must be identical), then the bank is checked complete; no text fetch: the A100 already holds the two-task cache text that its put / swap closed loops used (E22, none30; 12-04 18:3x: prep-put failed on the per-task text relay, which put / swap do not have)"
+  command: "cd /workspace/FastWAM-memory2 && D=outputs/fullft/bank_put_back_block_a40 && C=outputs/memory_v2/closed_loop && mkdir -p $D && until /opt/hf-tools/bin/python scripts/memory_v2/migrate/relay.py get --prefix diag/bank_put_back_block_a40 --out $D && [ -s $D/bank_put_back_block_a40.tgz.sha256 ]; do echo \"waiting for diag/bank_put_back_block_a40 $(date '+%F %T')\"; sleep 300; done && (cd $D && sha256sum -c bank_put_back_block_a40.tgz.sha256) && if [ -d $C/scenes_seed42_n100_put_back_block ]; then mkdir -p $D/x && tar xzf $D/bank_put_back_block_a40.tgz -C $D/x && diff -r -q $D/x/scenes_seed42_n100_put_back_block $C/scenes_seed42_n100_put_back_block; else tar xzf $D/bank_put_back_block_a40.tgz -C $C; fi && /opt/mwam/bin/python scripts/memory_v2/official_scenes.py complete $C/scenes_seed42_n100_put_back_block put_back_block 100"
+  pass_if: "m['rc'] == 0"
+
 - id: A100-v23-j9e10-smoke-put
   lane: loop
   kind: closed_loop
-  after: [A100-fetch-joint9-e10, A100-v23-j9e10-prep-put]
-  requires_pass: [A100-fetch-joint9-e10, A100-v23-j9e10-prep-put]
+  after: [A100-fetch-joint9-e10, A100-v23-j9e10-prep2-put]
+  requires_pass: [A100-fetch-joint9-e10, A100-v23-j9e10-prep2-put]
   need_mib: 30000
   timeout_h: 4
   hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23): smoke -- joint9_e10, put_back_block scene 1, one episode finishes on the A100"
@@ -87622,6 +87632,7 @@ tasks:
   pass_if: "m.get('episodes', 0) >= 1"
 
 - id: A100-v23-j9e10-prep-swap
+  hold: true  # 12-04 18:35: replaced by A100-v23-j9e10-prep2-swap (no per-task text relay for put / swap)
   lane: cpu
   kind: shell
   need_mib: 0
@@ -87630,11 +87641,20 @@ tasks:
   command: "cd /workspace/FastWAM-memory2 && D=outputs/fullft/bank_swap_blocks_a40 && C=outputs/memory_v2/closed_loop && mkdir -p $D && until /opt/hf-tools/bin/python scripts/memory_v2/migrate/relay.py get --prefix diag/bank_swap_blocks_a40 --out $D && [ -s $D/bank_swap_blocks_a40.tgz.sha256 ]; do echo \"waiting for diag/bank_swap_blocks_a40 $(date '+%F %T')\"; sleep 300; done && (cd $D && sha256sum -c bank_swap_blocks_a40.tgz.sha256) && if [ -d $C/scenes_seed42_n100_swap_blocks ]; then mkdir -p $D/x && tar xzf $D/bank_swap_blocks_a40.tgz -C $D/x && diff -r -q $D/x/scenes_seed42_n100_swap_blocks $C/scenes_seed42_n100_swap_blocks; else tar xzf $D/bank_swap_blocks_a40.tgz -C $C; fi && bash scripts/fullft/a40_prep_task.sh swap_blocks"
   pass_if: "m['rc'] == 0"
 
+- id: A100-v23-j9e10-prep2-swap
+  lane: cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 48
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23): the A40's swap_blocks scene bank from relay diag/bank_swap_blocks_a40 (sha256), unpacked (an existing bank must be identical), then the bank is checked complete; no text fetch: the A100 already holds the two-task cache text that its put / swap closed loops used (E22, none30; 12-04 18:3x: prep-swap failed on the per-task text relay, which put / swap do not have)"
+  command: "cd /workspace/FastWAM-memory2 && D=outputs/fullft/bank_swap_blocks_a40 && C=outputs/memory_v2/closed_loop && mkdir -p $D && until /opt/hf-tools/bin/python scripts/memory_v2/migrate/relay.py get --prefix diag/bank_swap_blocks_a40 --out $D && [ -s $D/bank_swap_blocks_a40.tgz.sha256 ]; do echo \"waiting for diag/bank_swap_blocks_a40 $(date '+%F %T')\"; sleep 300; done && (cd $D && sha256sum -c bank_swap_blocks_a40.tgz.sha256) && if [ -d $C/scenes_seed42_n100_swap_blocks ]; then mkdir -p $D/x && tar xzf $D/bank_swap_blocks_a40.tgz -C $D/x && diff -r -q $D/x/scenes_seed42_n100_swap_blocks $C/scenes_seed42_n100_swap_blocks; else tar xzf $D/bank_swap_blocks_a40.tgz -C $C; fi && /opt/mwam/bin/python scripts/memory_v2/official_scenes.py complete $C/scenes_seed42_n100_swap_blocks swap_blocks 100"
+  pass_if: "m['rc'] == 0"
+
 - id: A100-v23-j9e10-smoke-swap
   lane: loop
   kind: closed_loop
-  after: [A100-fetch-joint9-e10, A100-v23-j9e10-prep-swap]
-  requires_pass: [A100-fetch-joint9-e10, A100-v23-j9e10-prep-swap]
+  after: [A100-fetch-joint9-e10, A100-v23-j9e10-prep2-swap]
+  requires_pass: [A100-fetch-joint9-e10, A100-v23-j9e10-prep2-swap]
   need_mib: 30000
   timeout_h: 4
   hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23): smoke -- joint9_e10, swap_blocks scene 1, one episode finishes on the A100"
