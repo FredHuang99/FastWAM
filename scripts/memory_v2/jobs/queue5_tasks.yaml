@@ -43243,6 +43243,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-smoke-put
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-fetch-joint9-e10]
@@ -43261,6 +43262,7 @@ tasks:
   pass_if: "m.get('episodes', 0) >= 1"
 
 - id: A40-v23-joint9-e10-put-s0
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put]
@@ -43278,6 +43280,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-put-s1
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put]
@@ -43295,6 +43298,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-put-s2
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put]
@@ -43312,6 +43316,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-put-s3
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put]
@@ -43329,6 +43334,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-put-s4
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put]
@@ -43346,6 +43352,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-put-s5
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put]
@@ -43363,6 +43370,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-put-s6
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put]
@@ -43380,6 +43388,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-put-s7
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put]
@@ -43397,6 +43406,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-put-s8
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put]
@@ -43414,6 +43424,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-put-s9
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put]
@@ -43431,6 +43442,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-swap-s0
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put]
@@ -43448,6 +43460,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-swap-s1
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put]
@@ -43465,6 +43478,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-swap-s2
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put]
@@ -43482,6 +43496,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-swap-s3
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put]
@@ -43499,6 +43514,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-swap-s4
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put]
@@ -43516,6 +43532,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-swap-s5
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put]
@@ -43533,6 +43550,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-swap-s6
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put]
@@ -43550,6 +43568,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-swap-s7
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put]
@@ -43567,6 +43586,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-swap-s8
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put]
@@ -43584,6 +43604,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-swap-s9
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put]
@@ -43601,6 +43622,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-cover-s0
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-cover_blocks]
@@ -43618,6 +43640,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-cover-s1
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-cover_blocks]
@@ -43635,6 +43658,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-cover-s2
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-cover_blocks]
@@ -43652,6 +43676,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-cover-s3
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-cover_blocks]
@@ -43669,6 +43694,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-cover-s4
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-cover_blocks]
@@ -43686,6 +43712,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-cover-s5
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-cover_blocks]
@@ -43703,6 +43730,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-cover-s6
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-cover_blocks]
@@ -43720,6 +43748,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-cover-s7
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-cover_blocks]
@@ -43737,6 +43766,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-cover-s8
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-cover_blocks]
@@ -43754,6 +43784,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-cover-s9
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-cover_blocks]
@@ -43771,6 +43802,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-batt-s0
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-battery_try]
@@ -43788,6 +43820,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-batt-s1
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-battery_try]
@@ -43805,6 +43838,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-batt-s2
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-battery_try]
@@ -43822,6 +43856,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-batt-s3
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-battery_try]
@@ -43839,6 +43874,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-batt-s4
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-battery_try]
@@ -43856,6 +43892,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-batt-s5
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-battery_try]
@@ -43873,6 +43910,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-batt-s6
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-battery_try]
@@ -43890,6 +43928,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-batt-s7
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-battery_try]
@@ -43907,6 +43946,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-batt-s8
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-battery_try]
@@ -43924,6 +43964,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-batt-s9
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-battery_try]
@@ -43941,6 +43982,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-rearr-s0
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-rearrange_blocks]
@@ -43958,6 +44000,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-rearr-s1
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-rearrange_blocks]
@@ -43975,6 +44018,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-rearr-s2
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-rearrange_blocks]
@@ -43992,6 +44036,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-rearr-s3
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-rearrange_blocks]
@@ -44009,6 +44054,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-rearr-s4
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-rearrange_blocks]
@@ -44026,6 +44072,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-rearr-s5
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-rearrange_blocks]
@@ -44043,6 +44090,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-rearr-s6
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-rearrange_blocks]
@@ -44060,6 +44108,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-rearr-s7
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-rearrange_blocks]
@@ -44077,6 +44126,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-rearr-s8
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-rearrange_blocks]
@@ -44094,6 +44144,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-rearr-s9
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-rearrange_blocks]
@@ -44111,6 +44162,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-swapT-s0
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-swap_T]
@@ -44128,6 +44180,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-swapT-s1
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-swap_T]
@@ -44145,6 +44198,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-swapT-s2
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-swap_T]
@@ -44162,6 +44216,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-swapT-s3
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-swap_T]
@@ -44179,6 +44234,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-swapT-s4
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-swap_T]
@@ -44196,6 +44252,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-swapT-s5
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-swap_T]
@@ -44213,6 +44270,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-swapT-s6
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-swap_T]
@@ -44230,6 +44288,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-swapT-s7
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-swap_T]
@@ -44247,6 +44306,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-swapT-s8
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-swap_T]
@@ -44264,6 +44324,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-swapT-s9
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-swap_T]
@@ -44281,6 +44342,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-rank-s0
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-blocks_ranking_try]
@@ -44298,6 +44360,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-rank-s1
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-blocks_ranking_try]
@@ -44315,6 +44378,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-rank-s2
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-blocks_ranking_try]
@@ -44332,6 +44396,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-rank-s3
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-blocks_ranking_try]
@@ -44349,6 +44414,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-rank-s4
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-blocks_ranking_try]
@@ -44366,6 +44432,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-rank-s5
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-blocks_ranking_try]
@@ -44383,6 +44450,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-rank-s6
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-blocks_ranking_try]
@@ -44400,6 +44468,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-rank-s7
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-blocks_ranking_try]
@@ -44417,6 +44486,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-rank-s8
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-blocks_ranking_try]
@@ -44434,6 +44504,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-rank-s9
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-blocks_ranking_try]
@@ -44451,6 +44522,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-press-s0
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-press_button]
@@ -44468,6 +44540,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-press-s1
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-press_button]
@@ -44485,6 +44558,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-press-s2
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-press_button]
@@ -44502,6 +44576,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-press-s3
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-press_button]
@@ -44519,6 +44594,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-press-s4
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-press_button]
@@ -44536,6 +44612,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-press-s5
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-press_button]
@@ -44553,6 +44630,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-press-s6
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-press_button]
@@ -44570,6 +44648,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-press-s7
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-press_button]
@@ -44587,6 +44666,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-press-s8
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-press_button]
@@ -44604,6 +44684,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-press-s9
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-press_button]
@@ -44621,6 +44702,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-obs-s0
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-observe_and_pickup]
@@ -44638,6 +44720,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-obs-s1
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-observe_and_pickup]
@@ -44655,6 +44738,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-obs-s2
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-observe_and_pickup]
@@ -44672,6 +44756,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-obs-s3
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-observe_and_pickup]
@@ -44689,6 +44774,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-obs-s4
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-observe_and_pickup]
@@ -44706,6 +44792,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-obs-s5
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-observe_and_pickup]
@@ -44723,6 +44810,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-obs-s6
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-observe_and_pickup]
@@ -44740,6 +44828,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-obs-s7
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-observe_and_pickup]
@@ -44757,6 +44846,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-obs-s8
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-observe_and_pickup]
@@ -44774,6 +44864,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A40-v23-joint9-e10-obs-s9
+  hold: true  # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
   lane: a40
   kind: closed_loop
   after: [A40-v23-joint9-e10-smoke-put, A40-prep2-observe_and_pickup]
@@ -44790,10 +44881,84 @@ tasks:
   output: closed_loop/v23
   env: {MWAM_TEXT_SOURCE: "cache"}
 
+# 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
+
+- id: A40-j9e10-bank-put
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 3
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23): the A40's put_back_block scene bank (complete, 100 scenes) -> relay diag/bank_put_back_block_a40 (tgz + sha256)"
+  command: "/opt/mwam/bin/python /workspace/FastWAM-memory2/scripts/memory_v2/official_scenes.py complete /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed42_n100_put_back_block put_back_block 100 && cd /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop && tar czf /workspace/FastWAM-memory2/outputs/fullft/bank_put_back_block_a40.tgz scenes_seed42_n100_put_back_block && cd /workspace/FastWAM-memory2/outputs/fullft && sha256sum bank_put_back_block_a40.tgz > bank_put_back_block_a40.tgz.sha256 && ls -la bank_put_back_block_a40.tgz && /opt/hf-tools/bin/python /workspace/FastWAM-memory2/scripts/memory_v2/migrate/relay.py put bank_put_back_block_a40.tgz bank_put_back_block_a40.tgz.sha256 --prefix diag/bank_put_back_block_a40"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-j9e10-bank-swap
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 3
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23): the A40's swap_blocks scene bank (complete, 100 scenes) -> relay diag/bank_swap_blocks_a40 (tgz + sha256)"
+  command: "/opt/mwam/bin/python /workspace/FastWAM-memory2/scripts/memory_v2/official_scenes.py complete /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed42_n100_swap_blocks swap_blocks 100 && cd /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop && tar czf /workspace/FastWAM-memory2/outputs/fullft/bank_swap_blocks_a40.tgz scenes_seed42_n100_swap_blocks && cd /workspace/FastWAM-memory2/outputs/fullft && sha256sum bank_swap_blocks_a40.tgz > bank_swap_blocks_a40.tgz.sha256 && ls -la bank_swap_blocks_a40.tgz && /opt/hf-tools/bin/python /workspace/FastWAM-memory2/scripts/memory_v2/migrate/relay.py put bank_swap_blocks_a40.tgz bank_swap_blocks_a40.tgz.sha256 --prefix diag/bank_swap_blocks_a40"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-j9e10-bank-rearr
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 3
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23): the A40's rearrange_blocks scene bank (complete, 100 scenes) -> relay diag/bank_rearrange_blocks_a40 (tgz + sha256)"
+  command: "/opt/mwam/bin/python /workspace/FastWAM-memory2/scripts/memory_v2/official_scenes.py complete /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed42_n100_rearrange_blocks rearrange_blocks 100 && cd /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop && tar czf /workspace/FastWAM-memory2/outputs/fullft/bank_rearrange_blocks_a40.tgz scenes_seed42_n100_rearrange_blocks && cd /workspace/FastWAM-memory2/outputs/fullft && sha256sum bank_rearrange_blocks_a40.tgz > bank_rearrange_blocks_a40.tgz.sha256 && ls -la bank_rearrange_blocks_a40.tgz && /opt/hf-tools/bin/python /workspace/FastWAM-memory2/scripts/memory_v2/migrate/relay.py put bank_rearrange_blocks_a40.tgz bank_rearrange_blocks_a40.tgz.sha256 --prefix diag/bank_rearrange_blocks_a40"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-j9e10-bank-cover
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 3
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23): the A40's cover_blocks scene bank (complete, 100 scenes) -> relay diag/bank_cover_blocks_a40 (tgz + sha256)"
+  command: "/opt/mwam/bin/python /workspace/FastWAM-memory2/scripts/memory_v2/official_scenes.py complete /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed42_n100_cover_blocks cover_blocks 100 && cd /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop && tar czf /workspace/FastWAM-memory2/outputs/fullft/bank_cover_blocks_a40.tgz scenes_seed42_n100_cover_blocks && cd /workspace/FastWAM-memory2/outputs/fullft && sha256sum bank_cover_blocks_a40.tgz > bank_cover_blocks_a40.tgz.sha256 && ls -la bank_cover_blocks_a40.tgz && /opt/hf-tools/bin/python /workspace/FastWAM-memory2/scripts/memory_v2/migrate/relay.py put bank_cover_blocks_a40.tgz bank_cover_blocks_a40.tgz.sha256 --prefix diag/bank_cover_blocks_a40"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-j9e10-bank-batt
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 3
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23): the A40's battery_try scene bank (complete, 100 scenes) -> relay diag/bank_battery_try_a40 (tgz + sha256)"
+  command: "/opt/mwam/bin/python /workspace/FastWAM-memory2/scripts/memory_v2/official_scenes.py complete /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed42_n100_battery_try battery_try 100 && cd /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop && tar czf /workspace/FastWAM-memory2/outputs/fullft/bank_battery_try_a40.tgz scenes_seed42_n100_battery_try && cd /workspace/FastWAM-memory2/outputs/fullft && sha256sum bank_battery_try_a40.tgz > bank_battery_try_a40.tgz.sha256 && ls -la bank_battery_try_a40.tgz && /opt/hf-tools/bin/python /workspace/FastWAM-memory2/scripts/memory_v2/migrate/relay.py put bank_battery_try_a40.tgz bank_battery_try_a40.tgz.sha256 --prefix diag/bank_battery_try_a40"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-j9e10-bank-obs
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 3
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23): the A40's observe_and_pickup scene bank (complete, 100 scenes) -> relay diag/bank_observe_and_pickup_a40 (tgz + sha256)"
+  command: "/opt/mwam/bin/python /workspace/FastWAM-memory2/scripts/memory_v2/official_scenes.py complete /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed42_n100_observe_and_pickup observe_and_pickup 100 && cd /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop && tar czf /workspace/FastWAM-memory2/outputs/fullft/bank_observe_and_pickup_a40.tgz scenes_seed42_n100_observe_and_pickup && cd /workspace/FastWAM-memory2/outputs/fullft && sha256sum bank_observe_and_pickup_a40.tgz > bank_observe_and_pickup_a40.tgz.sha256 && ls -la bank_observe_and_pickup_a40.tgz && /opt/hf-tools/bin/python /workspace/FastWAM-memory2/scripts/memory_v2/migrate/relay.py put bank_observe_and_pickup_a40.tgz bank_observe_and_pickup_a40.tgz.sha256 --prefix diag/bank_observe_and_pickup_a40"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-j9e10-bank-press
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 3
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23): the A40's press_button scene bank (complete, 100 scenes) -> relay diag/bank_press_button_a40 (tgz + sha256)"
+  command: "/opt/mwam/bin/python /workspace/FastWAM-memory2/scripts/memory_v2/official_scenes.py complete /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed42_n100_press_button press_button 100 && cd /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop && tar czf /workspace/FastWAM-memory2/outputs/fullft/bank_press_button_a40.tgz scenes_seed42_n100_press_button && cd /workspace/FastWAM-memory2/outputs/fullft && sha256sum bank_press_button_a40.tgz > bank_press_button_a40.tgz.sha256 && ls -la bank_press_button_a40.tgz && /opt/hf-tools/bin/python /workspace/FastWAM-memory2/scripts/memory_v2/migrate/relay.py put bank_press_button_a40.tgz bank_press_button_a40.tgz.sha256 --prefix diag/bank_press_button_a40"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-j9e10-bank-rank
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 3
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23): the A40's blocks_ranking_try scene bank (complete, 100 scenes) -> relay diag/bank_blocks_ranking_try_a40 (tgz + sha256)"
+  command: "/opt/mwam/bin/python /workspace/FastWAM-memory2/scripts/memory_v2/official_scenes.py complete /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed42_n100_blocks_ranking_try blocks_ranking_try 100 && cd /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop && tar czf /workspace/FastWAM-memory2/outputs/fullft/bank_blocks_ranking_try_a40.tgz scenes_seed42_n100_blocks_ranking_try && cd /workspace/FastWAM-memory2/outputs/fullft && sha256sum bank_blocks_ranking_try_a40.tgz > bank_blocks_ranking_try_a40.tgz.sha256 && ls -la bank_blocks_ranking_try_a40.tgz && /opt/hf-tools/bin/python /workspace/FastWAM-memory2/scripts/memory_v2/migrate/relay.py put bank_blocks_ranking_try_a40.tgz bank_blocks_ranking_try_a40.tgz.sha256 --prefix diag/bank_blocks_ranking_try_a40"
+  pass_if: "m['rc'] == 0"
+
 - id: A40-V23-C42-report-e10e20
   lane: a40cpu
   kind: shell
-  after: [A40-v23-joint9-e20-rearr-s0, A40-v23-joint9-e20-rearr-s1, A40-v23-joint9-e20-rearr-s2, A40-v23-joint9-e20-rearr-s3, A40-v23-joint9-e20-rearr-s4, A40-v23-joint9-e20-rearr-s5, A40-v23-joint9-e20-rearr-s6, A40-v23-joint9-e20-rearr-s7, A40-v23-joint9-e20-rearr-s8, A40-v23-joint9-e20-rearr-s9, A40-v23-joint9-e20-swapT-s0, A40-v23-joint9-e20-swapT-s1, A40-v23-joint9-e20-swapT-s2, A40-v23-joint9-e20-swapT-s3, A40-v23-joint9-e20-swapT-s4, A40-v23-joint9-e20-swapT-s5, A40-v23-joint9-e20-swapT-s6, A40-v23-joint9-e20-swapT-s7, A40-v23-joint9-e20-swapT-s8, A40-v23-joint9-e20-swapT-s9, A40-v23-joint9-e20-rank-s0, A40-v23-joint9-e20-rank-s1, A40-v23-joint9-e20-rank-s2, A40-v23-joint9-e20-rank-s3, A40-v23-joint9-e20-rank-s4, A40-v23-joint9-e20-rank-s5, A40-v23-joint9-e20-rank-s6, A40-v23-joint9-e20-rank-s7, A40-v23-joint9-e20-rank-s8, A40-v23-joint9-e20-rank-s9, A40-v23-joint9-e20-press-s0, A40-v23-joint9-e20-press-s1, A40-v23-joint9-e20-press-s2, A40-v23-joint9-e20-press-s3, A40-v23-joint9-e20-press-s4, A40-v23-joint9-e20-press-s5, A40-v23-joint9-e20-press-s6, A40-v23-joint9-e20-press-s7, A40-v23-joint9-e20-press-s8, A40-v23-joint9-e20-press-s9, A40-v23-joint9-e20-obs-s0, A40-v23-joint9-e20-obs-s1, A40-v23-joint9-e20-obs-s2, A40-v23-joint9-e20-obs-s3, A40-v23-joint9-e20-obs-s4, A40-v23-joint9-e20-obs-s5, A40-v23-joint9-e20-obs-s6, A40-v23-joint9-e20-obs-s7, A40-v23-joint9-e20-obs-s8, A40-v23-joint9-e20-obs-s9, A40-v23-joint9-e10-put-s0, A40-v23-joint9-e10-put-s1, A40-v23-joint9-e10-put-s2, A40-v23-joint9-e10-put-s3, A40-v23-joint9-e10-put-s4, A40-v23-joint9-e10-put-s5, A40-v23-joint9-e10-put-s6, A40-v23-joint9-e10-put-s7, A40-v23-joint9-e10-put-s8, A40-v23-joint9-e10-put-s9, A40-v23-joint9-e10-swap-s0, A40-v23-joint9-e10-swap-s1, A40-v23-joint9-e10-swap-s2, A40-v23-joint9-e10-swap-s3, A40-v23-joint9-e10-swap-s4, A40-v23-joint9-e10-swap-s5, A40-v23-joint9-e10-swap-s6, A40-v23-joint9-e10-swap-s7, A40-v23-joint9-e10-swap-s8, A40-v23-joint9-e10-swap-s9, A40-v23-joint9-e10-cover-s0, A40-v23-joint9-e10-cover-s1, A40-v23-joint9-e10-cover-s2, A40-v23-joint9-e10-cover-s3, A40-v23-joint9-e10-cover-s4, A40-v23-joint9-e10-cover-s5, A40-v23-joint9-e10-cover-s6, A40-v23-joint9-e10-cover-s7, A40-v23-joint9-e10-cover-s8, A40-v23-joint9-e10-cover-s9, A40-v23-joint9-e10-batt-s0, A40-v23-joint9-e10-batt-s1, A40-v23-joint9-e10-batt-s2, A40-v23-joint9-e10-batt-s3, A40-v23-joint9-e10-batt-s4, A40-v23-joint9-e10-batt-s5, A40-v23-joint9-e10-batt-s6, A40-v23-joint9-e10-batt-s7, A40-v23-joint9-e10-batt-s8, A40-v23-joint9-e10-batt-s9, A40-v23-joint9-e10-rearr-s0, A40-v23-joint9-e10-rearr-s1, A40-v23-joint9-e10-rearr-s2, A40-v23-joint9-e10-rearr-s3, A40-v23-joint9-e10-rearr-s4, A40-v23-joint9-e10-rearr-s5, A40-v23-joint9-e10-rearr-s6, A40-v23-joint9-e10-rearr-s7, A40-v23-joint9-e10-rearr-s8, A40-v23-joint9-e10-rearr-s9, A40-v23-joint9-e10-swapT-s0, A40-v23-joint9-e10-swapT-s1, A40-v23-joint9-e10-swapT-s2, A40-v23-joint9-e10-swapT-s3, A40-v23-joint9-e10-swapT-s4, A40-v23-joint9-e10-swapT-s5, A40-v23-joint9-e10-swapT-s6, A40-v23-joint9-e10-swapT-s7, A40-v23-joint9-e10-swapT-s8, A40-v23-joint9-e10-swapT-s9, A40-v23-joint9-e10-rank-s0, A40-v23-joint9-e10-rank-s1, A40-v23-joint9-e10-rank-s2, A40-v23-joint9-e10-rank-s3, A40-v23-joint9-e10-rank-s4, A40-v23-joint9-e10-rank-s5, A40-v23-joint9-e10-rank-s6, A40-v23-joint9-e10-rank-s7, A40-v23-joint9-e10-rank-s8, A40-v23-joint9-e10-rank-s9, A40-v23-joint9-e10-press-s0, A40-v23-joint9-e10-press-s1, A40-v23-joint9-e10-press-s2, A40-v23-joint9-e10-press-s3, A40-v23-joint9-e10-press-s4, A40-v23-joint9-e10-press-s5, A40-v23-joint9-e10-press-s6, A40-v23-joint9-e10-press-s7, A40-v23-joint9-e10-press-s8, A40-v23-joint9-e10-press-s9, A40-v23-joint9-e10-obs-s0, A40-v23-joint9-e10-obs-s1, A40-v23-joint9-e10-obs-s2, A40-v23-joint9-e10-obs-s3, A40-v23-joint9-e10-obs-s4, A40-v23-joint9-e10-obs-s5, A40-v23-joint9-e10-obs-s6, A40-v23-joint9-e10-obs-s7, A40-v23-joint9-e10-obs-s8, A40-v23-joint9-e10-obs-s9]
+  after: [A40-v23-joint9-e20-rearr-s0, A40-v23-joint9-e20-rearr-s1, A40-v23-joint9-e20-rearr-s2, A40-v23-joint9-e20-rearr-s3, A40-v23-joint9-e20-rearr-s4, A40-v23-joint9-e20-rearr-s5, A40-v23-joint9-e20-rearr-s6, A40-v23-joint9-e20-rearr-s7, A40-v23-joint9-e20-rearr-s8, A40-v23-joint9-e20-rearr-s9, A40-v23-joint9-e20-swapT-s0, A40-v23-joint9-e20-swapT-s1, A40-v23-joint9-e20-swapT-s2, A40-v23-joint9-e20-swapT-s3, A40-v23-joint9-e20-swapT-s4, A40-v23-joint9-e20-swapT-s5, A40-v23-joint9-e20-swapT-s6, A40-v23-joint9-e20-swapT-s7, A40-v23-joint9-e20-swapT-s8, A40-v23-joint9-e20-swapT-s9, A40-v23-joint9-e20-rank-s0, A40-v23-joint9-e20-rank-s1, A40-v23-joint9-e20-rank-s2, A40-v23-joint9-e20-rank-s3, A40-v23-joint9-e20-rank-s4, A40-v23-joint9-e20-rank-s5, A40-v23-joint9-e20-rank-s6, A40-v23-joint9-e20-rank-s7, A40-v23-joint9-e20-rank-s8, A40-v23-joint9-e20-rank-s9, A40-v23-joint9-e20-press-s0, A40-v23-joint9-e20-press-s1, A40-v23-joint9-e20-press-s2, A40-v23-joint9-e20-press-s3, A40-v23-joint9-e20-press-s4, A40-v23-joint9-e20-press-s5, A40-v23-joint9-e20-press-s6, A40-v23-joint9-e20-press-s7, A40-v23-joint9-e20-press-s8, A40-v23-joint9-e20-press-s9, A40-v23-joint9-e20-obs-s0, A40-v23-joint9-e20-obs-s1, A40-v23-joint9-e20-obs-s2, A40-v23-joint9-e20-obs-s3, A40-v23-joint9-e20-obs-s4, A40-v23-joint9-e20-obs-s5, A40-v23-joint9-e20-obs-s6, A40-v23-joint9-e20-obs-s7, A40-v23-joint9-e20-obs-s8, A40-v23-joint9-e20-obs-s9]  # 12-04 17:5x: e10 moved to the A100 (V23_DESC_joint9_e10.json on results-a100)
   need_mib: 0
   timeout_h: 2
   hypothesis: "card 42 report with the e10 / e20 cells (described)"
@@ -87400,4 +87565,1814 @@ tasks:
   timeout_h: 1
   hypothesis: "T block co-training seed 18 e30 on swap_T 1-100, described early"
   command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v23_describe.py v22 swapT_joint3_s18_e30 swap_T"
+  pass_if: "m['rc'] == 0"
+
+
+# 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23).
+# Described only (A100 class; plan v23 rule: verdicts and the main table only on the A40): joint9 e10 on the nine tasks
+# 1-100 with the A40's scene banks (relay diag/bank_<task>_a40, sha256; an existing A100 bank must be identical), the
+# A40's arguments (execute 8, default noise). Our A100 GPUs capped at 2 (A100-cap-2; pool5 max_gpus from
+# scripts/memory_v2/jobs/POOL_MAX_GPUS.json once the dispatcher restarts). Order: the tasks the A100 has run before
+# first (put / swap / swap_T), ranking last (slowest). A failed per-task smoke skips that task's slices (unhold the A40
+# copies then). Report: V23_DESC_joint9_e10.json on results-a100.
+
+- id: A100-cap-2
+  lane: cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "user 12-04 17:48: at most 2 GPUs of ours on the A100 (shared); the running dispatcher re-reads the allowed list every cycle"
+  command: "cd /workspace/FastWAM-memory2 && /opt/mwam/bin/python scripts/memory_v2/pool5.py allow --gpus 0,1"
+  pass_if: "m['rc'] == 0"
+
+- id: A100-fetch-joint9-e10
+  lane: cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 240
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23): fetch joint9_e10 from the relay (sha256 checked; waits until it is there)"
+  command: "RUN=joint9 TAG=e10 bash /workspace/FastWAM-memory2/scripts/fullft/export_fetch.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A100-v23-j9e10-prep-put
+  lane: cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 48
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23): the A40's put_back_block scene bank from relay diag/bank_put_back_block_a40 (sha256), unpacked (an existing bank must be identical), then a40_prep_task.sh put_back_block"
+  command: "cd /workspace/FastWAM-memory2 && D=outputs/fullft/bank_put_back_block_a40 && C=outputs/memory_v2/closed_loop && mkdir -p $D && until /opt/hf-tools/bin/python scripts/memory_v2/migrate/relay.py get --prefix diag/bank_put_back_block_a40 --out $D && [ -s $D/bank_put_back_block_a40.tgz.sha256 ]; do echo \"waiting for diag/bank_put_back_block_a40 $(date '+%F %T')\"; sleep 300; done && (cd $D && sha256sum -c bank_put_back_block_a40.tgz.sha256) && if [ -d $C/scenes_seed42_n100_put_back_block ]; then mkdir -p $D/x && tar xzf $D/bank_put_back_block_a40.tgz -C $D/x && diff -r -q $D/x/scenes_seed42_n100_put_back_block $C/scenes_seed42_n100_put_back_block; else tar xzf $D/bank_put_back_block_a40.tgz -C $C; fi && bash scripts/fullft/a40_prep_task.sh put_back_block"
+  pass_if: "m['rc'] == 0"
+
+- id: A100-v23-j9e10-smoke-put
+  lane: loop
+  kind: closed_loop
+  after: [A100-fetch-joint9-e10, A100-v23-j9e10-prep-put]
+  requires_pass: [A100-fetch-joint9-e10, A100-v23-j9e10-prep-put]
+  need_mib: 30000
+  timeout_h: 4
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23): smoke -- joint9_e10, put_back_block scene 1, one episode finishes on the A100"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10_smoke
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "1"]
+  output: closed_loop/a100v23smoke
+  env: {MWAM_TEXT_SOURCE: "cache"}
+  pass_if: "m.get('episodes', 0) >= 1"
+
+- id: A100-v23-j9e10-prep-swap
+  lane: cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 48
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23): the A40's swap_blocks scene bank from relay diag/bank_swap_blocks_a40 (sha256), unpacked (an existing bank must be identical), then a40_prep_task.sh swap_blocks"
+  command: "cd /workspace/FastWAM-memory2 && D=outputs/fullft/bank_swap_blocks_a40 && C=outputs/memory_v2/closed_loop && mkdir -p $D && until /opt/hf-tools/bin/python scripts/memory_v2/migrate/relay.py get --prefix diag/bank_swap_blocks_a40 --out $D && [ -s $D/bank_swap_blocks_a40.tgz.sha256 ]; do echo \"waiting for diag/bank_swap_blocks_a40 $(date '+%F %T')\"; sleep 300; done && (cd $D && sha256sum -c bank_swap_blocks_a40.tgz.sha256) && if [ -d $C/scenes_seed42_n100_swap_blocks ]; then mkdir -p $D/x && tar xzf $D/bank_swap_blocks_a40.tgz -C $D/x && diff -r -q $D/x/scenes_seed42_n100_swap_blocks $C/scenes_seed42_n100_swap_blocks; else tar xzf $D/bank_swap_blocks_a40.tgz -C $C; fi && bash scripts/fullft/a40_prep_task.sh swap_blocks"
+  pass_if: "m['rc'] == 0"
+
+- id: A100-v23-j9e10-smoke-swap
+  lane: loop
+  kind: closed_loop
+  after: [A100-fetch-joint9-e10, A100-v23-j9e10-prep-swap]
+  requires_pass: [A100-fetch-joint9-e10, A100-v23-j9e10-prep-swap]
+  need_mib: 30000
+  timeout_h: 4
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23): smoke -- joint9_e10, swap_blocks scene 1, one episode finishes on the A100"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10_smoke
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "1"]
+  output: closed_loop/a100v23smoke
+  env: {MWAM_TEXT_SOURCE: "cache"}
+  pass_if: "m.get('episodes', 0) >= 1"
+
+- id: A100-v23-j9e10-prep-swapT
+  lane: cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 48
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23): the A40's swap_T scene bank from relay diag/bank_swap_T_a40 (sha256), unpacked (an existing bank must be identical), then a40_prep_task.sh swap_T"
+  command: "cd /workspace/FastWAM-memory2 && D=outputs/fullft/bank_swap_T_a40 && C=outputs/memory_v2/closed_loop && mkdir -p $D && until /opt/hf-tools/bin/python scripts/memory_v2/migrate/relay.py get --prefix diag/bank_swap_T_a40 --out $D && [ -s $D/bank_swap_T_a40.tgz.sha256 ]; do echo \"waiting for diag/bank_swap_T_a40 $(date '+%F %T')\"; sleep 300; done && (cd $D && sha256sum -c bank_swap_T_a40.tgz.sha256) && if [ -d $C/scenes_seed42_n100_swap_T ]; then mkdir -p $D/x && tar xzf $D/bank_swap_T_a40.tgz -C $D/x && diff -r -q $D/x/scenes_seed42_n100_swap_T $C/scenes_seed42_n100_swap_T; else tar xzf $D/bank_swap_T_a40.tgz -C $C; fi && bash scripts/fullft/a40_prep_task.sh swap_T"
+  pass_if: "m['rc'] == 0"
+
+- id: A100-v23-j9e10-smoke-swapT
+  lane: loop
+  kind: closed_loop
+  after: [A100-fetch-joint9-e10, A100-v23-j9e10-prep-swapT]
+  requires_pass: [A100-fetch-joint9-e10, A100-v23-j9e10-prep-swapT]
+  need_mib: 30000
+  timeout_h: 4
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23): smoke -- joint9_e10, swap_T scene 1, one episode finishes on the A100"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10_smoke
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "1"]
+  output: closed_loop/a100v23smoke
+  env: {MWAM_TEXT_SOURCE: "cache"}
+  pass_if: "m.get('episodes', 0) >= 1"
+
+- id: A100-v23-j9e10-prep-rearr
+  lane: cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 48
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23): the A40's rearrange_blocks scene bank from relay diag/bank_rearrange_blocks_a40 (sha256), unpacked (an existing bank must be identical), then a40_prep_task.sh rearrange_blocks"
+  command: "cd /workspace/FastWAM-memory2 && D=outputs/fullft/bank_rearrange_blocks_a40 && C=outputs/memory_v2/closed_loop && mkdir -p $D && until /opt/hf-tools/bin/python scripts/memory_v2/migrate/relay.py get --prefix diag/bank_rearrange_blocks_a40 --out $D && [ -s $D/bank_rearrange_blocks_a40.tgz.sha256 ]; do echo \"waiting for diag/bank_rearrange_blocks_a40 $(date '+%F %T')\"; sleep 300; done && (cd $D && sha256sum -c bank_rearrange_blocks_a40.tgz.sha256) && if [ -d $C/scenes_seed42_n100_rearrange_blocks ]; then mkdir -p $D/x && tar xzf $D/bank_rearrange_blocks_a40.tgz -C $D/x && diff -r -q $D/x/scenes_seed42_n100_rearrange_blocks $C/scenes_seed42_n100_rearrange_blocks; else tar xzf $D/bank_rearrange_blocks_a40.tgz -C $C; fi && bash scripts/fullft/a40_prep_task.sh rearrange_blocks"
+  pass_if: "m['rc'] == 0"
+
+- id: A100-v23-j9e10-smoke-rearr
+  lane: loop
+  kind: closed_loop
+  after: [A100-fetch-joint9-e10, A100-v23-j9e10-prep-rearr]
+  requires_pass: [A100-fetch-joint9-e10, A100-v23-j9e10-prep-rearr]
+  need_mib: 30000
+  timeout_h: 4
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23): smoke -- joint9_e10, rearrange_blocks scene 1, one episode finishes on the A100"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10_smoke
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "1"]
+  output: closed_loop/a100v23smoke
+  env: {MWAM_TEXT_SOURCE: "cache"}
+  pass_if: "m.get('episodes', 0) >= 1"
+
+- id: A100-v23-j9e10-prep-cover
+  lane: cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 48
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23): the A40's cover_blocks scene bank from relay diag/bank_cover_blocks_a40 (sha256), unpacked (an existing bank must be identical), then a40_prep_task.sh cover_blocks"
+  command: "cd /workspace/FastWAM-memory2 && D=outputs/fullft/bank_cover_blocks_a40 && C=outputs/memory_v2/closed_loop && mkdir -p $D && until /opt/hf-tools/bin/python scripts/memory_v2/migrate/relay.py get --prefix diag/bank_cover_blocks_a40 --out $D && [ -s $D/bank_cover_blocks_a40.tgz.sha256 ]; do echo \"waiting for diag/bank_cover_blocks_a40 $(date '+%F %T')\"; sleep 300; done && (cd $D && sha256sum -c bank_cover_blocks_a40.tgz.sha256) && if [ -d $C/scenes_seed42_n100_cover_blocks ]; then mkdir -p $D/x && tar xzf $D/bank_cover_blocks_a40.tgz -C $D/x && diff -r -q $D/x/scenes_seed42_n100_cover_blocks $C/scenes_seed42_n100_cover_blocks; else tar xzf $D/bank_cover_blocks_a40.tgz -C $C; fi && bash scripts/fullft/a40_prep_task.sh cover_blocks"
+  pass_if: "m['rc'] == 0"
+
+- id: A100-v23-j9e10-smoke-cover
+  lane: loop
+  kind: closed_loop
+  after: [A100-fetch-joint9-e10, A100-v23-j9e10-prep-cover]
+  requires_pass: [A100-fetch-joint9-e10, A100-v23-j9e10-prep-cover]
+  need_mib: 30000
+  timeout_h: 4
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23): smoke -- joint9_e10, cover_blocks scene 1, one episode finishes on the A100"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10_smoke
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_cover_blocks]
+  tasks: [cover_blocks]
+  online_args: ["--execute", "8", "--limit", "1"]
+  output: closed_loop/a100v23smoke
+  env: {MWAM_TEXT_SOURCE: "cache"}
+  pass_if: "m.get('episodes', 0) >= 1"
+
+- id: A100-v23-j9e10-prep-batt
+  lane: cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 48
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23): the A40's battery_try scene bank from relay diag/bank_battery_try_a40 (sha256), unpacked (an existing bank must be identical), then a40_prep_task.sh battery_try"
+  command: "cd /workspace/FastWAM-memory2 && D=outputs/fullft/bank_battery_try_a40 && C=outputs/memory_v2/closed_loop && mkdir -p $D && until /opt/hf-tools/bin/python scripts/memory_v2/migrate/relay.py get --prefix diag/bank_battery_try_a40 --out $D && [ -s $D/bank_battery_try_a40.tgz.sha256 ]; do echo \"waiting for diag/bank_battery_try_a40 $(date '+%F %T')\"; sleep 300; done && (cd $D && sha256sum -c bank_battery_try_a40.tgz.sha256) && if [ -d $C/scenes_seed42_n100_battery_try ]; then mkdir -p $D/x && tar xzf $D/bank_battery_try_a40.tgz -C $D/x && diff -r -q $D/x/scenes_seed42_n100_battery_try $C/scenes_seed42_n100_battery_try; else tar xzf $D/bank_battery_try_a40.tgz -C $C; fi && bash scripts/fullft/a40_prep_task.sh battery_try"
+  pass_if: "m['rc'] == 0"
+
+- id: A100-v23-j9e10-smoke-batt
+  lane: loop
+  kind: closed_loop
+  after: [A100-fetch-joint9-e10, A100-v23-j9e10-prep-batt]
+  requires_pass: [A100-fetch-joint9-e10, A100-v23-j9e10-prep-batt]
+  need_mib: 30000
+  timeout_h: 4
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23): smoke -- joint9_e10, battery_try scene 1, one episode finishes on the A100"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10_smoke
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_battery_try]
+  tasks: [battery_try]
+  online_args: ["--execute", "8", "--limit", "1"]
+  output: closed_loop/a100v23smoke
+  env: {MWAM_TEXT_SOURCE: "cache"}
+  pass_if: "m.get('episodes', 0) >= 1"
+
+- id: A100-v23-j9e10-prep-obs
+  lane: cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 48
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23): the A40's observe_and_pickup scene bank from relay diag/bank_observe_and_pickup_a40 (sha256), unpacked (an existing bank must be identical), then a40_prep_task.sh observe_and_pickup"
+  command: "cd /workspace/FastWAM-memory2 && D=outputs/fullft/bank_observe_and_pickup_a40 && C=outputs/memory_v2/closed_loop && mkdir -p $D && until /opt/hf-tools/bin/python scripts/memory_v2/migrate/relay.py get --prefix diag/bank_observe_and_pickup_a40 --out $D && [ -s $D/bank_observe_and_pickup_a40.tgz.sha256 ]; do echo \"waiting for diag/bank_observe_and_pickup_a40 $(date '+%F %T')\"; sleep 300; done && (cd $D && sha256sum -c bank_observe_and_pickup_a40.tgz.sha256) && if [ -d $C/scenes_seed42_n100_observe_and_pickup ]; then mkdir -p $D/x && tar xzf $D/bank_observe_and_pickup_a40.tgz -C $D/x && diff -r -q $D/x/scenes_seed42_n100_observe_and_pickup $C/scenes_seed42_n100_observe_and_pickup; else tar xzf $D/bank_observe_and_pickup_a40.tgz -C $C; fi && bash scripts/fullft/a40_prep_task.sh observe_and_pickup"
+  pass_if: "m['rc'] == 0"
+
+- id: A100-v23-j9e10-smoke-obs
+  lane: loop
+  kind: closed_loop
+  after: [A100-fetch-joint9-e10, A100-v23-j9e10-prep-obs]
+  requires_pass: [A100-fetch-joint9-e10, A100-v23-j9e10-prep-obs]
+  need_mib: 30000
+  timeout_h: 4
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23): smoke -- joint9_e10, observe_and_pickup scene 1, one episode finishes on the A100"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10_smoke
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "1"]
+  output: closed_loop/a100v23smoke
+  env: {MWAM_TEXT_SOURCE: "cache"}
+  pass_if: "m.get('episodes', 0) >= 1"
+
+- id: A100-v23-j9e10-prep-press
+  lane: cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 48
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23): the A40's press_button scene bank from relay diag/bank_press_button_a40 (sha256), unpacked (an existing bank must be identical), then a40_prep_task.sh press_button"
+  command: "cd /workspace/FastWAM-memory2 && D=outputs/fullft/bank_press_button_a40 && C=outputs/memory_v2/closed_loop && mkdir -p $D && until /opt/hf-tools/bin/python scripts/memory_v2/migrate/relay.py get --prefix diag/bank_press_button_a40 --out $D && [ -s $D/bank_press_button_a40.tgz.sha256 ]; do echo \"waiting for diag/bank_press_button_a40 $(date '+%F %T')\"; sleep 300; done && (cd $D && sha256sum -c bank_press_button_a40.tgz.sha256) && if [ -d $C/scenes_seed42_n100_press_button ]; then mkdir -p $D/x && tar xzf $D/bank_press_button_a40.tgz -C $D/x && diff -r -q $D/x/scenes_seed42_n100_press_button $C/scenes_seed42_n100_press_button; else tar xzf $D/bank_press_button_a40.tgz -C $C; fi && bash scripts/fullft/a40_prep_task.sh press_button"
+  pass_if: "m['rc'] == 0"
+
+- id: A100-v23-j9e10-smoke-press
+  lane: loop
+  kind: closed_loop
+  after: [A100-fetch-joint9-e10, A100-v23-j9e10-prep-press]
+  requires_pass: [A100-fetch-joint9-e10, A100-v23-j9e10-prep-press]
+  need_mib: 30000
+  timeout_h: 4
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23): smoke -- joint9_e10, press_button scene 1, one episode finishes on the A100"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10_smoke
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "1"]
+  output: closed_loop/a100v23smoke
+  env: {MWAM_TEXT_SOURCE: "cache"}
+  pass_if: "m.get('episodes', 0) >= 1"
+
+- id: A100-v23-j9e10-prep-rank
+  lane: cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 48
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23): the A40's blocks_ranking_try scene bank from relay diag/bank_blocks_ranking_try_a40 (sha256), unpacked (an existing bank must be identical), then a40_prep_task.sh blocks_ranking_try"
+  command: "cd /workspace/FastWAM-memory2 && D=outputs/fullft/bank_blocks_ranking_try_a40 && C=outputs/memory_v2/closed_loop && mkdir -p $D && until /opt/hf-tools/bin/python scripts/memory_v2/migrate/relay.py get --prefix diag/bank_blocks_ranking_try_a40 --out $D && [ -s $D/bank_blocks_ranking_try_a40.tgz.sha256 ]; do echo \"waiting for diag/bank_blocks_ranking_try_a40 $(date '+%F %T')\"; sleep 300; done && (cd $D && sha256sum -c bank_blocks_ranking_try_a40.tgz.sha256) && if [ -d $C/scenes_seed42_n100_blocks_ranking_try ]; then mkdir -p $D/x && tar xzf $D/bank_blocks_ranking_try_a40.tgz -C $D/x && diff -r -q $D/x/scenes_seed42_n100_blocks_ranking_try $C/scenes_seed42_n100_blocks_ranking_try; else tar xzf $D/bank_blocks_ranking_try_a40.tgz -C $C; fi && bash scripts/fullft/a40_prep_task.sh blocks_ranking_try"
+  pass_if: "m['rc'] == 0"
+
+- id: A100-v23-j9e10-smoke-rank
+  lane: loop
+  kind: closed_loop
+  after: [A100-fetch-joint9-e10, A100-v23-j9e10-prep-rank]
+  requires_pass: [A100-fetch-joint9-e10, A100-v23-j9e10-prep-rank]
+  need_mib: 30000
+  timeout_h: 4
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23): smoke -- joint9_e10, blocks_ranking_try scene 1, one episode finishes on the A100"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10_smoke
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "1"]
+  output: closed_loop/a100v23smoke
+  env: {MWAM_TEXT_SOURCE: "cache"}
+  pass_if: "m.get('episodes', 0) >= 1"
+
+- id: A100-v23-j9e10-put-s0
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-put]
+  requires_pass: [A100-v23-j9e10-smoke-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on put_back_block 1-100; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-put-s1
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-put]
+  requires_pass: [A100-v23-j9e10-smoke-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on put_back_block 1-100; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-put-s2
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-put]
+  requires_pass: [A100-v23-j9e10-smoke-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on put_back_block 1-100; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-put-s3
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-put]
+  requires_pass: [A100-v23-j9e10-smoke-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on put_back_block 1-100; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-put-s4
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-put]
+  requires_pass: [A100-v23-j9e10-smoke-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on put_back_block 1-100; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-put-s5
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-put]
+  requires_pass: [A100-v23-j9e10-smoke-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on put_back_block 1-100; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-put-s6
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-put]
+  requires_pass: [A100-v23-j9e10-smoke-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on put_back_block 1-100; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-put-s7
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-put]
+  requires_pass: [A100-v23-j9e10-smoke-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on put_back_block 1-100; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-put-s8
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-put]
+  requires_pass: [A100-v23-j9e10-smoke-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on put_back_block 1-100; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-put-s9
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-put]
+  requires_pass: [A100-v23-j9e10-smoke-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on put_back_block 1-100; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-swap-s0
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-swap]
+  requires_pass: [A100-v23-j9e10-smoke-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on swap_blocks 1-100; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-swap-s1
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-swap]
+  requires_pass: [A100-v23-j9e10-smoke-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on swap_blocks 1-100; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-swap-s2
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-swap]
+  requires_pass: [A100-v23-j9e10-smoke-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on swap_blocks 1-100; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-swap-s3
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-swap]
+  requires_pass: [A100-v23-j9e10-smoke-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on swap_blocks 1-100; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-swap-s4
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-swap]
+  requires_pass: [A100-v23-j9e10-smoke-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on swap_blocks 1-100; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-swap-s5
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-swap]
+  requires_pass: [A100-v23-j9e10-smoke-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on swap_blocks 1-100; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-swap-s6
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-swap]
+  requires_pass: [A100-v23-j9e10-smoke-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on swap_blocks 1-100; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-swap-s7
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-swap]
+  requires_pass: [A100-v23-j9e10-smoke-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on swap_blocks 1-100; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-swap-s8
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-swap]
+  requires_pass: [A100-v23-j9e10-smoke-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on swap_blocks 1-100; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-swap-s9
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-swap]
+  requires_pass: [A100-v23-j9e10-smoke-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on swap_blocks 1-100; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-swapT-s0
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-swapT]
+  requires_pass: [A100-v23-j9e10-smoke-swapT]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on swap_T 1-100; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-swapT-s1
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-swapT]
+  requires_pass: [A100-v23-j9e10-smoke-swapT]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on swap_T 1-100; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-swapT-s2
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-swapT]
+  requires_pass: [A100-v23-j9e10-smoke-swapT]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on swap_T 1-100; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-swapT-s3
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-swapT]
+  requires_pass: [A100-v23-j9e10-smoke-swapT]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on swap_T 1-100; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-swapT-s4
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-swapT]
+  requires_pass: [A100-v23-j9e10-smoke-swapT]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on swap_T 1-100; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-swapT-s5
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-swapT]
+  requires_pass: [A100-v23-j9e10-smoke-swapT]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on swap_T 1-100; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-swapT-s6
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-swapT]
+  requires_pass: [A100-v23-j9e10-smoke-swapT]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on swap_T 1-100; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-swapT-s7
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-swapT]
+  requires_pass: [A100-v23-j9e10-smoke-swapT]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on swap_T 1-100; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-swapT-s8
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-swapT]
+  requires_pass: [A100-v23-j9e10-smoke-swapT]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on swap_T 1-100; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-swapT-s9
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-swapT]
+  requires_pass: [A100-v23-j9e10-smoke-swapT]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on swap_T 1-100; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-rearr-s0
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-rearr]
+  requires_pass: [A100-v23-j9e10-smoke-rearr]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on rearrange_blocks 1-100; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-rearr-s1
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-rearr]
+  requires_pass: [A100-v23-j9e10-smoke-rearr]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on rearrange_blocks 1-100; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-rearr-s2
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-rearr]
+  requires_pass: [A100-v23-j9e10-smoke-rearr]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on rearrange_blocks 1-100; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-rearr-s3
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-rearr]
+  requires_pass: [A100-v23-j9e10-smoke-rearr]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on rearrange_blocks 1-100; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-rearr-s4
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-rearr]
+  requires_pass: [A100-v23-j9e10-smoke-rearr]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on rearrange_blocks 1-100; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-rearr-s5
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-rearr]
+  requires_pass: [A100-v23-j9e10-smoke-rearr]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on rearrange_blocks 1-100; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-rearr-s6
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-rearr]
+  requires_pass: [A100-v23-j9e10-smoke-rearr]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on rearrange_blocks 1-100; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-rearr-s7
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-rearr]
+  requires_pass: [A100-v23-j9e10-smoke-rearr]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on rearrange_blocks 1-100; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-rearr-s8
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-rearr]
+  requires_pass: [A100-v23-j9e10-smoke-rearr]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on rearrange_blocks 1-100; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-rearr-s9
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-rearr]
+  requires_pass: [A100-v23-j9e10-smoke-rearr]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on rearrange_blocks 1-100; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-cover-s0
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-cover]
+  requires_pass: [A100-v23-j9e10-smoke-cover]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on cover_blocks 1-100; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_cover_blocks]
+  tasks: [cover_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-cover-s1
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-cover]
+  requires_pass: [A100-v23-j9e10-smoke-cover]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on cover_blocks 1-100; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_cover_blocks]
+  tasks: [cover_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-cover-s2
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-cover]
+  requires_pass: [A100-v23-j9e10-smoke-cover]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on cover_blocks 1-100; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_cover_blocks]
+  tasks: [cover_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-cover-s3
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-cover]
+  requires_pass: [A100-v23-j9e10-smoke-cover]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on cover_blocks 1-100; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_cover_blocks]
+  tasks: [cover_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-cover-s4
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-cover]
+  requires_pass: [A100-v23-j9e10-smoke-cover]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on cover_blocks 1-100; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_cover_blocks]
+  tasks: [cover_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-cover-s5
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-cover]
+  requires_pass: [A100-v23-j9e10-smoke-cover]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on cover_blocks 1-100; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_cover_blocks]
+  tasks: [cover_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-cover-s6
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-cover]
+  requires_pass: [A100-v23-j9e10-smoke-cover]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on cover_blocks 1-100; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_cover_blocks]
+  tasks: [cover_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-cover-s7
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-cover]
+  requires_pass: [A100-v23-j9e10-smoke-cover]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on cover_blocks 1-100; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_cover_blocks]
+  tasks: [cover_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-cover-s8
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-cover]
+  requires_pass: [A100-v23-j9e10-smoke-cover]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on cover_blocks 1-100; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_cover_blocks]
+  tasks: [cover_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-cover-s9
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-cover]
+  requires_pass: [A100-v23-j9e10-smoke-cover]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on cover_blocks 1-100; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_cover_blocks]
+  tasks: [cover_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-batt-s0
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-batt]
+  requires_pass: [A100-v23-j9e10-smoke-batt]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on battery_try 1-100; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_battery_try]
+  tasks: [battery_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-batt-s1
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-batt]
+  requires_pass: [A100-v23-j9e10-smoke-batt]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on battery_try 1-100; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_battery_try]
+  tasks: [battery_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-batt-s2
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-batt]
+  requires_pass: [A100-v23-j9e10-smoke-batt]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on battery_try 1-100; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_battery_try]
+  tasks: [battery_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-batt-s3
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-batt]
+  requires_pass: [A100-v23-j9e10-smoke-batt]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on battery_try 1-100; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_battery_try]
+  tasks: [battery_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-batt-s4
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-batt]
+  requires_pass: [A100-v23-j9e10-smoke-batt]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on battery_try 1-100; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_battery_try]
+  tasks: [battery_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-batt-s5
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-batt]
+  requires_pass: [A100-v23-j9e10-smoke-batt]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on battery_try 1-100; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_battery_try]
+  tasks: [battery_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-batt-s6
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-batt]
+  requires_pass: [A100-v23-j9e10-smoke-batt]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on battery_try 1-100; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_battery_try]
+  tasks: [battery_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-batt-s7
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-batt]
+  requires_pass: [A100-v23-j9e10-smoke-batt]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on battery_try 1-100; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_battery_try]
+  tasks: [battery_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-batt-s8
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-batt]
+  requires_pass: [A100-v23-j9e10-smoke-batt]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on battery_try 1-100; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_battery_try]
+  tasks: [battery_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-batt-s9
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-batt]
+  requires_pass: [A100-v23-j9e10-smoke-batt]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on battery_try 1-100; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_battery_try]
+  tasks: [battery_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-obs-s0
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-obs]
+  requires_pass: [A100-v23-j9e10-smoke-obs]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on observe_and_pickup 1-100; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-obs-s1
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-obs]
+  requires_pass: [A100-v23-j9e10-smoke-obs]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on observe_and_pickup 1-100; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-obs-s2
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-obs]
+  requires_pass: [A100-v23-j9e10-smoke-obs]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on observe_and_pickup 1-100; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-obs-s3
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-obs]
+  requires_pass: [A100-v23-j9e10-smoke-obs]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on observe_and_pickup 1-100; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-obs-s4
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-obs]
+  requires_pass: [A100-v23-j9e10-smoke-obs]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on observe_and_pickup 1-100; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-obs-s5
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-obs]
+  requires_pass: [A100-v23-j9e10-smoke-obs]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on observe_and_pickup 1-100; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-obs-s6
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-obs]
+  requires_pass: [A100-v23-j9e10-smoke-obs]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on observe_and_pickup 1-100; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-obs-s7
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-obs]
+  requires_pass: [A100-v23-j9e10-smoke-obs]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on observe_and_pickup 1-100; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-obs-s8
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-obs]
+  requires_pass: [A100-v23-j9e10-smoke-obs]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on observe_and_pickup 1-100; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-obs-s9
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-obs]
+  requires_pass: [A100-v23-j9e10-smoke-obs]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on observe_and_pickup 1-100; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-press-s0
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-press]
+  requires_pass: [A100-v23-j9e10-smoke-press]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on press_button 1-100; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-press-s1
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-press]
+  requires_pass: [A100-v23-j9e10-smoke-press]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on press_button 1-100; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-press-s2
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-press]
+  requires_pass: [A100-v23-j9e10-smoke-press]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on press_button 1-100; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-press-s3
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-press]
+  requires_pass: [A100-v23-j9e10-smoke-press]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on press_button 1-100; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-press-s4
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-press]
+  requires_pass: [A100-v23-j9e10-smoke-press]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on press_button 1-100; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-press-s5
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-press]
+  requires_pass: [A100-v23-j9e10-smoke-press]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on press_button 1-100; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-press-s6
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-press]
+  requires_pass: [A100-v23-j9e10-smoke-press]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on press_button 1-100; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-press-s7
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-press]
+  requires_pass: [A100-v23-j9e10-smoke-press]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on press_button 1-100; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-press-s8
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-press]
+  requires_pass: [A100-v23-j9e10-smoke-press]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on press_button 1-100; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-press-s9
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-press]
+  requires_pass: [A100-v23-j9e10-smoke-press]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on press_button 1-100; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-rank-s0
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-rank]
+  requires_pass: [A100-v23-j9e10-smoke-rank]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on blocks_ranking_try 1-100; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-rank-s1
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-rank]
+  requires_pass: [A100-v23-j9e10-smoke-rank]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on blocks_ranking_try 1-100; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-rank-s2
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-rank]
+  requires_pass: [A100-v23-j9e10-smoke-rank]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on blocks_ranking_try 1-100; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-rank-s3
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-rank]
+  requires_pass: [A100-v23-j9e10-smoke-rank]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on blocks_ranking_try 1-100; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-rank-s4
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-rank]
+  requires_pass: [A100-v23-j9e10-smoke-rank]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on blocks_ranking_try 1-100; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-rank-s5
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-rank]
+  requires_pass: [A100-v23-j9e10-smoke-rank]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on blocks_ranking_try 1-100; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-rank-s6
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-rank]
+  requires_pass: [A100-v23-j9e10-smoke-rank]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on blocks_ranking_try 1-100; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-rank-s7
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-rank]
+  requires_pass: [A100-v23-j9e10-smoke-rank]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on blocks_ranking_try 1-100; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-rank-s8
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-rank]
+  requires_pass: [A100-v23-j9e10-smoke-rank]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on blocks_ranking_try 1-100; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v23-j9e10-rank-s9
+  lane: loop
+  kind: closed_loop
+  after: [A100-v23-j9e10-smoke-rank]
+  requires_pass: [A100-v23-j9e10-smoke-rank]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23) (described, A100 class): joint9_e10 on blocks_ranking_try 1-100; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt
+  label: joint9_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/a100v23
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-V23-j9e10-desc
+  lane: cpu
+  kind: shell
+  after: [A100-v23-j9e10-put-s0, A100-v23-j9e10-put-s9, A100-v23-j9e10-swap-s0, A100-v23-j9e10-swap-s9, A100-v23-j9e10-swapT-s0, A100-v23-j9e10-swapT-s9, A100-v23-j9e10-rearr-s0, A100-v23-j9e10-rearr-s9, A100-v23-j9e10-cover-s0, A100-v23-j9e10-cover-s9, A100-v23-j9e10-batt-s0, A100-v23-j9e10-batt-s9, A100-v23-j9e10-obs-s0, A100-v23-j9e10-obs-s9, A100-v23-j9e10-press-s0, A100-v23-j9e10-press-s9, A100-v23-j9e10-rank-s0, A100-v23-j9e10-rank-s9]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23): joint9_e10 described on the nine tasks (A100 class; not a verdict)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v23_describe.py a100v23 joint9_e10 put_back_block swap_blocks swap_T rearrange_blocks cover_blocks battery_try observe_and_pickup press_button blocks_ranking_try"
   pass_if: "m['rc'] == 0"

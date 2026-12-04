@@ -64,6 +64,30 @@ REPORTS = q.Q / "report"
 DEFAULTS = {"gpus": [], "lanes": ["loop", "train", "extra", "gpu0", "cpu"], "free_mib": 1000, "free_seconds": 180,
             "max_attempts": 3, "retry_minutes": 10, "stall_minutes": 120, "poll_seconds": 30,
             "share_mib": 0, "share_free_mib": 28000}
+# 12-04 17:5x (Opus; user 17:48 "共享的人更多的机器，设置我们最多用 2 个卡"): a per-machine cap on how many GPUs our
+# tasks hold at once, committed so that it reaches the container by the timer pull and is re-read every cycle.
+# {"<machine>": N}; the machine name is the results branch name in /workspace/mwam_results/MACHINE (a40, a100, ...);
+# a missing file / machine / 0 = no cap. POOL_CONFIG.json "max_gpus" (> 0) overrides it.
+MAX_GPUS_FILE = Path(__file__).resolve().parent / "jobs" / "POOL_MAX_GPUS.json"
+MACHINE_FILE = Path("/workspace/mwam_results/MACHINE")
+
+
+def max_gpus(cfg):
+    """Our GPU cap on this machine (0 = none)."""
+    if int(cfg.get("max_gpus") or 0) > 0:
+        return int(cfg["max_gpus"])
+    try:
+        machine = MACHINE_FILE.read_text().strip()
+        return int((json.loads(MAX_GPUS_FILE.read_text()) or {}).get(machine) or 0)
+    except (OSError, ValueError, TypeError, AttributeError):
+        return 0
+
+
+def capped(ready, occupied, cap):
+    """The GPUs a cycle may still start on: none beyond `cap` GPUs held by our running tasks (cap 0 = all)."""
+    if cap <= 0:
+        return list(ready)
+    return list(ready)[:max(0, cap - len(occupied))]
 
 
 def usable(v, cfg):
@@ -676,6 +700,11 @@ def cmd_pool(args):
             empty = g in table and bool(usable(table[g], cfg)) and g not in occupied
             free_since[g] = free_since.get(g) or now if empty else None
         ready = [int(g) for g in cfg["gpus"] if free_since.get(int(g)) and now - free_since[int(g)] >= cfg["free_seconds"]]
+        cap = max_gpus(cfg)
+        if said.get("_cap") != cap:
+            log(f"GPU cap on this machine: {cap or 'none'} (our running tasks hold {len(occupied)})")
+            said["_cap"] = cap
+        ready = capped(ready, occupied, cap)
         running_any = any(q.state(t["id"])["status"] == "running" for t in tasks if t.get("lane") in cfg["lanes"])
         if now >= deadline:
             if not running_any:
@@ -791,7 +820,8 @@ def status_lines(cfg=None):
                  f"{'ALIVE' if alive else 'NOT RUNNING'} (last beat {info.get('beat')}); allowed GPUs {cfg['gpus']}; "
                  f"lanes {cfg['lanes']}; nothing new starts after {datetime.fromtimestamp(deadline, q.BJ):%m-%d %H:%M}"
                  + (f"; dropped as unhealthy (back automatically once healthy): {cfg['dropped_unhealthy']}"
-                    if cfg.get("dropped_unhealthy") else ""))
+                    if cfg.get("dropped_unhealthy") else "")
+                 + (f"; at most {max_gpus(cfg)} GPUs of ours at once" if max_gpus(cfg) else ""))
     table = gpu_table()
     if SMI_ERROR[0] or not table:
         lines.append(f"   !! nvidia-smi inside the container fails ({SMI_ERROR[0]}): no GPU can be used. "
