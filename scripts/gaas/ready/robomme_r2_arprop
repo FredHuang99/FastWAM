@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# 12-04 08:08 (Opus; card 43, RoboMME R2): readiness of robomme_r2_arprop, CPU, inside the training job (gaas_run.pbs runs
+# it in the container with CUDA_VISIBLE_DEVICES empty). robomme_r2_ready.py writes outputs/fullft/READY_arprop_robomme_r2_arprop
+# or, on failure, outputs/fullft/READY_FAILED_robomme_r2_arprop (then go/robomme_r2_arprop skips the run and the slot jobs pass on).
+cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_r2_ready.py robomme_r2_arprop

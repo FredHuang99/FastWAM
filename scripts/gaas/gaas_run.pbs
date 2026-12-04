@@ -87,6 +87,9 @@ prepare_data() {
     stem=$(basename $E .json); task=${stem#events_}
     mkdir -p $(dirname $E)
     case "$stem" in
+      # 12-04 (card 43): RoboMME R2's record-arm files (robomme_v3c_a40.sh on the A40 put both under diag/robomme_v3c)
+      events_PickXtimes_v3c|events_BinFill_v3c) IN=$F/relay_in/robomme_v3c; mkdir -p $IN
+             (cd $R && HF_HUB_DOWNLOAD_TIMEOUT=60 $HFPY scripts/memory_v2/migrate/relay.py get --prefix diag/robomme_v3c --out $IN 2>&1 | grep "\[relay\]" | tail -n 2) ;;
       *_v3[a-z]) IN=$F/relay_in/${task}; mkdir -p $IN
              (cd $R && HF_HUB_DOWNLOAD_TIMEOUT=60 $HFPY scripts/memory_v2/migrate/relay.py get --prefix diag/${task} --out $IN 2>&1 | grep "\[relay\]" | tail -n 2) ;;
       *)     IN=$F/relay_in/events_b1; mkdir -p $IN
@@ -95,6 +98,33 @@ prepare_data() {
     [ -s $IN/$stem.json ] || { echo "[prep] $run: $stem.json is not on the relay"; return 1; }
     cp $IN/$stem.json $E && echo "[prep] $run: $stem.json fetched ($(stat -c %s $E) bytes, sha256 $(sha256sum $E | cut -c1-16))"
   done
+  # 12-04 (Opus; card 43, RoboMME R2 on the new H200): Fast-WAM's LIBERO base (public yuanty/fastwam; the same two files
+  # the 5090 fetched on 11-23 with the user's approval and the old H200's robomme_smoke_ready.sh fetched for R1) into the
+  # payload's resources/base (= /workspace/FastWAM/resources/base in the container); size and sha256 prefix checked as
+  # there -> .ok. Not fetched / not equal -> the run is not ready (a slot passes to its next candidate).
+  if echo " $sets " | grep -q ' model.base=/workspace/FastWAM/resources/base/libero_optional_idm_2cam224.pt '; then
+    BD=$W/hf/payload/workspace/FastWAM/resources/base
+    if [ ! -f $BD/libero_optional_idm_2cam224.pt.ok ]; then
+      mkdir -p $BD
+      echo "[prep] $(date '+%F %T') $run: LIBERO base from yuanty/fastwam (home $(df -h $HOME | tail -n 1 | awk '{print $4}') free)"
+      (cd $BD && HF_HUB_DOWNLOAD_TIMEOUT=60 $HFPY - <<'PYEOF'
+import hashlib, os, sys
+from huggingface_hub import hf_hub_download
+for name in ('libero_optional_idm_2cam224.pt', 'libero_optional_idm_2cam224_dataset_stats.json'):
+    if not os.path.exists(name):
+        hf_hub_download(repo_id='yuanty/fastwam', filename=name, local_dir='.')
+    h = hashlib.sha256()
+    with open(name, 'rb') as f:
+        for b in iter(lambda: f.read(1 << 24), b''):
+            h.update(b)
+    print('[prep] base', name, os.path.getsize(name), 'bytes, sha256', h.hexdigest()[:16])
+    if name.endswith('.pt') and (os.path.getsize(name) != 12041735545 or not h.hexdigest().startswith('26b4efff')):
+        print('[prep] base MISMATCH against the 5090 copy of 11-23 (12,041,735,545 bytes, 26b4efff...)'); sys.exit(1)
+PYEOF
+      ) || { echo "[prep] $run: LIBERO base not fetched / not equal"; return 1; }
+      touch $BD/libero_optional_idm_2cam224.pt.ok && echo "[prep] $run: LIBERO base ok"
+    fi
+  fi
   # 11-24 plan v20 card 7: data.zoom_root (match_build_5090.sh -> the cache relay), fetched here so a missing cache
   # makes the run not ready (the slot passes to its next candidate) instead of failing the job
   ev=$(echo "$sets" | grep -o 'data.zoom_root=[^ ]*' | sed 's/data.zoom_root=//')
@@ -325,7 +355,9 @@ if [ "$RUN" = ar2_clock ] && [ ! -f $F/READY_e5 ]; then
 fi
 # 11-19 plan v15 E24: any other clock run (history.variant=arclk) gets READY_<run> on this machine's data: the last
 # event_max text slots are padding in every episode (the clock tokens are written there); no event file needed.
-if [ "$RUN" != ar2_clock ] && echo " $SETS " | grep -q ' history.variant=arclk ' && [ ! -f $F/READY_$RUN ]; then
+# 12-04 (card 43): a clock run with its own readiness script (RoboMME R2: not RMBench's dense_<task>_v1 roots) skips this
+if [ "$RUN" != ar2_clock ] && echo " $SETS " | grep -q ' history.variant=arclk ' && [ ! -f $F/READY_$RUN ] \
+   && [ ! -f $R/scripts/gaas/ready/$RUN ]; then
   TASKS=$(echo "$SETS" | grep -o 'data.tasks=\[[^]]*\]' | sed 's/data.tasks=\[//; s/\]//' | tr ',' ' ')
   X bash -c "CUDA_VISIBLE_DEVICES= /opt/mwam/bin/python scripts/fullft/ledger_ready.py --variant arclk \
     --tasks ${TASKS:-put_back_block swap_blocks} --no-events --marker READY_$RUN --skip-tests" 2>&1 | tail -n 6

@@ -956,3 +956,58 @@ press_cd_long | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/d
 # joint9_ready.sh) -> READY_arprop_rank_joint4. The events files come from the relay (diag/<task>_v3c, the files card 42
 # uses). go/rank_joint4 opens once the ranking v3c file is here or on the relay.
 rank_joint4 | data.roots=[/workspace/FastWAM/outputs/s1_dense_joint_h100_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_blocks_ranking_try_v1] data.tasks=[put_back_block,swap_blocks,rearrange_blocks,blocks_ranking_try] history.variant=arprop history.event_max=32 history.lag=0 history.event_delta=0.012 history.event_min_path=0.015 history.event_provisional=0.002 history.entries_by_task=[blocks_ranking_try:69] data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_put_back_block_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_rearrange_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_blocks_ranking_try_v3c.json] | test -f outputs/memory_v2/press/dense_rearrange_blocks_v1/.verified && test -f outputs/memory_v2/press/dense_blocks_ranking_try_v1/.verified && test -f outputs/fullft/READY_arprop_rank_joint4
+#
+# 12-04 08:08 (Opus; plan v23 card 43 = RoboMME R2, upper half 4.6, registered here before any R2 training; the user
+# agreed to plan v23 on 12-01 16:08 "需要我点头的事情，都按照你的推荐来"; the R2 machine is the new H200, plan v23b 6.6 (2)).
+# The registration text of plan v23 4.6, verbatim:
+# Card 43 (plan v23; RoboMME R2, due 12-15): robomme_r2_ar / robomme_r2_arprop / robomme_r2_clock = one model per arm
+# for PickXtimes + BinFill trained together (the LIBERO base, the dense roots of R1, 7-d absolute end-effector
+# actions, seed 17, E frame-epochs, export at the last epoch): three frames / body record (rule A's gripper and
+# vertical turning-point events computed for the single arm with RMBench's thresholds, the writer of the RMBench final
+# candidate; the count stays in the instruction as the benchmark gives it; no countdown: card 31 read NOT THE
+# COMPARISON) / clock. E is fixed from R1 before any R2 run: 10 if robomme_r1_pick e10 reaches 10/50 or more, else 20.
+# Question: on a second benchmark, with a single arm and another base model, does the body record let a WAM count its
+# own repetitions where three frames cannot?
+# Registered reading (before any R2 episode; RoboMME's official test set, 50 episodes per task, on the 5090 in the
+# RoboMME image; each arm evaluated with the default noise and with MWAM_NOISE_SALT=r2: 100 pairs per task):
+#   MAIN per task: D = success(body record) - success(three frames), paired by test episode and noise, paired bootstrap
+#   95 % CI (10,000, seed 0); SESOI +0.15: CI lower > +0.15 -> DEED RECORD HELPS; CI upper < +0.15 -> NO HELP;
+#   otherwise UNCERTAIN (pre-set extension: a third noise salt for both arms, 150 pairs).
+#   Described: the clock arm; status counts; repetitions done x repetitions asked (the table of diagnostic 4(a));
+#   success by N; beside the self-reported pi0.5 (43 / 30), best non-oracle (87 / 40) and SimpleMemVLA (100 / 78) for
+#   PickXtimes / BinFill.
+#   Written before the run: BinFill shows its own count (the cubes stay in the bin), PickXtimes does not; the record
+#   gains 20 or more on PickXtimes and less than 15 on BinFill; three frames on PickXtimes succeed mostly at N = 1.
+#   Single trainings: the verdicts are about these checkpoints; a second training of the record and three-frame arms
+#   before any number enters the paper (RoboMME itself reports three seeds x the last three checkpoints).
+#   SwingXtimes is not part of R2: rule A records no event per swing (the gripper stays closed, the height changes by
+#   less than the threshold); it is reported as outside the rule's reach.
+# Filled in at registration (the only blank of the text): E = 20 -- robomme_r1_pick e10 made 3/50 on the PickXtimes test
+# set (5090 ROBOMME_robomme_r1_pick_e10_PickXtimes.json, 12-02 15:40: fail 45, max_steps 2), below 10/50.
+# Stated beside the text, not a change of it:
+#   * Check 30 (the record arm's events against the instructed count, robomme_events.check30, threshold written before
+#     the count: one offset c in >= 95 % of the demos) FAILED: closes - N = +1 in 94 / 100 and +2 in 6 / 100 demos, for
+#     both tasks (A40 ROBOMME_EVENTS_V3C.json, 12-02 15:24). The +1 is the unlifted close at the end of every demo (the
+#     end-button press, RoboMME appendix E.1 / E.2); the +2 demos are episodes 0-5 of each task, a short extra grasp
+#     (RoboMME sec. 3.2: 5 % noise on keyframe waypoints during generation; the root audit found no conversion
+#     difference). Plan v23 check 30 said "does not match -> report first, do not train the record arm"; the user approved
+#     training it anyway on 12-02 19:41 ("按你的推荐走"): a deviation from check 30's rule, approved by the user.
+#   * The record arm's events: fullft/robomme_events.py (12-02, before this registration): the gripper command in force
+#     = the last executed action's gripper column, height = end-effector z, arm 1 a dummy; writer V3C (lag 0, delta
+#     0.012, min path 0.015, provisional 0.002) = rearr_joint3's line; files events_<Task>_v3c.json from the relay
+#     (diag/robomme_v3c), re-derived from this machine's dense root before training (robomme_r2_ready.py); at most 31
+#     events per demo (event_max 32).
+#   * Base config base_2task.yaml + the keys of R1's line (configs/fullft/robomme_ar.yaml's differences: roots, tasks,
+#     base, stats); 20 frame-epochs over both tasks, export e20 only; H200 class (new H200; R1 trained on the old H200,
+#     the two H200s are numerically identical; all three R2 arms here).
+#   * Evaluation and the verdict: q5090.txt lines robomme-r2-<arm>-<task>[-r2] (the resident RoboMME client, 50 test
+#     episodes each, execute 8 of 32, 1300 steps) and robomme-r2-verdict (scripts/robomme/robomme_r2_verdict.py ->
+#     outputs/fullft/V23_C43.json; the r3 extension lines open only when the verdict says it is due).
+# Readiness: scripts/gaas/ready/robomme_r2_<arm> (robomme_r2_ready.py: LIBERO base checked, text padding for the record /
+# clock tokens, the events re-derived, 48 training samples read) -> READY_arprop_robomme_r2_<arm>; a failure writes
+# READY_FAILED_robomme_r2_<arm> and go/robomme_r2_<arm> then skips the run. gaas_run.pbs fetches the root (cache relay),
+# the events (diag/robomme_v3c) and the LIBERO base (yuanty/fastwam) inside the job. Order in the slot lists: arprop,
+# ar, clock (the two MAIN arms first), right after rank_joint4.
+robomme_r2_arprop | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_robomme_v1] data.tasks=[PickXtimes,BinFill] model.base=/workspace/FastWAM/resources/base/libero_optional_idm_2cam224.pt model.stats= schedule.frame_epochs=20 schedule.export_at_epochs=[20] history.variant=arprop history.event_max=32 history.lag=0 history.event_delta=0.012 history.event_min_path=0.015 history.event_provisional=0.002 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_PickXtimes_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_BinFill_v3c.json] | test -f outputs/fullft/READY_arprop_robomme_r2_arprop
+robomme_r2_ar | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_robomme_v1] data.tasks=[PickXtimes,BinFill] model.base=/workspace/FastWAM/resources/base/libero_optional_idm_2cam224.pt model.stats= schedule.frame_epochs=20 schedule.export_at_epochs=[20] | test -f outputs/fullft/READY_arprop_robomme_r2_ar
+robomme_r2_clock | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_robomme_v1] data.tasks=[PickXtimes,BinFill] model.base=/workspace/FastWAM/resources/base/libero_optional_idm_2cam224.pt model.stats= schedule.frame_epochs=20 schedule.export_at_epochs=[20] history.variant=arclk history.event_max=32 | test -f outputs/fullft/READY_arprop_robomme_r2_clock
