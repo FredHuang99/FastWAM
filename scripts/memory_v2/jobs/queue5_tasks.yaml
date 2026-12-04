@@ -26239,7 +26239,7 @@ tasks:
 - id: A40-v23-rearr_pw_h100_wa21-e30-smoke
   lane: a40
   kind: closed_loop
-  after: [A40-fetch-rearr_pw_h100_wa21-e30, A40-prep2-rearrange_blocks]
+  after: [A40-fetch-rearr_pw_h100_wa21-e30, A40-prep2-rearrange_blocks, A40-V23-C41-verdict, A40-V22-DESC-c29]  # 12-05 06:3x (Opus): A40 order -- card 41's verdict and the ranking second-seed cell (both for the 12-06 review) before card 38's third run and card 40's e5 early look; readings unchanged
   requires_pass: [A40-fetch-rearr_pw_h100_wa21-e30, A40-prep2-rearrange_blocks]
   need_mib: 30000
   timeout_h: 3
@@ -26436,7 +26436,7 @@ tasks:
 - id: A40-v23-rearr_pw_h100_wa21-avg10-smoke
   lane: a40
   kind: closed_loop
-  after: [A40-fetch-rearr_pw_h100_wa21-avg10, A40-prep2-rearrange_blocks]
+  after: [A40-fetch-rearr_pw_h100_wa21-avg10, A40-prep2-rearrange_blocks, A40-V23-C41-verdict, A40-V22-DESC-c29]  # 12-05 06:3x (Opus): A40 order -- card 41's verdict and the ranking second-seed cell (both for the 12-06 review) before card 38's third run and card 40's e5 early look; readings unchanged
   requires_pass: [A40-fetch-rearr_pw_h100_wa21-avg10, A40-prep2-rearrange_blocks]
   need_mib: 30000
   timeout_h: 3
@@ -42109,7 +42109,7 @@ tasks:
 - id: A40-v23-press_g400-e5-smoke
   lane: a40
   kind: closed_loop
-  after: [A40-fetch-press_g400-e5, A40-prep2-press_button]
+  after: [A40-fetch-press_g400-e5, A40-prep2-press_button, A40-V23-C41-verdict, A40-V22-DESC-c29]  # 12-05 06:3x (Opus): A40 order -- card 41's verdict and the ranking second-seed cell (both for the 12-06 review) before card 38's third run and card 40's e5 early look; readings unchanged
   requires_pass: [A40-fetch-press_g400-e5, A40-prep2-press_button]
   need_mib: 30000
   timeout_h: 3
