@@ -17,6 +17,10 @@ say() { echo "[a40] $(TZ=Asia/Shanghai date '+%F %T') $*"; }
 inside() { docker exec $C bash -c "$1"; }
 nvidia-smi --query-gpu=index,memory.used --format=csv,noheader > /dev/null 2>&1 || { say "nvidia-smi fails on the HOST: stop (nothing restarted)"; exit 1; }
 say "host GPUs:"; nvidia-smi --query-gpu=index,memory.used --format=csv,noheader
+# 12-04 14:32 (Opus): a host GPU that "requires reset" (11-29) makes docker restart fail and leaves the container
+# stopped; stop before restarting in that case.
+if nvidia-smi --query-gpu=index,memory.used --format=csv,noheader | grep -qiE 'reset|N/A|ERR'; then
+  say "a GPU on the HOST needs a reset or reads N/A (see above): stop (nothing restarted; a docker restart now would leave the container stopped)"; exit 1; fi
 say "restarting $C"
 docker restart $C > /dev/null || { say "docker restart FAILED"; exit 1; }
 sleep 20
