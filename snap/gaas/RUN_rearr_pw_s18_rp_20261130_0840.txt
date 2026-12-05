@@ -1,0 +1,32 @@
+[run] 2026-11-30 08:40:37 run rearr_pw_s18_rp; host hpc-gaas-g06; job 119676.gaas; cores 12; CUDA_VISIBLE_DEVICES=GPU-268eae10-7f4e-1379-4f5a-c983ab863bfc
+GPU 0: NVIDIA H200 (UUID: GPU-268eae10-7f4e-1379-4f5a-c983ab863bfc)
+[run] 2026-11-30 08:40:37 code 506a903 A40: execute 16 on card 30's obs_cf800 e10 too (find-same same
+[run] 2026-11-30 08:40:37 sets: seed=18 data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1] data.tasks=[rearrange_blocks] history.variant=arprop history.event_max=32 history.lag=0 history.event_delta=0.012 history.event_min_path=0.015 history.event_provisional=0.002 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_rearrange_blocks_v3c.json] model.decision_weight=3 model.decision_window=0 model.decision_pre_window=24 model.decision_pre_kinds=[bottom] schedule.export_at_epochs=[30]
+[run] 2026-11-30 08:40:38 apptainer: module apptainer/1.4.1 (apptainer version 1.4.1)
+[run] 2026-11-30 08:40:38 1 container, environment, unit tests
+[run] 2026-11-30 08:40:38 node hpc-gaas-g06: /tmp 504G free; home 436G free
+[run] 2.10.0a0+b558c986e8.nv25.11 NVIDIA H200 SMs 132
+[W1130 08:41:10.750190903 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+97 passed, 1 warning in 5.65s
+[W1130 08:41:18.805347401 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-11-30 08:41:18 2 data checks
+[run] 2026-11-30 08:41:18 two-task cache verified (8.3G)
+[run] 2026-11-30 08:41:18 cache dense_rearrange_blocks_v1 verified before
+[run] 2026-11-30 08:41:18 home 436 GB free
+[run] 2026-11-30 08:41:18 3 condition and training
+[run] 2026-11-30 08:41:18 relay backlog started in this job (scripts/gaas/relay_backlog.txt)
+[run] 2026-11-30 08:41:18 rearr_pw_s18_rp attempt 1
+[run] 2026-11-30 22:05:16 trainer exit code 0; [fullft] 11-30 22:02:35 u 8470/8478 ep 30.035 lr 1.00e-05 video 0.0334 action 0.0005 gn 0.11 11.3 samples/s peak 93.8 GiB gate 0.1993 ETA 0.0 h
+[run] 2026-11-30 22:05:16 rearr_pw_s18_rp finished: {
+ "status": "complete",
+ "updates": 8478,
+ "epochs": 30.063695676213644,
+ "samples_per_s": 11.283925118637919,
+ "peak_gib": 93.84634017944336,
+ "final_eval": {
+  "val_video": 0.07480983123362724,
+  "val_action": 0.0010941099829580025,
+  "val_arm_rmse": 0.00542837427201448,
+  "val_arm_rmse_8": 0.003
+[run] 2026-11-30 22:10:16 export watcher: .relayed_e30 
+[run] 2026-11-30 22:10:16 done

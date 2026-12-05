@@ -1,0 +1,35 @@
+[run] 2026-11-29 12:05:15 run obs_cf800; host hpc-gaas-g03; job 119672.gaas; cores 12; CUDA_VISIBLE_DEVICES=GPU-cba67362-fdc3-2430-613d-0c864a15654b
+GPU 0: NVIDIA H200 (UUID: GPU-cba67362-fdc3-2430-613d-0c864a15654b)
+[run] 2026-11-29 12:05:15 code 004fa3a 一周简报 11-29: brief_1129.js (4 pages), the four changes to part 
+[run] 2026-11-29 12:05:15 sets: data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_cf755_v1] data.tasks=[observe_and_pickup] schedule.frame_epochs=10 schedule.export_at_epochs=[5,10]
+[run] 2026-11-29 12:05:16 apptainer: module apptainer/1.4.1 (apptainer version 1.4.1)
+[run] 2026-11-29 12:05:16 1 container, environment, unit tests
+[run] 2026-11-29 12:05:16 node hpc-gaas-g03: /tmp 440G free; home 436G free
+[run] 2.10.0a0+b558c986e8.nv25.11 NVIDIA H200 SMs 132
+[W1129 12:05:48.156667556 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+97 passed, 1 warning in 5.61s
+[W1129 12:05:55.154172349 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-11-29 12:05:55 2 data checks
+[run] 2026-11-29 12:05:55 two-task cache verified (8.3G)
+[run] 2026-11-29 12:05:55 cache dense_observe_and_pickup_v1 verified before
+[run] 2026-11-29 12:05:55 cache dense_observe_and_pickup_cf755_v1 verified before
+[run] 2026-11-29 12:05:55 home 436 GB free
+[run] 2026-11-29 12:05:55 3 condition and training
+[run] 2026-11-29 12:05:55 relay backlog started in this job (scripts/gaas/relay_backlog.txt)
+[run] 2026-11-29 12:05:55 obs_cf800 attempt 1
+[run] 2026-11-30 17:27:55 trainer exit code 0; [fullft] 11-30 17:25:50 u 18680/18682 ep 10.000 lr 1.00e-05 video 0.0420 action 0.0004 gn 0.05 11.3 samples/s peak 93.8 GiB gate 0.4099 ETA 0.0 h
+[run] 2026-11-30 17:27:55 obs_cf800 finished: {
+ "status": "complete",
+ "updates": 18682,
+ "epochs": 10.001070592171295,
+ "samples_per_s": 11.316899721032527,
+ "peak_gib": 93.84296655654907,
+ "final_eval": {
+  "val_video": 0.14961266987453806,
+  "val_action": 0.04083170087544848,
+  "val_arm_rmse": 0.03047600978243281,
+  "val_arm_rmse_8": 0.0053
+[run] 2026-11-30 17:37:55 export watcher: .relayed_e10 .relayed_e5 
+[run] 2026-11-30 17:37:55 AUTO_CLEAN: removed obs_cf800/resume.pt (68G)
+[run] 2026-11-30 17:37:55 AUTO_CLEAN: removed obs_cf800/export_final.pt (12G)
+[run] 2026-11-30 17:37:55 done

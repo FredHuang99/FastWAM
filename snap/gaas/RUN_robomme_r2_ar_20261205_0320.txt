@@ -1,0 +1,21 @@
+[run] 2026-12-05 03:20:27 run robomme_r2_ar; host hpc-gaas-g03; job 120632.gaas; cores 12; CUDA_VISIBLE_DEVICES=GPU-7c1d4440-aa7c-e54a-dac9-de3b6e02401f
+GPU 0: NVIDIA H200 (UUID: GPU-7c1d4440-aa7c-e54a-dac9-de3b6e02401f)
+[run] 2026-12-05 03:20:28 code 033037f new H200: park the three filler go files (rearr_ar_h2, rearr_a
+[run] 2026-12-05 03:20:28 sets: data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_robomme_v1] data.tasks=[PickXtimes,BinFill] model.base=/workspace/FastWAM/resources/base/libero_optional_idm_2cam224.pt model.stats= schedule.frame_epochs=20 schedule.export_at_epochs=[20]
+[run] 2026-12-05 03:20:28 apptainer: module apptainer/1.4.1 (apptainer version 1.4.1)
+[run] 2026-12-05 03:20:28 1 container, environment, unit tests
+[run] 2026-12-05 03:20:28 node hpc-gaas-g03: /tmp 395G free; home 457G free
+[run] 2.10.0a0+b558c986e8.nv25.11 NVIDIA H200 SMs 132
+[W1205 03:21:00.617730825 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+109 passed, 1 warning in 5.79s
+[W1205 03:21:08.864621382 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-05 03:21:08 2 data checks
+[run] 2026-12-05 03:21:08 two-task cache verified (8.3G)
+[run] 2026-12-05 03:21:08 cache dense_robomme_v1 verified before
+[run] 2026-12-05 03:21:08 home 457 GB free
+[r2-ready] robomme_r2_ar: READY {"run": "robomme_r2_ar", "config": {"variant": "ar", "event_max": 8, "frame_epochs": 20, "exports": [20], "seed": 17, "tasks": ["PickXtimes", "BinFill"]}, "episodes": {"PickXtimes": 100, "BinFill": 100}, "samples": {"train_anchors": 101690, "read": 48, "with_history_entries": 47, "updates_about": 31779}}
+[W1205 03:21:09.739381412 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-05 03:21:10 READY_arprop_robomme_r2_ar ({"run": "robomme_r2_ar", "config": {"variant": "ar", "event_max": 8, "frame_epochs": 20, "exports": [20], "seed": 17, "t)
+[run] 2026-12-05 03:21:10 3 condition and training
+[run] 2026-12-05 03:21:10 relay backlog started in this job (scripts/gaas/relay_backlog.txt)
+[run] 2026-12-05 03:21:10 robomme_r2_ar attempt 1
