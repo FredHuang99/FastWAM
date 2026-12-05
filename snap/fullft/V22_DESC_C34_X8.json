@@ -1,0 +1,24 @@
+{
+ "run": "plan v22 described: v22:obs_cf800_s18_e10 beside v22:obs_cf800_e10 (observe_and_pickup)",
+ "reference": "v22:obs_cf800_e10",
+ "reference_success": 69,
+ "items": {
+  "v22:obs_cf800_s18_e10": {
+   "finished": 100,
+   "success": 83,
+   "against_reference": {
+    "scenes": 100,
+    "new": 83,
+    "ref": 69,
+    "D": 0.14,
+    "ci95": [
+     0.04,
+     0.24
+    ],
+    "only_new": 21,
+    "only_ref": 7
+   }
+  }
+ },
+ "verdict": "DESCRIBED"
+}

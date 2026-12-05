@@ -1,0 +1,50 @@
+{
+ "run": "plan v22 described: v22:rearrange_ar_s18_e30 / v22:rearrange_arprop_s18_e30 beside e6:rearrange_ar_e30 (rearrange_blocks)",
+ "reference": "e6:rearrange_ar_e30",
+ "reference_success": 29,
+ "items": {
+  "v22:rearrange_ar_s18_e30": {
+   "finished": 100,
+   "success": 81,
+   "against_reference": {
+    "scenes": 100,
+    "new": 81,
+    "ref": 29,
+    "D": 0.52,
+    "ci95": [
+     0.39,
+     0.64
+    ],
+    "only_new": 60,
+    "only_ref": 8
+   },
+   "classes": {
+    "success": 81,
+    "pressed twice or more (after step 1 was complete)": 18,
+    "never pressed: block1 placed on the empty mat": 1
+   }
+  },
+  "v22:rearrange_arprop_s18_e30": {
+   "finished": 100,
+   "success": 33,
+   "against_reference": {
+    "scenes": 100,
+    "new": 33,
+    "ref": 29,
+    "D": 0.04,
+    "ci95": [
+     -0.08,
+     0.16
+    ],
+    "only_new": 20,
+    "only_ref": 16
+   },
+   "classes": {
+    "pressed twice or more (after step 1 was complete)": 27,
+    "never pressed: block1 placed on the empty mat": 40,
+    "success": 33
+   }
+  }
+ },
+ "verdict": "DESCRIBED"
+}

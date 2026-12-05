@@ -1,0 +1,40 @@
+{
+ "run": "plan v22 described: v22:ranking_v3a_s18_e30 / v22:ranking_v3a_s18_e20 beside v20:ranking_v3a_e30 (blocks_ranking_try)",
+ "reference": "v20:ranking_v3a_e30",
+ "reference_success": 91,
+ "items": {
+  "v22:ranking_v3a_s18_e30": {
+   "finished": 100,
+   "success": 59,
+   "against_reference": {
+    "scenes": 100,
+    "new": 59,
+    "ref": 91,
+    "D": -0.32,
+    "ci95": [
+     -0.42,
+     -0.22
+    ],
+    "only_new": 3,
+    "only_ref": 35
+   }
+  },
+  "v22:ranking_v3a_s18_e20": {
+   "finished": 100,
+   "success": 81,
+   "against_reference": {
+    "scenes": 100,
+    "new": 81,
+    "ref": 91,
+    "D": -0.1,
+    "ci95": [
+     -0.19,
+     -0.01
+    ],
+    "only_new": 6,
+    "only_ref": 16
+   }
+  }
+ },
+ "verdict": "DESCRIBED"
+}

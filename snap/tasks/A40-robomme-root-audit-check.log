@@ -1,0 +1,109 @@
+
+[queue5] 2026-12-02 22:33:21 $ bash -c cd /workspace/FastWAM-memory2 && test -f outputs/memory_v2/press/dense_robomme_v1/.verified && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_root_audit.py --root outputs/memory_v2/press/dense_robomme_v1
+[audit] CACHE.json (273 bytes, 2026-12-02 06:53:02): '{\n "built_by": "scripts/robomme/robomme_encode.py + scripts/robomme/robomme_norm.py",\n "episodes": 200,\n "norm_sha256": "e791b810e9af4ab1faed7f4df4613691f9000d976f5b74f4667e21b5cbc3bc3f",\n "keys": "latent video_latent video_valid text text_valid proprio actions (+ raw)"\n}\n'
+[audit] IDENTITY.json (5710 bytes, 2026-12-02 06:53:02): '{\n "config": {\n  "root": "/workspace/FastWAM",\n  "paths": {\n   "base": "/workspace/FastWAM/resources/base/robotwin_uncond_3cam_384.pt",\n   "stats": "/workspace/FastWAM/resources/base/robotwin_uncond_3cam_384_dataset_stats.json",\n   "vae": "/workspace/FastWAM/resources/encoders/Wan2.2_VAE.pth",\n   "t5": "/workspace/FastWAM/resources/encoders/models_t5_umt5-xxl-enc-bf16.pth",\n   "tokenizer": "/workspace/FastWAM/resources/tokenizer/google/umt5-xxl",\n   "raw": "/workspace/FastWAM/resources/RMBench/data/demo_clean",\n   "prepared": "/workspace/FastWAM/resources/prepared_dense_h100_v1",\n   "cache": "'
+[audit] NORM_STATS.json (3523 bytes, 2026-12-02 06:53:02): '{\n "mode": "min/max -> [-1, 1] (LIBERO base normaliser), clamp +-5; train split only; actions absolute",\n "stats": {\n  "proprio": {\n   "min": [\n    -0.29387903213500977,\n    -0.23425431549549103,\n    0.009440891444683075,\n    -3.1909077167510986,\n    -0.0995626449584961,\n    -1.8420648574829102,\n    0.0,\n    0.0\n   ],\n   "max": [\n    0.14045000076293945,\n    0.2643433213233948,\n    0.5211001038551331,\n    -3.1160175800323486,\n    0.013477567583322525,\n    1.58768630027771,\n    0.03999999910593033,\n    0.03999999910593033\n   ],\n   "mean": [\n    -0.08840293437242508,\n    -0.001372215454466641,\n '
+[audit] RECORDS.json (29616 bytes, 2026-12-02 06:53:02): '[\n{\n"episode_id": "PickXtimes/episode_0000000",\n"task": "PickXtimes",\n"split": "train",\n"length": 529,\n"N": 2,\n"seed": 1000,\n"robomme_split": "train"\n},\n{\n"episode_id": "PickXtimes/episode_0000001",\n"task": "PickXtimes",\n"split": "train",\n"length": 628,\n"N": 3,\n"seed": 1101,\n"robomme_split": "train"\n},\n{\n"episode_id": "PickXtimes/episode_0000002",\n"task": "PickXtimes",\n"split": "train",\n"length": 478,\n"N": 2,\n"seed": 1200,\n"robomme_split": "train"\n},\n{\n"episode_id": "PickXtimes/episode_0000003",\n"task": "PickXtimes",\n"split": "train",\n"length": 814,\n"N": 4,\n"seed": 1300,\n"robomme_split": "trai'
+[audit] RELAY_MANIFEST.json (92639 bytes, 2026-12-02 06:53:02): '{\n "name": "dense_robomme_v1",\n "files": {\n  "CACHE.json": {\n   "size": 273,\n   "sha256": "a10504c2071347d596663dacf1825b980b95f667d6e41e32c4efbb5b758c4aea"\n  },\n  "IDENTITY.json": {\n   "size": 5710,\n   "sha256": "922326844b65f379af98b46b3797c3454106ee1afa0489316c1280600e387578"\n  },\n  "NORM_STATS.json": {\n   "size": 3523,\n   "sha256": "7577cb55b03d05366225815632ca535852ef58daa84e93d03ec92ddd224f92ea"\n  },\n  "RECORDS.json": {\n   "size": 29616,\n   "sha256": "161988db6f11b6a81f3240554f9a84e006392444eb46c7e14a9255e666babe62"\n  },\n  "cache/BinFill_episode_0000000/COMPLETE.json": {\n   "size": 37,\n '
+[audit] RECORDS keys ['N', 'episode_id', 'length', 'robomme_split', 'seed', 'split', 'task']
+[audit] PickXtimes: 100 records; encodings.pt mtimes 12-02 06:58 .. 12-02 07:03
+  {"episode_id": "PickXtimes/episode_0000000", "task": "PickXtimes", "split": "train", "length": 529, "N": 2, "seed": 1000, "robomme_split": "train"}
+     files: COMPLETE.json 37 2026-12-02 06:58:01, NORM.json 79 2026-12-02 06:58:01, encodings.pt 80782937 2026-12-02 06:58:22
+     shapes: {'latent': (529, 48, 1, 14, 28), 'video_latent': (529, 48, 3, 14, 28), 'video_valid': (529, 9), 'text': (128, 4096), 'text_valid': (128,), 'proprio_raw': (529, 8), 'actions_raw': (529, 7), 'action_valid': (529,), 'joint_state': (529, 7), 'joint_action': (529, 8), 'proprio': (529, 8), 'actions': (529, 7)}
+     other: {}
+  {"episode_id": "PickXtimes/episode_0000001", "task": "PickXtimes", "split": "train", "length": 628, "N": 3, "seed": 1101, "robomme_split": "train"}
+     files: COMPLETE.json 37 2026-12-02 06:58:04, NORM.json 79 2026-12-02 06:58:05, encodings.pt 95704025 2026-12-02 06:58:15
+     shapes: {'latent': (628, 48, 1, 14, 28), 'video_latent': (628, 48, 3, 14, 28), 'video_valid': (628, 9), 'text': (128, 4096), 'text_valid': (128,), 'proprio_raw': (628, 8), 'actions_raw': (628, 7), 'action_valid': (628,), 'joint_state': (628, 7), 'joint_action': (628, 8), 'proprio': (628, 8), 'actions': (628, 7)}
+     other: {}
+  {"episode_id": "PickXtimes/episode_0000002", "task": "PickXtimes", "split": "train", "length": 478, "N": 2, "seed": 1200, "robomme_split": "train"}
+     files: COMPLETE.json 37 2026-12-02 06:58:07, NORM.json 79 2026-12-02 06:58:08, encodings.pt 73096473 2026-12-02 06:58:38
+     shapes: {'latent': (478, 48, 1, 14, 28), 'video_latent': (478, 48, 3, 14, 28), 'video_valid': (478, 9), 'text': (128, 4096), 'text_valid': (128,), 'proprio_raw': (478, 8), 'actions_raw': (478, 7), 'action_valid': (478,), 'joint_state': (478, 7), 'joint_action': (478, 8), 'proprio': (478, 8), 'actions': (478, 7)}
+     other: {}
+  {"episode_id": "PickXtimes/episode_0000003", "task": "PickXtimes", "split": "train", "length": 814, "N": 4, "seed": 1300, "robomme_split": "train"}
+     files: COMPLETE.json 37 2026-12-02 06:58:09, NORM.json 79 2026-12-02 06:58:10, encodings.pt 123737689 2026-12-02 06:58:35
+     shapes: {'latent': (814, 48, 1, 14, 28), 'video_latent': (814, 48, 3, 14, 28), 'video_valid': (814, 9), 'text': (128, 4096), 'text_valid': (128,), 'proprio_raw': (814, 8), 'actions_raw': (814, 7), 'action_valid': (814,), 'joint_state': (814, 7), 'joint_action': (814, 8), 'proprio': (814, 8), 'actions': (814, 7)}
+     other: {}
+  {"episode_id": "PickXtimes/episode_0000004", "task": "PickXtimes", "split": "train", "length": 645, "N": 3, "seed": 1400, "robomme_split": "train"}
+     files: COMPLETE.json 37 2026-12-02 06:58:17, NORM.json 79 2026-12-02 06:58:17, encodings.pt 98266265 2026-12-02 06:58:51
+     shapes: {'latent': (645, 48, 1, 14, 28), 'video_latent': (645, 48, 3, 14, 28), 'video_valid': (645, 9), 'text': (128, 4096), 'text_valid': (128,), 'proprio_raw': (645, 8), 'actions_raw': (645, 7), 'action_valid': (645,), 'joint_state': (645, 7), 'joint_action': (645, 8), 'proprio': (645, 8), 'actions': (645, 7)}
+     other: {}
+  {"episode_id": "PickXtimes/episode_0000005", "task": "PickXtimes", "split": "train", "length": 576, "N": 2, "seed": 1500, "robomme_split": "train"}
+     files: COMPLETE.json 37 2026-12-02 06:58:19, NORM.json 79 2026-12-02 06:58:19, encodings.pt 87866905 2026-12-02 06:58:38
+     shapes: {'latent': (576, 48, 1, 14, 28), 'video_latent': (576, 48, 3, 14, 28), 'video_valid': (576, 9), 'text': (128, 4096), 'text_valid': (128,), 'proprio_raw': (576, 8), 'actions_raw': (576, 7), 'action_valid': (576,), 'joint_state': (576, 7), 'joint_action': (576, 8), 'proprio': (576, 8), 'actions': (576, 7)}
+     other: {}
+  {"episode_id": "PickXtimes/episode_0000006", "task": "PickXtimes", "split": "train", "length": 470, "N": 2, "seed": 1600, "robomme_split": "train"}
+     files: COMPLETE.json 37 2026-12-02 06:58:20, NORM.json 79 2026-12-02 06:58:20, encodings.pt 71890649 2026-12-02 06:58:30
+     shapes: {'latent': (470, 48, 1, 14, 28), 'video_latent': (470, 48, 3, 14, 28), 'video_valid': (470, 9), 'text': (128, 4096), 'text_valid': (128,), 'proprio_raw': (470, 8), 'actions_raw': (470, 7), 'action_valid': (470,), 'joint_state': (470, 7), 'joint_action': (470, 8), 'proprio': (470, 8), 'actions': (470, 7)}
+     other: {}
+  {"episode_id": "PickXtimes/episode_0000007", "task": "PickXtimes", "split": "train", "length": 897, "N": 5, "seed": 1700, "robomme_split": "train"}
+     files: COMPLETE.json 37 2026-12-02 06:58:23, NORM.json 79 2026-12-02 06:58:24, encodings.pt 136247193 2026-12-02 06:59:02
+     shapes: {'latent': (897, 48, 1, 14, 28), 'video_latent': (897, 48, 3, 14, 28), 'video_valid': (897, 9), 'text': (128, 4096), 'text_valid': (128,), 'proprio_raw': (897, 8), 'actions_raw': (897, 7), 'action_valid': (897,), 'joint_state': (897, 7), 'joint_action': (897, 8), 'proprio': (897, 8), 'actions': (897, 7)}
+     other: {}
+  {"episode_id": "PickXtimes/episode_0000008", "task": "PickXtimes", "split": "train", "length": 332, "N": 1, "seed": 1800, "robomme_split": "train"}
+     files: COMPLETE.json 37 2026-12-02 06:58:28, NORM.json 79 2026-12-02 06:58:28, encodings.pt 51091609 2026-12-02 06:58:35
+     shapes: {'latent': (332, 48, 1, 14, 28), 'video_latent': (332, 48, 3, 14, 28), 'video_valid': (332, 9), 'text': (128, 4096), 'text_valid': (128,), 'proprio_raw': (332, 8), 'actions_raw': (332, 7), 'action_valid': (332,), 'joint_state': (332, 7), 'joint_action': (332, 8), 'proprio': (332, 8), 'actions': (332, 7)}
+     other: {}
+  {"episode_id": "PickXtimes/episode_0000009", "task": "PickXtimes", "split": "val", "length": 574, "N": 3, "seed": 1900, "robomme_split": "train"}
+     files: COMPLETE.json 37 2026-12-02 06:58:31, NORM.json 79 2026-12-02 06:58:32, encodings.pt 87565401 2026-12-02 06:58:53
+     shapes: {'latent': (574, 48, 1, 14, 28), 'video_latent': (574, 48, 3, 14, 28), 'video_valid': (574, 9), 'text': (128, 4096), 'text_valid': (128,), 'proprio_raw': (574, 8), 'actions_raw': (574, 7), 'action_valid': (574,), 'joint_state': (574, 7), 'joint_action': (574, 8), 'proprio': (574, 8), 'actions': (574, 7)}
+     other: {}
+  {"episode_id": "PickXtimes/episode_0000010", "task": "PickXtimes", "split": "train", "length": 447, "N": 2, "seed": 2000, "robomme_split": "train"}
+     files: COMPLETE.json 37 2026-12-02 06:58:36, NORM.json 79 2026-12-02 06:58:36, encodings.pt 68424025 2026-12-02 06:59:00
+     shapes: {'latent': (447, 48, 1, 14, 28), 'video_latent': (447, 48, 3, 14, 28), 'video_valid': (447, 9), 'text': (128, 4096), 'text_valid': (128,), 'proprio_raw': (447, 8), 'actions_raw': (447, 7), 'action_valid': (447,), 'joint_state': (447, 7), 'joint_action': (447, 8), 'proprio': (447, 8), 'actions': (447, 7)}
+     other: {}
+  {"episode_id": "PickXtimes/episode_0000011", "task": "PickXtimes", "split": "train", "length": 822, "N": 5, "seed": 2100, "robomme_split": "train"}
+     files: COMPLETE.json 37 2026-12-02 06:58:36, NORM.json 79 2026-12-02 06:58:37, encodings.pt 124943321 2026-12-02 06:59:18
+     shapes: {'latent': (822, 48, 1, 14, 28), 'video_latent': (822, 48, 3, 14, 28), 'video_valid': (822, 9), 'text': (128, 4096), 'text_valid': (128,), 'proprio_raw': (822, 8), 'actions_raw': (822, 7), 'action_valid': (822,), 'joint_state': (822, 7), 'joint_action': (822, 8), 'proprio': (822, 8), 'actions': (822, 7)}
+     other: {}
+[audit] PickXtimes: length median 543.0; episodes 0-5 [529, 628, 478, 814, 645, 576]
+[audit] BinFill: 100 records; encodings.pt mtimes 12-02 06:53 .. 12-02 06:58
+  {"episode_id": "BinFill/episode_0000000", "task": "BinFill", "split": "train", "length": 550, "N": 2, "seed": 4000, "robomme_split": "train"}
+     files: COMPLETE.json 37 2026-12-02 06:53:02, NORM.json 79 2026-12-02 06:53:02, encodings.pt 83948057 2026-12-02 06:53:25
+     shapes: {'latent': (550, 48, 1, 14, 28), 'video_latent': (550, 48, 3, 14, 28), 'video_valid': (550, 9), 'text': (128, 4096), 'text_valid': (128,), 'proprio_raw': (550, 8), 'actions_raw': (550, 7), 'action_valid': (550,), 'joint_state': (550, 7), 'joint_action': (550, 8), 'proprio': (550, 8), 'actions': (550, 7)}
+     other: {}
+  {"episode_id": "BinFill/episode_0000001", "task": "BinFill", "split": "train", "length": 366, "N": 1, "seed": 4100, "robomme_split": "train"}
+     files: COMPLETE.json 37 2026-12-02 06:53:02, NORM.json 79 2026-12-02 06:53:02, encodings.pt 56216025 2026-12-02 06:53:28
+     shapes: {'latent': (366, 48, 1, 14, 28), 'video_latent': (366, 48, 3, 14, 28), 'video_valid': (366, 9), 'text': (128, 4096), 'text_valid': (128,), 'proprio_raw': (366, 8), 'actions_raw': (366, 7), 'action_valid': (366,), 'joint_state': (366, 7), 'joint_action': (366, 8), 'proprio': (366, 8), 'actions': (366, 7)}
+     other: {}
+  {"episode_id": "BinFill/episode_0000002", "task": "BinFill", "split": "train", "length": 883, "N": 4, "seed": 4200, "robomme_split": "train"}
+     files: COMPLETE.json 37 2026-12-02 06:53:02, NORM.json 79 2026-12-02 06:53:02, encodings.pt 134137113 2026-12-02 06:53:36
+     shapes: {'latent': (883, 48, 1, 14, 28), 'video_latent': (883, 48, 3, 14, 28), 'video_valid': (883, 9), 'text': (128, 4096), 'text_valid': (128,), 'proprio_raw': (883, 8), 'actions_raw': (883, 7), 'action_valid': (883,), 'joint_state': (883, 7), 'joint_action': (883, 8), 'proprio': (883, 8), 'actions': (883, 7)}
+     other: {}
+  {"episode_id": "BinFill/episode_0000003", "task": "BinFill", "split": "train", "length": 940, "N": 4, "seed": 4301, "robomme_split": "train"}
+     files: COMPLETE.json 37 2026-12-02 06:53:02, NORM.json 79 2026-12-02 06:53:03, encodings.pt 142728153 2026-12-02 06:53:36
+     shapes: {'latent': (940, 48, 1, 14, 28), 'video_latent': (940, 48, 3, 14, 28), 'video_valid': (940, 9), 'text': (128, 4096), 'text_valid': (128,), 'proprio_raw': (940, 8), 'actions_raw': (940, 7), 'action_valid': (940,), 'joint_state': (940, 7), 'joint_action': (940, 8), 'proprio': (940, 8), 'actions': (940, 7)}
+     other: {}
+  {"episode_id": "BinFill/episode_0000004", "task": "BinFill", "split": "train", "length": 625, "N": 2, "seed": 4401, "robomme_split": "train"}
+     files: COMPLETE.json 37 2026-12-02 06:53:03, NORM.json 79 2026-12-02 06:53:03, encodings.pt 95251801 2026-12-02 06:53:24
+     shapes: {'latent': (625, 48, 1, 14, 28), 'video_latent': (625, 48, 3, 14, 28), 'video_valid': (625, 9), 'text': (128, 4096), 'text_valid': (128,), 'proprio_raw': (625, 8), 'actions_raw': (625, 7), 'action_valid': (625,), 'joint_state': (625, 7), 'joint_action': (625, 8), 'proprio': (625, 8), 'actions': (625, 7)}
+     other: {}
+  {"episode_id": "BinFill/episode_0000005", "task": "BinFill", "split": "train", "length": 378, "N": 1, "seed": 4500, "robomme_split": "train"}
+     files: COMPLETE.json 37 2026-12-02 06:53:03, NORM.json 79 2026-12-02 06:53:03, encodings.pt 58024601 2026-12-02 06:53:17
+     shapes: {'latent': (378, 48, 1, 14, 28), 'video_latent': (378, 48, 3, 14, 28), 'video_valid': (378, 9), 'text': (128, 4096), 'text_valid': (128,), 'proprio_raw': (378, 8), 'actions_raw': (378, 7), 'action_valid': (378,), 'joint_state': (378, 7), 'joint_action': (378, 8), 'proprio': (378, 8), 'actions': (378, 7)}
+     other: {}
+  {"episode_id": "BinFill/episode_0000006", "task": "BinFill", "split": "train", "length": 622, "N": 3, "seed": 4600, "robomme_split": "train"}
+     files: COMPLETE.json 37 2026-12-02 06:53:04, NORM.json 79 2026-12-02 06:53:04, encodings.pt 94799833 2026-12-02 06:53:35
+     shapes: {'latent': (622, 48, 1, 14, 28), 'video_latent': (622, 48, 3, 14, 28), 'video_valid': (622, 9), 'text': (128, 4096), 'text_valid': (128,), 'proprio_raw': (622, 8), 'actions_raw': (622, 7), 'action_valid': (622,), 'joint_state': (622, 7), 'joint_action': (622, 8), 'proprio': (622, 8), 'actions': (622, 7)}
+     other: {}
+  {"episode_id": "BinFill/episode_0000007", "task": "BinFill", "split": "train", "length": 785, "N": 4, "seed": 4701, "robomme_split": "train"}
+     files: COMPLETE.json 37 2026-12-02 06:53:04, NORM.json 79 2026-12-02 06:53:05, encodings.pt 119366745 2026-12-02 06:53:38
+     shapes: {'latent': (785, 48, 1, 14, 28), 'video_latent': (785, 48, 3, 14, 28), 'video_valid': (785, 9), 'text': (128, 4096), 'text_valid': (128,), 'proprio_raw': (785, 8), 'actions_raw': (785, 7), 'action_valid': (785,), 'joint_state': (785, 7), 'joint_action': (785, 8), 'proprio': (785, 8), 'actions': (785, 7)}
+     other: {}
+  {"episode_id": "BinFill/episode_0000008", "task": "BinFill", "split": "train", "length": 462, "N": 2, "seed": 4800, "robomme_split": "train"}
+     files: COMPLETE.json 37 2026-12-02 06:53:18, NORM.json 79 2026-12-02 06:53:19, encodings.pt 70685017 2026-12-02 06:53:32
+     shapes: {'latent': (462, 48, 1, 14, 28), 'video_latent': (462, 48, 3, 14, 28), 'video_valid': (462, 9), 'text': (128, 4096), 'text_valid': (128,), 'proprio_raw': (462, 8), 'actions_raw': (462, 7), 'action_valid': (462,), 'joint_state': (462, 7), 'joint_action': (462, 8), 'proprio': (462, 8), 'actions': (462, 7)}
+     other: {}
+  {"episode_id": "BinFill/episode_0000009", "task": "BinFill", "split": "val", "length": 629, "N": 3, "seed": 4900, "robomme_split": "train"}
+     files: COMPLETE.json 37 2026-12-02 06:53:25, NORM.json 79 2026-12-02 06:53:26, encodings.pt 95854745 2026-12-02 06:53:50
+     shapes: {'latent': (629, 48, 1, 14, 28), 'video_latent': (629, 48, 3, 14, 28), 'video_valid': (629, 9), 'text': (128, 4096), 'text_valid': (128,), 'proprio_raw': (629, 8), 'actions_raw': (629, 7), 'action_valid': (629,), 'joint_state': (629, 7), 'joint_action': (629, 8), 'proprio': (629, 8), 'actions': (629, 7)}
+     other: {}
+  {"episode_id": "BinFill/episode_0000010", "task": "BinFill", "split": "train", "length": 635, "N": 3, "seed": 5000, "robomme_split": "train"}
+     files: COMPLETE.json 37 2026-12-02 06:53:26, NORM.json 79 2026-12-02 06:53:27, encodings.pt 96758937 2026-12-02 06:54:15
+     shapes: {'latent': (635, 48, 1, 14, 28), 'video_latent': (635, 48, 3, 14, 28), 'video_valid': (635, 9), 'text': (128, 4096), 'text_valid': (128,), 'proprio_raw': (635, 8), 'actions_raw': (635, 7), 'action_valid': (635,), 'joint_state': (635, 7), 'joint_action': (635, 8), 'proprio': (635, 8), 'actions': (635, 7)}
+     other: {}
+  {"episode_id": "BinFill/episode_0000011", "task": "BinFill", "split": "train", "length": 584, "N": 3, "seed": 5100, "robomme_split": "train"}
+     files: COMPLETE.json 37 2026-12-02 06:53:29, NORM.json 79 2026-12-02 06:53:29, encodings.pt 89072537 2026-12-02 06:53:56
+     shapes: {'latent': (584, 48, 1, 14, 28), 'video_latent': (584, 48, 3, 14, 28), 'video_valid': (584, 9), 'text': (128, 4096), 'text_valid': (128,), 'proprio_raw': (584, 8), 'actions_raw': (584, 7), 'action_valid': (584,), 'joint_state': (584, 7), 'joint_action': (584, 8), 'proprio': (584, 8), 'actions': (584, 7)}
+     other: {}
+[audit] BinFill: length median 619.5; episodes 0-5 [550, 366, 883, 940, 625, 378]
+ROBOMME ROOT AUDIT DONE

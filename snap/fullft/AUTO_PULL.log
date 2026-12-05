@@ -1,0 +1,60 @@
+[pull] 2026-12-04 01:56:08 alive; at b505e23 h100_queue.txt: comment time 00:20 (clock checked)
+[pull] 2026-12-04 02:36:11 pulled 1 commit(s) -> 6eaba22 results_push health: BAD when nvidia-smi lists fewer GPUs than; files: scripts/fullft/results_push.sh 
+[pull] 2026-12-04 02:56:12 alive; at 6eaba22 results_push health: BAD when nvidia-smi lists fewer GPUs than
+[pull] 2026-12-04 03:56:15 alive; at 6eaba22 results_push health: BAD when nvidia-smi lists fewer GPUs than
+[pull] 2026-12-04 04:56:19 alive; at 6eaba22 results_push health: BAD when nvidia-smi lists fewer GPUs than
+[pull] 2026-12-04 05:56:22 alive; at 6eaba22 results_push health: BAD when nvidia-smi lists fewer GPUs than
+[pull] 2026-12-04 06:36:25 pulled 1 commit(s) -> 3813365 diag8: rj3s18_x16 split (rearrange co-trained seed 18, execute; files: scripts/fullft/diag8.py scripts/memory_v2/jobs/queue5_tasks.yaml 
+[pull] 2026-12-04 06:56:26 alive; at 3813365 diag8: rj3s18_x16 split (rearrange co-trained seed 18, execute
+[pull] 2026-12-04 07:56:29 alive; at 3813365 diag8: rj3s18_x16 split (rearrange co-trained seed 18, execute
+[pull] 2026-12-04 08:16:31 pulled 2 commit(s) -> f14c1a1 gaas pick: skip a run that failed in a job within the last 6 h; files: scripts/fullft/q5090.txt scripts/gaas/gaas_queue.txt scripts/gaas/gaas_run.pbs scripts/gaas/go/robomme_r2_ar scripts/gaas/go/robomme_r2_arprop scripts/gaas/go/robomme_r2_clock scripts/gaas/ready/robomme_r2_ar scripts/gaas/ready/robomme_r2_arprop scripts/gaas/ready/robomme_r2_clock scripts/gaas/slots.txt scripts/robomme/robomme_r2_ready.py scripts/robomme/robomme_r2_verdict.py scripts/robomme/tests
+[pull] 2026-12-04 08:56:33 alive; at f14c1a1 gaas pick: skip a run that failed in a job within the last 6 h
+[pull] 2026-12-04 09:56:36 alive; at f14c1a1 gaas pick: skip a run that failed in a job within the last 6 h
+[pull] 2026-12-04 10:56:40 alive; at f14c1a1 gaas pick: skip a run that failed in a job within the last 6 h
+[pull] 2026-12-04 11:56:43 alive; at f14c1a1 gaas pick: skip a run that failed in a job within the last 6 h
+[pull] 2026-12-04 12:56:46 alive; at f14c1a1 gaas pick: skip a run that failed in a job within the last 6 h
+[pull] 2026-12-04 13:56:50 alive; at f14c1a1 gaas pick: skip a run that failed in a job within the last 6 h
+[pull] 2026-12-04 14:36:53 pulled 1 commit(s) -> 9e5129d a40_restart.sh: stop before docker restart when a host GPU nee; files: scripts/memory_v2/jobs/a40_restart.sh 
+[pull] 2026-12-04 14:56:54 alive; at 9e5129d a40_restart.sh: stop before docker restart when a host GPU nee
+[pull] 2026-12-04 15:56:57 alive; at 9e5129d a40_restart.sh: stop before docker restart when a host GPU nee
+[pull] 2026-12-04 16:57:01 alive; at 9e5129d a40_restart.sh: stop before docker restart when a host GPU nee
+[pull] 2026-12-04 17:28:25 start on GPU18: every 10 min; checkout 9e5129d a40_restart.sh: stop before docker restart when a host GPU nee
+[pull] 2026-12-04 17:58:28 pulled 1 commit(s) -> 41982aa A100: GPU cap 2 (pool5 max_gpus + allow 0,1 now); card 42 e10 ; files: scripts/memory_v2/jobs/POOL_MAX_GPUS.json scripts/memory_v2/jobs/queue5_tasks.yaml scripts/memory_v2/pool5.py 
+[pull] 2026-12-04 18:28:29 alive; at 41982aa A100: GPU cap 2 (pool5 max_gpus + allow 0,1 now); card 42 e10 
+[pull] 2026-12-04 18:38:30 pulled 1 commit(s) -> 7dd165b A100 j9e10: put / swap prep without the per-task text fetch (p; files: scripts/memory_v2/jobs/queue5_tasks.yaml 
+[pull] 2026-12-04 19:28:33 alive; at 7dd165b A100 j9e10: put / swap prep without the per-task text fetch (p
+[pull] 2026-12-04 20:28:36 alive; at 7dd165b A100 j9e10: put / swap prep without the per-task text fetch (p
+[pull] 2026-12-04 20:38:38 pulled 1 commit(s) -> 033037f new H200: park the three filler go files (rearr_ar_h2, rearr_a; files: scripts/gaas/go_off/cover_none scripts/gaas/go_off/rearr_ar_h2 scripts/gaas/go_off/rearr_arprop_h2 
+[pull] 2026-12-04 21:28:40 alive; at 033037f new H200: park the three filler go files (rearr_ar_h2, rearr_a
+[pull] 2026-12-04 22:28:43 alive; at 033037f new H200: park the three filler go files (rearr_ar_h2, rearr_a
+[pull] 2026-12-04 23:28:47 alive; at 033037f new H200: park the three filler go files (rearr_ar_h2, rearr_a
+[pull] 2026-12-05 00:28:50 alive; at 033037f new H200: park the three filler go files (rearr_ar_h2, rearr_a
+[pull] 2026-12-05 01:28:53 alive; at 033037f new H200: park the three filler go files (rearr_ar_h2, rearr_a
+[pull] 2026-12-05 02:28:57 alive; at 033037f new H200: park the three filler go files (rearr_ar_h2, rearr_a
+[pull] 2026-12-05 03:29:00 alive; at 033037f new H200: park the three filler go files (rearr_ar_h2, rearr_a
+[pull] 2026-12-05 04:29:04 alive; at 033037f new H200: park the three filler go files (rearr_ar_h2, rearr_a
+[pull] 2026-12-05 05:29:07 alive; at 033037f new H200: park the three filler go files (rearr_ar_h2, rearr_a
+[pull] 2026-12-05 06:29:10 alive; at 033037f new H200: park the three filler go files (rearr_ar_h2, rearr_a
+[pull] 2026-12-05 06:39:11 pulled 1 commit(s) -> 46e2cd3 A40 order: card 41 verdict and the ranking second-seed cell be; files: scripts/memory_v2/jobs/queue5_tasks.yaml 
+[pull] 2026-12-05 07:29:14 alive; at 46e2cd3 A40 order: card 41 verdict and the ranking second-seed cell be
+[pull] 2026-12-05 08:29:17 alive; at 46e2cd3 A40 order: card 41 verdict and the ranking second-seed cell be
+[pull] 2026-12-05 09:29:20 alive; at 46e2cd3 A40 order: card 41 verdict and the ranking second-seed cell be
+[pull] 2026-12-05 10:29:24 alive; at 46e2cd3 A40 order: card 41 verdict and the ranking second-seed cell be
+[pull] 2026-12-05 11:29:27 alive; at 46e2cd3 A40 order: card 41 verdict and the ranking second-seed cell be
+[pull] 2026-12-05 12:29:31 alive; at 46e2cd3 A40 order: card 41 verdict and the ranking second-seed cell be
+[pull] 2026-12-05 13:29:34 alive; at 46e2cd3 A40 order: card 41 verdict and the ranking second-seed cell be
+[pull] 2026-12-05 14:29:37 alive; at 46e2cd3 A40 order: card 41 verdict and the ranking second-seed cell be
+[pull] 2026-12-05 14:39:38 pulled 1 commit(s) -> ea3a81b card 41 read ONE MODEL HOLDS BOTH: joint4_s18 (registered seed; files: scripts/fullft/gen_v23_tasks.py scripts/fullft/v23_verdict.py scripts/gaas/gaas_queue.txt scripts/gaas/go/ar_joint4 scripts/gaas/go/joint4_s18 scripts/gaas/slots.txt scripts/memory_v2/jobs/queue5_tasks.yaml 
+[pull] 2026-12-05 15:29:41 alive; at ea3a81b card 41 read ONE MODEL HOLDS BOTH: joint4_s18 (registered seed
+[pull] 2026-12-05 16:29:44 alive; at ea3a81b card 41 read ONE MODEL HOLDS BOTH: joint4_s18 (registered seed
+[pull] 2026-12-05 17:29:47 alive; at ea3a81b card 41 read ONE MODEL HOLDS BOTH: joint4_s18 (registered seed
+[pull] 2026-12-05 18:29:52 alive; at ea3a81b card 41 read ONE MODEL HOLDS BOTH: joint4_s18 (registered seed
+[pull] 2026-12-05 18:39:53 pulled 1 commit(s) -> 41be1a1 disk_forecast.py: a run whose resume.pt is kept (AUTO_CLEAN=0); files: scripts/gaas/disk_forecast.py 
+[pull] 2026-12-05 18:59:55 pulled 1 commit(s) -> fafea53 5090 / A40 (user 12-05 18:44 agreed): every 5090 GPU line not ; files: scripts/fullft/power_ok.sh scripts/fullft/q5090.txt scripts/fullft/q5090_gpu_ok.sh scripts/fullft/task_gen_5090.sh scripts/memory_v2/jobs/queue5_tasks.yaml 
+[pull] 2026-12-05 19:09:56 pulled 1 commit(s) -> a4d7096 A40: card 29's registered description (ranking split classes, ; files: scripts/memory_v2/jobs/queue5_tasks.yaml 
+[pull] 2026-12-05 19:29:57 alive; at a4d7096 A40: card 29's registered description (ranking split classes, 
+[pull] 2026-12-05 20:30:00 alive; at a4d7096 A40: card 29's registered description (ranking split classes, 
+[pull] 2026-12-05 21:30:03 alive; at a4d7096 A40: card 29's registered description (ranking split classes, 
+[pull] 2026-12-05 22:30:07 alive; at a4d7096 A40: card 29's registered description (ranking split classes, 
+[pull] 2026-12-05 22:40:08 pulled 1 commit(s) -> 5054d63 A40 order (12-05 22:4x inspection): the joint4 / swapT_joint3_; files: scripts/memory_v2/jobs/queue5_tasks.yaml 
+[pull] 2026-12-05 23:30:10 alive; at 5054d63 A40 order (12-05 22:4x inspection): the joint4 / swapT_joint3_

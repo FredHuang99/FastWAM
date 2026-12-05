@@ -1,0 +1,30 @@
+{
+ "run": "plan v22 described: d8:rearr_joint3_s18_e30_x16 beside d8:rearr_joint3_e30_x16 (rearrange_blocks)",
+ "reference": "d8:rearr_joint3_e30_x16",
+ "reference_success": 96,
+ "items": {
+  "d8:rearr_joint3_s18_e30_x16": {
+   "finished": 100,
+   "success": 90,
+   "against_reference": {
+    "scenes": 100,
+    "new": 90,
+    "ref": 96,
+    "D": -0.06,
+    "ci95": [
+     -0.13,
+     0.0
+    ],
+    "only_new": 3,
+    "only_ref": 9
+   },
+   "classes": {
+    "success": 90,
+    "stage 1, then moved block1 again (which-block error)": 8,
+    "pressed twice or more (after step 1 was complete)": 1,
+    "never pressed: block1 placed on the empty mat": 1
+   }
+  }
+ },
+ "verdict": "DESCRIBED"
+}

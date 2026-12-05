@@ -1,0 +1,139 @@
+{
+ "run": "card 33 rearrange on the H100 class: B1 at two seeds, rearr_pw on two machine classes (described)",
+ "b1": {
+  "arprop": {
+   "17": {
+    "cell": "e6:rearrange_arprop_e30",
+    "finished": 100,
+    "success": 62,
+    "classes": {
+     "success": 62,
+     "pressed twice or more (after step 1 was complete)": 18,
+     "never pressed: block1 placed on the empty mat": 17,
+     "stage 1, then moved block1 again (which-block error)": 3
+    }
+   },
+   "18": {
+    "cell": "v22:rearrange_arprop_s18_e30",
+    "finished": 100,
+    "success": 33,
+    "classes": {
+     "pressed twice or more (after step 1 was complete)": 27,
+     "never pressed: block1 placed on the empty mat": 40,
+     "success": 33
+    }
+   }
+  },
+  "ar": {
+   "17": {
+    "cell": "e6:rearrange_ar_e30",
+    "finished": 100,
+    "success": 29,
+    "classes": {
+     "never pressed: block1 placed on the empty mat": 33,
+     "pressed twice or more (after step 1 was complete)": 34,
+     "success": 29,
+     "stage 1, then moved block1 again (which-block error)": 4
+    }
+   },
+   "18": {
+    "cell": "v22:rearrange_ar_s18_e30",
+    "finished": 100,
+    "success": 81,
+    "classes": {
+     "success": 81,
+     "pressed twice or more (after step 1 was complete)": 18,
+     "never pressed: block1 placed on the empty mat": 1
+    }
+   }
+  },
+  "pooled (arprop - ar)": {
+   "D": -0.075,
+   "ci95": [
+    -0.15,
+    0.0
+   ],
+   "pairs_per_seed": [
+    100,
+    100
+   ],
+   "b1_verdict_stands": "LEDGER HELPS (62 vs 29, seed 17)"
+  }
+ },
+ "rearr_pw": {
+  "v20:rearr_pw_e30": {
+   "machine_class": "H200",
+   "seed": 17,
+   "finished": 100,
+   "success": 93,
+   "classes": {
+    "success": 93,
+    "never pressed: block1 placed on the empty mat": 4,
+    "stage 1, then moved block1 again (which-block error)": 2,
+    "pressed too early (block1 not on the empty mat at the press)": 1
+   }
+  },
+  "v21:rearr_pw_s18_e30": {
+   "machine_class": "H200",
+   "seed": 18,
+   "finished": 100,
+   "success": 61,
+   "classes": {
+    "never pressed: block1 placed on the empty mat": 17,
+    "success": 61,
+    "pressed twice or more (after step 1 was complete)": 22
+   }
+  },
+  "v22:rearr_pw_h100_e30": {
+   "machine_class": "H100",
+   "seed": 17,
+   "finished": 100,
+   "success": 76,
+   "classes": {
+    "success": 76,
+    "never pressed: block1 placed on the empty mat": 15,
+    "stage 1, then moved block1 again (which-block error)": 9
+   }
+  },
+  "v22:rearr_pw_h100_s18_e30": {
+   "machine_class": "H100",
+   "seed": 18,
+   "finished": 100,
+   "success": 81,
+   "classes": {
+    "success": 81,
+    "stage 1, then moved block1 again (which-block error)": 11,
+    "never pressed: block1 placed on the empty mat": 3,
+    "stage 1, second step never started (block2 never lifted)": 1,
+    "pressed twice or more (after step 1 was complete)": 4
+   }
+  },
+  "v22:rearr_pw_rp_e30": {
+   "machine_class": "H200 re-run",
+   "seed": 17,
+   "finished": 100,
+   "success": 63,
+   "classes": {
+    "success": 63,
+    "pressed twice or more (after step 1 was complete)": 28,
+    "stage 1, second step never started (block2 never lifted)": 4,
+    "stage 1, then moved block1 again (which-block error)": 3,
+    "never pressed: block1 placed on the empty mat": 2
+   }
+  },
+  "v22:rearr_pw_s18_rp_e30": {
+   "machine_class": "H200 re-run",
+   "seed": 18,
+   "finished": 100,
+   "success": 86,
+   "classes": {
+    "success": 86,
+    "stage 1, then moved block1 again (which-block error)": 3,
+    "stage 1, second step never started (block2 never lifted)": 4,
+    "pressed twice or more (after step 1 was complete)": 4,
+    "never pressed: block1 placed on the empty mat": 3
+   }
+  }
+ },
+ "verdict": "DESCRIBED"
+}

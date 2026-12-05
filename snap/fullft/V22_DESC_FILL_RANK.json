@@ -1,0 +1,24 @@
+{
+ "run": "plan v22 described: v22:ranking_arprop_s18_e30 beside e6:ranking_arprop_e30 (blocks_ranking_try)",
+ "reference": "e6:ranking_arprop_e30",
+ "reference_success": 65,
+ "items": {
+  "v22:ranking_arprop_s18_e30": {
+   "finished": 100,
+   "success": 57,
+   "against_reference": {
+    "scenes": 100,
+    "new": 57,
+    "ref": 65,
+    "D": -0.08,
+    "ci95": [
+     -0.23,
+     0.06
+    ],
+    "only_new": 24,
+    "only_ref": 32
+   }
+  }
+ },
+ "verdict": "DESCRIBED"
+}

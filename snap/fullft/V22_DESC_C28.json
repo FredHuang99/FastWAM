@@ -1,0 +1,51 @@
+{
+ "run": "plan v22 described: v22:rearr_ar_pw_s18_e30 / v22:rearr_arprop_pw_s18_e30 beside v21:rearr_pw_s18_e30 (rearrange_blocks)",
+ "reference": "v21:rearr_pw_s18_e30",
+ "reference_success": 61,
+ "items": {
+  "v22:rearr_ar_pw_s18_e30": {
+   "finished": 100,
+   "success": 69,
+   "against_reference": {
+    "scenes": 100,
+    "new": 69,
+    "ref": 61,
+    "D": 0.08,
+    "ci95": [
+     -0.05,
+     0.21
+    ],
+    "only_new": 26,
+    "only_ref": 18
+   },
+   "classes": {
+    "success": 69,
+    "never pressed: block1 placed on the empty mat": 3,
+    "pressed twice or more (after step 1 was complete)": 24,
+    "stage 1, then moved block1 again (which-block error)": 4
+   }
+  },
+  "v22:rearr_arprop_pw_s18_e30": {
+   "finished": 100,
+   "success": 67,
+   "against_reference": {
+    "scenes": 100,
+    "new": 67,
+    "ref": 61,
+    "D": 0.06,
+    "ci95": [
+     -0.07,
+     0.19
+    ],
+    "only_new": 25,
+    "only_ref": 19
+   },
+   "classes": {
+    "success": 67,
+    "never pressed: block1 placed on the empty mat": 10,
+    "pressed twice or more (after step 1 was complete)": 23
+   }
+  }
+ },
+ "verdict": "DESCRIBED"
+}

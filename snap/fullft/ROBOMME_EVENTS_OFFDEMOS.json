@@ -1,0 +1,1984 @@
+{
+ "run": "RoboMME check 30: the demos off the common offset (described after the count)",
+ "lift_m": 0.03,
+ "tasks": {
+  "PickXtimes": {
+   "demos": 100,
+   "closes_minus_N": {
+    "1": 94,
+    "2": 6
+   },
+   "lifted_closes_minus_N": {
+    "0": 94,
+    "1": 6
+   },
+   "unlifted_closes_per_demo": {
+    "1": 100
+   },
+   "off_demos": {
+    "PickXtimes/episode_0000000": {
+     "task": "PickXtimes",
+     "N": 2,
+     "split": "train",
+     "length": 529,
+     "closes": 4,
+     "lifted": 3,
+     "rows": [
+      {
+       "close": 82,
+       "next_open": 166,
+       "z_close": 0.0184,
+       "z_max_until_open": 0.1538,
+       "lift": 0.1354,
+       "top_between": true,
+       "lifted": true
+      },
+      {
+       "close": 244,
+       "next_open": 274,
+       "z_close": 0.0589,
+       "z_max_until_open": 0.1516,
+       "lift": 0.0927,
+       "top_between": false,
+       "lifted": true
+      },
+      {
+       "close": 314,
+       "next_open": 380,
+       "z_close": 0.0211,
+       "z_max_until_open": 0.1487,
+       "lift": 0.1277,
+       "top_between": true,
+       "lifted": true
+      },
+      {
+       "close": 464,
+       "next_open": null,
+       "z_close": 0.1491,
+       "z_max_until_open": 0.1493,
+       "lift": 0.0002,
+       "top_between": false,
+       "lifted": false
+      }
+     ],
+     "gripper_runs": [
+      [
+       1.0,
+       0,
+       81
+      ],
+      [
+       0.0,
+       82,
+       165
+      ],
+      [
+       1.0,
+       166,
+       243
+      ],
+      [
+       0.0,
+       244,
+       273
+      ],
+      [
+       1.0,
+       274,
+       313
+      ],
+      [
+       0.0,
+       314,
+       379
+      ],
+      [
+       1.0,
+       380,
+       463
+      ],
+      [
+       0.0,
+       464,
+       528
+      ]
+     ],
+     "events": [
+      [
+       78,
+       "bottom"
+      ],
+      [
+       82,
+       "close"
+      ],
+      [
+       111,
+       "top"
+      ],
+      [
+       166,
+       "open"
+      ],
+      [
+       197,
+       "top"
+      ],
+      [
+       244,
+       "close"
+      ],
+      [
+       274,
+       "open"
+      ],
+      [
+       313,
+       "bottom"
+      ],
+      [
+       314,
+       "close"
+      ],
+      [
+       348,
+       "top"
+      ],
+      [
+       380,
+       "open"
+      ],
+      [
+       464,
+       "close"
+      ],
+      [
+       496,
+       "bottom"
+      ]
+     ]
+    },
+    "PickXtimes/episode_0000001": {
+     "task": "PickXtimes",
+     "N": 3,
+     "split": "train",
+     "length": 628,
+     "closes": 5,
+     "lifted": 4,
+     "rows": [
+      {
+       "close": 85,
+       "next_open": 175,
+       "z_close": 0.0176,
+       "z_max_until_open": 0.1533,
+       "lift": 0.1357,
+       "top_between": true,
+       "lifted": true
+      },
+      {
+       "close": 246,
+       "next_open": 270,
+       "z_close": 0.0612,
+       "z_max_until_open": 0.1474,
+       "lift": 0.0862,
+       "top_between": false,
+       "lifted": true
+      },
+      {
+       "close": 308,
+       "next_open": 369,
+       "z_close": 0.0208,
+       "z_max_until_open": 0.1484,
+       "lift": 0.1276,
+       "top_between": true,
+       "lifted": true
+      },
+      {
+       "close": 444,
+       "next_open": 505,
+       "z_close": 0.0211,
+       "z_max_until_open": 0.1485,
+       "lift": 0.1274,
+       "top_between": true,
+       "lifted": true
+      },
+      {
+       "close": 570,
+       "next_open": null,
+       "z_close": 0.148,
+       "z_max_until_open": 0.148,
+       "lift": 0.0,
+       "top_between": false,
+       "lifted": false
+      }
+     ],
+     "gripper_runs": [
+      [
+       1.0,
+       0,
+       84
+      ],
+      [
+       0.0,
+       85,
+       174
+      ],
+      [
+       1.0,
+       175,
+       245
+      ],
+      [
+       0.0,
+       246,
+       269
+      ],
+      [
+       1.0,
+       270,
+       307
+      ],
+      [
+       0.0,
+       308,
+       368
+      ],
+      [
+       1.0,
+       369,
+       443
+      ],
+      [
+       0.0,
+       444,
+       504
+      ],
+      [
+       1.0,
+       505,
+       569
+      ],
+      [
+       0.0,
+       570,
+       627
+      ]
+     ],
+     "events": [
+      [
+       85,
+       "close"
+      ],
+      [
+       112,
+       "top"
+      ],
+      [
+       170,
+       "bottom"
+      ],
+      [
+       175,
+       "open"
+      ],
+      [
+       204,
+       "top"
+      ],
+      [
+       246,
+       "close"
+      ],
+      [
+       270,
+       "open"
+      ],
+      [
+       279,
+       "top"
+      ],
+      [
+       307,
+       "bottom"
+      ],
+      [
+       308,
+       "close"
+      ],
+      [
+       340,
+       "top"
+      ],
+      [
+       364,
+       "bottom"
+      ],
+      [
+       369,
+       "open"
+      ],
+      [
+       398,
+       "top"
+      ],
+      [
+       443,
+       "bottom"
+      ],
+      [
+       444,
+       "close"
+      ],
+      [
+       476,
+       "top"
+      ],
+      [
+       501,
+       "bottom"
+      ],
+      [
+       505,
+       "open"
+      ],
+      [
+       570,
+       "close"
+      ],
+      [
+       601,
+       "bottom"
+      ]
+     ]
+    },
+    "PickXtimes/episode_0000002": {
+     "task": "PickXtimes",
+     "N": 2,
+     "split": "train",
+     "length": 478,
+     "closes": 4,
+     "lifted": 3,
+     "rows": [
+      {
+       "close": 72,
+       "next_open": 99,
+       "z_close": 0.057,
+       "z_max_until_open": 0.1535,
+       "lift": 0.0965,
+       "top_between": true,
+       "lifted": true
+      },
+      {
+       "close": 140,
+       "next_open": 223,
+       "z_close": 0.0204,
+       "z_max_until_open": 0.1543,
+       "lift": 0.1339,
+       "top_between": true,
+       "lifted": true
+      },
+      {
+       "close": 300,
+       "next_open": 355,
+       "z_close": 0.0212,
+       "z_max_until_open": 0.1484,
+       "lift": 0.1272,
+       "top_between": true,
+       "lifted": true
+      },
+      {
+       "close": 417,
+       "next_open": null,
+       "z_close": 0.1481,
+       "z_max_until_open": 0.1501,
+       "lift": 0.0021,
+       "top_between": false,
+       "lifted": false
+      }
+     ],
+     "gripper_runs": [
+      [
+       1.0,
+       0,
+       71
+      ],
+      [
+       0.0,
+       72,
+       98
+      ],
+      [
+       1.0,
+       99,
+       139
+      ],
+      [
+       0.0,
+       140,
+       222
+      ],
+      [
+       1.0,
+       223,
+       299
+      ],
+      [
+       0.0,
+       300,
+       354
+      ],
+      [
+       1.0,
+       355,
+       416
+      ],
+      [
+       0.0,
+       417,
+       477
+      ]
+     ],
+     "events": [
+      [
+       72,
+       "close"
+      ],
+      [
+       95,
+       "top"
+      ],
+      [
+       99,
+       "open"
+      ],
+      [
+       140,
+       "close"
+      ],
+      [
+       166,
+       "top"
+      ],
+      [
+       217,
+       "bottom"
+      ],
+      [
+       223,
+       "open"
+      ],
+      [
+       252,
+       "top"
+      ],
+      [
+       299,
+       "bottom"
+      ],
+      [
+       300,
+       "close"
+      ],
+      [
+       331,
+       "top"
+      ],
+      [
+       354,
+       "bottom"
+      ],
+      [
+       355,
+       "open"
+      ],
+      [
+       417,
+       "close"
+      ],
+      [
+       445,
+       "bottom"
+      ]
+     ]
+    },
+    "PickXtimes/episode_0000003": {
+     "task": "PickXtimes",
+     "N": 4,
+     "split": "train",
+     "length": 814,
+     "closes": 6,
+     "lifted": 5,
+     "rows": [
+      {
+       "close": 89,
+       "next_open": 174,
+       "z_close": 0.0169,
+       "z_max_until_open": 0.1483,
+       "lift": 0.1314,
+       "top_between": true,
+       "lifted": true
+      },
+      {
+       "close": 257,
+       "next_open": 285,
+       "z_close": 0.0213,
+       "z_max_until_open": 0.1468,
+       "lift": 0.1255,
+       "top_between": false,
+       "lifted": true
+      },
+      {
+       "close": 340,
+       "next_open": 401,
+       "z_close": 0.0212,
+       "z_max_until_open": 0.1483,
+       "lift": 0.1271,
+       "top_between": true,
+       "lifted": true
+      },
+      {
+       "close": 477,
+       "next_open": 538,
+       "z_close": 0.0213,
+       "z_max_until_open": 0.1483,
+       "lift": 0.127,
+       "top_between": true,
+       "lifted": true
+      },
+      {
+       "close": 613,
+       "next_open": 673,
+       "z_close": 0.0214,
+       "z_max_until_open": 0.1488,
+       "lift": 0.1274,
+       "top_between": true,
+       "lifted": true
+      },
+      {
+       "close": 743,
+       "next_open": null,
+       "z_close": 0.1466,
+       "z_max_until_open": 0.1512,
+       "lift": 0.0047,
+       "top_between": false,
+       "lifted": false
+      }
+     ],
+     "gripper_runs": [
+      [
+       1.0,
+       0,
+       88
+      ],
+      [
+       0.0,
+       89,
+       173
+      ],
+      [
+       1.0,
+       174,
+       256
+      ],
+      [
+       0.0,
+       257,
+       284
+      ],
+      [
+       1.0,
+       285,
+       339
+      ],
+      [
+       0.0,
+       340,
+       400
+      ],
+      [
+       1.0,
+       401,
+       476
+      ],
+      [
+       0.0,
+       477,
+       537
+      ],
+      [
+       1.0,
+       538,
+       612
+      ],
+      [
+       0.0,
+       613,
+       672
+      ],
+      [
+       1.0,
+       673,
+       742
+      ],
+      [
+       0.0,
+       743,
+       813
+      ]
+     ],
+     "events": [
+      [
+       89,
+       "close"
+      ],
+      [
+       144,
+       "top"
+      ],
+      [
+       168,
+       "bottom"
+      ],
+      [
+       174,
+       "open"
+      ],
+      [
+       203,
+       "top"
+      ],
+      [
+       257,
+       "close"
+      ],
+      [
+       285,
+       "open"
+      ],
+      [
+       307,
+       "top"
+      ],
+      [
+       339,
+       "bottom"
+      ],
+      [
+       340,
+       "close"
+      ],
+      [
+       371,
+       "top"
+      ],
+      [
+       396,
+       "bottom"
+      ],
+      [
+       401,
+       "open"
+      ],
+      [
+       431,
+       "top"
+      ],
+      [
+       476,
+       "bottom"
+      ],
+      [
+       477,
+       "close"
+      ],
+      [
+       508,
+       "top"
+      ],
+      [
+       533,
+       "bottom"
+      ],
+      [
+       538,
+       "open"
+      ],
+      [
+       568,
+       "top"
+      ],
+      [
+       613,
+       "close"
+      ],
+      [
+       643,
+       "top"
+      ],
+      [
+       667,
+       "bottom"
+      ],
+      [
+       673,
+       "open"
+      ],
+      [
+       743,
+       "close"
+      ],
+      [
+       777,
+       "bottom"
+      ]
+     ]
+    },
+    "PickXtimes/episode_0000004": {
+     "task": "PickXtimes",
+     "N": 3,
+     "split": "train",
+     "length": 645,
+     "closes": 5,
+     "lifted": 4,
+     "rows": [
+      {
+       "close": 81,
+       "next_open": 165,
+       "z_close": 0.0187,
+       "z_max_until_open": 0.1496,
+       "lift": 0.1309,
+       "top_between": true,
+       "lifted": true
+      },
+      {
+       "close": 236,
+       "next_open": 290,
+       "z_close": 0.0185,
+       "z_max_until_open": 0.1486,
+       "lift": 0.1301,
+       "top_between": true,
+       "lifted": true
+      },
+      {
+       "close": 375,
+       "next_open": 406,
+       "z_close": 0.0184,
+       "z_max_until_open": 0.1528,
+       "lift": 0.1345,
+       "top_between": true,
+       "lifted": true
+      },
+      {
+       "close": 462,
+       "next_open": 517,
+       "z_close": 0.0192,
+       "z_max_until_open": 0.1491,
+       "lift": 0.13,
+       "top_between": true,
+       "lifted": true
+      },
+      {
+       "close": 585,
+       "next_open": null,
+       "z_close": 0.1472,
+       "z_max_until_open": 0.1481,
+       "lift": 0.0009,
+       "top_between": false,
+       "lifted": false
+      }
+     ],
+     "gripper_runs": [
+      [
+       1.0,
+       0,
+       80
+      ],
+      [
+       0.0,
+       81,
+       164
+      ],
+      [
+       1.0,
+       165,
+       235
+      ],
+      [
+       0.0,
+       236,
+       289
+      ],
+      [
+       1.0,
+       290,
+       374
+      ],
+      [
+       0.0,
+       375,
+       405
+      ],
+      [
+       1.0,
+       406,
+       461
+      ],
+      [
+       0.0,
+       462,
+       516
+      ],
+      [
+       1.0,
+       517,
+       584
+      ],
+      [
+       0.0,
+       585,
+       644
+      ]
+     ],
+     "events": [
+      [
+       80,
+       "bottom"
+      ],
+      [
+       81,
+       "close"
+      ],
+      [
+       111,
+       "top"
+      ],
+      [
+       165,
+       "open"
+      ],
+      [
+       206,
+       "top"
+      ],
+      [
+       236,
+       "close"
+      ],
+      [
+       267,
+       "top"
+      ],
+      [
+       290,
+       "open"
+      ],
+      [
+       348,
+       "top"
+      ],
+      [
+       375,
+       "close"
+      ],
+      [
+       402,
+       "top"
+      ],
+      [
+       406,
+       "open"
+      ],
+      [
+       462,
+       "close"
+      ],
+      [
+       494,
+       "top"
+      ],
+      [
+       517,
+       "open"
+      ],
+      [
+       585,
+       "close"
+      ],
+      [
+       617,
+       "bottom"
+      ]
+     ]
+    },
+    "PickXtimes/episode_0000005": {
+     "task": "PickXtimes",
+     "N": 2,
+     "split": "train",
+     "length": 576,
+     "closes": 4,
+     "lifted": 3,
+     "rows": [
+      {
+       "close": 97,
+       "next_open": 185,
+       "z_close": 0.0182,
+       "z_max_until_open": 0.1497,
+       "lift": 0.1315,
+       "top_between": true,
+       "lifted": true
+      },
+      {
+       "close": 277,
+       "next_open": 312,
+       "z_close": 0.0209,
+       "z_max_until_open": 0.1481,
+       "lift": 0.1272,
+       "top_between": false,
+       "lifted": true
+      },
+      {
+       "close": 371,
+       "next_open": 444,
+       "z_close": 0.0191,
+       "z_max_until_open": 0.1493,
+       "lift": 0.1302,
+       "top_between": true,
+       "lifted": true
+      },
+      {
+       "close": 512,
+       "next_open": null,
+       "z_close": 0.1494,
+       "z_max_until_open": 0.1497,
+       "lift": 0.0003,
+       "top_between": false,
+       "lifted": false
+      }
+     ],
+     "gripper_runs": [
+      [
+       1.0,
+       0,
+       96
+      ],
+      [
+       0.0,
+       97,
+       184
+      ],
+      [
+       1.0,
+       185,
+       276
+      ],
+      [
+       0.0,
+       277,
+       311
+      ],
+      [
+       1.0,
+       312,
+       370
+      ],
+      [
+       0.0,
+       371,
+       443
+      ],
+      [
+       1.0,
+       444,
+       511
+      ],
+      [
+       0.0,
+       512,
+       575
+      ]
+     ],
+     "events": [
+      [
+       93,
+       "bottom"
+      ],
+      [
+       97,
+       "close"
+      ],
+      [
+       151,
+       "top"
+      ],
+      [
+       184,
+       "bottom"
+      ],
+      [
+       185,
+       "open"
+      ],
+      [
+       247,
+       "top"
+      ],
+      [
+       277,
+       "close"
+      ],
+      [
+       312,
+       "open"
+      ],
+      [
+       332,
+       "top"
+      ],
+      [
+       367,
+       "bottom"
+      ],
+      [
+       371,
+       "close"
+      ],
+      [
+       411,
+       "top"
+      ],
+      [
+       444,
+       "open"
+      ],
+      [
+       512,
+       "close"
+      ],
+      [
+       544,
+       "bottom"
+      ]
+     ]
+    }
+   }
+  },
+  "BinFill": {
+   "demos": 100,
+   "closes_minus_N": {
+    "1": 94,
+    "2": 6
+   },
+   "lifted_closes_minus_N": {
+    "0": 94,
+    "1": 6
+   },
+   "unlifted_closes_per_demo": {
+    "1": 100
+   },
+   "off_demos": {
+    "BinFill/episode_0000000": {
+     "task": "BinFill",
+     "N": 2,
+     "split": "train",
+     "length": 550,
+     "closes": 4,
+     "lifted": 3,
+     "rows": [
+      {
+       "close": 75,
+       "next_open": 135,
+       "z_close": 0.0179,
+       "z_max_until_open": 0.201,
+       "lift": 0.1831,
+       "top_between": true,
+       "lifted": true
+      },
+      {
+       "close": 244,
+       "next_open": 275,
+       "z_close": 0.0589,
+       "z_max_until_open": 0.1491,
+       "lift": 0.0902,
+       "top_between": false,
+       "lifted": true
+      },
+      {
+       "close": 322,
+       "next_open": 404,
+       "z_close": 0.019,
+       "z_max_until_open": 0.1964,
+       "lift": 0.1774,
+       "top_between": false,
+       "lifted": true
+      },
+      {
+       "close": 484,
+       "next_open": null,
+       "z_close": 0.1487,
+       "z_max_until_open": 0.1499,
+       "lift": 0.0012,
+       "top_between": false,
+       "lifted": false
+      }
+     ],
+     "gripper_runs": [
+      [
+       1.0,
+       0,
+       74
+      ],
+      [
+       0.0,
+       75,
+       134
+      ],
+      [
+       1.0,
+       135,
+       243
+      ],
+      [
+       0.0,
+       244,
+       274
+      ],
+      [
+       1.0,
+       275,
+       321
+      ],
+      [
+       0.0,
+       322,
+       403
+      ],
+      [
+       1.0,
+       404,
+       483
+      ],
+      [
+       0.0,
+       484,
+       549
+      ]
+     ],
+     "events": [
+      [
+       75,
+       "close"
+      ],
+      [
+       130,
+       "top"
+      ],
+      [
+       135,
+       "open"
+      ],
+      [
+       244,
+       "close"
+      ],
+      [
+       275,
+       "open"
+      ],
+      [
+       284,
+       "top"
+      ],
+      [
+       318,
+       "bottom"
+      ],
+      [
+       322,
+       "close"
+      ],
+      [
+       404,
+       "open"
+      ],
+      [
+       438,
+       "top"
+      ],
+      [
+       484,
+       "close"
+      ],
+      [
+       517,
+       "bottom"
+      ]
+     ]
+    },
+    "BinFill/episode_0000001": {
+     "task": "BinFill",
+     "N": 1,
+     "split": "train",
+     "length": 366,
+     "closes": 3,
+     "lifted": 2,
+     "rows": [
+      {
+       "close": 83,
+       "next_open": 111,
+       "z_close": 0.0582,
+       "z_max_until_open": 0.1554,
+       "lift": 0.0972,
+       "top_between": false,
+       "lifted": true
+      },
+      {
+       "close": 148,
+       "next_open": 215,
+       "z_close": 0.0206,
+       "z_max_until_open": 0.1996,
+       "lift": 0.179,
+       "top_between": true,
+       "lifted": true
+      },
+      {
+       "close": 287,
+       "next_open": null,
+       "z_close": 0.1477,
+       "z_max_until_open": 0.1497,
+       "lift": 0.0019,
+       "top_between": false,
+       "lifted": false
+      }
+     ],
+     "gripper_runs": [
+      [
+       1.0,
+       0,
+       82
+      ],
+      [
+       0.0,
+       83,
+       110
+      ],
+      [
+       1.0,
+       111,
+       147
+      ],
+      [
+       0.0,
+       148,
+       214
+      ],
+      [
+       1.0,
+       215,
+       286
+      ],
+      [
+       0.0,
+       287,
+       365
+      ]
+     ],
+     "events": [
+      [
+       83,
+       "close"
+      ],
+      [
+       111,
+       "open"
+      ],
+      [
+       148,
+       "close"
+      ],
+      [
+       211,
+       "top"
+      ],
+      [
+       215,
+       "open"
+      ],
+      [
+       287,
+       "close"
+      ],
+      [
+       325,
+       "bottom"
+      ]
+     ]
+    },
+    "BinFill/episode_0000002": {
+     "task": "BinFill",
+     "N": 4,
+     "split": "train",
+     "length": 883,
+     "closes": 6,
+     "lifted": 5,
+     "rows": [
+      {
+       "close": 80,
+       "next_open": 105,
+       "z_close": 0.0578,
+       "z_max_until_open": 0.1479,
+       "lift": 0.0901,
+       "top_between": false,
+       "lifted": true
+      },
+      {
+       "close": 143,
+       "next_open": 201,
+       "z_close": 0.0218,
+       "z_max_until_open": 0.1995,
+       "lift": 0.1778,
+       "top_between": true,
+       "lifted": true
+      },
+      {
+       "close": 307,
+       "next_open": 369,
+       "z_close": 0.0207,
+       "z_max_until_open": 0.1997,
+       "lift": 0.179,
+       "top_between": true,
+       "lifted": true
+      },
+      {
+       "close": 490,
+       "next_open": 567,
+       "z_close": 0.0202,
+       "z_max_until_open": 0.1993,
+       "lift": 0.1791,
+       "top_between": true,
+       "lifted": true
+      },
+      {
+       "close": 663,
+       "next_open": 737,
+       "z_close": 0.0208,
+       "z_max_until_open": 0.1993,
+       "lift": 0.1785,
+       "top_between": true,
+       "lifted": true
+      },
+      {
+       "close": 821,
+       "next_open": null,
+       "z_close": 0.1496,
+       "z_max_until_open": 0.1518,
+       "lift": 0.0022,
+       "top_between": false,
+       "lifted": false
+      }
+     ],
+     "gripper_runs": [
+      [
+       1.0,
+       0,
+       79
+      ],
+      [
+       0.0,
+       80,
+       104
+      ],
+      [
+       1.0,
+       105,
+       142
+      ],
+      [
+       0.0,
+       143,
+       200
+      ],
+      [
+       1.0,
+       201,
+       306
+      ],
+      [
+       0.0,
+       307,
+       368
+      ],
+      [
+       1.0,
+       369,
+       489
+      ],
+      [
+       0.0,
+       490,
+       566
+      ],
+      [
+       1.0,
+       567,
+       662
+      ],
+      [
+       0.0,
+       663,
+       736
+      ],
+      [
+       1.0,
+       737,
+       820
+      ],
+      [
+       0.0,
+       821,
+       882
+      ]
+     ],
+     "events": [
+      [
+       80,
+       "close"
+      ],
+      [
+       105,
+       "open"
+      ],
+      [
+       114,
+       "top"
+      ],
+      [
+       142,
+       "bottom"
+      ],
+      [
+       143,
+       "close"
+      ],
+      [
+       200,
+       "top"
+      ],
+      [
+       201,
+       "open"
+      ],
+      [
+       307,
+       "close"
+      ],
+      [
+       368,
+       "top"
+      ],
+      [
+       369,
+       "open"
+      ],
+      [
+       490,
+       "close"
+      ],
+      [
+       562,
+       "top"
+      ],
+      [
+       567,
+       "open"
+      ],
+      [
+       663,
+       "close"
+      ],
+      [
+       732,
+       "top"
+      ],
+      [
+       737,
+       "open"
+      ],
+      [
+       821,
+       "close"
+      ],
+      [
+       850,
+       "bottom"
+      ]
+     ]
+    },
+    "BinFill/episode_0000003": {
+     "task": "BinFill",
+     "N": 4,
+     "split": "train",
+     "length": 940,
+     "closes": 6,
+     "lifted": 5,
+     "rows": [
+      {
+       "close": 79,
+       "next_open": 142,
+       "z_close": 0.0186,
+       "z_max_until_open": 0.1999,
+       "lift": 0.1813,
+       "top_between": true,
+       "lifted": true
+      },
+      {
+       "close": 247,
+       "next_open": 321,
+       "z_close": 0.019,
+       "z_max_until_open": 0.1991,
+       "lift": 0.1801,
+       "top_between": true,
+       "lifted": true
+      },
+      {
+       "close": 439,
+       "next_open": 475,
+       "z_close": 0.019,
+       "z_max_until_open": 0.1492,
+       "lift": 0.1303,
+       "top_between": true,
+       "lifted": true
+      },
+      {
+       "close": 542,
+       "next_open": 636,
+       "z_close": 0.0194,
+       "z_max_until_open": 0.1943,
+       "lift": 0.1749,
+       "top_between": false,
+       "lifted": true
+      },
+      {
+       "close": 743,
+       "next_open": 802,
+       "z_close": 0.0205,
+       "z_max_until_open": 0.1996,
+       "lift": 0.1791,
+       "top_between": true,
+       "lifted": true
+      },
+      {
+       "close": 880,
+       "next_open": null,
+       "z_close": 0.1477,
+       "z_max_until_open": 0.1482,
+       "lift": 0.0005,
+       "top_between": false,
+       "lifted": false
+      }
+     ],
+     "gripper_runs": [
+      [
+       1.0,
+       0,
+       78
+      ],
+      [
+       0.0,
+       79,
+       141
+      ],
+      [
+       1.0,
+       142,
+       246
+      ],
+      [
+       0.0,
+       247,
+       320
+      ],
+      [
+       1.0,
+       321,
+       438
+      ],
+      [
+       0.0,
+       439,
+       474
+      ],
+      [
+       1.0,
+       475,
+       541
+      ],
+      [
+       0.0,
+       542,
+       635
+      ],
+      [
+       1.0,
+       636,
+       742
+      ],
+      [
+       0.0,
+       743,
+       801
+      ],
+      [
+       1.0,
+       802,
+       879
+      ],
+      [
+       0.0,
+       880,
+       939
+      ]
+     ],
+     "events": [
+      [
+       79,
+       "close"
+      ],
+      [
+       139,
+       "top"
+      ],
+      [
+       142,
+       "open"
+      ],
+      [
+       247,
+       "close"
+      ],
+      [
+       252,
+       "bottom"
+      ],
+      [
+       319,
+       "top"
+      ],
+      [
+       321,
+       "open"
+      ],
+      [
+       435,
+       "bottom"
+      ],
+      [
+       439,
+       "close"
+      ],
+      [
+       474,
+       "top"
+      ],
+      [
+       475,
+       "open"
+      ],
+      [
+       542,
+       "close"
+      ],
+      [
+       636,
+       "open"
+      ],
+      [
+       669,
+       "top"
+      ],
+      [
+       742,
+       "bottom"
+      ],
+      [
+       743,
+       "close"
+      ],
+      [
+       801,
+       "top"
+      ],
+      [
+       802,
+       "open"
+      ],
+      [
+       880,
+       "close"
+      ],
+      [
+       909,
+       "bottom"
+      ]
+     ]
+    },
+    "BinFill/episode_0000004": {
+     "task": "BinFill",
+     "N": 2,
+     "split": "train",
+     "length": 625,
+     "closes": 4,
+     "lifted": 3,
+     "rows": [
+      {
+       "close": 101,
+       "next_open": 139,
+       "z_close": 0.05,
+       "z_max_until_open": 0.148,
+       "lift": 0.098,
+       "top_between": false,
+       "lifted": true
+      },
+      {
+       "close": 202,
+       "next_open": 293,
+       "z_close": 0.0212,
+       "z_max_until_open": 0.1968,
+       "lift": 0.1756,
+       "top_between": false,
+       "lifted": true
+      },
+      {
+       "close": 409,
+       "next_open": 491,
+       "z_close": 0.0194,
+       "z_max_until_open": 0.1967,
+       "lift": 0.1773,
+       "top_between": false,
+       "lifted": true
+      },
+      {
+       "close": 564,
+       "next_open": null,
+       "z_close": 0.1494,
+       "z_max_until_open": 0.1494,
+       "lift": 0.0001,
+       "top_between": false,
+       "lifted": false
+      }
+     ],
+     "gripper_runs": [
+      [
+       1.0,
+       0,
+       100
+      ],
+      [
+       0.0,
+       101,
+       138
+      ],
+      [
+       1.0,
+       139,
+       201
+      ],
+      [
+       0.0,
+       202,
+       292
+      ],
+      [
+       1.0,
+       293,
+       408
+      ],
+      [
+       0.0,
+       409,
+       490
+      ],
+      [
+       1.0,
+       491,
+       563
+      ],
+      [
+       0.0,
+       564,
+       624
+      ]
+     ],
+     "events": [
+      [
+       97,
+       "bottom"
+      ],
+      [
+       101,
+       "close"
+      ],
+      [
+       139,
+       "open"
+      ],
+      [
+       158,
+       "top"
+      ],
+      [
+       201,
+       "bottom"
+      ],
+      [
+       202,
+       "close"
+      ],
+      [
+       293,
+       "open"
+      ],
+      [
+       326,
+       "top"
+      ],
+      [
+       408,
+       "bottom"
+      ],
+      [
+       409,
+       "close"
+      ],
+      [
+       491,
+       "open"
+      ],
+      [
+       525,
+       "top"
+      ],
+      [
+       564,
+       "close"
+      ],
+      [
+       596,
+       "bottom"
+      ]
+     ]
+    },
+    "BinFill/episode_0000005": {
+     "task": "BinFill",
+     "N": 1,
+     "split": "train",
+     "length": 378,
+     "closes": 3,
+     "lifted": 2,
+     "rows": [
+      {
+       "close": 92,
+       "next_open": 121,
+       "z_close": 0.019,
+       "z_max_until_open": 0.1457,
+       "lift": 0.1267,
+       "top_between": false,
+       "lifted": true
+      },
+      {
+       "close": 174,
+       "next_open": 235,
+       "z_close": 0.0185,
+       "z_max_until_open": 0.1991,
+       "lift": 0.1806,
+       "top_between": true,
+       "lifted": true
+      },
+      {
+       "close": 312,
+       "next_open": null,
+       "z_close": 0.15,
+       "z_max_until_open": 0.15,
+       "lift": 0.0,
+       "top_between": false,
+       "lifted": false
+      }
+     ],
+     "gripper_runs": [
+      [
+       1.0,
+       0,
+       91
+      ],
+      [
+       0.0,
+       92,
+       120
+      ],
+      [
+       1.0,
+       121,
+       173
+      ],
+      [
+       0.0,
+       174,
+       234
+      ],
+      [
+       1.0,
+       235,
+       311
+      ],
+      [
+       0.0,
+       312,
+       377
+      ]
+     ],
+     "events": [
+      [
+       91,
+       "bottom"
+      ],
+      [
+       92,
+       "close"
+      ],
+      [
+       121,
+       "open"
+      ],
+      [
+       139,
+       "top"
+      ],
+      [
+       170,
+       "bottom"
+      ],
+      [
+       174,
+       "close"
+      ],
+      [
+       234,
+       "top"
+      ],
+      [
+       235,
+       "open"
+      ],
+      [
+       312,
+       "close"
+      ],
+      [
+       345,
+       "bottom"
+      ]
+     ]
+    }
+   }
+  }
+ }
+}

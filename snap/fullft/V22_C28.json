@@ -1,0 +1,134 @@
+{
+ "run": "card 28 rearrange: the record and the writer at two seeds per arm (described)",
+ "arms": {
+  "pw": {
+   "17": {
+    "cell": "v20:rearr_pw_e30",
+    "finished": 100,
+    "success": 93,
+    "classes": {
+     "success": 93,
+     "never pressed: block1 placed on the empty mat": 4,
+     "stage 1, then moved block1 again (which-block error)": 2,
+     "pressed too early (block1 not on the empty mat at the press)": 1
+    }
+   },
+   "18": {
+    "cell": "v21:rearr_pw_s18_e30",
+    "finished": 100,
+    "success": 61,
+    "classes": {
+     "never pressed: block1 placed on the empty mat": 17,
+     "success": 61,
+     "pressed twice or more (after step 1 was complete)": 22
+    }
+   }
+  },
+  "ar_pw": {
+   "17": {
+    "cell": "v21:rearr_ar_pw_e30",
+    "finished": 100,
+    "success": 55,
+    "classes": {
+     "success": 55,
+     "pressed twice or more (after step 1 was complete)": 40,
+     "never pressed: block1 placed on the empty mat": 4,
+     "stage 1, then moved block1 again (which-block error)": 1
+    }
+   },
+   "18": {
+    "cell": "v22:rearr_ar_pw_s18_e30",
+    "finished": 100,
+    "success": 69,
+    "classes": {
+     "success": 69,
+     "never pressed: block1 placed on the empty mat": 3,
+     "pressed twice or more (after step 1 was complete)": 24,
+     "stage 1, then moved block1 again (which-block error)": 4
+    }
+   }
+  },
+  "arprop_pw": {
+   "17": {
+    "cell": "v21:rearr_arprop_pw_e30",
+    "finished": 100,
+    "success": 45,
+    "classes": {
+     "pressed twice or more (after step 1 was complete)": 26,
+     "stage 1, then moved block1 again (which-block error)": 19,
+     "success": 45,
+     "never pressed: block1 placed on the empty mat": 10
+    }
+   },
+   "18": {
+    "cell": "v22:rearr_arprop_pw_s18_e30",
+    "finished": 100,
+    "success": 67,
+    "classes": {
+     "success": 67,
+     "never pressed: block1 placed on the empty mat": 10,
+     "pressed twice or more (after step 1 was complete)": 23
+    }
+   }
+  }
+ },
+ "pooled_two_seeds": {
+  "D_record (pw - ar_pw)": {
+   "D": 0.15,
+   "ci95": [
+    0.065,
+    0.235
+   ],
+   "pairs_per_seed": [
+    100,
+    100
+   ]
+  },
+  "card20_sesoi": 0.15,
+  "D_writer (arprop_pw - pw)": {
+   "D": -0.21,
+   "ci95": [
+    -0.295,
+    -0.125
+   ],
+   "pairs_per_seed": [
+    100,
+    100
+   ]
+  },
+  "card21_margin": -0.1
+ },
+ "paper_sentence": {
+  "record": "one training's observation",
+  "writer": "it needs early writing"
+ },
+ "expectation_written_before": {
+  "record_needed (ar_pw_s18 <= pw_s18 - 15 and twice >= 20)": false,
+  "seed17_lucky (both seed-18 runs within 15 of 61)": true
+ },
+ "described_four_runs_of_rearr_pw": {
+  "rearr_pw_runs": {
+   "v20:rearr_pw_e30": 93,
+   "v22:rearr_pw_rp_e30": 63,
+   "v21:rearr_pw_s18_e30": 61,
+   "v22:rearr_pw_s18_rp_e30": 86
+  },
+  "D_record (pw x4 - ar_pw x2)": {
+   "D": 0.1375,
+   "ci95": [
+    -0.0525,
+    0.3275
+   ],
+   "scenes": 100
+  },
+  "D_writer (arprop_pw x2 - pw x4)": {
+   "D": -0.1975,
+   "ci95": [
+    -0.425,
+    0.03
+   ],
+   "scenes": 100
+  }
+ },
+ "verdict": "DESCRIBED"
+}
