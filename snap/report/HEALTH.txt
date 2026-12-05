@@ -1,0 +1,7 @@
+machine h100 host gpu24 at 2026-12-06 00:30:14
+ok   auto_pull alive (last log 36 min)
+ok   h100_queue alive (log 0 min)
+BAD  nvidia-smi fails inside the container: Failed to initialize NVML: Unknown Error -- fix: scripts/fullft/container_restart.sh (user, on the host)
+BAD  nvidia-smi lists 0 of 4 GPUs (one fell off the bus?)
+ok   disk /workspace/FastWAM-memory2 28% used (10T free)
+ok   disk / 28% used (10T free)
