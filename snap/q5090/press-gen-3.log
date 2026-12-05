@@ -1,0 +1,24 @@
+[pgen] 2026-12-03 06:58:19 checkout 064ffc9 q5090: comment time of card 47 (commit time); GPU 1
+[pgen] 2026-12-03 06:58:19 press_fast's writer: {"delta": 0.012, "min_path": 0.015, "why": "recall 0.899 -> 0.960; first-decision share (lag 0) 0.03 -> 0.08"}
+xargs: echo: terminated by signal 13
+[pgen] 1_pairs: {"train_scenes": 360, "pairs_present": 45, "min_per_pair": 8, "max_per_pair": 8, "missing_pairs": [], "probe_scenes": 8, "probe_n1": [1, 2, 3, 4, 5, 6, 7, 8], "pass": true}
+[pgen] 2_presses: {"demos": 368, "mismatches": 0, "first": [], "check_button": "cards", "described_check_presses_by_the_writer": {"generated": {"0": 368}, "official": {"0": 50}}, "described_terminal_press_at_check_button": {"generated": {"1 of 1": 368}, "official": {"1 of 1": 50}}, "pass": true}
+[pgen] 3_frames_by_sum: {"sums": {"6": {"official_n": 7, "official_median": 431.0, "generated_n": 40, "generated_median": 429.0, "pass": true}, "7": {"official_n": 10, "official_median": 480.0, "generated_n": 48, "generated_median": 477.5, "pass": true}, "8": {"official_n": 11, "official_median": 528.0, "generated_n": 56, "generated_median": 526.0, "pass": true}, "9": {"official_n": 8, "official_median": 577.0, "generate
+[pgen] 4_expert_success: {"official": 1.0, "generated": 1.0, "generated_kept": 360, "generated_failed": 0, "pass": true}
+[pgen] 5_head_brightness: {"official_min": 225.7, "official_max": 226.89, "generated_median": 226.44, "pass": true}
+[pgen] 6_render_gate: {"file": "/workspace/FastWAM-memory2/outputs/fullft/gen_press/GEN_CHECK_RENDER.json", "pass": true}
+PRESS GEN CHECK PASS
+[W1203 06:58:34.422862402 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[pgen] 2026-12-03 06:58:34 PRESS GEN CHECK PASS
+[pgen] 2026-12-03 06:58:34 dense_press_button_g360_v1: 360 episodes -> build_dense (val 0)
+[pgen] 2026-12-03 06:59:47 build exit 0 ([W1203 06:59:47.985759335 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator()))
+[pgen] 2026-12-03 06:59:53 dense_press_button_g360_v1 on the cache relay
+[pgen] 2026-12-03 06:59:53 dense_press_button_g8probe_v1: 8 episodes -> build_dense (val 0)
+[pgen] 2026-12-03 07:04:46 build exit 0 ([W1203 07:04:46.209021736 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator()))
+[cache] dense_press_button_g8probe_v1: uploaded in 136 s (attempt 1)
+[cache] PUT DONE dense_press_button_g8probe_v1 -> hhyfred/memwam-caches/dense_press_button_g8probe_v1
+[pgen] 2026-12-03 07:07:12 dense_press_button_g8probe_v1 on the cache relay
+[relay] put /workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast_g360.json (426141 bytes) -> hhyfred/memwam-diag-v1/diag/press_button_fast_g360/events_press_button_fast_g360.json
+[pgen] 2026-12-03 07:07:13 events file on the relay (diag/press_button_fast_g360, sha256 63a6524cac11df83)
+[pgen] 2026-12-03 07:07:13 done: K 25 ; caches dense_press_button_g360_v1, dense_press_button_g8probe_v1
+[pgen] 2026-12-03 07:07:13 finished, exit code 0; log /workspace/FastWAM-memory2/outputs/fullft/PRESS_GEN_5090_20261203_0658.txt

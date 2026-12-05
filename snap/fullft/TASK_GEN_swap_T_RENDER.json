@@ -1,0 +1,123 @@
+{
+ "pass": true,
+ "gate": "background",
+ "episodes": [
+  {
+   "episode": 0,
+   "cameras": [
+    {
+     "camera": 0,
+     "mean_abs": 0.096,
+     "over8": 0.0,
+     "mean_away": 0.2,
+     "region": "outside the shelf and table boxes",
+     "pass": true
+    },
+    {
+     "camera": 1,
+     "mean_abs": 0.116,
+     "over8": 0.0,
+     "mean_away": 0.116,
+     "region": "full",
+     "pass": true
+    },
+    {
+     "camera": 2,
+     "mean_abs": 0.104,
+     "over8": 0.0,
+     "mean_away": 0.104,
+     "region": "full",
+     "pass": true
+    }
+   ],
+   "length": [
+    344,
+    345
+   ],
+   "instruction_same": true,
+   "instruction": [
+    "Swap the poses of the two T-blocks, including both position and orientation.",
+    "Swap the poses of the two T-blocks, including both position and orientation."
+   ],
+   "pass": true
+  },
+  {
+   "episode": 1,
+   "cameras": [
+    {
+     "camera": 0,
+     "mean_abs": 0.25,
+     "over8": 0.0,
+     "mean_away": 0.47,
+     "region": "outside the shelf and table boxes",
+     "pass": true
+    },
+    {
+     "camera": 1,
+     "mean_abs": 0.225,
+     "over8": 5e-05,
+     "mean_away": 0.22,
+     "region": "full",
+     "pass": true
+    },
+    {
+     "camera": 2,
+     "mean_abs": 0.25,
+     "over8": 0.00013,
+     "mean_away": 0.241,
+     "region": "full",
+     "pass": true
+    }
+   ],
+   "length": [
+    331,
+    347
+   ],
+   "instruction_same": true,
+   "instruction": [
+    "Swap the poses of the two T-blocks, including both position and orientation.",
+    "Swap the poses of the two T-blocks, including both position and orientation."
+   ],
+   "pass": true
+  },
+  {
+   "episode": 2,
+   "cameras": [
+    {
+     "camera": 0,
+     "mean_abs": 0.241,
+     "over8": 0.0,
+     "mean_away": 0.461,
+     "region": "outside the shelf and table boxes",
+     "pass": true
+    },
+    {
+     "camera": 1,
+     "mean_abs": 0.234,
+     "over8": 9e-05,
+     "mean_away": 0.229,
+     "region": "full",
+     "pass": true
+    },
+    {
+     "camera": 2,
+     "mean_abs": 0.237,
+     "over8": 0.00013,
+     "mean_away": 0.226,
+     "region": "full",
+     "pass": true
+    }
+   ],
+   "length": [
+    349,
+    347
+   ],
+   "instruction_same": true,
+   "instruction": [
+    "Swap the poses of the two T-blocks, including both position and orientation.",
+    "Swap the poses of the two T-blocks, including both position and orientation."
+   ],
+   "pass": true
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+[13b] 2026-11-30 12:31:29 start; checkout 558ffe3 5090: frame-0 probes run the held-out half only; car; GPU 1
+[fetch] 2026-11-30 12:31:34 obs_cf800_e10 already here and checked
+[13b] 2026-11-30 12:31:34 obs_cf800_e10 split train window wait
+[probe] obs_cf800 split train; 800 demos with a grasp; first close at frame median 116.0 (min 112, max 124) of length median 149.0; a 48-frame choice window = 32.1 % of the training anchors
+[probe] motion onset (5 % of the way to the grasp pose) at frame median 71.0 (min 71, max 73); window [8, m - 25]
+wait  : 4800 anchors; action loss true 0.00017, frame-0 swapped 0.00046 (+168.2 %, higher at 2738/4800), no history 0.00322 (+1765.5 %)
+late  : 2400 anchors; action loss true 0.00039, frame-0 swapped 0.00039 (+0.2 %, higher at 1238/2400), no history 0.00258 (+568.3 %)
+OBS PROBE obs_cf800: frame 0 IS used before the arm moves (>= 2 %)
+-> /workspace/FastWAM-memory2/outputs/fullft/align/OBS_PROBE_obs_cf800_wait_train.json
+[13b] 2026-11-30 13:07:32 obs_cf800_e10 split train window onset
+[probe] obs_cf800 split train; 800 demos with a grasp; first close at frame median 116.0 (min 112, max 124) of length median 149.0; a 48-frame choice window = 32.1 % of the training anchors
+[probe] motion onset (5 % of the way to the grasp pose) at frame median 71.0 (min 71, max 73); window [m - 24, m + 8]
+onset : 4800 anchors; action loss true 0.00067, frame-0 swapped 0.00471 (+605.5 %, higher at 3966/4800), no history 0.04994 (+7379.1 %)
+late  : 2400 anchors; action loss true 0.00039, frame-0 swapped 0.00039 (+0.1 %, higher at 1239/2400), no history 0.00258 (+568.0 %)
+OBS PROBE obs_cf800: frame 0 IS used at the motion onset (>= 2 %)
+-> /workspace/FastWAM-memory2/outputs/fullft/align/OBS_PROBE_obs_cf800_onset_train.json
+[13b] 2026-11-30 13:45:31 CARD 13B done
+[13b] 2026-11-30 13:45:31 finished, exit code 0; log /workspace/FastWAM-memory2/outputs/fullft/CARD13B_5090_20261130_1231.txt

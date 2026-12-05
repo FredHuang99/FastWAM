@@ -1,0 +1,41 @@
+[13b] 2026-11-28 19:39:56 start; checkout 8937801 q5090: re-run robomme-norm (robomme-norm-2) so it wr; GPU 1
+[fetch] disk before: /dev/nvme0n1p1  3.7T  2.4T  1.3T  65% /workspace/FastWAM-memory2
+[fetch] 2026-11-28 19:39:56 fetching obs_s800_20_e10 (attempt 1)
+[relay] get hhyfred/memwam-fullft/exports/obs_s800_20_e10/export_e10.pt -> /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s800_20_e10/export_e10.pt (12042063459 bytes)
+[relay] get hhyfred/memwam-fullft/exports/obs_s800_20_e10/export_e10.pt.sha256 -> /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s800_20_e10/export_e10.pt.sha256 (80 bytes)
+export_e10.pt: OK
+total 11759844
+drwxr-xr-x  2 root root        4096 Nov 28 19:41 .
+drwxr-xr-x 66 root root        4096 Nov 28 19:39 ..
+-rw-r--r--  1 root root 12042063459 Nov 28 19:41 export_e10.pt
+-rw-r--r--  1 root root          80 Nov 28 19:41 export_e10.pt.sha256
+[13b] 2026-11-28 19:41:35 obs_s800_20_e10 split val window wait
+[probe] obs_s800_20 split val; 5 demos with a grasp; first close at frame median 116 (min 113, max 117) of length median 149; a 48-frame choice window = 32.3 % of the training anchors
+[probe] motion onset (5 % of the way to the grasp pose) at frame median 71 (min 71, max 72); window [8, m - 25]
+wait  : 100 anchors; action loss true 0.00234, frame-0 swapped 0.00370 (+58.5 %, higher at 70/100), no history 0.00498 (+113.2 %)
+late  : 15 anchors; action loss true 0.00141, frame-0 swapped 0.00143 (+1.3 %, higher at 10/15), no history 0.00596 (+322.4 %)
+OBS PROBE obs_s800_20: frame 0 IS used before the arm moves (>= 2 %)
+-> /workspace/FastWAM-memory2/outputs/fullft/align/OBS_PROBE_obs_s800_20_wait_val.json
+[13b] 2026-11-28 19:42:27 obs_s800_20_e10 split val window onset
+[probe] obs_s800_20 split val; 5 demos with a grasp; first close at frame median 116 (min 113, max 117) of length median 149; a 48-frame choice window = 32.3 % of the training anchors
+[probe] motion onset (5 % of the way to the grasp pose) at frame median 71 (min 71, max 72); window [m - 24, m + 8]
+onset : 100 anchors; action loss true 0.16237, frame-0 swapped 0.26685 (+64.3 %, higher at 71/100), no history 0.12821 (-21.0 %)
+late  : 15 anchors; action loss true 0.00141, frame-0 swapped 0.00143 (+1.5 %, higher at 10/15), no history 0.00596 (+322.9 %)
+OBS PROBE obs_s800_20: frame 0 IS used at the motion onset (>= 2 %)
+-> /workspace/FastWAM-memory2/outputs/fullft/align/OBS_PROBE_obs_s800_20_onset_val.json
+[13b] 2026-11-28 19:43:22 obs_s800_20_e10 split train window wait
+[probe] obs_s800_20 split train; 800 demos with a grasp; first close at frame median 116.0 (min 112, max 125) of length median 149.0; a 48-frame choice window = 32.1 % of the training anchors
+[probe] motion onset (5 % of the way to the grasp pose) at frame median 71.0 (min 71, max 73); window [8, m - 25]
+wait  : 4800 anchors; action loss true 0.00035, frame-0 swapped 0.00036 (+1.6 %, higher at 3071/4800), no history 0.00703 (+1899.3 %)
+late  : 2400 anchors; action loss true 0.00111, frame-0 swapped 0.00114 (+2.6 %, higher at 1498/2400), no history 0.00542 (+387.5 %)
+OBS PROBE obs_s800_20: frame 0 is NOT used before the arm moves (< 2 %)
+-> /workspace/FastWAM-memory2/outputs/fullft/align/OBS_PROBE_obs_s800_20_wait_train.json
+[13b] 2026-11-28 20:17:21 obs_s800_20_e10 split train window onset
+[probe] obs_s800_20 split train; 800 demos with a grasp; first close at frame median 116.0 (min 112, max 125) of length median 149.0; a 48-frame choice window = 32.1 % of the training anchors
+[probe] motion onset (5 % of the way to the grasp pose) at frame median 71.0 (min 71, max 73); window [m - 24, m + 8]
+onset : 4800 anchors; action loss true 0.00142, frame-0 swapped 0.00152 (+7.3 %, higher at 2931/4800), no history 0.01896 (+1234.7 %)
+late  : 2400 anchors; action loss true 0.00111, frame-0 swapped 0.00114 (+2.6 %, higher at 1500/2400), no history 0.00542 (+387.5 %)
+OBS PROBE obs_s800_20: frame 0 IS used at the motion onset (>= 2 %)
+-> /workspace/FastWAM-memory2/outputs/fullft/align/OBS_PROBE_obs_s800_20_onset_train.json
+[13b] 2026-11-28 20:53:17 CARD 13B done
+[13b] 2026-11-28 20:53:17 finished, exit code 0; log /workspace/FastWAM-memory2/outputs/fullft/CARD13B_5090_20261128_1939.txt
