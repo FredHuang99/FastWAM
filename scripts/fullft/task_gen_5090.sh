@@ -42,6 +42,8 @@ GPU=${GPU:-1}
 NAME=dense_${T}_g${N}_v1
 say() { echo "[tgen] $(date '+%F %T') $T: $*"; }
 say "checkout $(git -c safe.directory='*' log --oneline -1 | cut -c1-60); GPU $GPU; seeds from $START, $N scenes"
+# 12-06: step 4 (build_dense) also needs these two; said here so a machine that lacks them shows it before hours of generation
+say "build prerequisites: $(for x in /restore-tmp/dense_joint_v1/common.py $R/outputs/s1_dense_joint_h100_v1/IDENTITY.json; do [ -e $x ] && echo "ok $x" || echo "MISSING $x"; done | tr '\n' ' ')"
 gen() {     # out, extra args...
   local out=$1; shift
   CUDA_VISIBLE_DEVICES=$GPU $PY -m fastwam.memory_v2.online gen --tasks $T --output $out "$@" >> $out.log 2>&1
@@ -62,12 +64,36 @@ PYEOF
 summary seeds "{\"start\": $START, \"n\": $N}"
 # ---- 1 render gate (official seeds 0-2 with the current code)
 RS=$(cat $OFF/seed.txt | tr -s ' \n' ' ' | xargs -n1 | head -n 3 | tr '\n' ' ')
+# 12-06 02:4x (Opus): the A40 has no official dense cache, and gen_check.py reads that cache's IDENTITY.json (its
+# reader config). Fetch only that file from the cache relay, checked against the relay manifest's sha256 (A40
+# attempt 1 of the ranking generation, 12-06 02:12, stopped at "missing file").
+IDN=$P/dense_${T}_v1/IDENTITY.json
+if [ ! -f $IDN ]; then
+  IDN=$G/official_IDENTITY.json
+  [ -s $IDN ] || $HFPY - "dense_${T}_v1" "$IDN" <<'PYEOF'
+import hashlib, json, shutil, sys, tempfile
+from pathlib import Path
+from huggingface_hub import hf_hub_download
+name, out = sys.argv[1], Path(sys.argv[2])
+tmp = tempfile.mkdtemp()
+kw = dict(repo_id="hhyfred/memwam-caches", repo_type="model", local_dir=tmp)
+ident = Path(hf_hub_download(filename=f"{name}/IDENTITY.json", **kw))
+man = json.loads(Path(hf_hub_download(filename=f"{name}/RELAY_MANIFEST.json", **kw)).read_text())
+want = man["files"]["IDENTITY.json"]["sha256"]
+got = hashlib.sha256(ident.read_bytes()).hexdigest()
+if got != want:
+  raise SystemExit(f"[tgen] {name}/IDENTITY.json sha256 {got[:12]} != manifest {want[:12]}")
+out.parent.mkdir(parents=True, exist_ok=True); shutil.copy(ident, out)
+print(f"[tgen] {name}/IDENTITY.json fetched from the cache relay, sha256 {got[:12]} as in its manifest -> {out}")
+PYEOF
+  [ -s $IDN ] || { say "no official IDENTITY.json (local or relay): stop (report)"; exit 1; }
+fi
 if [ ! -s $G/GEN_CHECK_RENDER.json ]; then
   if [ ! -f $G/render/demo_clean/$T/aloha_agilex/data/episode_0000002.hdf5 ]; then
     mkdir -p $G/render; gen $G/render --gen-seeds $RS; say "render seeds $RS: gen exit $?"
   fi
   $PY scripts/fullft/gen_check.py --task $T --gen $G/render/demo_clean/$T/aloha_agilex/data --official $OFF/data --n 3 \
-    --gate background --out $G/GEN_CHECK_RENDER.json; say "card 8's render gate (background): exit $?"
+    --gate background --identity $IDN --out $G/GEN_CHECK_RENDER.json; say "card 8's render gate (background): exit $?"
 fi
 cp -p $G/GEN_CHECK_RENDER.json $F/TASK_GEN_${T}_RENDER.json 2>/dev/null
 $PY -c "import json,sys; sys.exit(0 if json.load(open('$G/GEN_CHECK_RENDER.json')).get('pass') is True else 1)" \
@@ -90,7 +116,7 @@ while [ "$(nh)" -lt $N ]; do
 done
 [ -s $TR/GEN.json ] || { say "no GEN.json (generation did not finish): stop (report)"; exit 1; }
 # ---- 3 card 8's overall statistics
-$PY scripts/fullft/gen_stats.py --task $T --gen $TR --official $OFF 2>&1 | grep -v "Warning\|warn("
+$PY scripts/fullft/gen_stats.py --task $T --gen $TR --official $OFF --identity $IDN 2>&1 | grep -v "Warning\|warn("
 cp -p $TR/GEN_STATS.json $F/TASK_GEN_${T}_STATS.json 2>/dev/null
 $PY -c "import json,sys; sys.exit(0 if json.load(open('$TR/GEN_STATS.json')).get('pass') is True else 1)" \
   || { say "GEN STATS FAIL: nothing cached or uploaded (report)"; summary stats '"FAIL"'; exit 1; }

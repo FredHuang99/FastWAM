@@ -36,10 +36,15 @@ def main():
     ap.add_argument("--n", type=int, default=3)
     ap.add_argument("--out", default="/workspace/FastWAM-memory2/outputs/fullft/gen_obs/GEN_CHECK.json")
     ap.add_argument("--gate", choices=["pixel", "background"], default="pixel")
+    # 12-06 (Opus): the official cache's IDENTITY.json (its reader config); default = the local official cache. A
+    # machine without that cache (the A40, card 47 ranking) passes a copy fetched from the cache relay.
+    ap.add_argument("--identity", default="")
     args = ap.parse_args()
     import build_dense as bd
     common, data_path = bd.setup()
-    cfg = json.loads((Path("/workspace/FastWAM-memory2/outputs/memory_v2/press") / f"dense_{args.task}_v1" / "IDENTITY.json").read_text())["config"]
+    ident = Path(args.identity) if args.identity else (Path("/workspace/FastWAM-memory2/outputs/memory_v2/press")
+                                                       / f"dense_{args.task}_v1" / "IDENTITY.json")
+    cfg = json.loads(ident.read_text())["config"]
     rows, ok = [], True
     for k in range(args.n):
         name = f"episode_{k:07d}.hdf5"

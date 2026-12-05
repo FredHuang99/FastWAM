@@ -48,10 +48,13 @@ def main():
     ap.add_argument("--gen", required=True)
     ap.add_argument("--official", required=True)
     ap.add_argument("--task", default="observe_and_pickup")
+    ap.add_argument("--identity", default="")   # 12-06: as gen_check.py (a copy from the cache relay on the A40)
     args = ap.parse_args()
     import build_dense as bd
     common, data_path = bd.setup()
-    cfg = json.loads((Path("/workspace/FastWAM-memory2/outputs/memory_v2/press") / f"dense_{args.task}_v1" / "IDENTITY.json").read_text())["config"]
+    ident = Path(args.identity) if args.identity else (Path("/workspace/FastWAM-memory2/outputs/memory_v2/press")
+                                                       / f"dense_{args.task}_v1" / "IDENTITY.json")
+    cfg = json.loads(ident.read_text())["config"]
     g = side(Path(args.gen), bd, common, data_path, cfg, args.task)
     o = side(Path(args.official), bd, common, data_path, cfg, args.task)
     o_rate = o["seeds"] / (o["seed_max"] + 1)          # the official loop starts at seed 0
