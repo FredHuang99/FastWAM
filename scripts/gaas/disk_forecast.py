@@ -91,13 +91,19 @@ def main():
             fin = size(m.parent / "export_final.pt")
             clean = not kept_by_line(queue, run)
             freed = (size(m.parent / "resume.pt") + (fin or 12 * GB)) if clean else 0
-            running.append({"run": run, "end": end, "resume": res, "freed": freed, "clean": clean})
+            # 12-05 18:40: a kept run (AUTO_CLEAN=0) also keeps its exports - export_watch removes an uploaded export only
+            # with AUTO_CLEAN=1 - so at its end the last export and export_final.pt (12 GB each when not written yet)
+            # stay and take space; press_g400 (12-05) kept its e5 export and would add e10 + final, which the first
+            # version left out (forecast short 6 GB, really ~30 GB)
+            adds = 0 if clean else (0 if fin else 12 * GB) + 12 * GB
+            running.append({"run": run, "end": end, "resume": res, "freed": freed, "clean": clean, "adds": adds})
     running.sort(key=lambda x: x["end"] or now + dt.timedelta(days=99))
     print(f"\nrunning ({len(running)}):")
     for x in running:
         print(f"  {x['run']:<24} ends ~{x['end']:%m-%d %H:%M}" if x["end"] else f"  {x['run']:<24} ends ?", end="")
         print(f" | resume now {x['resume'] / GB:.0f} GB | at its end: "
-              + (f"AUTO_CLEAN frees ~{x['freed'] / GB:.0f} GB" if x["clean"] else "resume.pt KEPT (a line seeds from it)"))
+              + (f"AUTO_CLEAN frees ~{x['freed'] / GB:.0f} GB" if x["clean"] else
+                 f"resume.pt KEPT (a line seeds from it); its exports stay too: +~{x['adds'] / GB:.0f} GB at its end"))
     names = {x["run"] for x in running}
     print("\nlarge files of runs not training (kept; candidates for the user's deletion list):")
     tot = 0
@@ -121,7 +127,8 @@ def main():
     for k, x in enumerate(running[:2]):
         if not x["end"]:
             continue
-        f_k = f_now + sum(y["freed"] for y in running[:k + 1]) / GB - 72 * picks - 72 * len(unwritten)
+        f_k = (f_now + sum(y["freed"] - y["adds"] for y in running[:k + 1]) / GB - 72 * picks
+               - 72 * len(unwritten))
         others = len(running) - 1
         need = max(160, 72 * (others + 1) + 40)
         hours = (x["end"] - now).total_seconds() / 3600
@@ -131,7 +138,8 @@ def main():
         if not ok and hours < 6:
             bad.append(f"hand-over {k + 1} at ~{x['end']:%m-%d %H:%M} short by {need - f_k:.0f} GB")
         picks += 1
-    print("  assumptions: freed = resume.pt + export_final.pt (12 GB if not written yet) when AUTO_CLEAN applies; each "
+    print("  assumptions: freed = resume.pt + export_final.pt (12 GB if not written yet) when AUTO_CLEAN applies; a run "
+          "whose resume.pt is kept adds its last export + export_final.pt (12 GB each if not written yet); each "
           "new run writes one resume.pt (72 GB) before the next hand-over; caches a new run fetches are not counted.")
     if unwritten:
         print(f"  counted as 72 GB each (training, no resume.pt written yet): {', '.join(unwritten)}")
