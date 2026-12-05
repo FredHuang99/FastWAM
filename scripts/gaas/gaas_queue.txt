@@ -838,6 +838,36 @@ joint4p | data.roots=[/workspace/FastWAM/outputs/s1_dense_joint_h100_v1,/workspa
 # it against this machine's swap_T cache (ledger_ready.py, marker READY_arprop_events_swap_T_v3c), exactly as
 # rearr_joint3's three files. go/joint4 opens once the file is on the relay. Fact beside the reading: swapT_joint3
 # (card 9b, the swap_T reference 85) trained with the old writer (rule A events_swap_T.json, lag 4).
+#
+# 12-05 14:4x (Opus; plan v23b part 3 section 3 decision tree: card 41 read ONE MODEL HOLDS BOTH, A40 12-05 13:50:34,
+# V23_C41.json -- swap_T 89 vs 85 HOLDS, rearrange 100 vs 96 HOLDS, put_back / swap NO HARM): "卡 44、joint4_s18 进名单".
+# joint4_s18 = joint4's exact line with seed=18: the seed extension card 41's registration already names (plan v21 5.5
+# item 6; V23_C41.json seed_extension "DUE (both arms seed 18; pooled interval when they exist)"; the three-task arms'
+# seed 18 runs exist: swapT_joint3_s18 88, rearr_joint3_s18 73 at 8 / 90 at 16 executed steps). No new reading.
+joint4_s18 | seed=18 data.roots=[/workspace/FastWAM/outputs/s1_dense_joint_h100_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_swap_T_v1] data.tasks=[put_back_block,swap_blocks,rearrange_blocks,swap_T] history.variant=arprop history.event_max=32 history.lag=0 history.event_delta=0.012 history.event_min_path=0.015 history.event_provisional=0.002 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_put_back_block_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_rearrange_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_T_v3c.json] | test -f outputs/memory_v2/press/dense_rearrange_blocks_v1/.verified && test -f outputs/fullft/READY_arprop_events_put_back_block_v3c && test -f outputs/fullft/READY_arprop_events_swap_blocks_v3c && test -f outputs/fullft/READY_arprop_events_rearrange_blocks_v3c && test -f outputs/memory_v2/press/dense_swap_T_v1/.verified && test -f outputs/fullft/READY_arprop_events_swap_T_v3c
+#
+# Card 44 (plan v23, P1; opens when card 41 reads ONE MODEL HOLDS BOTH -- it did, 12-05 13:50; text of plan v23 first
+# half verbatim): ar_joint4 = joint4's exact line with the three-frame history and no record (variant ar; the events
+# files are not read), seed 17, 30 frame-epochs, exports e10 / e20 / e30, H200 class.
+# Question: under co-training, is the body record still needed, task by task? It completes the 2 x 2 "single task /
+# co-trained" x "three frames / body record" for put_back, swap, rearrange and swap_T.
+# Registered reading (before any ar_joint4 episode; A40, official seed-42 scenes 1-100, default noise, 8 executed
+# steps; both arms H200 class, seed 17):
+#   MAIN per task (rearrange_blocks, swap_T, swap_blocks): D = success(joint4 e30) - success(ar_joint4 e30), paired by
+#   scene, paired bootstrap 95 % CI (10,000, seed 0); SESOI +0.15: CI lower > +0.15 -> RECORD NEEDED UNDER
+#   CO-TRAINING; CI upper < +0.15 -> RECORD NOT NEEDED; otherwise UNCERTAIN (pre-set extension: both again with
+#   MWAM_NOISE_SALT=r2, 200 pairs, the same rule). put_back_block is described (three frames alone reach 100).
+#   Described: the split classes per task ("pressed twice" for rearrange; "a block back at its own place" for
+#   swap_T); the 2 x 2 table with the single-task cells (three frames 100 / 56 / 29 / 51; body record 100 / 100 /
+#   62 and 47 / 49 and 39).
+#   Written before the run: rearrange and swap need the record (rearrange: "pressed twice" >= 20 without it; swap
+#   below 85 without it); swap_T does not (within 10 of joint4).
+#   Single trainings: the verdicts are about these checkpoints; seed extension as in plan v21 5.5 item 6.
+# 12-05 (Opus, registration, before any ar_joint4 run): line = joint4's data.roots and data.tasks with
+# history.variant=ar and no history.* event keys / data.events (the three-frame arm reads no events file); condition =
+# joint4's cache checks only. Decision tree for its verdict: plan v23b part 3 section 3 ("卡 44 照上半 4.5; three tasks
+# RECORD NOT NEEDED -> back-to-Fable condition 8"). The A40 tasks and v23_verdict.py c44 are written before the export.
+ar_joint4 | data.roots=[/workspace/FastWAM/outputs/s1_dense_joint_h100_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_swap_T_v1] data.tasks=[put_back_block,swap_blocks,rearrange_blocks,swap_T] history.variant=ar | test -f outputs/memory_v2/press/dense_rearrange_blocks_v1/.verified && test -f outputs/memory_v2/press/dense_swap_T_v1/.verified
 joint4 | data.roots=[/workspace/FastWAM/outputs/s1_dense_joint_h100_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_swap_T_v1] data.tasks=[put_back_block,swap_blocks,rearrange_blocks,swap_T] history.variant=arprop history.event_max=32 history.lag=0 history.event_delta=0.012 history.event_min_path=0.015 history.event_provisional=0.002 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_put_back_block_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_rearrange_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_T_v3c.json] | test -f outputs/memory_v2/press/dense_rearrange_blocks_v1/.verified && test -f outputs/fullft/READY_arprop_events_put_back_block_v3c && test -f outputs/fullft/READY_arprop_events_swap_blocks_v3c && test -f outputs/fullft/READY_arprop_events_rearrange_blocks_v3c && test -f outputs/memory_v2/press/dense_swap_T_v1/.verified && test -f outputs/fullft/READY_arprop_events_swap_T_v3c
 #
 # Card 40 (plan v23, P0; a generated-scene result is listed apart from the 50-demo row, as for find-same):

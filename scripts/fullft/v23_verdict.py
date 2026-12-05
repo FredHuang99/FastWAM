@@ -238,11 +238,75 @@ def c41():
             _, x = success(NEW, f"joint4_{tag}", tk)
             if x:
                 desc[f"{tag}_{tk}"] = {"success": sum(x.values()), "finished": len(x)}
+    for tk in ("swap_T", "rearrange_blocks", "put_back_block", "swap_blocks"):     # 12-05: the registered seed extension
+        _, x = success(NEW, "joint4_s18_e30", tk)                                  # (joint4_s18), described beside
+        if x:
+            desc[f"joint4_s18_e30_{tk}"] = {"success": sum(x.values()), "finished": len(x)}
     out["described"] = desc
     if len(st) >= 100 and len(rr) >= 100:
         out["expectation_written_before"] = {"swap_T >= 80 and rearrange >= 90": sum(st.values()) >= 80 and sum(rr.values()) >= 90}
     v21 = _module("v21_verdict", "v21_verdict.py")
     out["seed_extension"] = {k: v21.seed_extension(out[k]) if "main" in out[k] else "not due" for k in ("swap_T", "rearrange")}
+    return out
+
+
+# ----------------------------------------------------------------------------------------------- card 44
+C44_MAIN = (("rearrange", "rearrange_blocks"), ("swap_T", "swap_T"), ("swap", "swap_blocks"))
+
+
+def c44():
+    """Card 44 ar_joint4 (joint4's line, three frames, no record), registered 12-05 above ar_joint4 in gaas_queue.txt
+    (plan v23 first half, card 44 verbatim): MAIN per task (rearrange_blocks, swap_T, swap_blocks): D = success(joint4
+    e30) - success(ar_joint4 e30), both closed_loop/v23, paired bootstrap; SESOI +0.15: CI lower > +0.15 -> RECORD
+    NEEDED UNDER CO-TRAINING; CI upper < +0.15 -> RECORD NOT NEEDED; otherwise UNCERTAIN (pre-set r2 extension, both
+    arms). put_back_block described. Described: rearrange classes of both, the 2 x 2 table with the single-task cells,
+    the expectation written before. All three RECORD NOT NEEDED -> back-to-Fable condition 8 (plan v23b)."""
+    out = {"run": "card 44 ar_joint4 (joint4, three frames, no record) against joint4: is the record needed under co-training"}
+    sesoi = 0.15
+
+    def rule(x):
+        lo, hi = x["ci95"]
+        return "RECORD NEEDED UNDER CO-TRAINING" if lo > sesoi else "RECORD NOT NEEDED" if hi < sesoi else "UNCERTAIN"
+    for key, task in C44_MAIN:
+        o = {"sesoi": sesoi}
+        order, ref = success(NEW, "ar_joint4_e30", task)
+        _, new = success(NEW, "joint4_e30", task)
+        o["finished"] = {"joint4_e30": len(new), "ar_joint4_e30": len(ref)}
+        if len(new) < 100 or len(ref) < 100:
+            o["verdict"] = f"WAIT ({len(new)} / {len(ref)} of 100)"
+        else:
+            c = compare(new, ref, order)
+            with_extension(o, c, rule(c), rule, task, "joint4_e30", NEW, "ar_joint4_e30", NEW)
+        out[key] = o
+    w = {k: final_word(out[k].get("verdict", "WAIT")) for k, _ in C44_MAIN}
+    out["verdict"] = "; ".join(f"{k}: {out[k].get('verdict')}" for k, _ in C44_MAIN)
+    out["back_to_fable_condition_8"] = all(w[k] == "RECORD NOT NEEDED" for k, _ in C44_MAIN)
+    out["notify_user"] = out["back_to_fable_condition_8"]
+    desc = {}
+    for t in ("put_back_block", "rearrange_blocks", "swap_T", "swap_blocks"):
+        for lab in ("ar_joint4_e30", "joint4_e30"):
+            _, x = success(NEW, lab, t)
+            if x:
+                desc.setdefault(t, {})[lab] = {"success": sum(x.values()), "finished": len(x)}
+    for lab in ("ar_joint4_e30", "joint4_e30"):
+        _, x = success(NEW, lab, "rearrange_blocks")
+        if x:
+            desc.setdefault("rearrange_classes", {})[lab] = dict(Counter(v20.rearr_classes(NEW, lab).values()))
+    desc["two_by_two_single_task_cells (put / swap / rearrange / swap_T)"] = {
+        "three frames": "100 / 56 / 29 / 51", "body record": "100 / 100 / 62 and 47 / 49 and 39"}
+    out["described"] = desc
+    _, ar_r = success(NEW, "ar_joint4_e30", "rearrange_blocks")
+    _, ar_s = success(NEW, "ar_joint4_e30", "swap_blocks")
+    _, ar_t = success(NEW, "ar_joint4_e30", "swap_T")
+    _, j_t = success(NEW, "joint4_e30", "swap_T")
+    if len(ar_r) >= 100 and len(ar_s) >= 100 and len(ar_t) >= 100 and len(j_t) >= 100:
+        twice = sum(1 for v in v20.rearr_classes(NEW, "ar_joint4_e30").values() if str(v).startswith("pressed twice"))
+        out["expectation_written_before"] = {
+            "rearrange needs the record (pressed twice >= 20 without it)": twice >= 20,
+            "swap needs the record (below 85 without it)": sum(ar_s.values()) < 85,
+            "swap_T does not (within 10 of joint4)": abs(sum(ar_t.values()) - sum(j_t.values())) <= 10}
+    v21 = _module("v21_verdict", "v21_verdict.py")
+    out["seed_extension"] = {k: v21.seed_extension(out[k]) if "main" in out[k] else "not due" for k, _ in C44_MAIN}
     return out
 
 
@@ -574,7 +638,7 @@ def main():
     name = sys.argv[1] if len(sys.argv) > 1 else ""
     if name == "gate":
         return gate(sys.argv[2], sys.argv[3], sys.argv[4])
-    fns = {"c39": c39, "c38": c38, "c40": c40, "c41": c41, "c42": c42, "c46": c46}
+    fns = {"c39": c39, "c38": c38, "c40": c40, "c41": c41, "c42": c42, "c44": c44, "c46": c46}
     if name == "d15a":
         out = d15a(sys.argv[2:] or None)
     elif name in fns:
