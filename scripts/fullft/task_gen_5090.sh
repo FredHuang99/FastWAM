@@ -32,7 +32,10 @@ mkdir -p $G
 exec > >(tee -a "$LOG") 2>&1
 trap 'rc=$?; echo "[tgen] $(date "+%F %T") finished, exit code $rc; log $LOG"' EXIT
 cd $R
-export PYTHONPATH=$R/src PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True MWAM_OIDN_LIB=/opt/oidn-2.0.1-sass120/lib
+export PYTHONPATH=$R/src PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+# 12-05 (the ranking generation moved to the A40, user 18:44): the sm_120 denoiser build exists only on the 5090; elsewhere
+# the simulator's own choice (online.denoiser_library) stays, as in every A40 closed loop
+[ -f /opt/oidn-2.0.1-sass120/lib/libOpenImageDenoise.so.2 ] && export MWAM_OIDN_LIB=/opt/oidn-2.0.1-sass120/lib
 PY=/opt/mwam/bin/python
 HFPY=/opt/hf-tools/bin/python; [ -x $HFPY ] || HFPY=$PY
 GPU=${GPU:-1}
