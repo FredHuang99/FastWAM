@@ -1,0 +1,47 @@
+[joint9-ready] 2026-12-02 07:32:31 attempt; 1.4T free
+[joint9-ready] 2026-12-02 07:32:41 events_put_back_block_v3c: ledger_ready.py --tasks put_back_block --event-max 32 
+[ready] put_back_block: 50 dense episodes (root /workspace/FastWAM/outputs/s1_dense_joint_h100_v1); event lists: 50 by id, 50 after matching by episode number; e.g. dense ['put_back_block/episode_0000000', 'put_back_block/episode_0000001'] / events ['put_back_block/episode_0000000', 'put_back_block/episode_0000001']
+[ready] put_back_block: close frames equal in 100/100 episode-arms (1.000, need >= 0.95); text positions not padding in 0 episodes []
+[ready] ALL CHECKS PASSED -> /workspace/FastWAM-memory2/outputs/fullft/READY_joint9_events_put_back_block_v3c_n32
+[W1201 23:32:42.965725276 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[joint9-ready] 2026-12-02 07:32:42 events_swap_blocks_v3c: ledger_ready.py --tasks swap_blocks --event-max 32 
+[ready] swap_blocks: 50 dense episodes (root /workspace/FastWAM/outputs/s1_dense_joint_h100_v1); event lists: 50 by id, 50 after matching by episode number; e.g. dense ['swap_blocks/episode_0000000', 'swap_blocks/episode_0000001'] / events ['swap_blocks/episode_0000000', 'swap_blocks/episode_0000001']
+[ready] swap_blocks: close frames equal in 100/100 episode-arms (1.000, need >= 0.95); text positions not padding in 0 episodes []
+[ready] ALL CHECKS PASSED -> /workspace/FastWAM-memory2/outputs/fullft/READY_joint9_events_swap_blocks_v3c_n32
+[W1201 23:32:43.395194224 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[joint9-ready] 2026-12-02 07:32:44 events_rearrange_blocks_v3c: ledger_ready.py --tasks rearrange_blocks --event-max 32 --check3 subset
+[ready] rearrange_blocks: 50 dense episodes (root /workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1); event lists: 50 by id, 50 after matching by episode number; e.g. dense ['rearrange_blocks/episode_0000000', 'rearrange_blocks/episode_0000001'] / events ['rearrange_blocks/episode_0000000', 'rearrange_blocks/episode_0000001']
+[ready] rearrange_blocks: (check3 subset, deviation 44) event closes on crossings, every missing one after a same-arm event: 100/100 episode-arms (need all); crossings dropped by the debounce 0/150; unexplained []; text positions not padding in 0 episodes []
+[ready] ALL CHECKS PASSED -> /workspace/FastWAM-memory2/outputs/fullft/READY_joint9_events_rearrange_blocks_v3c_n32
+[W1201 23:32:45.847501115 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[joint9-ready] 2026-12-02 07:32:45 events_press_button_v3c: ledger_ready.py --tasks press_button --event-max 32 
+[ready] press_button: 50 dense episodes (root /workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1); event lists: 50 by id, 50 after matching by episode number; e.g. dense ['press_button/episode_0000000', 'press_button/episode_0000001'] / events ['press_button/episode_0000000', 'press_button/episode_0000001']
+[ready] press_button: close frames equal in 100/100 episode-arms (1.000, need >= 0.95); text positions not padding in 0 episodes []
+[ready] ALL CHECKS PASSED -> /workspace/FastWAM-memory2/outputs/fullft/READY_joint9_events_press_button_v3c_n32
+[W1201 23:32:47.505812743 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[joint9-ready] 2026-12-02 07:32:47 events_blocks_ranking_try_v3c: ledger_ready.py --tasks blocks_ranking_try --event-max 69 
+[ready] blocks_ranking_try: 50 dense episodes (root /workspace/FastWAM-memory2/outputs/memory_v2/press/dense_blocks_ranking_try_v1); event lists: 50 by id, 50 after matching by episode number; e.g. dense ['blocks_ranking_try/episode_0000000', 'blocks_ranking_try/episode_0000001'] / events ['blocks_ranking_try/episode_0000000', 'blocks_ranking_try/episode_0000001']
+[ready] blocks_ranking_try: close frames equal in 100/100 episode-arms (1.000, need >= 0.95); text positions not padding in 0 episodes []
+[ready] ALL CHECKS PASSED -> /workspace/FastWAM-memory2/outputs/fullft/READY_joint9_events_blocks_ranking_try_v3c_n69
+[W1201 23:32:48.903973023 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[joint9-ready] 2026-12-02 07:32:48 events_cover_blocks_v3c: ledger_ready.py --tasks cover_blocks --event-max 42 --check3 subset
+[ready] cover_blocks: 50 dense episodes (root /workspace/FastWAM-memory2/outputs/memory_v2/press/dense_cover_blocks_v1); event lists: 50 by id, 50 after matching by episode number; e.g. dense ['cover_blocks/episode_0000000', 'cover_blocks/episode_0000001'] / events ['cover_blocks/episode_0000000', 'cover_blocks/episode_0000001']
+[ready] cover_blocks: (check3 subset, deviation 44) event closes on crossings, every missing one after a same-arm event: 100/100 episode-arms (need all); crossings dropped by the debounce 0/300; unexplained []; text positions not padding in 0 episodes []
+[ready] ALL CHECKS PASSED -> /workspace/FastWAM-memory2/outputs/fullft/READY_joint9_events_cover_blocks_v3c_n42
+[W1201 23:32:50.469947058 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[joint9-ready] 2026-12-02 07:32:50 events_battery_try_v3c: ledger_ready.py --tasks battery_try --event-max 40 
+[ready] battery_try: 50 dense episodes (root /workspace/FastWAM-memory2/outputs/memory_v2/press/dense_battery_try_v1); event lists: 50 by id, 50 after matching by episode number; e.g. dense ['battery_try/episode_0000000', 'battery_try/episode_0000001'] / events ['battery_try/episode_0000000', 'battery_try/episode_0000001']
+[ready] battery_try: close frames equal in 100/100 episode-arms (1.000, need >= 0.95); text positions not padding in 0 episodes []
+[ready] ALL CHECKS PASSED -> /workspace/FastWAM-memory2/outputs/fullft/READY_joint9_events_battery_try_v3c_n40
+[W1201 23:32:51.936506180 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[joint9-ready] 2026-12-02 07:32:51 events_swap_T_v3c: ledger_ready.py --tasks swap_T --event-max 32 
+[ready] swap_T: 50 dense episodes (root /workspace/FastWAM-memory2/outputs/memory_v2/press/dense_swap_T_v1); event lists: 50 by id, 50 after matching by episode number; e.g. dense ['swap_T/episode_0000000', 'swap_T/episode_0000001'] / events ['swap_T/episode_0000000', 'swap_T/episode_0000001']
+[ready] swap_T: close frames equal in 100/100 episode-arms (1.000, need >= 0.95); text positions not padding in 0 episodes []
+[ready] ALL CHECKS PASSED -> /workspace/FastWAM-memory2/outputs/fullft/READY_joint9_events_swap_T_v3c_n32
+[W1201 23:32:52.368813102 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[joint9-ready] 2026-12-02 07:32:53 events_observe_and_pickup_v3c: ledger_ready.py --tasks observe_and_pickup --event-max 32 
+[ready] observe_and_pickup: 50 dense episodes (root /workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_v1); event lists: 50 by id, 50 after matching by episode number; e.g. dense ['observe_and_pickup/episode_0000000', 'observe_and_pickup/episode_0000001'] / events ['observe_and_pickup/episode_0000000', 'observe_and_pickup/episode_0000001']
+[ready] observe_and_pickup: close frames equal in 100/100 episode-arms (1.000, need >= 0.95); text positions not padding in 0 episodes []
+[ready] ALL CHECKS PASSED -> /workspace/FastWAM-memory2/outputs/fullft/READY_joint9_events_observe_and_pickup_v3c_n32
+[W1201 23:32:54.786346175 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[joint9-ready] 2026-12-02 07:32:54 READY (all nine files checked)

@@ -1,0 +1,30 @@
+[fullft] 12-02 07:57:25 model: 6.021 B parameters, 6.021 B trainable (train_video=full); base /workspace/FastWAM/resources/base/robotwin_uncond_3cam_384.pt
+[fullft] 12-02 07:57:27 step-0 check (gates 0): history vs none {"history_frames": 9, "max_abs_diff": 0.0}
+[fullft] 12-02 07:57:30 smoke step-0 fixed-noise losses: {"val_video": 0.31379221347742714, "val_action": 0.3792818383517442, "val_arm_rmse": 0.27530479768756777, "val_arm_rmse_8": 0.10152801783988252}
+[fullft] 12-02 07:57:30 updates: 200 (micro 8 x accumulation 8 = 64 samples / update; 5143 anchors per frame-epoch)
+[fullft] 12-02 07:57:37 first update gradient norms per part: {"hist_gate": 0.02711384094559448, "video": 2.3930626566579507, "action": 3.3534954019680265, "proprio_encoder": 0.20663538684587712, "ledger": 1.7875251994991006}
+[fullft] 12-02 07:57:37 u 1/200 ep 0.012 lr 5.00e-06 video 0.2810 action 0.4489 gn 4.50 8.9 samples/s peak 89.8 GiB gate 0.0000 ETA 0.4 h
+[fullft] 12-02 07:58:32 u 10/200 ep 0.124 lr 5.00e-05 video 0.2406 action 0.1697 gn 0.80 10.4 samples/s peak 93.8 GiB gate 0.0011 ETA 0.3 h
+[fullft] 12-02 07:59:32 u 20/200 ep 0.249 lr 1.00e-04 video 0.1749 action 0.0685 gn 0.73 10.6 samples/s peak 93.8 GiB gate 0.0029 ETA 0.3 h
+[fullft] 12-02 08:00:32 u 30/200 ep 0.373 lr 9.94e-05 video 0.1596 action 0.0616 gn 0.63 10.6 samples/s peak 93.8 GiB gate 0.0047 ETA 0.3 h
+[fullft] 12-02 08:01:32 u 40/200 ep 0.498 lr 9.75e-05 video 0.1613 action 0.0480 gn 0.48 10.6 samples/s peak 93.8 GiB gate 0.0062 ETA 0.3 h
+[fullft] 12-02 08:02:32 u 50/200 ep 0.622 lr 9.44e-05 video 0.1416 action 0.0411 gn 0.40 10.6 samples/s peak 93.8 GiB gate 0.0077 ETA 0.3 h
+[fullft] 12-02 08:03:33 u 60/200 ep 0.747 lr 9.00e-05 video 0.1468 action 0.0351 gn 0.49 10.6 samples/s peak 93.8 GiB gate 0.0088 ETA 0.2 h
+[fullft] 12-02 08:04:33 u 70/200 ep 0.871 lr 8.45e-05 video 0.1332 action 0.0300 gn 0.41 10.6 samples/s peak 93.8 GiB gate 0.0098 ETA 0.2 h
+[fullft] 12-02 08:05:33 u 80/200 ep 0.996 lr 7.82e-05 video 0.1336 action 0.0315 gn 0.38 10.6 samples/s peak 93.8 GiB gate 0.0108 ETA 0.2 h
+[fullft] 12-02 08:06:36 u 90/200 ep 1.124 lr 7.11e-05 video 0.1218 action 0.0276 gn 0.39 10.6 samples/s peak 93.8 GiB gate 0.0118 ETA 0.2 h
+[fullft] 12-02 08:07:36 u 100/200 ep 1.249 lr 6.36e-05 video 0.1249 action 0.0263 gn 0.37 10.6 samples/s peak 93.8 GiB gate 0.0125 ETA 0.2 h
+[fullft] 12-02 08:08:36 u 110/200 ep 1.373 lr 5.58e-05 video 0.1233 action 0.0206 gn 0.39 10.6 samples/s peak 93.8 GiB gate 0.0131 ETA 0.2 h
+[fullft] 12-02 08:09:37 u 120/200 ep 1.498 lr 4.80e-05 video 0.1209 action 0.0186 gn 0.26 10.6 samples/s peak 93.8 GiB gate 0.0137 ETA 0.1 h
+[fullft] 12-02 08:10:37 u 130/200 ep 1.622 lr 4.03e-05 video 0.1074 action 0.0180 gn 0.38 10.6 samples/s peak 93.8 GiB gate 0.0141 ETA 0.1 h
+[fullft] 12-02 08:11:37 u 140/200 ep 1.747 lr 3.32e-05 video 0.1161 action 0.0148 gn 0.26 10.6 samples/s peak 93.8 GiB gate 0.0143 ETA 0.1 h
+[fullft] 12-02 08:12:37 u 150/200 ep 1.871 lr 2.67e-05 video 0.1047 action 0.0127 gn 0.23 10.6 samples/s peak 93.8 GiB gate 0.0146 ETA 0.1 h
+[fullft] 12-02 08:13:38 u 160/200 ep 1.996 lr 2.10e-05 video 0.1110 action 0.0123 gn 0.22 10.6 samples/s peak 93.8 GiB gate 0.0148 ETA 0.1 h
+[fullft] 12-02 08:14:40 u 170/200 ep 2.124 lr 1.64e-05 video 0.0985 action 0.0112 gn 0.24 10.6 samples/s peak 93.8 GiB gate 0.0149 ETA 0.1 h
+[fullft] 12-02 08:15:40 u 180/200 ep 2.249 lr 1.30e-05 video 0.1024 action 0.0094 gn 0.18 10.6 samples/s peak 93.8 GiB gate 0.0150 ETA 0.0 h
+[fullft] 12-02 08:16:41 u 190/200 ep 2.373 lr 1.08e-05 video 0.0970 action 0.0103 gn 0.18 10.6 samples/s peak 93.8 GiB gate 0.0151 ETA 0.0 h
+[fullft] 12-02 08:17:41 u 200/200 ep 2.498 lr 1.00e-05 video 0.0990 action 0.0092 gn 0.15 10.6 samples/s peak 93.8 GiB gate 0.0152 ETA 0.0 h
+[fullft] 12-02 08:17:45 eval {"val_video": 0.1165464427704137, "val_action": 0.013943117668986815, "val_arm_rmse": 0.05497310085047502, "val_arm_rmse_8": 0.02174383019155357, "update": 200, "epoch": 2.4978}
+[fullft] 12-02 08:17:48 SMOKE PASS: step-0 history == none: {'history_frames': 9, 'max_abs_diff': 0.0}; peak 93.8 GiB (<= 135); 10.6 samples/s; fixed-noise action loss drop 96.3% (>= 80 %)
+[fullft] 12-02 08:17:48 summary {"status": "complete", "updates": 200, "epochs": 2.497763951001361, "samples_per_s": 10.562647037563693, "peak_gib": 93.84880352020264, "final_eval": {"val_video": 0.1165464427704137, "val_action": 0.013943117668986815, "val_arm_rmse": 0.06950178975239396, "val_arm_rmse_8": 0.023995470168301836}, "step0": {"history_frames": 9, "max_abs_diff": 0.0}, "step0_eval": {"val_video": 0.31379221347742714, "val_action": 0.3792818383517442, "val_arm_rmse": 0.27530479768756777, "val_arm_rmse_8": 0.10152801783988252}, "action_loss_drop": 0.9632381088174962, "first_grad_norms": {"hist_gate": 0.02711384094559448, "video": 2.3930626566579507, "action": 3.3534954019680265, "proprio_encoder": 0.20663538684587712, "ledger": 1.7875251994991006}, "pass": true}
+[W1202 00:17:49.719117521 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
