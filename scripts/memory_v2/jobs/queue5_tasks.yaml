@@ -52156,6 +52156,16 @@ tasks:
   command: "cd /workspace/FastWAM-memory2; M=outputs/fullft/relay_in/swapT_map; mkdir -p $M; for i in $(seq 1 72); do [ -s $M/SWAPT_RELEASE_MAP.json ] && break; /opt/hf-tools/bin/python scripts/memory_v2/migrate/relay.py get --prefix diag/swapT_map --out $M > /dev/null 2>&1; [ -s $M/SWAPT_RELEASE_MAP.json ] && break; echo \"$(date '+%F %T') waiting for diag/swapT_map ($i)\"; sleep 600; done; PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag22_swapT.py --selftest && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag22_swapT.py"
   pass_if: "m['rc'] == 0"
 
+- id: A40-DIAG22-r2
+  lane: a40cpu
+  kind: shell
+  after: [A40-DIAG22]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "plan v24 diagnostic 22 again with the reading fixed (12-07 02:3x, Opus): grasp / release from the commanded gripper (target[6] / [13], the event rule's gripper part) -- the first run (02:02) read the physical fingers and measured 0 of 200 blocks; the first run's file is kept as DIAG22_r1_physical.json; same episodes, same map, same rule; feeds the card 49 gate (v24_gate.py c49)"
+  command: "cd /workspace/FastWAM-memory2; F=outputs/fullft; [ -s $F/DIAG22_r1_physical.json ] || cp -p $F/DIAG22.json $F/DIAG22_r1_physical.json; PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag22_swapT.py --selftest && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag22_swapT.py && /opt/mwam/bin/python -c \"import json; s=json.load(open('outputs/fullft/DIAG22.json'))['summary']; print('why', s.get('why_counts')); print('first close found', s.get('first_close_found'))\""
+  pass_if: "m['rc'] == 0"
+
 - id: A40-d23-s50-s0
   lane: a40
   kind: closed_loop
