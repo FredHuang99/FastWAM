@@ -92152,6 +92152,16 @@ tasks:
   output: closed_loop/a100v23
   env: {MWAM_TEXT_SOURCE: "cache"}
 
+- id: A100-V23-j9e10-desc-putswap
+  lane: cpu
+  kind: shell
+  after: [A100-v23-j9e10-put-s0, A100-v23-j9e10-put-s1, A100-v23-j9e10-put-s2, A100-v23-j9e10-put-s3, A100-v23-j9e10-put-s4, A100-v23-j9e10-put-s5, A100-v23-j9e10-put-s6, A100-v23-j9e10-put-s7, A100-v23-j9e10-put-s8, A100-v23-j9e10-put-s9, A100-v23-j9e10-swap-s0, A100-v23-j9e10-swap-s1, A100-v23-j9e10-swap-s2, A100-v23-j9e10-swap-s3, A100-v23-j9e10-swap-s4, A100-v23-j9e10-swap-s5, A100-v23-j9e10-swap-s6, A100-v23-j9e10-swap-s7, A100-v23-j9e10-swap-s8, A100-v23-j9e10-swap-s9]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "12-06 21:4x (Opus): the put_back / swap part of card 42's e10 early look as soon as their 20 slices are done (the nine-task report waits for all 90); same script, A100 class, described only"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v23_describe.py a100v23 joint9_e10 put_back_block swap_blocks"
+  pass_if: "m['rc'] == 0"
+
 - id: A100-V23-j9e10-desc
   lane: cpu
   kind: shell
