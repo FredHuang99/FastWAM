@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plan v24 diagnostics 23 / 24 (tonight-doc section 3; Fable 12-07), described only, written 12-07 01:5x (Opus) before
+"""Plan v24 diagnostics 23 / 24 (tonight-doc section 3; Fable 12-07), described only, written 12-07 01:2x (Opus) before
 any of their episodes. A40, default noise. Reports never fail on missing / empty arms (zero pairs -> "scenes": 0;
 PARTIAL in the verdict field).
 
