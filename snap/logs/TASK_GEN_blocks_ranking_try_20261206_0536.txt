@@ -1,0 +1,10 @@
+[tgen] 2026-12-06 05:36:08 blocks_ranking_try: checkout 2e4f3a7 card 47 ranking generation on the A40: fetch the off; GPU 2; seeds from 41000000, 400 scenes
+[tgen] 2026-12-06 05:36:08 blocks_ranking_try: build prerequisites: ok /restore-tmp/dense_joint_v1/common.py MISSING /workspace/FastWAM-memory2/outputs/s1_dense_joint_h100_v1/IDENTITY.json 
+xargs: echo: terminated by signal 13
+[tgen] dense_blocks_ranking_try_v1/IDENTITY.json fetched from the cache relay, sha256 514dfbe88637 as in its manifest -> /workspace/FastWAM-memory2/outputs/fullft/gen_blocks_ranking_try/official_IDENTITY.json
+[gencheck] episode 0: PASS; cam 0 mean 0.0 >8 0.0; cam 1 mean 0.0 >8 0.0; cam 2 mean 0.0 >8 0.0 (away 0.0, 0.0, 0.0); frames [1027, 1030]; instruction same True
+[gencheck] episode 1: PASS; cam 0 mean 0.0 >8 0.0; cam 1 mean 0.0 >8 0.0; cam 2 mean 0.0 >8 0.0 (away 0.0, 0.0, 0.0); frames [1951, 1960]; instruction same True
+[gencheck] episode 2: PASS; cam 0 mean 0.0 >8 0.0; cam 1 mean 0.0 >8 0.0; cam 2 mean 0.0 >8 0.0 (away 0.0, 0.0, 0.0); frames [1949, 1954]; instruction same True
+GEN CHECK (background) PASS
+[tgen] 2026-12-06 05:36:17 blocks_ranking_try: card 8's render gate (background): exit 0
+[tgen] 2026-12-06 05:36:17 blocks_ranking_try: training scenes: up to 50 of 400 from seed 41000000

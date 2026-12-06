@@ -1,0 +1,23 @@
+[tgen] 2026-12-05 17:48:52 blocks_ranking_try: checkout 5054d63 A40 order (12-05 22:4x inspection): the joint4 / swa; GPU 1; seeds from 41000000, 400 scenes
+xargs: echo: terminated by signal 13
+[tgen] 2026-12-05 18:12:18 blocks_ranking_try: render seeds 0 1 2 : gen exit 0
+Traceback (most recent call last):
+  File "/workspace/FastWAM-memory2/scripts/fullft/gen_check.py", line 98, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/FastWAM-memory2/scripts/fullft/gen_check.py", line 42, in main
+    cfg = json.loads((Path("/workspace/FastWAM-memory2/outputs/memory_v2/press") / f"dense_{args.task}_v1" / "IDENTITY.json").read_text())["config"]
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_blocks_ranking_try_v1/IDENTITY.json'
+[tgen] 2026-12-05 18:12:21 blocks_ranking_try: card 8's render gate (background): exit 1
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/FastWAM-memory2/outputs/fullft/gen_blocks_ranking_try/GEN_CHECK_RENDER.json'
+[tgen] 2026-12-05 18:12:21 blocks_ranking_try: RENDER GATE FAIL: nothing generated, cached or uploaded (report)
+[tgen] 2026-12-05 18:12:21 finished, exit code 1; log /workspace/FastWAM-memory2/outputs/fullft/TASK_GEN_blocks_ranking_try_20261205_1748.txt

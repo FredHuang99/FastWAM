@@ -1,0 +1,220 @@
+{
+ "time": "2026-12-02 22:44:11",
+ "rule": "user 11-27 13:19 (see the docstring) + finals",
+ "deleted": [],
+ "skipped": {
+  "cover_arprop_e20": "A40 evaluation not complete (10 tasks, all done False)",
+  "joint4p_e10": "named in q5090.txt (guard 5)",
+  "obs_cf200_e30": "named in q5090.txt (guard 5)",
+  "obs_cf800_e10": "named in q5090.txt (guard 5)",
+  "obs_cf800_e5": "named in q5090.txt (guard 5)",
+  "obs_cf800_s18_e10": "relay copy younger than 24 h (12.90990858150853)",
+  "obs_match_e30": "named in q5090.txt (guard 5)",
+  "obs_s1600_e10": "named in q5090.txt (guard 5)",
+  "obs_s1600_e5": "named in q5090.txt (guard 5)",
+  "obs_s800_20_e20": "named in q5090.txt (guard 5)",
+  "obs_s800_e10": "named in q5090.txt (guard 5)",
+  "press_cd_e30": "named in q5090.txt (guard 5)",
+  "ranking_arprop_s18_e30": "relay copy younger than 24 h (22.654383928908242)",
+  "ranking_v3a_e30": "A40 evaluation not complete (40 tasks, all done False)",
+  "rearr_joint3_e30": "A40 evaluation not complete (146 tasks, all done False)",
+  "rearr_pw_long_s18_e60": "A40 evaluation not complete (31 tasks, all done False)",
+  "rearr_pw_rp_e30": "A40 evaluation not complete (31 tasks, all done False)",
+  "rearr_pw_s18_e30": "named in q5090.txt (guard 5)",
+  "rearr_pw_s18_rp_e30": "A40 evaluation not complete (31 tasks, all done False)",
+  "rearrange_arprop_e20": "A40 evaluation not complete (10 tasks, all done False)",
+  "rearrange_arprop_s18_e30": "relay copy younger than 24 h (18.83223446852631)",
+  "robomme_r1_pick_e10": "named in q5090.txt (guard 5)",
+  "swapT_joint3_e30": "named in q5090.txt (guard 5)",
+  "swapT_joint3_s18_e10": "relay copy younger than 24 h (None)",
+  "swapT_joint3_s18_e20": "relay copy younger than 24 h (None)",
+  "swapT_joint3_s18_e30": "named in q5090.txt (guard 5)",
+  "swapT_ow_e30": "A40 evaluation not complete (22 tasks, all done False)"
+ },
+ "used_fraction": 0.8703,
+ "candidates": [
+  {
+   "name": "obs_ar_e30",
+   "final": true,
+   "gb": 12.04,
+   "a40_copy_age_h": 269.9
+  },
+  {
+   "name": "cover_ar_e30",
+   "final": true,
+   "gb": 12.04,
+   "a40_copy_age_h": 269.9
+  },
+  {
+   "name": "ranking_ar_e30",
+   "final": true,
+   "gb": 12.04,
+   "a40_copy_age_h": 269.6
+  },
+  {
+   "name": "obs_none_e30",
+   "final": true,
+   "gb": 12.04,
+   "a40_copy_age_h": 249.1
+  },
+  {
+   "name": "swapT_none_e30",
+   "final": true,
+   "gb": 12.04,
+   "a40_copy_age_h": 225.7
+  },
+  {
+   "name": "rearrange_none_e30",
+   "final": true,
+   "gb": 12.04,
+   "a40_copy_age_h": 222.2
+  },
+  {
+   "name": "battery_none_e30",
+   "final": true,
+   "gb": 12.04,
+   "a40_copy_age_h": 208.9
+  },
+  {
+   "name": "swapT_long_e60",
+   "final": true,
+   "gb": 12.04,
+   "a40_copy_age_h": 180.7
+  },
+  {
+   "name": "rearr_v3c_e30",
+   "final": true,
+   "gb": 12.04,
+   "a40_copy_age_h": 179.6
+  },
+  {
+   "name": "press_told_e30",
+   "final": true,
+   "gb": 12.04,
+   "a40_copy_age_h": 179.6
+  },
+  {
+   "name": "ranking_arprop_e30",
+   "final": true,
+   "gb": 12.04,
+   "a40_copy_age_h": 176.8
+  },
+  {
+   "name": "rearr_pw_e30",
+   "final": true,
+   "gb": 12.04,
+   "a40_copy_age_h": 169.5
+  },
+  {
+   "name": "swapT_long_h100_e60",
+   "final": true,
+   "gb": 12.04,
+   "a40_copy_age_h": 166.6
+  },
+  {
+   "name": "obs_s200_e30",
+   "final": true,
+   "gb": 12.04,
+   "a40_copy_age_h": 150.9
+  },
+  {
+   "name": "ar2_v3c_e30",
+   "final": true,
+   "gb": 12.04,
+   "a40_copy_age_h": 136.2
+  },
+  {
+   "name": "rearr_ar_pw_e30",
+   "final": true,
+   "gb": 12.04,
+   "a40_copy_age_h": 129.5
+  },
+  {
+   "name": "rearr_arprop_pw_e30",
+   "final": true,
+   "gb": 12.04,
+   "a40_copy_age_h": 128.8
+  },
+  {
+   "name": "ranking_none_e30",
+   "final": true,
+   "gb": 12.04,
+   "a40_copy_age_h": 116.6
+  },
+  {
+   "name": "battery_clock_e30",
+   "final": true,
+   "gb": 12.04,
+   "a40_copy_age_h": 114.6
+  },
+  {
+   "name": "ar2_prop_s18_e30",
+   "final": true,
+   "gb": 12.04,
+   "a40_copy_age_h": 109.8
+  },
+  {
+   "name": "swapT_ow_s18_e30",
+   "final": true,
+   "gb": 12.04,
+   "a40_copy_age_h": 95.1
+  },
+  {
+   "name": "ar2_pw_e30",
+   "final": true,
+   "gb": 12.04,
+   "a40_copy_age_h": 90.7
+  },
+  {
+   "name": "swapT_ar_ow_e30",
+   "final": true,
+   "gb": 12.04,
+   "a40_copy_age_h": 75.7
+  },
+  {
+   "name": "swapT_ar_ow_s18_e30",
+   "final": true,
+   "gb": 12.04,
+   "a40_copy_age_h": 72.2
+  },
+  {
+   "name": "rearr_pw_h100_e30",
+   "final": true,
+   "gb": 12.04,
+   "a40_copy_age_h": 60.6
+  },
+  {
+   "name": "rearr_pw_long_s18_e45",
+   "final": true,
+   "gb": 12.04,
+   "a40_copy_age_h": 49.1
+  },
+  {
+   "name": "rearr_pw_h100_s18_e30",
+   "final": true,
+   "gb": 12.04,
+   "a40_copy_age_h": 35.1
+  },
+  {
+   "name": "rearr_ar_pw_s18_e30",
+   "final": true,
+   "gb": 12.04,
+   "a40_copy_age_h": 35.0
+  },
+  {
+   "name": "rearrange_ar_s18_e30",
+   "final": true,
+   "gb": 12.04,
+   "a40_copy_age_h": 31.6
+  },
+  {
+   "name": "rearr_arprop_pw_s18_e30",
+   "final": true,
+   "gb": 12.04,
+   "a40_copy_age_h": 27.7
+  }
+ ],
+ "candidates_gb": 361.3,
+ "projected_if_all": 0.509,
+ "action": "dry listing: 30 candidates, 361.3 GB (sha256 not checked)"
+}

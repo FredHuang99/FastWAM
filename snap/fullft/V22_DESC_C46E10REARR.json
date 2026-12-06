@@ -1,0 +1,30 @@
+{
+ "run": "plan v22 described: v23:rank_joint4_e10 beside v22:rearr_joint3_e30 (rearrange_blocks)",
+ "reference": "v22:rearr_joint3_e30",
+ "reference_success": 96,
+ "items": {
+  "v23:rank_joint4_e10": {
+   "finished": 100,
+   "success": 79,
+   "against_reference": {
+    "scenes": 100,
+    "new": 79,
+    "ref": 96,
+    "D": -0.17,
+    "ci95": [
+     -0.25,
+     -0.09
+    ],
+    "only_new": 2,
+    "only_ref": 19
+   },
+   "classes": {
+    "success": 79,
+    "pressed twice or more (after step 1 was complete)": 16,
+    "never pressed: block1 placed on the empty mat": 4,
+    "stage 1, then moved block1 again (which-block error)": 1
+   }
+  }
+ },
+ "verdict": "DESCRIBED"
+}

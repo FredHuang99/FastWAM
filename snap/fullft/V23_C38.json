@@ -1,0 +1,142 @@
+{
+ "run": "card 38 weight averaging (rearr_pw on the H100 class, four runs): avg10 against raw e30",
+ "sesoi": 0.05,
+ "runs": {
+  "19": {
+   "raw_e30": {
+    "finished": 100,
+    "success": 83,
+    "classes": {
+     "success": 83,
+     "never pressed: block1 placed on the empty mat": 15,
+     "stage 1, second step never started (block2 never lifted)": 2
+    }
+   },
+   "avg10": {
+    "finished": 100,
+    "success": 87,
+    "classes": {
+     "success": 87,
+     "stage 1, then moved block1 again (which-block error)": 4,
+     "never pressed: block1 placed on the empty mat": 9
+    }
+   }
+  },
+  "20": {
+   "raw_e30": {
+    "finished": 100,
+    "success": 78,
+    "classes": {
+     "success": 78,
+     "stage 1, then moved block1 again (which-block error)": 18,
+     "never pressed: block1 placed on the empty mat": 4
+    }
+   },
+   "avg10": {
+    "finished": 100,
+    "success": 91,
+    "classes": {
+     "success": 91,
+     "never pressed: block1 placed on the empty mat": 6,
+     "stage 1, then moved block1 again (which-block error)": 2,
+     "pressed twice or more (after step 1 was complete)": 1
+    }
+   }
+  },
+  "21": {
+   "raw_e30": {
+    "finished": 100,
+    "success": 95,
+    "classes": {
+     "success": 95,
+     "stage 1, then moved block1 again (which-block error)": 4,
+     "never pressed: block1 placed on the empty mat": 1
+    }
+   },
+   "avg10": {
+    "finished": 100,
+    "success": 92,
+    "classes": {
+     "success": 92,
+     "stage 1, then moved block1 again (which-block error)": 8
+    }
+   }
+  },
+  "22": {
+   "raw_e30": {
+    "finished": 100,
+    "success": 47,
+    "classes": {
+     "pressed twice or more (after step 1 was complete)": 52,
+     "success": 47,
+     "pressed too early (block1 not on the empty mat at the press)": 1
+    }
+   },
+   "avg10": {
+    "finished": 100,
+    "success": 33,
+    "classes": {
+     "pressed twice or more (after step 1 was complete)": 51,
+     "success": 33,
+     "stage 1, then moved block1 again (which-block error)": 6,
+     "never pressed: block1 placed on the empty mat": 9,
+     "never pressed: block1 lifted, never on the empty mat": 1
+    }
+   }
+  }
+ },
+ "main": {
+  "D": -0.0,
+  "ci95": [
+   -0.045,
+   0.045
+  ],
+  "pairs_per_run": [
+   100,
+   100,
+   100,
+   100
+  ]
+ },
+ "verdict": "NO GAIN",
+ "spread": {
+  "raw_e30": {
+   "runs": 4,
+   "mean": 75.75,
+   "range": [
+    47,
+    95
+   ],
+   "sd": 20.45,
+   "worst": 47
+  },
+  "avg10": {
+   "runs": 4,
+   "mean": 75.75,
+   "range": [
+    33,
+    92
+   ],
+   "sd": 28.58,
+   "worst": 33
+  }
+ },
+ "six_raw_h100_trainings": {
+  "wa19": 83,
+  "wa20": 78,
+  "wa21": 95,
+  "wa22": 47,
+  "rearr_pw_h100_e30": 76,
+  "rearr_pw_h100_s18_e30": 81
+ },
+ "expectation_written_before": {
+  "late oscillation (worst avg10 within 10 of best avg10 and mean avg10 >= mean raw + 5)": false,
+  "set early (|avg10 - raw| <= 5 in every run)": false,
+  "avg10_minus_raw_per_run": {
+   "19": 4,
+   "20": 13,
+   "21": -3,
+   "22": -14
+  }
+ }
+}

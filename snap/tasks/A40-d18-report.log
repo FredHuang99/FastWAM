@@ -1,0 +1,4 @@
+
+[queue5] 2026-12-01 22:53:33 $ bash -c cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag_v23.py d18
+{"run": "plan v23 diagnostic 18(a) (described): swapT_joint3 e30, 50 denoising steps", "scenes_1_50": {"scenes": 50, "new": 48, "ref": 46, "D": 0.04, "ci95": [-0.04, 0.12], "only_new": 3, "only_ref": 1}, "finished": 50, "gain_1_50": 2, "reaches_line": false, "verdict": "DESCRIBED"}
+DIAG V23 D18: DESCRIBED -> /workspace/FastWAM-memory2/outputs/fullft/DIAG_V23_D18.json

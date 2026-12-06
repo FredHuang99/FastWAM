@@ -1,0 +1,24 @@
+{
+ "run": "plan v22 described: v22:swapT_ar_s18_e30 beside e6:swapT_ar_e30 (swap_T)",
+ "reference": "e6:swapT_ar_e30",
+ "reference_success": 51,
+ "items": {
+  "v22:swapT_ar_s18_e30": {
+   "finished": 100,
+   "success": 41,
+   "against_reference": {
+    "scenes": 100,
+    "new": 41,
+    "ref": 51,
+    "D": -0.1,
+    "ci95": [
+     -0.21,
+     0.01
+    ],
+    "only_new": 12,
+    "only_ref": 22
+   }
+  }
+ },
+ "verdict": "DESCRIBED"
+}

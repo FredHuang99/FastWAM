@@ -1,0 +1,24 @@
+{
+ "run": "plan v22 described: v23:rank_joint4_e10 beside v20:ranking_v3a_e30 (blocks_ranking_try)",
+ "reference": "v20:ranking_v3a_e30",
+ "reference_success": 91,
+ "items": {
+  "v23:rank_joint4_e10": {
+   "finished": 100,
+   "success": 55,
+   "against_reference": {
+    "scenes": 100,
+    "new": 55,
+    "ref": 91,
+    "D": -0.36,
+    "ci95": [
+     -0.47,
+     -0.25
+    ],
+    "only_new": 4,
+    "only_ref": 40
+   }
+  }
+ },
+ "verdict": "DESCRIBED"
+}
