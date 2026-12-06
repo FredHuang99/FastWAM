@@ -1,0 +1,18 @@
+[yield] GPU 2: frozen for others until 2026-12-03 18:19:42 (our queue does not take it before; after it only if free)
+[yield] rearr_pw_h100_wa21 on GPU 2: launcher pid 447900, trainer pid 447925 (u 7260/8478)
+[yield] 2026-12-03 16:19:42 STOP written; waiting for the checkpoint and the exit (at most 40 min)
+[yield] 16:21:32 still saving / running: [fullft] 12-04 00:17:18 u 7260/8478 ep 25.743 lr 1.51e-05 video 0.0360 action 0.0006 gn 0.08 3.8 samples/s peak 91.3 GiB gate 0.1892 ETA 5.7 h
+[yield] 16:23:32 still saving / running: [fullft] 12-04 00:17:18 u 7260/8478 ep 25.743 lr 1.51e-05 video 0.0360 action 0.0006 gn 0.08 3.8 samples/s peak 91.3 GiB gate 0.1892 ETA 5.7 h
+[yield] 16:25:32 still saving / running: [fullft] 12-04 00:17:18 u 7260/8478 ep 25.743 lr 1.51e-05 video 0.0360 action 0.0006 gn 0.08 3.8 samples/s peak 91.3 GiB gate 0.1892 ETA 5.7 h
+[yield] 16:27:32 still saving / running: [fullft] 12-04 00:17:18 u 7260/8478 ep 25.743 lr 1.51e-05 video 0.0360 action 0.0006 gn 0.08 3.8 samples/s peak 91.3 GiB gate 0.1892 ETA 5.7 h
+[yield] 16:29:32 still saving / running: [fullft] 12-04 00:17:18 u 7260/8478 ep 25.743 lr 1.51e-05 video 0.0360 action 0.0006 gn 0.08 3.8 samples/s peak 91.3 GiB gate 0.1892 ETA 5.7 h
+[yield] 16:31:32 still saving / running: [fullft] 12-04 00:17:18 u 7260/8478 ep 25.743 lr 1.51e-05 video 0.0360 action 0.0006 gn 0.08 3.8 samples/s peak 91.3 GiB gate 0.1892 ETA 5.7 h
+[yield] 16:33:33 still saving / running: [fullft] 12-04 00:17:18 u 7260/8478 ep 25.743 lr 1.51e-05 video 0.0360 action 0.0006 gn 0.08 3.8 samples/s peak 91.3 GiB gate 0.1892 ETA 5.7 h
+[yield] 16:35:33 still saving / running: [fullft] 12-04 00:17:18 u 7260/8478 ep 25.743 lr 1.51e-05 video 0.0360 action 0.0006 gn 0.08 3.8 samples/s peak 91.3 GiB gate 0.1892 ETA 5.7 h
+[yield] 16:37:33 still saving / running: [fullft] 12-04 00:17:18 u 7260/8478 ep 25.743 lr 1.51e-05 video 0.0360 action 0.0006 gn 0.08 3.8 samples/s peak 91.3 GiB gate 0.1892 ETA 5.7 h
+[yield] 16:39:33 still saving / running: [fullft] 12-04 00:17:18 u 7260/8478 ep 25.743 lr 1.51e-05 video 0.0360 action 0.0006 gn 0.08 3.8 samples/s peak 91.3 GiB gate 0.1892 ETA 5.7 h
+[yield] 16:41:33 still saving / running: [fullft] 12-04 00:17:18 u 7260/8478 ep 25.743 lr 1.51e-05 video 0.0360 action 0.0006 gn 0.08 3.8 samples/s peak 91.3 GiB gate 0.1892 ETA 5.7 h
+[yield] 16:43:33 still saving / running: [fullft] 12-04 00:17:18 u 7260/8478 ep 25.743 lr 1.51e-05 video 0.0360 action 0.0006 gn 0.08 3.8 samples/s peak 91.3 GiB gate 0.1892 ETA 5.7 h
+[yield] 16:45:33 still saving / running: [fullft] 12-04 00:17:18 u 7260/8478 ep 25.743 lr 1.51e-05 video 0.0360 action 0.0006 gn 0.08 3.8 samples/s peak 91.3 GiB gate 0.1892 ETA 5.7 h
+[yield] 2026-12-03 16:47:03 rearr_pw_h100_wa21: saved and exited; resume.pt at update 7269. GPU 2 now FailedtoinitializeNVML:UnknownError MiB, frozen until 12-03 18:19.
+[yield] rearr_pw_h100_wa21 is back in the queue and resumes from that checkpoint on the next free GPU (h100_queue.sh must run)

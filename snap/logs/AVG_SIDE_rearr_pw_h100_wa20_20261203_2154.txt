@@ -1,0 +1,47 @@
+[avgside] 2026-12-04 05:54:15 run rearr_pw_h100_wa20; checkout 6eaba22 results_push health: BAD when nvidia-smi lists fewer
+[W1203 21:55:08.405021146 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[avgside] 2026-12-04 05:55:08 e21 already folded
+[W1203 21:55:09.743317636 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[avgside] 2026-12-04 05:55:09 e22 already folded
+[W1203 21:55:11.068862274 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[avgside] 2026-12-04 05:55:11 e23 already folded
+[W1203 21:55:12.410320770 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[avgside] 2026-12-04 05:55:12 e24 already folded
+[W1203 21:55:13.759787435 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[avg] AVG10_SUM.pt: e25 folded -> epochs [21, 22, 23, 24, 25]
+[W1203 22:53:38.460461484 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[W1203 22:53:39.897125035 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[avgside] 2026-12-04 06:53:41 e25 folded: export_e25.pt removed
+[W1203 22:53:43.119195050 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[avg] AVG10_SUM.pt: e26 folded -> epochs [21, 22, 23, 24, 25, 26]
+[W1204 00:06:19.711614506 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[W1204 00:06:21.131846326 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[avgside] 2026-12-04 08:06:23 e26 folded: export_e26.pt removed
+[W1204 00:06:24.517266068 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[avg] AVG10_SUM.pt: e27 folded -> epochs [21, 22, 23, 24, 25, 26, 27]
+[W1204 01:32:03.108807375 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[W1204 01:32:04.708107908 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[avgside] 2026-12-04 09:32:06 e27 folded: export_e27.pt removed
+[W1204 01:32:07.967536426 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[avg] AVG10_SUM.pt: e28 folded -> epochs [21, 22, 23, 24, 25, 26, 27, 28]
+[avg] AVG3_SUM.pt: e28 folded -> epochs [28]
+[W1204 02:40:40.487887672 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[W1204 02:40:42.122340597 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[avgside] 2026-12-04 10:40:44 e28 folded: export_e28.pt removed
+[W1204 02:40:45.406956612 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[avg] AVG10_SUM.pt: e29 folded -> epochs [21, 22, 23, 24, 25, 26, 27, 28, 29]
+[avg] AVG3_SUM.pt: e29 folded -> epochs [28, 29]
+[W1204 04:30:03.662362839 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[W1204 04:30:05.150518888 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[avgside] 2026-12-04 12:30:07 e29 folded: export_e29.pt removed
+[W1204 04:30:08.515355676 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[avg] AVG10_SUM.pt: e30 folded -> epochs [21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
+[avg] AVG3_SUM.pt: e30 folded -> epochs [28, 29, 30]
+[W1204 05:46:47.651879918 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[avg] export_avg10.pt written (epochs [21, 22, 23, 24, 25, 26, 27, 28, 29, 30], count 10, 1654 tensors)
+[avg] export_avg3.pt written (epochs [28, 29, 30], count 3, 1654 tensors)
+[W1204 05:53:36.160794062 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[avgside] 2026-12-04 14:03:24 avg10 relayed
+[avgside] 2026-12-04 14:13:03 avg3 relayed
+[avgside] 2026-12-04 14:13:11 DONE: avg10 / avg3 on the relay; sums removed
+[avgside] 2026-12-04 06:13:11 finished, exit code 0; log /workspace/FastWAM-memory2/outputs/fullft/AVG_SIDE_rearr_pw_h100_wa20_20261203_2154.txt

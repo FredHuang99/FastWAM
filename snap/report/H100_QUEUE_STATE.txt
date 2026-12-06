@@ -1,0 +1,17 @@
+h100 queue state 2026-12-06 17:44:44 (container clock)
+present  /workspace/FastWAM-memory2/outputs/fullft/READY_rearr_v3c
+present  /workspace/FastWAM-memory2/outputs/fullft/events/events_rearrange_blocks_v3c.json
+present  /workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1/.verified
+present  /workspace/FastWAM-memory2/outputs/fullft/H100_MB
+missing  /workspace/FastWAM-memory2/outputs/fullft/QUEUE_STOP_H100
+dispatcher pid file: 1095 (alive: no)
+-- unfinished lines of h100_queue.txt, in file order (condition exit code; 0 = runnable):
+  battery_count: condition exit 1
+-- REARR_V3C_READY.log (tail):
+[rv3c] 2026-11-23 15:14:21 attempt
+[relay] get hhyfred/memwam-diag-v1/diag/rearrange_blocks_v3c/events_rearrange_blocks_v3c.json -> /workspace/FastWAM-memory2/outputs/fullft/rearr_v3c_in/events_rearrange_blocks_v3c.json (52096 bytes)
+[ready] rearrange_blocks: 50 dense episodes (root /workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1); event lists: 50 by id, 50 after matching by episode number; e.g. dense ['rearrange_blocks/episode_0000000', 'rearrange_blocks/episode_0000001'] / events ['rearrange_blocks/episode_0000000', 'rearrange_blocks/episode_0000001']
+[ready] rearrange_blocks: (check3 subset, deviation 44) event closes on crossings, every missing one after a same-arm event: 100/100 episode-arms (need all); crossings dropped by the debounce 0/150; unexplained []; text positions not padding in 0 episodes []
+[ready] ALL CHECKS PASSED -> /workspace/FastWAM-memory2/outputs/fullft/READY_rearr_v3c
+[W1123 07:14:41.092192977 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[rv3c] READY
