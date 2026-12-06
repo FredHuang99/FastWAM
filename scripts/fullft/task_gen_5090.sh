@@ -43,7 +43,7 @@ NAME=dense_${T}_g${N}_v1
 say() { echo "[tgen] $(date '+%F %T') $T: $*"; }
 say "checkout $(git -c safe.directory='*' log --oneline -1 | cut -c1-60); GPU $GPU; seeds from $START, $N scenes"
 # 12-06: step 4 (build_dense) also needs these two; said here so a machine that lacks them shows it before hours of generation
-say "build prerequisites: $(for x in /restore-tmp/dense_joint_v1/common.py $R/outputs/s1_dense_joint_h100_v1/IDENTITY.json; do [ -e $x ] && echo "ok $x" || echo "MISSING $x"; done | tr '\n' ' ')"
+say "build prerequisites: $(for x in /restore-tmp/dense_joint_v1/common.py ${FW_ROOT:-/workspace/FastWAM}/outputs/s1_dense_joint_h100_v1/IDENTITY.json; do [ -e $x ] && echo "ok $x" || echo "MISSING $x"; done | tr '\n' ' ')"
 gen() {     # out, extra args...
   local out=$1; shift
   CUDA_VISIBLE_DEVICES=$GPU $PY -m fastwam.memory_v2.online gen --tasks $T --output $out "$@" >> $out.log 2>&1
