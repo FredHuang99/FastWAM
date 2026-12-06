@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plan v24 diagnostic 21 (tonight-doc section 3; Fable 12-07), described only, written 12-07 02:xx (Opus) before any
+"""Plan v24 diagnostic 21 (tonight-doc section 3; Fable 12-07), described only, written 12-07 01:4x (Opus) before any
 of its numbers was computed. Read-only on the episodes; CPU (part (d) is an A40 closed loop, read here).
 
 Question: of press_g400 e10's remaining failures, how many are "the record had not caught up when the model decided"

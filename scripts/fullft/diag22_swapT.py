@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plan v24 diagnostic 22 (tonight-doc section 3; Fable 12-07), described only, written 12-07 02:xx (Opus) before any of
+"""Plan v24 diagnostic 22 (tonight-doc section 3; Fable 12-07), described only, written 12-07 01:4x (Opus) before any of
 its numbers was computed. Read-only, CPU (A40: the episodes are there).
 
 Question: the co-trained T-block models put each block within 0.2-1.2 cm but up to 15-18.5 deg off -- does the angle

@@ -49900,7 +49900,7 @@ tasks:
   command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v22_verdict.py desc press_button v23:press_g400_e5 v23:press_g400_e10 --name=c40e10vse5"
   pass_if: "m['rc'] == 0"
 
-# 12-07 02:xx (Opus; plan v24 diagnostics 21 / 22, defined in Status 14.2 before any of their numbers). File order = priority; each waits only for the data it reads.
+# 12-07 01:4x (Opus; plan v24 diagnostics 21 / 22, defined in Status 14.2 before any of their numbers). File order = priority; each waits only for the data it reads.
 
 - id: A40-DIAG21-selftest
   lane: a40cpu
