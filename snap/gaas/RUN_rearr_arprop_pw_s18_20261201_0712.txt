@@ -1,0 +1,50 @@
+[run] 2026-12-01 07:12:17 run rearr_arprop_pw_s18; host hpc-gaas-g03; job 119674.gaas; cores 12; CUDA_VISIBLE_DEVICES=GPU-cba67362-fdc3-2430-613d-0c864a15654b
+GPU 0: NVIDIA H200 (UUID: GPU-cba67362-fdc3-2430-613d-0c864a15654b)
+[run] 2026-12-01 07:12:18 code bdc577d comment times = actual (04:31)
+[run] 2026-12-01 07:12:18 sets: seed=18 data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1] data.tasks=[rearrange_blocks] history.variant=arprop history.event_max=32 history.lag=4 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_rearrange_blocks.json] model.decision_weight=3 model.decision_window=0 model.decision_pre_window=24 model.decision_pre_kinds=[bottom] schedule.export_at_epochs=[30]
+[run] 2026-12-01 07:12:18 apptainer: module apptainer/1.4.1 (apptainer version 1.4.1)
+[run] 2026-12-01 07:12:18 1 container, environment, unit tests
+[run] 2026-12-01 07:12:18 node hpc-gaas-g03: /tmp 390G free; home 382G free
+[run] 2.10.0a0+b558c986e8.nv25.11 NVIDIA H200 SMs 132
+[W1201 07:13:01.799604516 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+97 passed, 1 warning in 5.58s
+[W1201 07:13:08.781030959 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-01 07:13:08 2 data checks
+[run] 2026-12-01 07:13:08 two-task cache verified (8.3G)
+[run] 2026-12-01 07:13:08 cache dense_rearrange_blocks_v1 verified before
+[run] 2026-12-01 07:13:08 home has 324 GB free (< 400 GB: 72 x (4 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 07:23:08 home has 324 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 07:33:08 home has 256 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 07:43:08 home has 256 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 07:53:08 home has 256 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 08:03:08 home has 256 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 08:13:08 home has 256 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 08:23:08 home has 256 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 08:33:08 home has 256 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 08:43:08 home has 256 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 08:53:08 home has 256 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 09:03:08 home has 256 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 09:13:08 home has 256 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 09:23:08 home has 256 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 09:33:08 home has 256 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 09:43:09 home has 256 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 09:53:09 home has 256 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 10:03:09 home has 256 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 10:13:09 home has 256 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 10:23:09 home has 189 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 10:33:09 home has 256 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 10:43:09 home has 256 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 10:53:09 home has 256 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 11:03:09 home has 256 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 11:13:09 home has 256 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 11:23:09 home has 256 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 11:33:09 home has 256 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 11:43:09 home has 256 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 11:53:09 home has 245 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 12:03:09 home has 245 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 12:13:09 home has 324 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 12:23:09 home has 324 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 12:33:09 home has 324 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 12:43:09 home has 324 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 12:53:09 home has 324 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 13:03:09 FAILED: home has 324 GB free after 6 h (< 328 GB needed: a resume checkpoint + 3 other runs training)

@@ -1,0 +1,29 @@
+disk forecast (new H200), 2026-12-07 01:50 Beijing time; home free 407 GB
+
+running (4):
+  robomme_r2_clock         ends ~12-07 23:44 | resume now 67 GB | at its end: AUTO_CLEAN frees ~79 GB
+  rank_joint4              ends ~12-08 09:44 | resume now 67 GB | at its end: AUTO_CLEAN frees ~79 GB
+  press_fast_long          ends ~12-09 04:56 | resume now 0 GB | at its end: AUTO_CLEAN frees ~12 GB
+  joint4_s18               ends ~12-09 08:50 | resume now 0 GB | at its end: AUTO_CLEAN frees ~12 GB
+
+large files of runs not training (kept; candidates for the user's deletion list):
+      11 GB  press_g400/export_final.pt  12-06 01:44  
+      67 GB  press_g400/resume.pt  12-06 01:44  a line seeds from it
+  total 79 GB
+
+dense caches (outputs/memory_v2/press):
+    12.7 GB  dense_blocks_ranking_try_v1
+     1.3 GB  dense_observe_and_pickup_v1
+    30.9 GB  dense_press_button_g360_v1
+     4.6 GB  dense_press_button_v1
+     3.5 GB  dense_rearrange_blocks_v1
+    16.2 GB  dense_robomme_v1
+     3.0 GB  dense_swap_T_v1
+
+next hand-overs (a finishing run's GPU goes to the next ready run of its slot list):
+  1. ~12-07 23:44 (+21.9 h, after robomme_r2_clock): free ~342 GB, gate 328 GB (3 other runs training) -> passes (margin +14)
+  2. ~12-08 09:44 (+31.9 h, after rank_joint4): free ~350 GB, gate 328 GB (3 other runs training) -> passes (margin +22)
+  assumptions: freed = resume.pt + export_final.pt (12 GB if not written yet) when AUTO_CLEAN applies; a run whose resume.pt is kept adds its last export + export_final.pt (12 GB each if not written yet); each new run writes one resume.pt (72 GB) before the next hand-over; caches a new run fetches are not counted.
+  counted as 72 GB each (training, no resume.pt written yet): press_fast_long, joint4_s18
+
+FORECAST OK

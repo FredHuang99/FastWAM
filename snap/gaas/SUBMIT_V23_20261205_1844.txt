@@ -1,0 +1,48 @@
+[v23] 2026-12-05 18:44:21 code 41be1a1 disk_forecast.py: a run whose resume.pt is kept (AUTO_CLEAN=0); home 351G free; DRY=0
+Job ID                         Username        Queue           Jobname         SessID   NDS  TSK   Memory Time  S Time
+------------------------------ --------------- --------------- --------------- -------- ---- ----- ------ ----- - -----
+119682.gaas                    heyang.huang    gpu_as          mwam_run          604942    1    12  250gb 96:00 R 31:46:48
+119683.gaas                    heyang.huang    gpu_as          mwam_run             --     1    12  250gb 96:00 H  -- 
+120632.gaas                    heyang.huang    gpu_as          mwam_run          283280    1    12  250gb 96:00 R 15:23:11
+120633.gaas                    heyang.huang    gpu_as          mwam_run             --     1    12  250gb 96:00 H  -- 
+120634.gaas                    heyang.huang    gpu_as          mwam_run             --     1    12  250gb 96:00 H  -- 
+120636.gaas                    heyang.huang    gpu_as          mwam_run         3477493    1    12  250gb 96:00 R 42:35:08
+120637.gaas                    heyang.huang    gpu_as          mwam_run             --     1    12  250gb 96:00 H  -- 
+120638.gaas                    heyang.huang    gpu_as          mwam_run             --     1    12  250gb 96:00 H  -- 
+120639.gaas                    heyang.huang    gpu_as          mwam_run          265916    1    12  250gb 96:00 R 15:46:03
+120640.gaas                    heyang.huang    gpu_as          mwam_run             --     1    12  250gb 96:00 H  -- 
+120641.gaas                    heyang.huang    gpu_as          mwam_run             --     1    12  250gb 96:00 H  -- 
+120642.gaas                    heyang.huang    gpu_as          mwam_run             --     1    12  250gb 96:00 H  -- 
+[v23] 2026-12-05 18:44:24 lane D: running 1, followers waiting 2, last live D14 120634.gaas
+[v23] 2026-12-05 18:44:24 slot D15: job 122271.gaas, starts when 120634 ends
+[v23] 2026-12-05 18:44:24 slot D16: job 122272.gaas, starts when 122271 ends
+[v23] 2026-12-05 18:44:27 lane A: running 1, followers waiting 2, last live A15 120638.gaas
+[v23] 2026-12-05 18:44:27 slot A16: job 122273.gaas, starts when 120638 ends
+[v23] 2026-12-05 18:44:27 slot A17: job 122274.gaas, starts when 122273 ends
+[v23] 2026-12-05 18:44:30 lane B: running 1, followers waiting 2, last live B14 120641.gaas
+[v23] 2026-12-05 18:44:30 slot B15: job 122275.gaas, starts when 120641 ends
+[v23] 2026-12-05 18:44:31 slot B16: job 122276.gaas, starts when 122275 ends
+[v23] 2026-12-05 18:44:32 lane C: running 1, followers waiting 2, last live C10 120642.gaas
+[v23] 2026-12-05 18:44:33 slot C11: job 122277.gaas, starts when 120642 ends
+[v23] 2026-12-05 18:44:33 slot C12: job 122278.gaas, starts when 122277 ends
+[v23] 2026-12-05 18:44:33 submitted 8 new follower jobs
+  119682       R   RUN=@C8
+  119683       H   RUN=@C9
+  120632       R   RUN=@D12
+  120633       H   RUN=@D13
+  120634       H   RUN=@D14
+  120636       R   RUN=@A13
+  120637       H   RUN=@A14
+  120638       H   RUN=@A15
+  120639       R   RUN=@B12
+  120640       H   RUN=@B13
+  120641       H   RUN=@B14
+  120642       H   RUN=@C10
+  122271       H   RUN=@D15
+  122272       H   RUN=@D16
+  122273       H   RUN=@A16
+  122274       H   RUN=@A17
+  122275       H   RUN=@B15
+  122276       H   RUN=@B16
+  122277       H   RUN=@C11
+  122278       H   RUN=@C12

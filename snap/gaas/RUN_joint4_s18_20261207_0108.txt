@@ -1,0 +1,19 @@
+[run] 2026-12-07 01:08:39 run joint4_s18; host hpc-gaas-g03; job 120640.gaas; cores 12; CUDA_VISIBLE_DEVICES=GPU-d57764cb-1d20-834d-5464-e71c7c526df1
+GPU 0: NVIDIA H200 (UUID: GPU-d57764cb-1d20-834d-5464-e71c7c526df1)
+[run] 2026-12-07 01:08:39 code f0be26c stepa_table.py: inventory also lists test-time variants of the
+[run] 2026-12-07 01:08:39 sets: seed=18 data.roots=[/workspace/FastWAM/outputs/s1_dense_joint_h100_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_swap_T_v1] data.tasks=[put_back_block,swap_blocks,rearrange_blocks,swap_T] history.variant=arprop history.event_max=32 history.lag=0 history.event_delta=0.012 history.event_min_path=0.015 history.event_provisional=0.002 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_put_back_block_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_rearrange_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_T_v3c.json]
+[run] 2026-12-07 01:08:39 apptainer: module apptainer/1.4.1 (apptainer version 1.4.1)
+[run] 2026-12-07 01:08:39 1 container, environment, unit tests
+[run] 2026-12-07 01:08:39 node hpc-gaas-g03: /tmp 405G free; home 408G free
+[run] 2.10.0a0+b558c986e8.nv25.11 NVIDIA H200 SMs 132
+[W1207 01:09:21.793094536 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+109 passed, 1 warning in 5.49s
+[W1207 01:09:28.554904414 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-07 01:09:28 2 data checks
+[run] 2026-12-07 01:09:28 two-task cache verified (8.3G)
+[run] 2026-12-07 01:09:28 cache dense_rearrange_blocks_v1 verified before
+[run] 2026-12-07 01:09:28 cache dense_swap_T_v1 verified before
+[run] 2026-12-07 01:09:28 home 408 GB free
+[run] 2026-12-07 01:09:28 3 condition and training
+[run] 2026-12-07 01:09:28 relay backlog started in this job (scripts/gaas/relay_backlog.txt)
+[run] 2026-12-07 01:09:28 joint4_s18 attempt 1

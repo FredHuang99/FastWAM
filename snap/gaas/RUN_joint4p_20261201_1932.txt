@@ -1,0 +1,35 @@
+[run] 2026-12-01 19:32:49 run joint4p; host hpc-gaas-g06; job 119681.gaas; cores 12; CUDA_VISIBLE_DEVICES=GPU-0a17321e-c5ab-8e6d-6796-eb241953755c
+GPU 0: NVIDIA H200 (UUID: GPU-0a17321e-c5ab-8e6d-6796-eb241953755c)
+[run] 2026-12-01 19:32:50 code 0e32dab 5090: text-slots-v3c (CPU): free text positions per task and d
+[run] 2026-12-01 19:32:50 sets: data.roots=[/workspace/FastWAM/outputs/s1_dense_joint_h100_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1] data.tasks=[put_back_block,swap_blocks,rearrange_blocks,press_button] history.variant=arprop history.event_max=32 history.lag=0 history.event_delta=0.012 history.event_min_path=0.015 history.event_provisional=0.002 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_put_back_block_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_rearrange_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_v3c.json]
+[run] 2026-12-01 19:32:50 apptainer: module apptainer/1.4.1 (apptainer version 1.4.1)
+[run] 2026-12-01 19:32:50 1 container, environment, unit tests
+[run] 2026-12-01 19:32:50 node hpc-gaas-g06: /tmp 462G free; home 354G free
+[run] 2.10.0a0+b558c986e8.nv25.11 NVIDIA H200 SMs 132
+[W1201 19:33:20.361990634 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+103 passed, 1 warning in 6.01s
+[W1201 19:33:28.797657762 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-01 19:33:28 2 data checks
+[run] 2026-12-01 19:33:28 two-task cache verified (8.3G)
+[run] 2026-12-01 19:33:28 cache dense_rearrange_blocks_v1 verified before
+[run] 2026-12-01 19:33:28 cache dense_press_button_v1 verified before
+[run] 2026-12-01 19:33:28 home 403 GB free
+[run] 2026-12-01 19:33:28 3 condition and training
+[run] 2026-12-01 19:33:28 relay backlog started in this job (scripts/gaas/relay_backlog.txt)
+[run] 2026-12-01 19:33:28 joint4p attempt 1
+[run] 2026-12-04 10:45:13 trainer exit code 0; [fullft] 12-04 10:42:56 u 39710/39713 ep 30.015 lr 1.00e-05 video 0.0343 action 0.0004 gn 0.05 11.2 samples/s peak 93.8 GiB gate 0.4607 ETA 0.0 h
+[run] 2026-12-04 10:45:13 joint4p finished: {
+ "status": "complete",
+ "updates": 39713,
+ "epochs": 30.017375087052493,
+ "samples_per_s": 11.18080232698283,
+ "peak_gib": 93.8463397026062,
+ "final_eval": {
+  "val_video": 0.0671012490842789,
+  "val_action": 0.0034965061491991634,
+  "val_arm_rmse": 0.007818996851710835,
+  "val_arm_rmse_8": 0.0028
+[run] 2026-12-04 10:55:13 export watcher: .relayed_e10 .relayed_e20 .relayed_e30 
+[run] 2026-12-04 10:55:13 AUTO_CLEAN: removed joint4p/resume.pt (68G)
+[run] 2026-12-04 10:55:13 AUTO_CLEAN: removed joint4p/export_final.pt (12G)
+[run] 2026-12-04 10:55:13 done

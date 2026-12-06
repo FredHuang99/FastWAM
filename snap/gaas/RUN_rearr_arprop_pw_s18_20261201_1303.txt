@@ -1,0 +1,35 @@
+[run] 2026-12-01 13:03:37 run rearr_arprop_pw_s18; host hpc-gaas-g03; job 119675.gaas; cores 12; CUDA_VISIBLE_DEVICES=GPU-cba67362-fdc3-2430-613d-0c864a15654b
+GPU 0: NVIDIA H200 (UUID: GPU-cba67362-fdc3-2430-613d-0c864a15654b)
+[run] 2026-12-01 13:03:38 code 23fa56c Register the two 12-01 defaults: rearr_joint3_s18 (new H200) a
+[run] 2026-12-01 13:03:38 sets: seed=18 data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1] data.tasks=[rearrange_blocks] history.variant=arprop history.event_max=32 history.lag=4 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_rearrange_blocks.json] model.decision_weight=3 model.decision_window=0 model.decision_pre_window=24 model.decision_pre_kinds=[bottom] schedule.export_at_epochs=[30]
+[run] 2026-12-01 13:03:38 apptainer: module apptainer/1.4.1 (apptainer version 1.4.1)
+[run] 2026-12-01 13:03:38 1 container, environment, unit tests
+[run] 2026-12-01 13:03:38 node hpc-gaas-g03: /tmp 428G free; home 324G free
+[run] 2.10.0a0+b558c986e8.nv25.11 NVIDIA H200 SMs 132
+[W1201 13:04:16.401470729 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+97 passed, 1 warning in 5.61s
+[W1201 13:04:23.367934551 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-01 13:04:23 2 data checks
+[run] 2026-12-01 13:04:23 two-task cache verified (8.3G)
+[run] 2026-12-01 13:04:23 cache dense_rearrange_blocks_v1 verified before
+[run] 2026-12-01 13:04:23 home has 324 GB free (< 328 GB: 72 x (3 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-01 13:14:24 home 391 GB free
+[run] 2026-12-01 13:14:24 3 condition and training
+[run] 2026-12-01 13:14:24 relay backlog started in this job (scripts/gaas/relay_backlog.txt)
+[run] 2026-12-01 13:14:24 rearr_arprop_pw_s18 attempt 1
+[run] 2026-12-02 02:41:51 trainer exit code 0; [fullft] 12-02 02:39:05 u 8470/8478 ep 30.035 lr 1.00e-05 video 0.0334 action 0.0005 gn 0.08 11.3 samples/s peak 93.8 GiB gate 0.1951 ETA 0.0 h
+[run] 2026-12-02 02:41:51 rearr_arprop_pw_s18 finished: {
+ "status": "complete",
+ "updates": 8478,
+ "epochs": 30.063695676213644,
+ "samples_per_s": 11.235050006912296,
+ "peak_gib": 93.84634017944336,
+ "final_eval": {
+  "val_video": 0.0738584637013749,
+  "val_action": 0.001103292597122163,
+  "val_arm_rmse": 0.005562990740145324,
+  "val_arm_rmse_8": 0.0038
+[run] 2026-12-02 02:51:51 export watcher: .relayed_e30 
+[run] 2026-12-02 02:51:51 AUTO_CLEAN: removed rearr_arprop_pw_s18/resume.pt (68G)
+[run] 2026-12-02 02:51:51 AUTO_CLEAN: removed rearr_arprop_pw_s18/export_final.pt (12G)
+[run] 2026-12-02 02:51:51 done
