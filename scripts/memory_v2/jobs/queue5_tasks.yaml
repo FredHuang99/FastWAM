@@ -44499,6 +44499,16 @@ tasks:
   command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v22_verdict.py desc rearrange_blocks v22:rearr_joint3_e30 v23:rank_joint4_e10 --name=c46e10rearr"
   pass_if: "m['rc'] == 0"
 
+- id: A40-STEPA-table
+  lane: a40cpu
+  kind: shell
+  after: []
+  need_mib: 0
+  timeout_h: 3
+  hypothesis: "plan v21 6.7 'learns fast' step A table (described only; 12-06 22:4x, Opus): inventory of every e5-e60 label on the seed-42 banks 1-100 of seven tasks, plus swap / put stages and rearrange classes for the e10 / e20 labels"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/stepa_table.py"
+  pass_if: "m['rc'] == 0"
+
 - id: A40-v23-rank_joint4-e20-smoke
   lane: a40
   kind: closed_loop
