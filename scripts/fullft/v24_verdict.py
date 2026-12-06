@@ -14,6 +14,18 @@ line). A40, official seed-42 banks, default noise, 8 executed steps. Never re-ju
            frame 0 masked at test time (closed_loop/v24off, labels swapT_g400_e10_off / _mfirst, scenes 1-50).
          Written before: success >= 90; no "a block back at its own place"; first block's median angle < 5 deg.
   python3 scripts/fullft/v24_verdict.py c47t   -> outputs/fullft/V24_C47T.json
+  c49    card 49 swapT_fd (swapT_arprop's exact line + history.first_drop_p 0.5, seed 17; H100 class) against swapT_arprop
+         e30 (H100 class, seed 17), both with frame 0 masked at test time (MWAM_HIST_MASK=first), scenes 1-50:
+         MAIN D = success(swapT_fd e30 masked) - success(swapT_arprop e30 masked = 11/50), SESOI +0.30: CI lower > +0.30
+           -> THE RECORD CARRIES THE PLACE; CI upper < +0.30 -> NOT READ FROM THE RECORD; else UNCERTAIN (pre-set
+           extension: scenes 51-100 for both arms, 100 pairs, the same rule).
+         Episodes: swapT_fd masked closed_loop/v24off swapT_fd_e30_mfirst (1-100); the control masked closed_loop/diag5
+         swapT_arprop_e30_mfirst (1-50) + closed_loop/v24off swapT_arprop_e30_mfirst (51-100, the extension).
+         Described: unmodified 1-100 (v24:swapT_fd_e30) beside 49 (e6:swapT_arprop_e30); record off 1-50
+         (v24off:swapT_fd_e30_off); object log 1-50 (v24diag:swapT_fd_e30): angles, "a block back at its own place";
+         swapT_fd_s18 the same (labels swapT_fd_s18_e30*).
+         Written before: masked >= 30/50; record off <= 15/50; first block's median angle < 5 deg (unmodified).
+  python3 scripts/fullft/v24_verdict.py c49 -> outputs/fullft/V24_C49.json ; gate V24_C49 UNCERTAIN
   g400_20 press_g400_20 (tonight-doc 1.1; described only, no verdict): e15 / e20 (closed_loop/v24) beside press_g400
          e10 (v23, 50) and press_fast e30 (e17, 26), paired by scene on 1-100; each button's over / right / under; the
          pressed-count x card-count table; least squares of the presses on button 2 on (N1, N2); success and button 1
@@ -171,6 +183,66 @@ def g400_20():
     return out
 
 
+def c49():
+    task = "swap_T"
+    order, _ = success("e6", "swapT_arprop_e30", task)
+    first, second = order[:50], order[50:100]
+    _, n_all = success("v24off", "swapT_fd_e30_mfirst", task)
+    _, c1 = success("diag5", "swapT_arprop_e30_mfirst", task)
+    _, c2 = success("v24off", "swapT_arprop_e30_mfirst", task)
+    ctrl = {k: v for k, v in c1.items() if k in set(first)}
+    ctrl.update({k: v for k, v in c2.items() if k in set(second)})
+    out = {"run": "card 49 swapT_fd (first_drop_p 0.5) against swapT_arprop e30, frame 0 masked at test time",
+           "sesoi": 0.30}
+    rule = rule_sesoi("THE RECORD CARRIES THE PLACE", "NOT READ FROM THE RECORD", 0.30)
+    n1 = [k for k in first if k in n_all and k in ctrl]
+    if len(n1) < 50:
+        out["main"] = {"verdict": f"WAIT ({sum(k in n_all for k in first)} / {sum(k in ctrl for k in first)} of 50)"}
+    else:
+        c = compare(n_all, ctrl, first)
+        w = rule(c)
+        main = {"scenes_1_50": c, "verdict": w}
+        if w == "UNCERTAIN":
+            n2 = [k for k in second if k in n_all and k in ctrl]
+            if len(n2) >= 50:
+                c100 = compare(n_all, ctrl, first + second)
+                main["scenes_1_100"] = c100
+                main["verdict"] = f"UNCERTAIN at 50 pairs -> {rule(c100)} at 100 pairs (pre-set extension)"
+            else:
+                main["verdict"] = "UNCERTAIN at 50 pairs"
+                main["extension"] = f"DUE ({len(n2)} of 50 pairs of scenes 51-100)"
+        out["main"] = main
+    out["verdict"] = f"MAIN: {out['main']['verdict']}"
+    desc = {}
+    for run in ("swapT_fd", "swapT_fd_s18"):
+        d = {}
+        _, x = success(NEW, f"{run}_e30", task)
+        if x:
+            d["unmodified_1_100"] = {"success": sum(x.values()), "finished": len(x)}
+        for k, folder in (("mfirst", "v24off"), ("off", "v24off")):
+            _, y = success(folder, f"{run}_e30_{k}", task)
+            y = {s_: v for s_, v in y.items() if s_ in set(first)}
+            if y:
+                d[f"test_time_{k}_1_50"] = {"success": sum(y.values()), "finished": len(y)}
+        cl = split_classes("v24diag", f"{run}_e30", set(first))
+        if cl:
+            d["split_1_50"] = cl
+            d["angles_1_50"] = d24.angles("v24diag", f"{run}_e30", set(first))
+        desc[run] = d
+    _, ref = success("e6", "swapT_arprop_e30", task)
+    desc["control_unmodified_swapT_arprop_e30"] = {"success": sum(ref.values()), "finished": len(ref)}
+    out["described"] = desc
+    d = desc["swapT_fd"]
+    if "scenes_1_50" in out["main"]:
+        m = (d.get("test_time_mfirst_1_50") or {}).get("success")
+        o = (d.get("test_time_off_1_50") or {}).get("success")
+        a = (d.get("angles_1_50") or {}).get("first_median_deg")
+        out["expectation_written_before"] = {"masked >= 30/50": m is not None and m >= 30,
+                                             "record off <= 15/50": (o <= 15) if o is not None else None,
+                                             "first block median angle < 5 deg": (a < 5) if a is not None else None}
+    return out
+
+
 def gate(name, word):
     f = F / f"{name}.json"
     v = json.loads(f.read_text()).get("verdict", "") if f.exists() else ""
@@ -184,7 +256,7 @@ def main():
     name = sys.argv[1] if len(sys.argv) > 1 else ""
     if name == "gate":
         return gate(sys.argv[2], sys.argv[3])
-    fns = {"c47t": c47t, "g400_20": g400_20}
+    fns = {"c47t": c47t, "g400_20": g400_20, "c49": c49}
     if name not in fns:
         print(__doc__)
         return 2

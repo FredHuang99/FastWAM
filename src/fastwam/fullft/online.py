@@ -20,7 +20,7 @@ from typing import Dict, List, Optional
 
 import torch
 
-from .history import HistoryRule, select
+from .history import HistoryRule, mask_first_frame, select
 from .model import FullModel, History, rerotate
 
 ARM_COLUMNS = [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12]
@@ -183,7 +183,7 @@ def mask_history(ids: List[int], current: int, mode: str) -> List[int]:
     frame (nothing beyond the observation the model already has; at t = 0 every slot is the current frame), positions
     unchanged. first: the frame-0 slot; near: every slot but frame 0 (the recent frames t - 16, t - 32)."""
     if mode == "first":
-        return [current if i == 0 else i for i in ids]
+        return mask_first_frame(ids, current)       # 12-07: the same function card 49's training drop uses
     if mode == "near":
         return [i if i == 0 else current for i in ids]
     raise ValueError(f"unknown MWAM_HIST_MASK {mode!r} (first | near)")

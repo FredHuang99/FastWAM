@@ -8,6 +8,9 @@ v22_gate.a40_json (local file on the A40, else the results-a40 branch, refreshed
   rank_g200 card 47R (v24 upper 4.2; v24b decision tree): open unless card 46's ranking reads CO-TRAINING HELPS
             RANKING with >= 98 (V23_C46.json "ranking"); 96-97, UNCERTAIN (its extension runs meanwhile) and NO HELP open
             it; closed while card 46 has no ranking verdict (WAIT)
+  c49       card 49 on the H100 (v24 upper 4.3; v24b decision tree, diagnostic 22): open when the A40's DIAG22.json says
+            card49_condition true (the angle read from the record through diagnostic 5(d)'s map: median < 3 deg and
+            below the models' own) and has at least 50 measured blocks
   python3 scripts/fullft/v24_gate.py <gate> [--why]
 """
 from __future__ import annotations
@@ -49,7 +52,18 @@ def rank_g200():
     return ok, f"card 46 ranking: {word}; success {succ} (closed only for HELPS with >= 98)"
 
 
-GATES = {"g400_20": g400_20, "rank_g200": rank_g200}
+def c49():
+    j = g.a40_json("DIAG22.json")
+    if not j:
+        return False, "DIAG22.json not there"
+    a = ((j.get("summary") or {}).get("all_blocks") or {})
+    if a.get("measured", 0) < 50:
+        return False, f"diagnostic 22 not complete ({j.get('verdict')})"
+    return bool(j.get("card49_condition")), (f"diagnostic 22: yi median {(a.get('yi_record_map') or {}).get('median')} "
+                                              f"deg, jia (yaw) {(a.get('jia_yaw') or {}).get('median')} deg")
+
+
+GATES = {"g400_20": g400_20, "rank_g200": rank_g200, "c49": c49}
 
 if __name__ == "__main__":
     name = sys.argv[1] if len(sys.argv) > 1 else ""

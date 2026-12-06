@@ -19,7 +19,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 import torch
 
 from .events import event_frames
-from .history import (LEDGER_KINDS, HistoryRule, augment_ledger, clock_code, clock_dim, clock_frames, event_states,
+from .history import (LEDGER_KINDS, HistoryRule, augment_ledger, first_drop_eligible, mask_first_frame, clock_code, clock_dim, clock_frames, event_states,
                       ledger_dim, ledger_entries, ordinal_code, select, zoom_positions)
 
 HORIZON = 32
@@ -312,6 +312,11 @@ class Samples(torch.utils.data.Dataset):
         rng = random.Random(hash((self.seed, self.epoch, i)) & 0xFFFFFFFF) if self.augment else None
         known = event_frames(self.events.get(episode_id, []), before=a, known_by=a - int(self.rule.lag))
         ids, pos = select(self.rule, a, known, rng)
+        if rng is not None and float(self.rule.first_drop_p) > 0.0 and \
+                (not self.rule.first_drop_tasks or self._task_of(episode_id) in self.rule.first_drop_tasks) and \
+                first_drop_eligible(self.rule, a, self.events.get(episode_id, [])) and \
+                rng.random() < float(self.rule.first_drop_p):
+            ids = mask_first_frame(ids, a)            # 12-07 card 49: training only; positions unchanged
         k = self.rule.max_frames
         text = self.text_override.get(episode_id, e["text"])         # 11-24 card 5: per-episode instruction text
         sample = {

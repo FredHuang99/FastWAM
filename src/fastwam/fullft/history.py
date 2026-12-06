@@ -107,6 +107,14 @@ class HistoryRule:
     # masked (ledger_slots: they add nothing, not even the encoder's bias). () = off: every earlier export and run is
     # bit-identical (slots = event_max, no mask, nothing else changes).
     entries_by_task: Tuple[str, ...] = ()
+    # 12-07 plan v24 card 49 (arprop only; TRAINING ONLY, data.Samples with augment; never online): for a sample whose
+    # record already holds a 'close' of EACH arm (written at the anchor t: frame < t, confirmed + lag <= t, the
+    # record's own rule), with probability first_drop_p the frame-0 history slot shows the CURRENT frame instead --
+    # exactly the input of the test-time first-frame mask (mask_first_frame below, which online.mask_history 'first'
+    # calls: the same frame's latent and proprio, the position unchanged). first_drop_tasks: only episodes of these
+    # tasks (() = every task; card 50 uses [swap_T]). 0 = off: no random number is drawn, bit-identical to before.
+    first_drop_p: float = 0.0
+    first_drop_tasks: Tuple[str, ...] = ()
 
     def __post_init__(self):
         if self.variant not in VARIANTS:
@@ -149,6 +157,14 @@ class HistoryRule:
                 if not t_ or not n_.isdigit() or int(n_) < 1 or t_ in seen:
                     raise ValueError(f"history entries_by_task items are distinct 'task:N' with N >= 1, got {x!r}")
                 seen.add(t_)
+        if not isinstance(self.first_drop_tasks, tuple):      # a list from the config overrides
+            object.__setattr__(self, "first_drop_tasks", tuple(str(x) for x in self.first_drop_tasks))
+        if not 0.0 <= float(self.first_drop_p) <= 1.0:
+            raise ValueError(f"history first_drop_p must be in [0, 1], got {self.first_drop_p}")
+        if (float(self.first_drop_p) > 0.0 or self.first_drop_tasks) and self.variant != "arprop":
+            raise ValueError("history first_drop_p / first_drop_tasks read the record: only with variant arprop")
+        if self.first_drop_tasks and not float(self.first_drop_p) > 0.0:
+            raise ValueError("history first_drop_tasks needs first_drop_p > 0")
         if self.zoom:
             if self.variant not in FRAME_VARIANTS:
                 raise ValueError(f"history zoom adds history frames: only with {FRAME_VARIANTS}, got {self.variant!r}")
@@ -231,6 +247,19 @@ def select(rule: HistoryRule, t: int, events: Sequence[int] = (), rng: Optional[
         ids.update(augmented_events(rule, t, events, rng)[-rule.event_max:])
     ids = sorted(i for i in ids if 0 <= i < t)
     return ids, positions(rule, t, ids)
+
+
+def mask_first_frame(ids: Sequence[int], current: int) -> List[int]:
+    """The frame-0 history slot shows the CURRENT frame, every other id and all positions unchanged (12-07: the one
+    definition of the test-time first-frame mask, online.mask_history 'first', and of card 49's training drop)."""
+    return [int(current) if int(i) == 0 else int(i) for i in ids]
+
+
+def first_drop_eligible(rule: HistoryRule, t: int, events: Sequence[dict]) -> bool:
+    """12-07 card 49: the record written at t (frame < t, confirmed + lag <= t) holds a 'close' of each arm."""
+    arms = {int(e["arm"]) for e in events if e.get("kind") == "close" and int(e["frame"]) < int(t)
+            and int(e.get("confirmed", e["frame"])) + int(rule.lag) <= int(t)}
+    return {0, 1} <= arms
 
 
 def augmented_events(rule: HistoryRule, t: int, events: Sequence[int], rng: Optional[random.Random]) -> List[int]:

@@ -225,3 +225,44 @@ rearr_pw_h100_wa21 | seed=21 data.roots=[/workspace/FastWAM-memory2/outputs/memo
 # OFF 12-01 (plan v23 tonight-doc 2.8: these fillers are replaced by card 38's four runs, the same recipe): rearr_pw_h100_s19 | seed=19 data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1] data.tasks=[rearrange_blocks] history.variant=arprop history.event_max=32 history.lag=0 history.event_delta=0.012 history.event_min_path=0.015 history.event_provisional=0.002 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_rearrange_blocks_v3c.json] model.decision_weight=3 model.decision_window=0 model.decision_pre_window=24 model.decision_pre_kinds=[bottom] schedule.export_at_epochs=[30] | test -f outputs/memory_v2/press/dense_rearrange_blocks_v1/.verified && bash scripts/fullft/rearr_v3c_ready.sh
 # OFF 12-01 (plan v23 tonight-doc 2.8: these fillers are replaced by card 38's four runs, the same recipe): rearr_pw_h100_s20 | seed=20 data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1] data.tasks=[rearrange_blocks] history.variant=arprop history.event_max=32 history.lag=0 history.event_delta=0.012 history.event_min_path=0.015 history.event_provisional=0.002 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_rearrange_blocks_v3c.json] model.decision_weight=3 model.decision_window=0 model.decision_pre_window=24 model.decision_pre_kinds=[bottom] schedule.export_at_epochs=[30] | test -f outputs/memory_v2/press/dense_rearrange_blocks_v1/.verified && bash scripts/fullft/rearr_v3c_ready.sh
 swapT_ar_s18 | seed=18 data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_swap_T_v1] data.tasks=[swap_T] schedule.export_at_epochs=[30] | test -f outputs/memory_v2/press/dense_swap_T_v1/.verified
+
+# Card 49 (plan v24; a mechanism probe on the H100 class, both arms H100 class): swapT_fd / swapT_fd_s18 =
+# swapT_arprop's exact line (seeds 17 / 18) + history.first_drop_p=0.5 (training only: for a sample whose record
+# already holds a close of each arm, frame 0 is replaced with probability 0.5 by the masked input of the test-time
+# first-frame mask; nothing else changes).
+# Why: where a T block has to be put down equals where and at what angle the other arm picked its block up. On the 50
+# demos the release pose is read linearly from the other arm's readings at its grasp to 0.2 cm / 0.7 deg (diagnostic
+# 5(d)); the models take it from frame 0 instead (frame 0 masked: 6/50 for the co-trained model, 9-11/50 single task;
+# record off: no loss), and the co-trained models' remaining failures are angles 15-18.5 deg off.
+# Question: if frame 0 cannot always be relied on in training, does the model read the place from its record, and is
+# the block then put down more accurately?
+# Registered reading (before any swapT_fd episode; A40, swap_T, default noise, 8 executed steps; control swapT_arprop
+# e30, H100 class, seed 17: 49/100; scenes 1-50: 26 unmodified, 11 with frame 0 masked, 24 with the record off):
+#   MAIN (seed 17; scenes 1-50, frame 0 masked at test time for both arms): D = success(swapT_fd e30, masked) -
+#   success(swapT_arprop e30, masked = 11/50), paired by scene, paired bootstrap 95 % CI (10,000, seed 0); SESOI
+#   +0.30: CI lower > +0.30 -> THE RECORD CARRIES THE PLACE; CI upper < +0.30 -> NOT READ FROM THE RECORD; otherwise
+#   UNCERTAIN (pre-set extension: scenes 51-100 for both arms, 100 pairs, the same rule).
+#   Described: unmodified success 1-100 beside 49; the record off at test time (scenes 1-50); with the object log,
+#   the median angle error of each block and "a block back at its own place"; swapT_fd_s18 the same.
+#   Written before the run: with frame 0 masked, 30/50 or more; with the record off, 15/50 or fewer; the median angle
+#   error of the block put down first below 5 deg in the unmodified episodes.
+#   Single trainings: the verdict is about these checkpoints.
+# 12-07 01:5x (Opus, registration; plan v24 upper 4.3 verbatim above, before any swapT_fd run or episode). The switch:
+# history.first_drop_p / first_drop_tasks (src/fastwam/fullft/history.py, data.py; one function mask_first_frame for the
+# training drop and the test-time mask online.mask_history 'first'; off = no random number drawn, bit-identical;
+# tests src/fastwam/fullft/tests/test_first_drop.py: zero bit-identical, p = 1 gives exactly the test-time mask's
+# input, validation never drops, the task filter, rule checks). Lines = swapT_arprop's line (above, H100 class) +
+# history.first_drop_p=0.5, seed 17 (the default) / seed=18. Condition: plan v24b decision tree -- diagnostic 22's
+# angle read from the record (5(d)'s map) has a median < 3 deg and below the models' own (A40 DIAG22.json,
+# scripts/fullft/v24_gate.py c49); not met -> card 49 is not opened and the H100 keeps the fallback. Placed before
+# battery_arprop_s18 (plan v24b 1.2: card 49 first once ready). Verdict: scripts/fullft/v24_verdict.py c49 (synthetic
+# data: WAIT / CARRIES / NOT READ / UNCERTAIN -> extension due / extension pooled); A40 tasks queued with it.
+swapT_fd | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_swap_T_v1] data.tasks=[swap_T] history.variant=arprop history.event_max=32 history.lag=4 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_T.json] history.first_drop_p=0.5 | test -f outputs/memory_v2/press/dense_swap_T_v1/.verified && test -f outputs/fullft/events/events_swap_T.json && grep -q swap_T outputs/fullft/READY_arprop && /opt/mwam/bin/python scripts/fullft/v24_gate.py c49
+swapT_fd_s18 | seed=18 data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_swap_T_v1] data.tasks=[swap_T] history.variant=arprop history.event_max=32 history.lag=4 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_T.json] history.first_drop_p=0.5 | test -f outputs/memory_v2/press/dense_swap_T_v1/.verified && test -f outputs/fullft/events/events_swap_T.json && grep -q swap_T outputs/fullft/READY_arprop && /opt/mwam/bin/python scripts/fullft/v24_gate.py c49
+#
+# battery_arprop_s18 (plan v24 filler, H100 class; plan v23b's H100 fallback): battery_arprop's exact line with seed
+# 18. Described only: battery_try 1-100 beside battery_arprop e30 (91) and battery_clock e30 (96). The main-table
+# battery cell of the body-record recipe is the better of the two trainings (user 12-05 19:19).
+# 12-07 01:5x (Opus, registration; plan v24 upper 4.5 verbatim above, before any battery_arprop_s18 run or episode).
+# At most one H100 card (plan v24b 1.2): the only fallback line here. Line = battery_arprop's line (above) with seed=18.
+battery_arprop_s18 | seed=18 data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_battery_try_v1] data.tasks=[battery_try] history.variant=arprop history.event_max=32 history.lag=4 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_battery_try.json] | test -f outputs/memory_v2/press/dense_battery_try_v1/.verified && test -f outputs/fullft/events/events_battery_try.json && grep -q battery_try outputs/fullft/READY_arprop
