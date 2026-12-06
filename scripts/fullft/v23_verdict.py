@@ -19,6 +19,8 @@ closed_loop/v23 (r2 noise in closed_loop/r2). Paired bootstrap as before (deed_v
         AVERAGING HELPS / NO GAIN / UNCERTAIN (pre-set extension: raw and avg10 of all four with r2, 200 pairs per run).
         Described: per run success and classes of raw / avg10 (avg3 only if not NO GAIN); range and SD over the runs;
         the worst run; the six raw H100-class trainings; the expectation written before.
+  c45   card 45 press_fast_long: MAIN D = success(press_g400 e10) - success(press_fast_long e90); SESOI +0.15:
+        COVERAGE, NOT TRAINING LENGTH / TRAINING LENGTH SUFFICES / UNCERTAIN (pre-set r2 extension, 200 pairs).
   c40   card 40 press_g400 (generated press_button scenes): MAIN D = success(press_g400 e10) - success(press_fast e30,
         closed_loop/e17 = 26/100); SESOI +0.15: COVERAGE HELPS PRESS / NOT COVERAGE-LIMITED AT 400 / UNCERTAIN (pre-set
         extension). Described: e5, per button, pressed x card, least squares on (N1, N2), success on the scenes whose
@@ -602,6 +604,28 @@ def c40():
     return out
 
 
+def c45():
+    """Card 45 (plan v23 card 45, registered 12-06 above press_fast_long in gaas_queue.txt, opened by card 40's
+    COVERAGE HELPS PRESS at 200 pairs): MAIN D = success(press_g400 e10) - success(press_fast_long e90), paired by
+    scene, SESOI +0.15 -> COVERAGE, NOT TRAINING LENGTH / TRAINING LENGTH SUFFICES / UNCERTAIN (pre-set r2 extension:
+    press_g400 e10's r2 episodes already exist from card 40's extension; press_fast_long e90 is evaluated with r2)."""
+    out = {"run": "card 45 press_fast_long (45 official demos, 90 frame-epochs = press_g400 e10's updates) against "
+                  "press_g400 e10", "sesoi": 0.15}
+    out, order, new, ref = v22._main_rule(out, "press_button", "press_g400_e10", NEW, "press_fast_long_e90", NEW, 0.15,
+                                          "COVERAGE, NOT TRAINING LENGTH", "TRAINING LENGTH SUFFICES")
+    desc = {}
+    pl = press_described(NEW, "press_fast_long_e90", ref)
+    pl.pop("_rows", None)
+    desc["press_fast_long_e90"] = pl
+    _, pf = success("e17", "press_fast_e30", "press_button")
+    if ref and pf:
+        desc["press_fast_long_e90_against_press_fast_e30"] = dict(compare(ref, pf, order), success=sum(ref.values()))
+    out["described"] = desc
+    v21 = _module("v21_verdict", "v21_verdict.py")
+    out["seed_extension"] = v21.seed_extension(out)
+    return out
+
+
 # ----------------------------------------------------------------------------------------------- diagnostic 15(a)
 D15A = ["v22:press_cd_e30", "v20:press_told_e30", "e17:press_fast_e30", "e17:press_v3c_e30"]
 
@@ -638,7 +662,7 @@ def main():
     name = sys.argv[1] if len(sys.argv) > 1 else ""
     if name == "gate":
         return gate(sys.argv[2], sys.argv[3], sys.argv[4])
-    fns = {"c39": c39, "c38": c38, "c40": c40, "c41": c41, "c42": c42, "c44": c44, "c46": c46}
+    fns = {"c39": c39, "c38": c38, "c40": c40, "c41": c41, "c42": c42, "c44": c44, "c45": c45, "c46": c46}
     if name == "d15a":
         out = d15a(sys.argv[2:] or None)
     elif name in fns:

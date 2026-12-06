@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# 12-06 (Opus; plan v23 card 45): readiness of press_fast_long, run by gaas_run.pbs in the container (repository root)
+# instead of the automatic arprop checks: ledger_ready.py over the official press_button cache with press_fast's
+# events file (as ready/press_g400 without the generated cache) -> outputs/fullft/READY_arprop_press_fast_long.
+P=/workspace/FastWAM-memory2/outputs/memory_v2/press
+E=/workspace/FastWAM-memory2/outputs/fullft/events
+PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/ledger_ready.py --variant arprop --tasks press_button \
+  --roots $P/dense_press_button_v1 \
+  --events $E/events_press_button_fast.json \
+  --event-max 32 --marker ${MARKER:-READY_arprop_press_fast_long} --skip-tests 2>&1 | grep -v '^\.\+$' | tail -n 8

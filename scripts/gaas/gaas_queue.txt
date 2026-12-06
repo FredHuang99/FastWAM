@@ -920,6 +920,31 @@ press_g400 | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dens
 # COVERAGE HELPS PRESS; described only; its reading is written when it is opened). Kept here so that press_g400's
 # resume.pt survives AUTO_CLEAN; no go file, in no slot list (its schedule is checked again when it is opened).
 press_g400_20 | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_g360_v1] data.tasks=[press_button] history.variant=arprop history.event_max=32 history.lag=0 history.event_rule_from=/workspace/FastWAM-memory2/outputs/fullft/PRESS_FAST_RULE.json data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast_g360.json] schedule.frame_epochs=20 schedule.export_at_epochs=[15,20] schedule.resume_from=/workspace/FastWAM-memory2/outputs/fullft/press_g400/resume.pt | test -f outputs/fullft/press_g400/resume.pt
+#
+# Card 45 (plan v23; opens only if card 40 reads COVERAGE HELPS PRESS): press_fast_long = press_fast's exact line
+# trained for 90 frame-epochs on the 45 official demos (about 33,500 updates, the number of updates of press_g400
+# e10; export e90), seed 17, H200 class. The control of card 40's confound.
+# Registered reading (before any press_fast_long episode; A40, press_button 1-100, default noise, 8 executed steps):
+#   MAIN: D = success(press_g400 e10) - success(press_fast_long e90), paired by scene, paired bootstrap 95 % CI
+#   (10,000, seed 0); SESOI +0.15: CI lower > +0.15 -> COVERAGE, NOT TRAINING LENGTH; CI upper < +0.15 -> TRAINING
+#   LENGTH SUFFICES; otherwise UNCERTAIN (pre-set extension: both again with MWAM_NOISE_SALT=r2, 200 pairs).
+#   Described: against press_fast e30 (26); each button's over / right / under.
+#   Single trainings: the verdict is about these two checkpoints.
+# 12-06 21:5x (Opus, registration; plan v23 upper 4.4 card 45 verbatim above, before any press_fast_long run or
+# episode). Opened by card 40: V23_C40.json "UNCERTAIN at 100 pairs -> COVERAGE HELPS PRESS at 200 pairs" (A40 12-06
+# 19:36; 110 vs 52 of 200, D +0.29, CI [+0.195, +0.385]); plan v23 lower decision tree: card 45 enters the list as item
+# 7 (before joint4_s18 and card 44); no user step (the tree says so). Plan v23 lower: TRAINING LENGTH SUFFICES -> the
+# strict press_button cell may be replaced by it (user to approve).
+# Line = press_fast's line (h200_queue.txt, old H200; both H200 class, IDENTICAL; base_2task.yaml) with
+# schedule.frame_epochs=90 schedule.export_at_epochs=[90]; seed 17 = the default (press_fast's line sets none).
+# Updates: 45 demos x 90 frame-epochs = 405 demos x 10 (press_g400 e10's). Data: dense_press_button_v1 (cache relay);
+# press_fast's PRESS_FAST_RULE.json and events_press_button_fast.json from the relay diag/press_fast (go/press_fast_long
+# fetches them). Readiness: scripts/gaas/ready/press_fast_long (ledger_ready over the official cache with press_fast's
+# events file, marker READY_arprop_press_fast_long). The r2 extension reuses press_g400 e10's r2 episodes of card 40's
+# extension (closed_loop/r2, same scenes and arguments) and evaluates press_fast_long e90 with r2.
+# Verdict: v23_verdict.py c45 (synthetic data: COVERAGE after the extension / TRAINING LENGTH SUFFICES / UNCERTAIN /
+# WAIT).
+press_fast_long | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1] data.tasks=[press_button] history.variant=arprop history.event_max=32 history.lag=0 history.event_rule_from=/workspace/FastWAM-memory2/outputs/fullft/PRESS_FAST_RULE.json data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast.json] schedule.frame_epochs=90 schedule.export_at_epochs=[90] | test -f outputs/memory_v2/press/dense_press_button_v1/.verified && test -f outputs/fullft/READY_arprop_press_fast_long
 
 #
 # 11-28 (Opus): plan v22 card 31 (approved by the user 11-28 15:52, decision A: a diagnostic, never a main-table entry),
