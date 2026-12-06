@@ -1,0 +1,686 @@
+{
+ "time": "2026-12-06 16:23:30",
+ "account": "(logged-in account)",
+ "total_bytes": 767724088652,
+ "quota_gb": 1000.0,
+ "used_fraction": 0.7677,
+ "status": "ok",
+ "repos": [
+  {
+   "repo": "hhyfred/fastwam-memory-s1-backup",
+   "type": "model",
+   "bytes": 2533306191,
+   "files": 6,
+   "top_folders": [
+    {
+     "name": "ready",
+     "gb": 2.47
+    },
+    {
+     "name": "migration",
+     "gb": 0.06
+    },
+    {
+     "name": ".",
+     "gb": 0.0
+    }
+   ],
+   "top_subfolders": [
+    {
+     "name": "ready/memory_s1_variable_t_seed17_v2",
+     "gb": 2.47
+    },
+    {
+     "name": "migration/a100_after_h100",
+     "gb": 0.06
+    }
+   ]
+  },
+  {
+   "repo": "hhyfred/memwam-diag-v1",
+   "type": "model",
+   "bytes": 9752837202,
+   "files": 132,
+   "top_folders": [
+    {
+     "name": "diag",
+     "gb": 9.75
+    },
+    {
+     "name": ".",
+     "gb": 0.0
+    }
+   ],
+   "top_subfolders": [
+    {
+     "name": "diag/e22_a100",
+     "gb": 6.14
+    },
+    {
+     "name": "diag/rmbench_demo_blocks_ranking_try",
+     "gb": 3.38
+    },
+    {
+     "name": "diag/env_h200",
+     "gb": 0.15
+    },
+    {
+     "name": "diag/press_told",
+     "gb": 0.05
+    },
+    {
+     "name": "diag/collect_1120",
+     "gb": 0.01
+    },
+    {
+     "name": "diag/collect_1118",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/al1_pack_v2",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/al1_pack",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/collect_1113",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/first_actions",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/first_requests",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/collect_1115",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/a100_4300030",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/collect_1114",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/collect_1116",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/events_ruleA",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/collect_1117",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/press_button_fast_g360",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/al0",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/collect_1116b",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/events_b1",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/parity_ref",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/al2_frame0",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/blocks_ranking_try_v3c",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/robomme_v3c",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/blocks_ranking_try_v3a",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/cover_blocks_v3c",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/battery_try_v3c",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/press_button_v3d",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/swap_blocks_v3c",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/events_battery",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/a100_ar_2task_e30x_stages",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/a100_ar2_prop_e30x_stages",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/press_fast",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/press_v3c",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/swap_T_v3c",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/a100_x7_stages",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/rearrange_blocks_v3c",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/put_back_block_v3c",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/a100_ar_2task_e30_stages",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/a100_ar2_prop_e30_stages",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/a100_ar2_prop_e20_stages",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/a100_ar2_prop_e10_stages",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/bank_swap_blocks_a40",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/a100_ar_2task_e20_stages50",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/a100_ar_2task_e10_stages50",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/bank_observe_and_pickup_a40",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/press_timing_audit",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/bank_battery_try_a40",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/bank_blocks_ranking_try_a40",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/bank_swap_T_a40",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/bank_put_back_block_a40",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/bank_press_button_a40",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/bank_rearrange_blocks_a40",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/bank_cover_blocks_a40",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/a100_ar_2task_e20_stages",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/a100_ar_2task_e10_stages",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/observe_and_pickup_v3c",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/events_obs",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/timing_verdict",
+     "gb": 0.0
+    }
+   ]
+  },
+  {
+   "repo": "hhyfred/memwam-caches",
+   "type": "model",
+   "bytes": 201486567479,
+   "files": 8149,
+   "top_folders": [
+    {
+     "name": "dense_press_button_g360_v1",
+     "gb": 33.13
+    },
+    {
+     "name": "dense_swap_T_g400_v1",
+     "gb": 25.73
+    },
+    {
+     "name": "dense_observe_and_pickup_gen800b_v1",
+     "gb": 22.91
+    },
+    {
+     "name": "dense_observe_and_pickup_cf755_v1",
+     "gb": 21.61
+    },
+    {
+     "name": "dense_robomme_v1",
+     "gb": 17.39
+    },
+    {
+     "name": "dense_observe_and_pickup_gen600_v1",
+     "gb": 17.17
+    },
+    {
+     "name": "dense_blocks_ranking_try_v1",
+     "gb": 13.65
+    },
+    {
+     "name": "dense_place_block_mat_v1",
+     "gb": 9.92
+    },
+    {
+     "name": "dense_cover_blocks_v1",
+     "gb": 9.47
+    },
+    {
+     "name": "dense_battery_try_v1",
+     "gb": 6.26
+    },
+    {
+     "name": "dense_press_button_v1",
+     "gb": 4.9
+    },
+    {
+     "name": "dense_observe_and_pickup_gen155_v1",
+     "gb": 4.44
+    },
+    {
+     "name": "dense_observe_and_pickup_cf155_v1",
+     "gb": 4.43
+    },
+    {
+     "name": "dense_rearrange_blocks_v1",
+     "gb": 3.76
+    },
+    {
+     "name": "dense_swap_T_v1",
+     "gb": 3.22
+    },
+    {
+     "name": "dense_observe_and_pickup_v1",
+     "gb": 1.43
+    },
+    {
+     "name": "dense_press_button_g8probe_v1",
+     "gb": 0.8
+    },
+    {
+     "name": "zoom_obs_match_a476d745",
+     "gb": 0.35
+    },
+    {
+     "name": "zoom_obs_02102ba0",
+     "gb": 0.35
+    },
+    {
+     "name": "dense_observe_and_pickup_cf10probe2_v1",
+     "gb": 0.29
+    },
+    {
+     "name": "dense_observe_and_pickup_cf10probe_v1",
+     "gb": 0.29
+    },
+    {
+     "name": ".",
+     "gb": 0.0
+    }
+   ],
+   "top_subfolders": [
+    {
+     "name": "dense_press_button_g360_v1/cache",
+     "gb": 33.13
+    },
+    {
+     "name": "dense_swap_T_g400_v1/cache",
+     "gb": 25.73
+    },
+    {
+     "name": "dense_observe_and_pickup_gen800b_v1/cache",
+     "gb": 22.9
+    },
+    {
+     "name": "dense_observe_and_pickup_cf755_v1/cache",
+     "gb": 21.61
+    },
+    {
+     "name": "dense_robomme_v1/cache",
+     "gb": 17.39
+    },
+    {
+     "name": "dense_observe_and_pickup_gen600_v1/cache",
+     "gb": 17.17
+    },
+    {
+     "name": "dense_blocks_ranking_try_v1/cache",
+     "gb": 13.65
+    },
+    {
+     "name": "dense_place_block_mat_v1/cache",
+     "gb": 9.92
+    },
+    {
+     "name": "dense_cover_blocks_v1/cache",
+     "gb": 9.47
+    },
+    {
+     "name": "dense_battery_try_v1/cache",
+     "gb": 6.26
+    },
+    {
+     "name": "dense_press_button_v1/cache",
+     "gb": 4.9
+    },
+    {
+     "name": "dense_observe_and_pickup_gen155_v1/cache",
+     "gb": 4.44
+    },
+    {
+     "name": "dense_observe_and_pickup_cf155_v1/cache",
+     "gb": 4.43
+    },
+    {
+     "name": "dense_rearrange_blocks_v1/cache",
+     "gb": 3.76
+    },
+    {
+     "name": "dense_swap_T_v1/cache",
+     "gb": 3.22
+    },
+    {
+     "name": "dense_observe_and_pickup_v1/cache",
+     "gb": 1.43
+    },
+    {
+     "name": "dense_press_button_g8probe_v1/cache",
+     "gb": 0.8
+    },
+    {
+     "name": "dense_observe_and_pickup_cf10probe2_v1/cache",
+     "gb": 0.29
+    },
+    {
+     "name": "dense_observe_and_pickup_cf10probe_v1/cache",
+     "gb": 0.29
+    },
+    {
+     "name": "dense_robomme_v1/events",
+     "gb": 0.0
+    }
+   ]
+  },
+  {
+   "repo": "hhyfred/memwam-fullft",
+   "type": "model",
+   "bytes": 553951377780,
+   "files": 95,
+   "top_folders": [
+    {
+     "name": "exports",
+     "gb": 553.95
+    },
+    {
+     "name": "diag",
+     "gb": 0.0
+    },
+    {
+     "name": ".",
+     "gb": 0.0
+    }
+   ],
+   "top_subfolders": [
+    {
+     "name": "exports/joint9_e10",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/ranking_v3a_e30",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/ranking_v3a_s18_e30",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/ranking_arprop_s18_e30",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/press_cd_e30",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/rearr_pw_h100_wa19_avg10",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/rearr_pw_h100_wa20_avg10",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/rearr_pw_h100_wa21_avg10",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/rearr_pw_h100_wa22_avg10",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/rearr_pw_h100_wa19_avg3",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/rearr_pw_h100_wa20_avg3",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/rearr_pw_h100_wa21_avg3",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/rearr_pw_h100_wa22_avg3",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/joint4p_e30",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/joint4_e30",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/rearr_joint3_e30",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/rearr_joint3_s18_e30",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/swapT_joint3_e30",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/swapT_joint3_s18_e30",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/press_g400_e10",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/rearr_pw_h100_wa19_e30",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/rearr_pw_h100_wa20_e30",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/rearr_pw_h100_wa21_e30",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/rearr_pw_h100_wa22_e30",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/rearr_pw_long_s18_e60",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/rearr_pw_long_s18_e45",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/rearr_pw_h100_e30",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/rearr_pw_h100_s18_e30",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/rearr_pw_rp_e30",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/rearr_pw_s18_e30",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/rearr_pw_s18_rp_e30",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/rearr_arprop_pw_s18_e30",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/rearrange_arprop_s18_e30",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/swapT_ow_e30",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/obs_match_e30",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/obs_s1600_e10",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/obs_s800_20_e20",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/obs_s800_e10",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/obs_cf200_e30",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/obs_cf800_e10",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/rearr_ar_pw_s18_e30",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/swapT_ar_ow_s18_e30",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/obs_cf800_s18_e10",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/rearrange_ar_s18_e30",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/swapT_ar_s18_e30",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/robomme_r1_pick_e10",
+     "gb": 12.04
+    },
+    {
+     "name": "diag/events_2task",
+     "gb": 0.0
+    }
+   ]
+  }
+ ]
+}

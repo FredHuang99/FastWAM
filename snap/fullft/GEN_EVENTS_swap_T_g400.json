@@ -1,0 +1,24 @@
+{
+ "task": "swap_T",
+ "writer": "A",
+ "rule": "EventRule(gripper_high=0.65, gripper_low=0.35, delta=0.015, min_path=0.03, use_gripper=True, use_reversal=True, provisional=0.0)",
+ "data": "/workspace/FastWAM-memory2/outputs/fullft/gen_swap_T/links/data",
+ "check": {
+  "every_demo_has_events": true,
+  "share_within_official_range_pm2": 1.0,
+  "official": {
+   "n": 50,
+   "min": 14,
+   "median": 15.0,
+   "max": 17
+  },
+  "generated": {
+   "n": 400,
+   "min": 14,
+   "median": 15.0,
+   "max": 18
+  },
+  "median_within_2": true,
+  "pass": true
+ }
+}
