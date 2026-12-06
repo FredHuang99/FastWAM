@@ -44469,6 +44469,26 @@ tasks:
   output: closed_loop/v23
   env: {MWAM_TEXT_SOURCE: "cache"}
 
+- id: A40-V23-DESC-c46e10-rank
+  lane: a40cpu
+  kind: shell
+  after: [A40-v23-rank_joint4-e10-rank-s0, A40-v23-rank_joint4-e10-rank-s1, A40-v23-rank_joint4-e10-rank-s2, A40-v23-rank_joint4-e10-rank-s3, A40-v23-rank_joint4-e10-rank-s4, A40-v23-rank_joint4-e10-rank-s5, A40-v23-rank_joint4-e10-rank-s6, A40-v23-rank_joint4-e10-rank-s7, A40-v23-rank_joint4-e10-rank-s8, A40-v23-rank_joint4-e10-rank-s9]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "card 46 rank_joint4 e10, ranking 1-100 (described only; 12-06 18:4x, Opus: the e10 look had no report task)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v22_verdict.py desc blocks_ranking_try v20:ranking_v3a_e30 v23:rank_joint4_e10 --name=c46e10rank"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-V23-DESC-c46e10-rearr
+  lane: a40cpu
+  kind: shell
+  after: [A40-v23-rank_joint4-e10-rearr-s0, A40-v23-rank_joint4-e10-rearr-s1, A40-v23-rank_joint4-e10-rearr-s2, A40-v23-rank_joint4-e10-rearr-s3, A40-v23-rank_joint4-e10-rearr-s4, A40-v23-rank_joint4-e10-rearr-s5, A40-v23-rank_joint4-e10-rearr-s6, A40-v23-rank_joint4-e10-rearr-s7, A40-v23-rank_joint4-e10-rearr-s8, A40-v23-rank_joint4-e10-rearr-s9]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "card 46 rank_joint4 e10, rearrange 1-100 (described only; 12-06 18:4x, Opus)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v22_verdict.py desc rearrange_blocks v22:rearr_joint3_e30 v23:rank_joint4_e10 --name=c46e10rearr"
+  pass_if: "m['rc'] == 0"
+
 - id: A40-v23-rank_joint4-e20-smoke
   lane: a40
   kind: closed_loop
