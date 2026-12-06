@@ -46,7 +46,14 @@ say "checkout $(git -c safe.directory='*' log --oneline -1 | cut -c1-60); GPU $G
 say "build prerequisites: $(for x in /restore-tmp/dense_joint_v1/common.py ${FW_ROOT:-/workspace/FastWAM}/outputs/s1_dense_joint_h100_v1/IDENTITY.json; do [ -e $x ] && echo "ok $x" || echo "MISSING $x"; done | tr '\n' ' ')"
 gen() {     # out, extra args...
   local out=$1; shift
+  # 12-06 18:5x (Opus): the generator writes only to $out.log; on the A40 the pool stops a task after 120 min without a
+  # line in its own log (attempt 2 of the ranking generation, 15:40). A heartbeat line every 10 min, with the count.
+  ( while sleep 600; do say "generating into $out: $(ls $out/demo_clean/$T/aloha_agilex/data/*.hdf5 2>/dev/null | wc -l) hdf5"; done ) &
+  local hb=$!
   CUDA_VISIBLE_DEVICES=$GPU $PY -m fastwam.memory_v2.online gen --tasks $T --output $out "$@" >> $out.log 2>&1
+  local rc=$?
+  kill $hb 2>/dev/null; wait $hb 2>/dev/null
+  return $rc
 }
 OFF=""
 for d in /workspace/FastWAM/resources/RMBench/data/demo_clean/$T/aloha_agilex $P/demo_clean/$T/aloha_agilex; do

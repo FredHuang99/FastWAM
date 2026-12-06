@@ -44111,6 +44111,16 @@ tasks:
   command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES TASK=blocks_ranking_try START=41000000 N=400 CHUNK_REST_MIN=0 bash scripts/fullft/task_gen_5090.sh"
   pass_if: "m['rc'] == 0"
 
+- id: A40-c47-gen-ranking-2
+  lane: a40
+  kind: shell
+  after: [A40-c47-gen-ranking]
+  need_mib: 30000
+  timeout_h: 60
+  hypothesis: "12-06 18:5x (Opus): the same ranking generation, continued (gen_demos.py resumes from the hdf5 already written; same seeds 41,000,000+, same 400 scenes, same gate and statistics). A40-c47-gen-ranking was stopped twice by the pool's 120-minute no-output rule (the generator writes to its own log); its third and last attempt (18:13) runs the old script and will stop the same way. task_gen_5090.sh now prints a heartbeat every 10 min."
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES TASK=blocks_ranking_try START=41000000 N=400 CHUNK_REST_MIN=0 bash scripts/fullft/task_gen_5090.sh"
+  pass_if: "m['rc'] == 0"
+
 - id: A40-v23-rank_joint4-e10-smoke
   lane: a40
   kind: closed_loop
