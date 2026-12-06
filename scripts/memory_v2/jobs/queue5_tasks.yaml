@@ -44499,7 +44499,7 @@ tasks:
   command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v22_verdict.py desc rearrange_blocks v22:rearr_joint3_e30 v23:rank_joint4_e10 --name=c46e10rearr"
   pass_if: "m['rc'] == 0"
 
-- id: A40-STEPA-table
+- id: A40-STEPA-table-v2
   lane: a40cpu
   kind: shell
   after: []

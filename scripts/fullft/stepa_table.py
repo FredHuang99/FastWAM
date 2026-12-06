@@ -3,7 +3,8 @@ registered reading). It gathers what is already on the A40 so the table can be f
 
 1) inventory: every closed_loop/<folder>/<label>/on/<task> with episodes on the official seed-42 bank (scenes 1-100 =
    deed_verdict.seeds(task)) for the seven RMBench tasks below and labels ending _e5 / _e10 / _e20 / _e30 / _e45 /
-   _e60: finished scenes among 1-100 and successes. Every folder is listed as it is (r2 = noise-salted second pass,
+   _e60 / _e90, with or without a test-time suffix (card 18's _off / _freeze1 / _addmove, _x16 ...): finished scenes
+   among 1-100 (and among 1-50) and successes. Every folder is listed as it is (r2 = noise-salted second pass,
    diagnostic folders included); which row goes into the table is decided afterwards and written next to it.
 2) stages, for the 10- and 20-epoch labels found in 1):
    swap_blocks / put_back_block: the furthest stage and the memory decision (closed_loop_stages.analyse_swap /
@@ -27,7 +28,7 @@ O = R / "outputs/memory_v2/closed_loop"
 F = R / "outputs/fullft"
 TASKS = ["swap_blocks", "put_back_block", "cover_blocks", "rearrange_blocks", "battery_try", "blocks_ranking_try",
          "swap_T"]
-EPOCH = re.compile(r"_e(5|10|20|30|45|60)$")
+EPOCH = re.compile(r"_e(5|10|20|30|45|60|90)(_[A-Za-z0-9]+)*$")   # test-time variants too (_off, _freeze1, _x16 ...)
 
 
 def module(name, path):
@@ -52,7 +53,8 @@ def main():
             folder, label = root.parts[-4], root.parts[-3]
             if not EPOCH.search(label):
                 continue
-            done, ok, eps = 0, 0, []
+            first50 = set(bank[:50])
+            done, ok, done50, ok50, eps = 0, 0, 0, 0, []
             for d in root.glob("seed_*"):
                 if not d.name[5:].isdigit() or int(d.name[5:]) not in want:
                     continue
@@ -62,11 +64,14 @@ def main():
                 done += 1
                 s = int(bool(json.loads(res.read_text()).get("success")))
                 ok += s
+                if int(d.name[5:]) in first50:
+                    done50 += 1
+                    ok50 += s
                 eps.append((d, s))
             if not done:
                 continue
             k = f"{task}|{label}|{folder}"
-            inv[k] = {"scenes_1_100": done, "success": ok}
+            inv[k] = {"scenes_1_100": done, "success": ok, "scenes_1_50": done50, "success_1_50": ok50}
             if not re.search(r"_e(10|20)$", label) or task not in ("swap_blocks", "put_back_block", "rearrange_blocks"):
                 continue
             furthest, choice, classes = Counter(), Counter(), Counter()
