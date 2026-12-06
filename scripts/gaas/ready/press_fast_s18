@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# 12-07 (Opus; plan v24 fallback press_fast_s18): the same readiness check as press_fast_long (official press_button
+# cache with press_fast's events file), its own marker READY_arprop_press_fast_s18.
+MARKER=${MARKER:-READY_arprop_press_fast_s18} bash scripts/gaas/ready/press_fast_long

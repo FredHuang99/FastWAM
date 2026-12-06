@@ -916,9 +916,29 @@ joint4 | data.roots=[/workspace/FastWAM/outputs/s1_dense_joint_h100_v1,/workspac
 # marker READY_arprop_press_g400; the 5090 runs the same check first and puts PRESS_G400_PRECHECK.json on the relay,
 # which go/press_g400 waits for). The 8 probe scenes (dense_press_button_g8probe_v1) are never in data.roots.
 press_g400 | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_g360_v1] data.tasks=[press_button] history.variant=arprop history.event_max=32 history.lag=0 history.event_rule_from=/workspace/FastWAM-memory2/outputs/fullft/PRESS_FAST_RULE.json data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast_g360.json] schedule.frame_epochs=10 schedule.export_at_epochs=[5,10] | test -f outputs/memory_v2/press/dense_press_button_v1/.verified && test -f outputs/memory_v2/press/dense_press_button_g360_v1/.verified && test -f outputs/fullft/READY_arprop_press_g400
-# press_g400_20: card 40's "10 轮比 5 轮还高 10 分以上就从续训点接到 20 轮" (plan v23 upper 4.4; only if card 40 reads
-# COVERAGE HELPS PRESS; described only; its reading is written when it is opened). Kept here so that press_g400's
-# resume.pt survives AUTO_CLEAN; no go file, in no slot list (its schedule is checked again when it is opened).
+# press_g400_20 (plan v24; card 40's follow-up "train on to 20 epochs", opened only if, on the 100 official scenes
+# evaluated at both exports, press_g400 e10 succeeds in at least 10 more scenes than press_g400 e5; the second of the
+# "at most two follow-ups" of plan v23 after card 45): press_g400's exact line trained on from its resume.pt to 20
+# frame-epochs (exports e15 / e20), seed 17, H200 class. Described only; no verdict.
+# Registered reading (before any press_g400_20 episode; A40, press_button 1-100, default noise, 8 executed steps):
+#   Described: success of e15 and e20 beside press_g400 e10 (50) and press_fast e30 (26), paired by scene; each
+#   button's over / right / under; the pressed-count x card-count table; the least-squares fit of the presses on
+#   button 2 on (N1, N2); success by N1 (1, 2, 3 and more).
+#   Written before the run: if the stop decision is still being learned, button 2 is right in >= 75 scenes and
+#   success >= 60 at e20; if the remaining errors are not a matter of training, success stays within 5 of 50 and
+#   button 1 stays wrong in most scenes with N1 = 1 (1 right of 10 at e10).
+#   A main-table entry from this run carries a dagger (generated scenes) and is listed apart from the 50-demo row;
+#   the dagger cell of press_button is the final export of whichever of the two runs (press_g400, press_g400_20)
+#   succeeds more often.
+# 12-07 01:4x (Opus, registration; tonight-doc claude/MemWAM_Tonight_20261207.md 1.1 verbatim above, before any
+# press_g400_20 run or episode). The line below is the 12-01 placeholder, unchanged (press_g400's line + resume_from
+# press_g400/resume.pt, frame_epochs 20, exports e15 / e20; seed 17 = the default). go/press_g400_20 = plan v24b
+# decision tree row 1 (scripts/fullft/v24_gate.py g400_20 reads the A40's V22_DESC_C40E10VSE5.json: e10 - e5 >= 10 on
+# the same 100 scenes, both arms 100) + press_g400's resume.pt and press_fast's rule / both events files here.
+# Readiness: scripts/gaas/ready/press_g400_20 (= ready/press_g400, marker READY_arprop_press_g400_20). In every slot
+# list after ar_joint4 (lane C frees ~12-08 10:00). Not opened -> that GPU takes swapT_g400 (card 47T). A40: fetch
+# e15 / e20, smoke, 10 + 10 shards (closed_loop/v24), report scripts/fullft/v24_verdict.py g400_20 (V24_G400_20.json;
+# tested on synthetic data).
 press_g400_20 | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_g360_v1] data.tasks=[press_button] history.variant=arprop history.event_max=32 history.lag=0 history.event_rule_from=/workspace/FastWAM-memory2/outputs/fullft/PRESS_FAST_RULE.json data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast_g360.json] schedule.frame_epochs=20 schedule.export_at_epochs=[15,20] schedule.resume_from=/workspace/FastWAM-memory2/outputs/fullft/press_g400/resume.pt | test -f outputs/fullft/press_g400/resume.pt
 #
 # Card 45 (plan v23; opens only if card 40 reads COVERAGE HELPS PRESS): press_fast_long = press_fast's exact line
@@ -945,6 +965,76 @@ press_g400_20 | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/d
 # Verdict: v23_verdict.py c45 (synthetic data: COVERAGE after the extension / TRAINING LENGTH SUFFICES / UNCERTAIN /
 # WAIT).
 press_fast_long | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1] data.tasks=[press_button] history.variant=arprop history.event_max=32 history.lag=0 history.event_rule_from=/workspace/FastWAM-memory2/outputs/fullft/PRESS_FAST_RULE.json data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast.json] schedule.frame_epochs=90 schedule.export_at_epochs=[90] | test -f outputs/memory_v2/press/dense_press_button_v1/.verified && test -f outputs/fullft/READY_arprop_press_fast_long
+#
+# 12-07 01:4x (Opus; plan v24 execution prompt 3.3, tonight-doc 2.3 item 5): press_fast_long_more -- NOT opened (no go
+# file, in no slot list). It only keeps press_fast_long's resume.pt from AUTO_CLEAN (a line names it in
+# schedule.resume_from) until card 45 has its verdict: TRAINING LENGTH SUFFICES -> training on is the cheapest next step
+# (its schedule and reading are written when it is opened); any other verdict -> this line is withdrawn and the cleanup
+# released. Plan v24b section 6: kept at most until joint4_s18 finishes; if card 45 still has no verdict then, withdrawn.
+press_fast_long_more | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1] data.tasks=[press_button] history.variant=arprop history.event_max=32 history.lag=0 history.event_rule_from=/workspace/FastWAM-memory2/outputs/fullft/PRESS_FAST_RULE.json data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast.json] schedule.frame_epochs=120 schedule.export_at_epochs=[120] schedule.resume_from=/workspace/FastWAM-memory2/outputs/fullft/press_fast_long/resume.pt | test -f outputs/fullft/press_fast_long/resume.pt
+#
+# Card 47T (plan v24; a generated-scene result is listed apart from the 50-demo row, as for find-same and
+# press_button): swapT_g400 = swapT_arprop_h2's exact line (single task, body record, H200 class, seed 17) on the 45
+# official training demos + the 400 generated swap_T scenes of dense_swap_T_g400_v1 (the benchmark's own swap_T
+# environment and scripted expert, seeds from 40,000,000 on, disjoint from every evaluation bank and from the official
+# demos: check 32; no annotation); the events file of the generated demos by the same writer as swapT_arprop_h2's
+# (rule A: the defaults of fullft.events.EventRule -- delta 0.015 m, min_path 0.03 m, no provisional write -- the
+# thresholds of events_swap_T.json and of that line's history rule, written by scripts/fullft/gen_events.py --writer A);
+# 10 frame-epochs over the 445 demos (about
+# 23,840 updates), exports e5 / e10, seed 17.
+# Question: does more of the same task's own scenes do for swap_T what co-training did (39-51 single task -> 85 / 88 /
+# 89 co-trained)? The remaining failures of the co-trained models are all "placed within 2.5 cm, an angle 15-18.5 deg
+# off" (SWAPT_SPLIT, 12-06).
+# Registered reading (before any swapT_g400 episode; A40, swap_T 1-100, default noise, 8 executed steps):
+#   MAIN: D = success(swapT_g400 e10) - success(swapT_arprop_h2 e30 = 39/100), paired by scene, paired bootstrap
+#   95 % CI (10,000, seed 0); SESOI +0.15: CI lower > +0.15 -> COVERAGE HELPS SWAP-T; CI upper < +0.15 -> NOT
+#   COVERAGE-LIMITED AT 400; otherwise UNCERTAIN (pre-set extension: both again with MWAM_NOISE_SALT=r2, 200 pairs).
+#   Beside it: against joint4 e30 (89), non-inferiority, margin -0.05: CI lower > -0.05 -> MATCHES CO-TRAINING; CI
+#   upper < -0.05 -> BELOW CO-TRAINING; otherwise UNCERTAIN (the same extension).
+#   Described: e5; swapT_split classes with the object log (scenes 1-50); the median angle error of the block put
+#   down first and of the one put down later, beside joint4 e30 (7.4 / 3.0 deg); record off and frame 0 masked at
+#   test time (scenes 1-50).
+#   Written before the run: success >= 90; no "a block back at its own place"; the median angle error of the first
+#   block below 5 deg.
+#   Stated before the run: the two arms differ in the number of updates (23,840 against 7,233); training length alone
+#   was read NOT TRAINING-LIMITED for swap_T twice (card 3).
+#   Single trainings: the verdict is about these checkpoints. A main-table entry from this run carries a dagger.
+# 12-07 01:4x (Opus, registration; plan v24 upper 4.1 verbatim above, the angle-bracket field filled in (check 49),
+# before any swapT_g400 run or episode). Check 49: swapT_arprop_h2's line sets no event thresholds, so its history rule
+# is the default (history.py: event_delta 0.015, event_min_path 0.03, event_provisional 0) and load_events requires
+# every events file it reads to be written with exactly these thresholds; the tonight-doc 2.3 item 1 named joint4's
+# timely writer (v3c, 0.012 / 0.015 / 0.002), which this line could not read -- the execution prompt (precedence) and
+# 4.1 say swapT_arprop_h2's writer. Line = swapT_arprop_h2's line (above, H200 class) + the generated cache as a second
+# root and its events file as a second events file + schedule.frame_epochs=10 schedule.export_at_epochs=[5,10]; seed 17
+# = the default. Data: dense_swap_T_g400_v1 (cache relay, 25.7 GB, fetched by prepare_data; check the disk forecast
+# first, plan v24b part 5 section 6); events_swap_T_g400.json from the relay diag/swap_T_g400 (go/swapT_g400 fetches it)
+# after the 5090's swapT_g400_prep_5090.sh: gen_events.py's check against the official demos + this job's own readiness
+# check (scripts/gaas/ready/swapT_g400: ledger_ready over both caches with both events files) ran there and passed
+# (SWAPT_G400_PRECHECK.json). Slot lists: after press_g400_20 (lane C ~12-08 10:00 if press_g400_20 is not opened;
+# else lane B / D when card 45 ends ~12-09 00:25-05:15). Verdict: scripts/fullft/v24_verdict.py c47t (synthetic data:
+# WAIT / HELPS + MATCHES / NOT + BELOW / UNCERTAIN -> extension gate / extension pooled); A40 tasks queued now (fetch
+# e5 / e10, smoke, MAIN 10 shards, e5 10 shards, verdict, extension gate and r2 shards of swapT_g400 e10 and joint4 e30
+# -- swapT_arprop_h2 e30's r2 episodes exist from card 36 --, the split 1-50 with the object log, record off / frame 0
+# masked 1-50).
+swapT_g400 | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_swap_T_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_swap_T_g400_v1] data.tasks=[swap_T] history.variant=arprop history.event_max=32 history.lag=4 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_T.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_T_g400.json] schedule.frame_epochs=10 schedule.export_at_epochs=[5,10] | test -f outputs/memory_v2/press/dense_swap_T_v1/.verified && test -f outputs/memory_v2/press/dense_swap_T_g400_v1/.verified && test -f outputs/fullft/READY_arprop_swapT_g400
+#
+# New H200 fallback lines (plan v24 upper B1 / v24b part 5 1.1; execution prompt 3.6): trained only when nothing above
+# them is ready, so a slot never ends idle (a slot job with nothing ready waits at most 3 h and then ends, using up a
+# follower). Order in every list: obs_arprop_s18 -> press_fast_s18 -> cover_none (registered 11-24); the two rearrange
+# fillers (rearr_ar_h2, rearr_arprop_h2) withdrawn from the lists.
+# obs_arprop_s18 (plan v24 filler, H200 class): obs_arprop's exact line (h200_queue.txt, old H200; both H200 class) with
+# seed 18. Registered reading (12-07, before any obs_arprop_s18 episode; A40, observe_and_pickup 1-100, default noise,
+# 8 executed steps): described only -- success 1-100 beside obs_arprop e30 (the find-same 50-demo row, 16), paired by
+# scene. The find-same 50-demo cell is the better of the two trainings (user 12-05 19:19). Single trainings.
+obs_arprop_s18 | seed=18 data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_v1] data.tasks=[observe_and_pickup] history.variant=arprop history.event_max=32 history.lag=4 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_observe_and_pickup.json] | test -f outputs/memory_v2/press/dense_observe_and_pickup_v1/.verified
+# press_fast_s18 (plan v24 filler, H200 class): press_fast's exact line (h200_queue.txt, old H200; both H200 class) with
+# seed 18. Registered reading (12-07, before any press_fast_s18 episode; A40, press_button 1-100, default noise,
+# 8 executed steps): described only -- success 1-100 beside press_fast e30 (the press_button 50-demo row, 26), paired by
+# scene; each button's over / right / under. The press_button 50-demo cell is the better of the two trainings (user
+# 12-05 19:19), unless card 45 replaces that cell (user item "wu"). Single trainings. Readiness:
+# scripts/gaas/ready/press_fast_s18 (= ready/press_fast_long's check, marker READY_arprop_press_fast_s18); go fetches
+# press_fast's rule / events file as go/press_fast_long.
+press_fast_s18 | seed=18 data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1] data.tasks=[press_button] history.variant=arprop history.event_max=32 history.lag=0 history.event_rule_from=/workspace/FastWAM-memory2/outputs/fullft/PRESS_FAST_RULE.json data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast.json] | test -f outputs/memory_v2/press/dense_press_button_v1/.verified && test -f outputs/fullft/READY_arprop_press_fast_s18
 
 #
 # 11-28 (Opus): plan v22 card 31 (approved by the user 11-28 15:52, decision A: a diagnostic, never a main-table entry),

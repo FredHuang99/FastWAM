@@ -1,0 +1,8 @@
+# 12-07 (Opus; plan v24 press_g400_20, registered above its line in gaas_queue.txt): plan v24b decision tree row 1 --
+# opens only when, on the same 100 official scenes, press_g400 e10 succeeds in at least 10 more scenes than press_g400
+# e5 (A40 V22_DESC_C40E10VSE5.json, both arms 100; scripts/fullft/v24_gate.py g400_20), press_g400's resume.pt is here
+# and press_fast's rule and both events files are here (press_g400 trained on this machine).
+F=outputs/fullft
+test -f $F/press_g400/resume.pt && test -s $F/PRESS_FAST_RULE.json && test -s $F/events/events_press_button_fast.json \
+  && test -s $F/events/events_press_button_fast_g360.json || exit 1
+"${HFPY:-$HOME/mwam/envs/hf-tools/bin/python}" scripts/fullft/v24_gate.py g400_20

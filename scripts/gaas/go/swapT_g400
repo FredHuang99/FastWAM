@@ -1,0 +1,11 @@
+# 12-07 (Opus; plan v24 card 47T, registered above swapT_g400 in gaas_queue.txt): opens when the generated swap_T cache
+# is on the cache relay, the 5090 ran this job's own readiness check over both caches with both events files and it
+# passed (SWAPT_G400_PRECHECK.json, relay diag/swap_T_g400), and the generated demos' events file is here (fetched from
+# the relay if not; swapT_arprop_h2's events_swap_T.json is fetched by prepare_data from diag/events_b1 as before).
+H="${HFPY:-$HOME/mwam/envs/hf-tools/bin/python}"; F=outputs/fullft; IN=$F/relay_in
+"$H" scripts/fullft/cache_relay.py ls 2>/dev/null | grep -qx dense_swap_T_g400_v1 || exit 1
+G=$IN/swap_T_g400; mkdir -p $G $F/events
+test -s $G/SWAPT_G400_PRECHECK.json && test -s $G/events_swap_T_g400.json || "$H" scripts/memory_v2/migrate/relay.py get --prefix diag/swap_T_g400 --out $G > /dev/null 2>&1
+test -s $G/SWAPT_G400_PRECHECK.json && grep -q '"pass": true' $G/SWAPT_G400_PRECHECK.json || exit 1
+test -s $F/events/events_swap_T_g400.json || cp $G/events_swap_T_g400.json $F/events/events_swap_T_g400.json
+test -s $F/events/events_swap_T_g400.json

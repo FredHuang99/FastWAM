@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# 12-07 (Opus; plan v24 press_g400_20, registered above its line in gaas_queue.txt): the same readiness check as
+# press_g400 (same caches, same two events files), its own marker READY_arprop_press_g400_20.
+MARKER=${MARKER:-READY_arprop_press_g400_20} bash scripts/gaas/ready/press_g400

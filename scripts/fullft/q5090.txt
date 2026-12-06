@@ -9,6 +9,11 @@
 # been off the bus since 12-03 23:24. The ranking generation and two swap_T descriptions moved to the A40; the
 # development-scene early looks of joint4 / joint4p / joint9 are cancelled (commented below).
 #
+# 12-07 01:4x (Opus; plan v24 card 47T, registered above swapT_g400 in gaas_queue.txt; due 12-08 06:00): the events file
+# of the 400 generated swap_T demos (swapT_arprop_h2's writer, rule A; check against the official demos) + the new H200
+# job's readiness check run here first -> relay diag/swap_T_g400 (go/swapT_g400 waits for SWAPT_G400_PRECHECK.json). CPU
+# only; first in the file so it runs beside the R2 evaluations.
+swapT-g400-prep | cpu | - | bash scripts/fullft/swapT_g400_prep_5090.sh
 # card 8 (backup gate agreed by the user 11-24 20:31): caches of the generated scenes -> the cache relay -> the new
 # H200's obs_s200 / obs_s800. gen155 was started by hand 11-24 20:35 (this line only re-checks the upload).
 # 11-28 (Opus; plan v22 1.2 5090 order, GPU 1 only): (1) card 9b's failure split + diagnostic 12 measurements (after

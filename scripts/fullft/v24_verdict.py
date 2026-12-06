@@ -14,6 +14,13 @@ line). A40, official seed-42 banks, default noise, 8 executed steps. Never re-ju
            frame 0 masked at test time (closed_loop/v24off, labels swapT_g400_e10_off / _mfirst, scenes 1-50).
          Written before: success >= 90; no "a block back at its own place"; first block's median angle < 5 deg.
   python3 scripts/fullft/v24_verdict.py c47t   -> outputs/fullft/V24_C47T.json
+  g400_20 press_g400_20 (tonight-doc 1.1; described only, no verdict): e15 / e20 (closed_loop/v24) beside press_g400
+         e10 (v23, 50) and press_fast e30 (e17, 26), paired by scene on 1-100; each button's over / right / under; the
+         pressed-count x card-count table; least squares of the presses on button 2 on (N1, N2); success and button 1
+         right by N1 (1, 2, 3 and more).
+         Written before: "stop decision still being learned" = button 2 right in >= 75 scenes and success >= 60 at e20;
+         "not a matter of training" = success within 5 of 50 and button 1 wrong in most N1 = 1 scenes at e20.
+  python3 scripts/fullft/v24_verdict.py g400_20 -> outputs/fullft/V24_G400_20.json
   python3 scripts/fullft/v24_verdict.py gate V24_C47T UNCERTAIN   (pre-set extension gate, any part unresolved)
 """
 from __future__ import annotations
@@ -118,6 +125,52 @@ def c47t():
     return out
 
 
+def g400_20():
+    v23 = _module("v23_verdict", "v23_verdict.py")
+    task = "press_button"
+    order, e10 = success("v23", "press_g400_e10", task)
+    _, fast = success("e17", "press_fast_e30", task)
+    out = {"run": "press_g400_20 (press_g400 trained on to 20 frame-epochs), described only", "exports": {}}
+    complete = True
+    for ep in ("e15", "e20"):
+        lab = f"press_g400_20_{ep}"
+        _, x = success(NEW, lab, task)
+        row = {"label": f"{NEW}:{lab}", "finished": len(x), "success": sum(x.values())}
+        if x:
+            common = [k for k in order if k in x]
+            row["against_press_g400_e10"] = compare(x, e10, [k for k in common if k in e10]) if e10 else None
+            row["against_press_fast_e30"] = compare(x, fast, [k for k in common if k in fast]) if fast else None
+            d = v23.press_described(NEW, lab)
+            rows = d.pop("_rows", {}) or {}
+            by = {}
+            for s_, v in rows.items():
+                n1 = v.get("card_1")
+                if n1 is None:
+                    continue
+                k = "1" if int(n1) == 1 else "2" if int(n1) == 2 else "3+"
+                b = by.setdefault(k, {"scenes": 0, "success": 0, "button1_right": 0})
+                b["scenes"] += 1
+                b["success"] += int(bool(v.get("success")))
+                b["button1_right"] += int(v.get("n1_error") == 0)
+            d["by_N1"] = by
+            row["described"] = d
+        complete &= len(x) >= 100
+        out["exports"][ep] = row
+    e20 = out["exports"]["e20"]
+    if e20["finished"] >= 100:
+        d = e20.get("described") or {}
+        b2 = ((d.get("n2_error") or {}).get("right"))
+        n1one = (d.get("by_N1") or {}).get("1") or {}
+        out["expectation_written_before"] = {
+            "still learning: button 2 right >= 75 and success >= 60 at e20":
+                (b2 is not None and b2 >= 75 and e20["success"] >= 60),
+            "not a matter of training: success within 5 of 50 and button 1 wrong in most N1 = 1 scenes at e20":
+                (abs(e20["success"] - 50) <= 5 and n1one.get("scenes", 0) > 0
+                 and n1one.get("button1_right", 0) < n1one.get("scenes", 0) / 2)}
+    out["verdict"] = "DESCRIBED" if complete else "PARTIAL"
+    return out
+
+
 def gate(name, word):
     f = F / f"{name}.json"
     v = json.loads(f.read_text()).get("verdict", "") if f.exists() else ""
@@ -131,7 +184,7 @@ def main():
     name = sys.argv[1] if len(sys.argv) > 1 else ""
     if name == "gate":
         return gate(sys.argv[2], sys.argv[3])
-    fns = {"c47t": c47t}
+    fns = {"c47t": c47t, "g400_20": g400_20}
     if name not in fns:
         print(__doc__)
         return 2

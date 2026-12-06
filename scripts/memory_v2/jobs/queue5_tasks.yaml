@@ -44867,6 +44867,26 @@ tasks:
   output: closed_loop/v23
   env: {MWAM_TEXT_SOURCE: "cache"}
 
+- id: A40-V24-DESC-c46e20-rank
+  lane: a40cpu
+  kind: shell
+  after: [A40-v23-rank_joint4-e20-rank-s0, A40-v23-rank_joint4-e20-rank-s1, A40-v23-rank_joint4-e20-rank-s2, A40-v23-rank_joint4-e20-rank-s3, A40-v23-rank_joint4-e20-rank-s4, A40-v23-rank_joint4-e20-rank-s5, A40-v23-rank_joint4-e20-rank-s6, A40-v23-rank_joint4-e20-rank-s7, A40-v23-rank_joint4-e20-rank-s8, A40-v23-rank_joint4-e20-rank-s9]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "card 46 rank_joint4 e20, ranking 1-100 (described only; tonight-doc 2.1 item 1; 12-07 01:4x, Opus)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v22_verdict.py desc blocks_ranking_try v20:ranking_v3a_e30 v23:rank_joint4_e20 --name=c46e20rank"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-V24-DESC-c46e20-rearr
+  lane: a40cpu
+  kind: shell
+  after: [A40-v23-rank_joint4-e20-rearr-s0, A40-v23-rank_joint4-e20-rearr-s1, A40-v23-rank_joint4-e20-rearr-s2, A40-v23-rank_joint4-e20-rearr-s3, A40-v23-rank_joint4-e20-rearr-s4, A40-v23-rank_joint4-e20-rearr-s5, A40-v23-rank_joint4-e20-rearr-s6, A40-v23-rank_joint4-e20-rearr-s7, A40-v23-rank_joint4-e20-rearr-s8, A40-v23-rank_joint4-e20-rearr-s9]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "card 46 rank_joint4 e20, rearrange 1-100 (described only; the 'shared decision learns fast' figure; 12-07 01:4x, Opus)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v22_verdict.py desc rearrange_blocks v22:rearr_joint3_e30 v23:rank_joint4_e20 --name=c46e20rearr"
+  pass_if: "m['rc'] == 0"
+
 - id: A40-V23-C46-report-e10e20
   lane: a40cpu
   kind: shell
@@ -48285,7 +48305,1410 @@ tasks:
   output: closed_loop/v23
   env: {MWAM_TEXT_SOURCE: "cache"}
 
-# 12-07 01:5x (Opus; plan v24, execution prompt 3.1): A40 work of tonight-doc 2.1 items 2-5. File order is the priority; no waiting on tasks other than the data a task reads.
+# 12-07 01:4x (Opus; plan v24, execution prompt 3.3): judgment / described tasks of press_g400_20 and card 47T (registered in gaas_queue.txt above their lines), queued at registration; they wait only for the data they read (the exports). Before the plan v24 description block below (judgments first).
+
+- id: A40-fetch-press_g400_20-e20
+  lane: a40cpu
+  kind: shell
+  after: []
+  need_mib: 0
+  timeout_h: 240
+  hypothesis: "fetch press_g400_20_e20 from the relay (plan v24 press_g400_20 (registered 12-07 in gaas_queue.txt; described only); sha256 checked; waits until it is there)"
+  command: "RUN=press_g400_20 TAG=e20 bash /workspace/FastWAM-memory2/scripts/fullft/export_fetch.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-fetch-press_g400_20-e15
+  lane: a40cpu
+  kind: shell
+  after: []
+  need_mib: 0
+  timeout_h: 240
+  hypothesis: "fetch press_g400_20_e15 from the relay (plan v24 press_g400_20 (registered 12-07 in gaas_queue.txt; described only); sha256 checked; waits until it is there)"
+  command: "RUN=press_g400_20 TAG=e15 bash /workspace/FastWAM-memory2/scripts/fullft/export_fetch.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-v24-press_g400_20-e20-smoke
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-press_g400_20-e20, A40-prep2-press_button]
+  requires_pass: [A40-fetch-press_g400_20-e20, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 4
+  hypothesis: "smoke: press_g400_20_e20, press_button scene 1 (closed_loop/v24smoke)"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_20_e20/export_e20.pt
+  label: press_g400_20_e20_smoke
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "1"]
+  output: closed_loop/v24smoke
+  env: {MWAM_TEXT_SOURCE: "cache"}
+  pass_if: "m.get('episodes', 0) >= 1"
+
+- id: A40-v24-press_g400_20-e20-press-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-press_g400_20-e20-smoke]
+  requires_pass: [A40-v24-press_g400_20-e20-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 press_g400_20 (registered 12-07 in gaas_queue.txt; described only): press_g400_20_e20 on press_button 1-100; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_20_e20/export_e20.pt
+  label: press_g400_20_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-press_g400_20-e20-press-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-press_g400_20-e20-smoke]
+  requires_pass: [A40-v24-press_g400_20-e20-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 press_g400_20 (registered 12-07 in gaas_queue.txt; described only): press_g400_20_e20 on press_button 1-100; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_20_e20/export_e20.pt
+  label: press_g400_20_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-press_g400_20-e20-press-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-press_g400_20-e20-smoke]
+  requires_pass: [A40-v24-press_g400_20-e20-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 press_g400_20 (registered 12-07 in gaas_queue.txt; described only): press_g400_20_e20 on press_button 1-100; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_20_e20/export_e20.pt
+  label: press_g400_20_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-press_g400_20-e20-press-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-press_g400_20-e20-smoke]
+  requires_pass: [A40-v24-press_g400_20-e20-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 press_g400_20 (registered 12-07 in gaas_queue.txt; described only): press_g400_20_e20 on press_button 1-100; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_20_e20/export_e20.pt
+  label: press_g400_20_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-press_g400_20-e20-press-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-press_g400_20-e20-smoke]
+  requires_pass: [A40-v24-press_g400_20-e20-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 press_g400_20 (registered 12-07 in gaas_queue.txt; described only): press_g400_20_e20 on press_button 1-100; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_20_e20/export_e20.pt
+  label: press_g400_20_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-press_g400_20-e20-press-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-press_g400_20-e20-smoke]
+  requires_pass: [A40-v24-press_g400_20-e20-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 press_g400_20 (registered 12-07 in gaas_queue.txt; described only): press_g400_20_e20 on press_button 1-100; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_20_e20/export_e20.pt
+  label: press_g400_20_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-press_g400_20-e20-press-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-press_g400_20-e20-smoke]
+  requires_pass: [A40-v24-press_g400_20-e20-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 press_g400_20 (registered 12-07 in gaas_queue.txt; described only): press_g400_20_e20 on press_button 1-100; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_20_e20/export_e20.pt
+  label: press_g400_20_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-press_g400_20-e20-press-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-press_g400_20-e20-smoke]
+  requires_pass: [A40-v24-press_g400_20-e20-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 press_g400_20 (registered 12-07 in gaas_queue.txt; described only): press_g400_20_e20 on press_button 1-100; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_20_e20/export_e20.pt
+  label: press_g400_20_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-press_g400_20-e20-press-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-press_g400_20-e20-smoke]
+  requires_pass: [A40-v24-press_g400_20-e20-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 press_g400_20 (registered 12-07 in gaas_queue.txt; described only): press_g400_20_e20 on press_button 1-100; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_20_e20/export_e20.pt
+  label: press_g400_20_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-press_g400_20-e20-press-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-press_g400_20-e20-smoke]
+  requires_pass: [A40-v24-press_g400_20-e20-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 press_g400_20 (registered 12-07 in gaas_queue.txt; described only): press_g400_20_e20 on press_button 1-100; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_20_e20/export_e20.pt
+  label: press_g400_20_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-press_g400_20-e15-press-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-press_g400_20-e15, A40-prep2-press_button]
+  requires_pass: [A40-fetch-press_g400_20-e15, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 press_g400_20 (registered 12-07 in gaas_queue.txt; described only): press_g400_20_e15 on press_button 1-100; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_20_e15/export_e15.pt
+  label: press_g400_20_e15
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-press_g400_20-e15-press-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-press_g400_20-e15, A40-prep2-press_button]
+  requires_pass: [A40-fetch-press_g400_20-e15, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 press_g400_20 (registered 12-07 in gaas_queue.txt; described only): press_g400_20_e15 on press_button 1-100; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_20_e15/export_e15.pt
+  label: press_g400_20_e15
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-press_g400_20-e15-press-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-press_g400_20-e15, A40-prep2-press_button]
+  requires_pass: [A40-fetch-press_g400_20-e15, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 press_g400_20 (registered 12-07 in gaas_queue.txt; described only): press_g400_20_e15 on press_button 1-100; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_20_e15/export_e15.pt
+  label: press_g400_20_e15
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-press_g400_20-e15-press-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-press_g400_20-e15, A40-prep2-press_button]
+  requires_pass: [A40-fetch-press_g400_20-e15, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 press_g400_20 (registered 12-07 in gaas_queue.txt; described only): press_g400_20_e15 on press_button 1-100; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_20_e15/export_e15.pt
+  label: press_g400_20_e15
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-press_g400_20-e15-press-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-press_g400_20-e15, A40-prep2-press_button]
+  requires_pass: [A40-fetch-press_g400_20-e15, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 press_g400_20 (registered 12-07 in gaas_queue.txt; described only): press_g400_20_e15 on press_button 1-100; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_20_e15/export_e15.pt
+  label: press_g400_20_e15
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-press_g400_20-e15-press-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-press_g400_20-e15, A40-prep2-press_button]
+  requires_pass: [A40-fetch-press_g400_20-e15, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 press_g400_20 (registered 12-07 in gaas_queue.txt; described only): press_g400_20_e15 on press_button 1-100; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_20_e15/export_e15.pt
+  label: press_g400_20_e15
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-press_g400_20-e15-press-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-press_g400_20-e15, A40-prep2-press_button]
+  requires_pass: [A40-fetch-press_g400_20-e15, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 press_g400_20 (registered 12-07 in gaas_queue.txt; described only): press_g400_20_e15 on press_button 1-100; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_20_e15/export_e15.pt
+  label: press_g400_20_e15
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-press_g400_20-e15-press-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-press_g400_20-e15, A40-prep2-press_button]
+  requires_pass: [A40-fetch-press_g400_20-e15, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 press_g400_20 (registered 12-07 in gaas_queue.txt; described only): press_g400_20_e15 on press_button 1-100; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_20_e15/export_e15.pt
+  label: press_g400_20_e15
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-press_g400_20-e15-press-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-press_g400_20-e15, A40-prep2-press_button]
+  requires_pass: [A40-fetch-press_g400_20-e15, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 press_g400_20 (registered 12-07 in gaas_queue.txt; described only): press_g400_20_e15 on press_button 1-100; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_20_e15/export_e15.pt
+  label: press_g400_20_e15
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-press_g400_20-e15-press-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-press_g400_20-e15, A40-prep2-press_button]
+  requires_pass: [A40-fetch-press_g400_20-e15, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 press_g400_20 (registered 12-07 in gaas_queue.txt; described only): press_g400_20_e15 on press_button 1-100; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_20_e15/export_e15.pt
+  label: press_g400_20_e15
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-V24-G400-20-report
+  lane: a40cpu
+  kind: shell
+  after: [A40-v24-press_g400_20-e20-press-s0, A40-v24-press_g400_20-e20-press-s1, A40-v24-press_g400_20-e20-press-s2, A40-v24-press_g400_20-e20-press-s3, A40-v24-press_g400_20-e20-press-s4, A40-v24-press_g400_20-e20-press-s5, A40-v24-press_g400_20-e20-press-s6, A40-v24-press_g400_20-e20-press-s7, A40-v24-press_g400_20-e20-press-s8, A40-v24-press_g400_20-e20-press-s9, A40-v24-press_g400_20-e15-press-s0, A40-v24-press_g400_20-e15-press-s1, A40-v24-press_g400_20-e15-press-s2, A40-v24-press_g400_20-e15-press-s3, A40-v24-press_g400_20-e15-press-s4, A40-v24-press_g400_20-e15-press-s5, A40-v24-press_g400_20-e15-press-s6, A40-v24-press_g400_20-e15-press-s7, A40-v24-press_g400_20-e15-press-s8, A40-v24-press_g400_20-e15-press-s9]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "plan v24 press_g400_20 (registered 12-07 in gaas_queue.txt; described only): report (e15 / e20 beside press_g400 e10 and press_fast e30, paired; buttons; pressed x card; least squares; by N1; the two written-before expectations)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v24_verdict.py g400_20"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-fetch-swapT_g400-e10
+  lane: a40cpu
+  kind: shell
+  after: []
+  need_mib: 0
+  timeout_h: 240
+  hypothesis: "fetch swapT_g400_e10 from the relay (plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400); sha256 checked; waits until it is there)"
+  command: "RUN=swapT_g400 TAG=e10 bash /workspace/FastWAM-memory2/scripts/fullft/export_fetch.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-fetch-swapT_g400-e5
+  lane: a40cpu
+  kind: shell
+  after: []
+  need_mib: 0
+  timeout_h: 240
+  hypothesis: "fetch swapT_g400_e5 from the relay (plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400); sha256 checked; waits until it is there)"
+  command: "RUN=swapT_g400 TAG=e5 bash /workspace/FastWAM-memory2/scripts/fullft/export_fetch.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-v24-swapT_g400-e10-smoke
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-swapT_g400-e10, A40-prep2-swap_T]
+  requires_pass: [A40-fetch-swapT_g400-e10, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 4
+  hypothesis: "smoke: swapT_g400_e10, swap_T scene 1 (closed_loop/v24smoke)"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10_smoke
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "1"]
+  output: closed_loop/v24smoke
+  env: {MWAM_TEXT_SOURCE: "cache"}
+  pass_if: "m.get('episodes', 0) >= 1"
+
+- id: A40-v24-swapT_g400-e10-swapT-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-swapT_g400-e10-smoke]
+  requires_pass: [A40-v24-swapT_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) MAIN: swapT_g400_e10 on swap_T 1-100; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-swapT_g400-e10-swapT-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-swapT_g400-e10-smoke]
+  requires_pass: [A40-v24-swapT_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) MAIN: swapT_g400_e10 on swap_T 1-100; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-swapT_g400-e10-swapT-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-swapT_g400-e10-smoke]
+  requires_pass: [A40-v24-swapT_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) MAIN: swapT_g400_e10 on swap_T 1-100; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-swapT_g400-e10-swapT-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-swapT_g400-e10-smoke]
+  requires_pass: [A40-v24-swapT_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) MAIN: swapT_g400_e10 on swap_T 1-100; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-swapT_g400-e10-swapT-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-swapT_g400-e10-smoke]
+  requires_pass: [A40-v24-swapT_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) MAIN: swapT_g400_e10 on swap_T 1-100; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-swapT_g400-e10-swapT-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-swapT_g400-e10-smoke]
+  requires_pass: [A40-v24-swapT_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) MAIN: swapT_g400_e10 on swap_T 1-100; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-swapT_g400-e10-swapT-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-swapT_g400-e10-smoke]
+  requires_pass: [A40-v24-swapT_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) MAIN: swapT_g400_e10 on swap_T 1-100; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-swapT_g400-e10-swapT-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-swapT_g400-e10-smoke]
+  requires_pass: [A40-v24-swapT_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) MAIN: swapT_g400_e10 on swap_T 1-100; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-swapT_g400-e10-swapT-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-swapT_g400-e10-smoke]
+  requires_pass: [A40-v24-swapT_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) MAIN: swapT_g400_e10 on swap_T 1-100; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-swapT_g400-e10-swapT-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-swapT_g400-e10-smoke]
+  requires_pass: [A40-v24-swapT_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) MAIN: swapT_g400_e10 on swap_T 1-100; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-V24-C47T-verdict
+  lane: a40cpu
+  kind: shell
+  after: [A40-v24-swapT_g400-e10-swapT-s0, A40-v24-swapT_g400-e10-swapT-s1, A40-v24-swapT_g400-e10-swapT-s2, A40-v24-swapT_g400-e10-swapT-s3, A40-v24-swapT_g400-e10-swapT-s4, A40-v24-swapT_g400-e10-swapT-s5, A40-v24-swapT_g400-e10-swapT-s6, A40-v24-swapT_g400-e10-swapT-s7, A40-v24-swapT_g400-e10-swapT-s8, A40-v24-swapT_g400-e10-swapT-s9]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) verdict: v24_verdict.py c47t (MAIN against swapT_arprop_h2 e30, SESOI +0.15; beside joint4 e30, margin -0.05)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v24_verdict.py c47t"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-V24-C47T-gate-r2
+  lane: a40cpu
+  kind: shell
+  after: [A40-V24-C47T-verdict]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "card 47T pre-set extension gate: exit 0 only if a part of the verdict reads UNCERTAIN (not yet extended); swapT_arprop_h2 e30's r2 episodes exist from card 36's extension"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v24_verdict.py gate V24_C47T UNCERTAIN"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-v24r2-swapT_g400-e10-swapT-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-V24-C47T-gate-r2]
+  requires_pass: [A40-V24-C47T-gate-r2]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 47T pre-set extension: swapT_g400_e10 with r2; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/r2
+  env: {MWAM_NOISE_SALT: "r2", MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24r2-swapT_g400-e10-swapT-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-V24-C47T-gate-r2]
+  requires_pass: [A40-V24-C47T-gate-r2]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 47T pre-set extension: swapT_g400_e10 with r2; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/r2
+  env: {MWAM_NOISE_SALT: "r2", MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24r2-swapT_g400-e10-swapT-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-V24-C47T-gate-r2]
+  requires_pass: [A40-V24-C47T-gate-r2]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 47T pre-set extension: swapT_g400_e10 with r2; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/r2
+  env: {MWAM_NOISE_SALT: "r2", MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24r2-swapT_g400-e10-swapT-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-V24-C47T-gate-r2]
+  requires_pass: [A40-V24-C47T-gate-r2]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 47T pre-set extension: swapT_g400_e10 with r2; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/r2
+  env: {MWAM_NOISE_SALT: "r2", MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24r2-swapT_g400-e10-swapT-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-V24-C47T-gate-r2]
+  requires_pass: [A40-V24-C47T-gate-r2]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 47T pre-set extension: swapT_g400_e10 with r2; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/r2
+  env: {MWAM_NOISE_SALT: "r2", MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24r2-swapT_g400-e10-swapT-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-V24-C47T-gate-r2]
+  requires_pass: [A40-V24-C47T-gate-r2]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 47T pre-set extension: swapT_g400_e10 with r2; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/r2
+  env: {MWAM_NOISE_SALT: "r2", MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24r2-swapT_g400-e10-swapT-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-V24-C47T-gate-r2]
+  requires_pass: [A40-V24-C47T-gate-r2]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 47T pre-set extension: swapT_g400_e10 with r2; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/r2
+  env: {MWAM_NOISE_SALT: "r2", MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24r2-swapT_g400-e10-swapT-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-V24-C47T-gate-r2]
+  requires_pass: [A40-V24-C47T-gate-r2]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 47T pre-set extension: swapT_g400_e10 with r2; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/r2
+  env: {MWAM_NOISE_SALT: "r2", MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24r2-swapT_g400-e10-swapT-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-V24-C47T-gate-r2]
+  requires_pass: [A40-V24-C47T-gate-r2]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 47T pre-set extension: swapT_g400_e10 with r2; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/r2
+  env: {MWAM_NOISE_SALT: "r2", MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24r2-swapT_g400-e10-swapT-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-V24-C47T-gate-r2]
+  requires_pass: [A40-V24-C47T-gate-r2]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 47T pre-set extension: swapT_g400_e10 with r2; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/r2
+  env: {MWAM_NOISE_SALT: "r2", MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24r2-c47tref-joint4_e30-swapT-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-V24-C47T-gate-r2, A40-fetch-joint4-e30]
+  requires_pass: [A40-V24-C47T-gate-r2, A40-fetch-joint4-e30]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 47T pre-set extension (beside part): joint4_e30 on swap_T with r2 (episodes already there are skipped); shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint4_e30/export_e30.pt
+  label: joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/r2
+  env: {MWAM_NOISE_SALT: "r2", MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24r2-c47tref-joint4_e30-swapT-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-V24-C47T-gate-r2, A40-fetch-joint4-e30]
+  requires_pass: [A40-V24-C47T-gate-r2, A40-fetch-joint4-e30]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 47T pre-set extension (beside part): joint4_e30 on swap_T with r2 (episodes already there are skipped); shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint4_e30/export_e30.pt
+  label: joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/r2
+  env: {MWAM_NOISE_SALT: "r2", MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24r2-c47tref-joint4_e30-swapT-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-V24-C47T-gate-r2, A40-fetch-joint4-e30]
+  requires_pass: [A40-V24-C47T-gate-r2, A40-fetch-joint4-e30]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 47T pre-set extension (beside part): joint4_e30 on swap_T with r2 (episodes already there are skipped); shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint4_e30/export_e30.pt
+  label: joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/r2
+  env: {MWAM_NOISE_SALT: "r2", MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24r2-c47tref-joint4_e30-swapT-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-V24-C47T-gate-r2, A40-fetch-joint4-e30]
+  requires_pass: [A40-V24-C47T-gate-r2, A40-fetch-joint4-e30]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 47T pre-set extension (beside part): joint4_e30 on swap_T with r2 (episodes already there are skipped); shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint4_e30/export_e30.pt
+  label: joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/r2
+  env: {MWAM_NOISE_SALT: "r2", MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24r2-c47tref-joint4_e30-swapT-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-V24-C47T-gate-r2, A40-fetch-joint4-e30]
+  requires_pass: [A40-V24-C47T-gate-r2, A40-fetch-joint4-e30]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 47T pre-set extension (beside part): joint4_e30 on swap_T with r2 (episodes already there are skipped); shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint4_e30/export_e30.pt
+  label: joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/r2
+  env: {MWAM_NOISE_SALT: "r2", MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24r2-c47tref-joint4_e30-swapT-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-V24-C47T-gate-r2, A40-fetch-joint4-e30]
+  requires_pass: [A40-V24-C47T-gate-r2, A40-fetch-joint4-e30]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 47T pre-set extension (beside part): joint4_e30 on swap_T with r2 (episodes already there are skipped); shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint4_e30/export_e30.pt
+  label: joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/r2
+  env: {MWAM_NOISE_SALT: "r2", MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24r2-c47tref-joint4_e30-swapT-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-V24-C47T-gate-r2, A40-fetch-joint4-e30]
+  requires_pass: [A40-V24-C47T-gate-r2, A40-fetch-joint4-e30]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 47T pre-set extension (beside part): joint4_e30 on swap_T with r2 (episodes already there are skipped); shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint4_e30/export_e30.pt
+  label: joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/r2
+  env: {MWAM_NOISE_SALT: "r2", MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24r2-c47tref-joint4_e30-swapT-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-V24-C47T-gate-r2, A40-fetch-joint4-e30]
+  requires_pass: [A40-V24-C47T-gate-r2, A40-fetch-joint4-e30]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 47T pre-set extension (beside part): joint4_e30 on swap_T with r2 (episodes already there are skipped); shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint4_e30/export_e30.pt
+  label: joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/r2
+  env: {MWAM_NOISE_SALT: "r2", MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24r2-c47tref-joint4_e30-swapT-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-V24-C47T-gate-r2, A40-fetch-joint4-e30]
+  requires_pass: [A40-V24-C47T-gate-r2, A40-fetch-joint4-e30]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 47T pre-set extension (beside part): joint4_e30 on swap_T with r2 (episodes already there are skipped); shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint4_e30/export_e30.pt
+  label: joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/r2
+  env: {MWAM_NOISE_SALT: "r2", MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24r2-c47tref-joint4_e30-swapT-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-V24-C47T-gate-r2, A40-fetch-joint4-e30]
+  requires_pass: [A40-V24-C47T-gate-r2, A40-fetch-joint4-e30]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "card 47T pre-set extension (beside part): joint4_e30 on swap_T with r2 (episodes already there are skipped); shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint4_e30/export_e30.pt
+  label: joint4_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/r2
+  env: {MWAM_NOISE_SALT: "r2", MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-V24-C47T-ext-verdict
+  lane: a40cpu
+  kind: shell
+  after: [A40-v24r2-swapT_g400-e10-swapT-s0, A40-v24r2-swapT_g400-e10-swapT-s1, A40-v24r2-swapT_g400-e10-swapT-s2, A40-v24r2-swapT_g400-e10-swapT-s3, A40-v24r2-swapT_g400-e10-swapT-s4, A40-v24r2-swapT_g400-e10-swapT-s5, A40-v24r2-swapT_g400-e10-swapT-s6, A40-v24r2-swapT_g400-e10-swapT-s7, A40-v24r2-swapT_g400-e10-swapT-s8, A40-v24r2-swapT_g400-e10-swapT-s9, A40-v24r2-c47tref-joint4_e30-swapT-s0, A40-v24r2-c47tref-joint4_e30-swapT-s1, A40-v24r2-c47tref-joint4_e30-swapT-s2, A40-v24r2-c47tref-joint4_e30-swapT-s3, A40-v24r2-c47tref-joint4_e30-swapT-s4, A40-v24r2-c47tref-joint4_e30-swapT-s5, A40-v24r2-c47tref-joint4_e30-swapT-s6, A40-v24r2-c47tref-joint4_e30-swapT-s7, A40-v24r2-c47tref-joint4_e30-swapT-s8, A40-v24r2-c47tref-joint4_e30-swapT-s9]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "card 47T after the pre-set extension: v24_verdict.py c47t pools the r2 episodes (200 pairs)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v24_verdict.py c47t"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-v24-swapT_g400-e5-swapT-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-swapT_g400-e5, A40-prep2-swap_T]
+  requires_pass: [A40-fetch-swapT_g400-e5, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) described: swapT_g400_e5 on swap_T 1-100; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e5/export_e5.pt
+  label: swapT_g400_e5
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-swapT_g400-e5-swapT-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-swapT_g400-e5, A40-prep2-swap_T]
+  requires_pass: [A40-fetch-swapT_g400-e5, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) described: swapT_g400_e5 on swap_T 1-100; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e5/export_e5.pt
+  label: swapT_g400_e5
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-swapT_g400-e5-swapT-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-swapT_g400-e5, A40-prep2-swap_T]
+  requires_pass: [A40-fetch-swapT_g400-e5, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) described: swapT_g400_e5 on swap_T 1-100; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e5/export_e5.pt
+  label: swapT_g400_e5
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-swapT_g400-e5-swapT-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-swapT_g400-e5, A40-prep2-swap_T]
+  requires_pass: [A40-fetch-swapT_g400-e5, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) described: swapT_g400_e5 on swap_T 1-100; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e5/export_e5.pt
+  label: swapT_g400_e5
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-swapT_g400-e5-swapT-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-swapT_g400-e5, A40-prep2-swap_T]
+  requires_pass: [A40-fetch-swapT_g400-e5, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) described: swapT_g400_e5 on swap_T 1-100; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e5/export_e5.pt
+  label: swapT_g400_e5
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-swapT_g400-e5-swapT-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-swapT_g400-e5, A40-prep2-swap_T]
+  requires_pass: [A40-fetch-swapT_g400-e5, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) described: swapT_g400_e5 on swap_T 1-100; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e5/export_e5.pt
+  label: swapT_g400_e5
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-swapT_g400-e5-swapT-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-swapT_g400-e5, A40-prep2-swap_T]
+  requires_pass: [A40-fetch-swapT_g400-e5, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) described: swapT_g400_e5 on swap_T 1-100; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e5/export_e5.pt
+  label: swapT_g400_e5
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-swapT_g400-e5-swapT-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-swapT_g400-e5, A40-prep2-swap_T]
+  requires_pass: [A40-fetch-swapT_g400-e5, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) described: swapT_g400_e5 on swap_T 1-100; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e5/export_e5.pt
+  label: swapT_g400_e5
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-swapT_g400-e5-swapT-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-swapT_g400-e5, A40-prep2-swap_T]
+  requires_pass: [A40-fetch-swapT_g400-e5, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) described: swapT_g400_e5 on swap_T 1-100; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e5/export_e5.pt
+  label: swapT_g400_e5
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-swapT_g400-e5-swapT-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-swapT_g400-e5, A40-prep2-swap_T]
+  requires_pass: [A40-fetch-swapT_g400-e5, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) described: swapT_g400_e5 on swap_T 1-100; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e5/export_e5.pt
+  label: swapT_g400_e5
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24diag-swapT_g400-e10-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-swapT_g400-e10-smoke]
+  requires_pass: [A40-v24-swapT_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) described: swapT_g400_e10 on swap_T 1-50 with the object log (swapT_split classes, angle errors); shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "0/5"]
+  output: closed_loop/v24diag
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_OBJECT_LOG: "1"}
+
+- id: A40-v24diag-swapT_g400-e10-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-swapT_g400-e10-smoke]
+  requires_pass: [A40-v24-swapT_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) described: swapT_g400_e10 on swap_T 1-50 with the object log (swapT_split classes, angle errors); shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "1/5"]
+  output: closed_loop/v24diag
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_OBJECT_LOG: "1"}
+
+- id: A40-v24diag-swapT_g400-e10-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-swapT_g400-e10-smoke]
+  requires_pass: [A40-v24-swapT_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) described: swapT_g400_e10 on swap_T 1-50 with the object log (swapT_split classes, angle errors); shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "2/5"]
+  output: closed_loop/v24diag
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_OBJECT_LOG: "1"}
+
+- id: A40-v24diag-swapT_g400-e10-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-swapT_g400-e10-smoke]
+  requires_pass: [A40-v24-swapT_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) described: swapT_g400_e10 on swap_T 1-50 with the object log (swapT_split classes, angle errors); shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "3/5"]
+  output: closed_loop/v24diag
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_OBJECT_LOG: "1"}
+
+- id: A40-v24diag-swapT_g400-e10-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-swapT_g400-e10-smoke]
+  requires_pass: [A40-v24-swapT_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) described: swapT_g400_e10 on swap_T 1-50 with the object log (swapT_split classes, angle errors); shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "4/5"]
+  output: closed_loop/v24diag
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_OBJECT_LOG: "1"}
+
+- id: A40-v24off-swapT_g400-e10-off-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-swapT_g400-e10-smoke]
+  requires_pass: [A40-v24-swapT_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) described: swapT_g400_e10 with the record off at test time (MWAM_LEDGER=off), swap_T 1-50; shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10_off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "0/5"]
+  output: closed_loop/v24off
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "off"}
+
+- id: A40-v24off-swapT_g400-e10-off-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-swapT_g400-e10-smoke]
+  requires_pass: [A40-v24-swapT_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) described: swapT_g400_e10 with the record off at test time (MWAM_LEDGER=off), swap_T 1-50; shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10_off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "1/5"]
+  output: closed_loop/v24off
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "off"}
+
+- id: A40-v24off-swapT_g400-e10-off-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-swapT_g400-e10-smoke]
+  requires_pass: [A40-v24-swapT_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) described: swapT_g400_e10 with the record off at test time (MWAM_LEDGER=off), swap_T 1-50; shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10_off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "2/5"]
+  output: closed_loop/v24off
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "off"}
+
+- id: A40-v24off-swapT_g400-e10-off-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-swapT_g400-e10-smoke]
+  requires_pass: [A40-v24-swapT_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) described: swapT_g400_e10 with the record off at test time (MWAM_LEDGER=off), swap_T 1-50; shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10_off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "3/5"]
+  output: closed_loop/v24off
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "off"}
+
+- id: A40-v24off-swapT_g400-e10-off-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-swapT_g400-e10-smoke]
+  requires_pass: [A40-v24-swapT_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) described: swapT_g400_e10 with the record off at test time (MWAM_LEDGER=off), swap_T 1-50; shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10_off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "4/5"]
+  output: closed_loop/v24off
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "off"}
+
+- id: A40-v24off-swapT_g400-e10-mfirst-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-swapT_g400-e10-smoke]
+  requires_pass: [A40-v24-swapT_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) described: swapT_g400_e10 with frame 0 masked at test time (MWAM_HIST_MASK=first), swap_T 1-50; shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10_mfirst
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "0/5"]
+  output: closed_loop/v24off
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "first"}
+
+- id: A40-v24off-swapT_g400-e10-mfirst-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-swapT_g400-e10-smoke]
+  requires_pass: [A40-v24-swapT_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) described: swapT_g400_e10 with frame 0 masked at test time (MWAM_HIST_MASK=first), swap_T 1-50; shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10_mfirst
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "1/5"]
+  output: closed_loop/v24off
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "first"}
+
+- id: A40-v24off-swapT_g400-e10-mfirst-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-swapT_g400-e10-smoke]
+  requires_pass: [A40-v24-swapT_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) described: swapT_g400_e10 with frame 0 masked at test time (MWAM_HIST_MASK=first), swap_T 1-50; shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10_mfirst
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "2/5"]
+  output: closed_loop/v24off
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "first"}
+
+- id: A40-v24off-swapT_g400-e10-mfirst-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-swapT_g400-e10-smoke]
+  requires_pass: [A40-v24-swapT_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) described: swapT_g400_e10 with frame 0 masked at test time (MWAM_HIST_MASK=first), swap_T 1-50; shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10_mfirst
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "3/5"]
+  output: closed_loop/v24off
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "first"}
+
+- id: A40-v24off-swapT_g400-e10-mfirst-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-swapT_g400-e10-smoke]
+  requires_pass: [A40-v24-swapT_g400-e10-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 card 47T (registered 12-07 in gaas_queue.txt above swapT_g400) described: swapT_g400_e10 with frame 0 masked at test time (MWAM_HIST_MASK=first), swap_T 1-50; shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10_mfirst
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "4/5"]
+  output: closed_loop/v24off
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_HIST_MASK: "first"}
+
+- id: A40-V24-C47T-described
+  lane: a40cpu
+  kind: shell
+  after: [A40-v24-swapT_g400-e10-swapT-s0, A40-v24-swapT_g400-e10-swapT-s1, A40-v24-swapT_g400-e10-swapT-s2, A40-v24-swapT_g400-e10-swapT-s3, A40-v24-swapT_g400-e10-swapT-s4, A40-v24-swapT_g400-e10-swapT-s5, A40-v24-swapT_g400-e10-swapT-s6, A40-v24-swapT_g400-e10-swapT-s7, A40-v24-swapT_g400-e10-swapT-s8, A40-v24-swapT_g400-e10-swapT-s9, A40-v24-swapT_g400-e5-swapT-s0, A40-v24-swapT_g400-e5-swapT-s1, A40-v24-swapT_g400-e5-swapT-s2, A40-v24-swapT_g400-e5-swapT-s3, A40-v24-swapT_g400-e5-swapT-s4, A40-v24-swapT_g400-e5-swapT-s5, A40-v24-swapT_g400-e5-swapT-s6, A40-v24-swapT_g400-e5-swapT-s7, A40-v24-swapT_g400-e5-swapT-s8, A40-v24-swapT_g400-e5-swapT-s9, A40-v24diag-swapT_g400-e10-s0, A40-v24diag-swapT_g400-e10-s1, A40-v24diag-swapT_g400-e10-s2, A40-v24diag-swapT_g400-e10-s3, A40-v24diag-swapT_g400-e10-s4, A40-v24off-swapT_g400-e10-off-s0, A40-v24off-swapT_g400-e10-off-s1, A40-v24off-swapT_g400-e10-off-s2, A40-v24off-swapT_g400-e10-off-s3, A40-v24off-swapT_g400-e10-off-s4, A40-v24off-swapT_g400-e10-mfirst-s0, A40-v24off-swapT_g400-e10-mfirst-s1, A40-v24off-swapT_g400-e10-mfirst-s2, A40-v24off-swapT_g400-e10-mfirst-s3, A40-v24off-swapT_g400-e10-mfirst-s4]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "card 47T: v24_verdict.py c47t again once the described parts are in (e5, split 1-50, angles, record off, frame 0 masked)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v24_verdict.py c47t"
+  pass_if: "m['rc'] == 0"
+
+# 12-07 01:2x (Opus; plan v24, execution prompt 3.1): A40 work of tonight-doc 2.1 items 2-5. File order is the priority; no waiting on tasks other than the data a task reads.
 
 - id: A40-V24-j9e10-desc-five
   lane: a40cpu
@@ -51135,6 +52558,424 @@ tasks:
   timeout_h: 2
   hypothesis: "plan v24 diagnostic 23 / user item ji: 50 against 10 steps on the seed-0 swap_T bank (described)"
   command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag_v24.py d23seed0"
+  pass_if: "m['rc'] == 0"
+
+# 12-07 01:4x (Opus; plan v24, execution prompt 3.3): the new H200 fallback lines obs_arprop_s18 / press_fast_s18 (registered in gaas_queue.txt; described only; they train only when nothing else is ready).
+
+- id: A40-fetch-obs_arprop_s18-e30
+  lane: a40cpu
+  kind: shell
+  after: []
+  need_mib: 0
+  timeout_h: 240
+  hypothesis: "fetch obs_arprop_s18_e30 from the relay (plan v24 fallback obs_arprop_s18 (registered 12-07 in gaas_queue.txt; described only); sha256 checked; waits until it is there)"
+  command: "RUN=obs_arprop_s18 TAG=e30 bash /workspace/FastWAM-memory2/scripts/fullft/export_fetch.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-v24-obs_arprop_s18-e30-smoke
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-obs_arprop_s18-e30, A40-prep2-observe_and_pickup]
+  requires_pass: [A40-fetch-obs_arprop_s18-e30, A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 4
+  hypothesis: "smoke: obs_arprop_s18_e30, observe_and_pickup scene 1 (closed_loop/v24smoke)"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_arprop_s18_e30/export_e30.pt
+  label: obs_arprop_s18_e30_smoke
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "1"]
+  output: closed_loop/v24smoke
+  env: {MWAM_TEXT_SOURCE: "cache"}
+  pass_if: "m.get('episodes', 0) >= 1"
+
+- id: A40-v24-obs_arprop_s18-e30-obs-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-obs_arprop_s18-e30-smoke]
+  requires_pass: [A40-v24-obs_arprop_s18-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 fallback obs_arprop_s18 (registered 12-07 in gaas_queue.txt; described only): obs_arprop_s18_e30 on observe_and_pickup 1-100; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_arprop_s18_e30/export_e30.pt
+  label: obs_arprop_s18_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-obs_arprop_s18-e30-obs-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-obs_arprop_s18-e30-smoke]
+  requires_pass: [A40-v24-obs_arprop_s18-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 fallback obs_arprop_s18 (registered 12-07 in gaas_queue.txt; described only): obs_arprop_s18_e30 on observe_and_pickup 1-100; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_arprop_s18_e30/export_e30.pt
+  label: obs_arprop_s18_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-obs_arprop_s18-e30-obs-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-obs_arprop_s18-e30-smoke]
+  requires_pass: [A40-v24-obs_arprop_s18-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 fallback obs_arprop_s18 (registered 12-07 in gaas_queue.txt; described only): obs_arprop_s18_e30 on observe_and_pickup 1-100; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_arprop_s18_e30/export_e30.pt
+  label: obs_arprop_s18_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-obs_arprop_s18-e30-obs-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-obs_arprop_s18-e30-smoke]
+  requires_pass: [A40-v24-obs_arprop_s18-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 fallback obs_arprop_s18 (registered 12-07 in gaas_queue.txt; described only): obs_arprop_s18_e30 on observe_and_pickup 1-100; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_arprop_s18_e30/export_e30.pt
+  label: obs_arprop_s18_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-obs_arprop_s18-e30-obs-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-obs_arprop_s18-e30-smoke]
+  requires_pass: [A40-v24-obs_arprop_s18-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 fallback obs_arprop_s18 (registered 12-07 in gaas_queue.txt; described only): obs_arprop_s18_e30 on observe_and_pickup 1-100; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_arprop_s18_e30/export_e30.pt
+  label: obs_arprop_s18_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-obs_arprop_s18-e30-obs-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-obs_arprop_s18-e30-smoke]
+  requires_pass: [A40-v24-obs_arprop_s18-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 fallback obs_arprop_s18 (registered 12-07 in gaas_queue.txt; described only): obs_arprop_s18_e30 on observe_and_pickup 1-100; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_arprop_s18_e30/export_e30.pt
+  label: obs_arprop_s18_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-obs_arprop_s18-e30-obs-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-obs_arprop_s18-e30-smoke]
+  requires_pass: [A40-v24-obs_arprop_s18-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 fallback obs_arprop_s18 (registered 12-07 in gaas_queue.txt; described only): obs_arprop_s18_e30 on observe_and_pickup 1-100; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_arprop_s18_e30/export_e30.pt
+  label: obs_arprop_s18_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-obs_arprop_s18-e30-obs-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-obs_arprop_s18-e30-smoke]
+  requires_pass: [A40-v24-obs_arprop_s18-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 fallback obs_arprop_s18 (registered 12-07 in gaas_queue.txt; described only): obs_arprop_s18_e30 on observe_and_pickup 1-100; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_arprop_s18_e30/export_e30.pt
+  label: obs_arprop_s18_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-obs_arprop_s18-e30-obs-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-obs_arprop_s18-e30-smoke]
+  requires_pass: [A40-v24-obs_arprop_s18-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 fallback obs_arprop_s18 (registered 12-07 in gaas_queue.txt; described only): obs_arprop_s18_e30 on observe_and_pickup 1-100; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_arprop_s18_e30/export_e30.pt
+  label: obs_arprop_s18_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-obs_arprop_s18-e30-obs-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-obs_arprop_s18-e30-smoke]
+  requires_pass: [A40-v24-obs_arprop_s18-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 fallback obs_arprop_s18 (registered 12-07 in gaas_queue.txt; described only): obs_arprop_s18_e30 on observe_and_pickup 1-100; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_arprop_s18_e30/export_e30.pt
+  label: obs_arprop_s18_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-V24-DESC-obs_arprop_s18
+  lane: a40cpu
+  kind: shell
+  after: [A40-v24-obs_arprop_s18-e30-obs-s0, A40-v24-obs_arprop_s18-e30-obs-s1, A40-v24-obs_arprop_s18-e30-obs-s2, A40-v24-obs_arprop_s18-e30-obs-s3, A40-v24-obs_arprop_s18-e30-obs-s4, A40-v24-obs_arprop_s18-e30-obs-s5, A40-v24-obs_arprop_s18-e30-obs-s6, A40-v24-obs_arprop_s18-e30-obs-s7, A40-v24-obs_arprop_s18-e30-obs-s8, A40-v24-obs_arprop_s18-e30-obs-s9]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "plan v24 fallback obs_arprop_s18 (registered 12-07 in gaas_queue.txt; described only): report against e6:obs_arprop_e30 (paired by scene)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v22_verdict.py desc observe_and_pickup e6:obs_arprop_e30 v24:obs_arprop_s18_e30 --name=obs_arprop_s18"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-fetch-press_fast_s18-e30
+  lane: a40cpu
+  kind: shell
+  after: []
+  need_mib: 0
+  timeout_h: 240
+  hypothesis: "fetch press_fast_s18_e30 from the relay (plan v24 fallback press_fast_s18 (registered 12-07 in gaas_queue.txt; described only); sha256 checked; waits until it is there)"
+  command: "RUN=press_fast_s18 TAG=e30 bash /workspace/FastWAM-memory2/scripts/fullft/export_fetch.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-v24-press_fast_s18-e30-smoke
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-press_fast_s18-e30, A40-prep2-press_button]
+  requires_pass: [A40-fetch-press_fast_s18-e30, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 4
+  hypothesis: "smoke: press_fast_s18_e30, press_button scene 1 (closed_loop/v24smoke)"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_fast_s18_e30/export_e30.pt
+  label: press_fast_s18_e30_smoke
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "1"]
+  output: closed_loop/v24smoke
+  env: {MWAM_TEXT_SOURCE: "cache"}
+  pass_if: "m.get('episodes', 0) >= 1"
+
+- id: A40-v24-press_fast_s18-e30-press-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-press_fast_s18-e30-smoke]
+  requires_pass: [A40-v24-press_fast_s18-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 fallback press_fast_s18 (registered 12-07 in gaas_queue.txt; described only): press_fast_s18_e30 on press_button 1-100; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_fast_s18_e30/export_e30.pt
+  label: press_fast_s18_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-press_fast_s18-e30-press-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-press_fast_s18-e30-smoke]
+  requires_pass: [A40-v24-press_fast_s18-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 fallback press_fast_s18 (registered 12-07 in gaas_queue.txt; described only): press_fast_s18_e30 on press_button 1-100; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_fast_s18_e30/export_e30.pt
+  label: press_fast_s18_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-press_fast_s18-e30-press-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-press_fast_s18-e30-smoke]
+  requires_pass: [A40-v24-press_fast_s18-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 fallback press_fast_s18 (registered 12-07 in gaas_queue.txt; described only): press_fast_s18_e30 on press_button 1-100; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_fast_s18_e30/export_e30.pt
+  label: press_fast_s18_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-press_fast_s18-e30-press-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-press_fast_s18-e30-smoke]
+  requires_pass: [A40-v24-press_fast_s18-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 fallback press_fast_s18 (registered 12-07 in gaas_queue.txt; described only): press_fast_s18_e30 on press_button 1-100; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_fast_s18_e30/export_e30.pt
+  label: press_fast_s18_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-press_fast_s18-e30-press-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-press_fast_s18-e30-smoke]
+  requires_pass: [A40-v24-press_fast_s18-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 fallback press_fast_s18 (registered 12-07 in gaas_queue.txt; described only): press_fast_s18_e30 on press_button 1-100; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_fast_s18_e30/export_e30.pt
+  label: press_fast_s18_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-press_fast_s18-e30-press-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-press_fast_s18-e30-smoke]
+  requires_pass: [A40-v24-press_fast_s18-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 fallback press_fast_s18 (registered 12-07 in gaas_queue.txt; described only): press_fast_s18_e30 on press_button 1-100; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_fast_s18_e30/export_e30.pt
+  label: press_fast_s18_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-press_fast_s18-e30-press-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-press_fast_s18-e30-smoke]
+  requires_pass: [A40-v24-press_fast_s18-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 fallback press_fast_s18 (registered 12-07 in gaas_queue.txt; described only): press_fast_s18_e30 on press_button 1-100; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_fast_s18_e30/export_e30.pt
+  label: press_fast_s18_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-press_fast_s18-e30-press-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-press_fast_s18-e30-smoke]
+  requires_pass: [A40-v24-press_fast_s18-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 fallback press_fast_s18 (registered 12-07 in gaas_queue.txt; described only): press_fast_s18_e30 on press_button 1-100; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_fast_s18_e30/export_e30.pt
+  label: press_fast_s18_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-press_fast_s18-e30-press-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-press_fast_s18-e30-smoke]
+  requires_pass: [A40-v24-press_fast_s18-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 fallback press_fast_s18 (registered 12-07 in gaas_queue.txt; described only): press_fast_s18_e30 on press_button 1-100; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_fast_s18_e30/export_e30.pt
+  label: press_fast_s18_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-v24-press_fast_s18-e30-press-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-v24-press_fast_s18-e30-smoke]
+  requires_pass: [A40-v24-press_fast_s18-e30-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 fallback press_fast_s18 (registered 12-07 in gaas_queue.txt; described only): press_fast_s18_e30 on press_button 1-100; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_fast_s18_e30/export_e30.pt
+  label: press_fast_s18_e30
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-V24-DESC-press_fast_s18
+  lane: a40cpu
+  kind: shell
+  after: [A40-v24-press_fast_s18-e30-press-s0, A40-v24-press_fast_s18-e30-press-s1, A40-v24-press_fast_s18-e30-press-s2, A40-v24-press_fast_s18-e30-press-s3, A40-v24-press_fast_s18-e30-press-s4, A40-v24-press_fast_s18-e30-press-s5, A40-v24-press_fast_s18-e30-press-s6, A40-v24-press_fast_s18-e30-press-s7, A40-v24-press_fast_s18-e30-press-s8, A40-v24-press_fast_s18-e30-press-s9]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "plan v24 fallback press_fast_s18 (registered 12-07 in gaas_queue.txt; described only): report against e17:press_fast_e30 (paired by scene)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v22_verdict.py desc press_button e17:press_fast_e30 v24:press_fast_s18_e30 --name=press_fast_s18"
   pass_if: "m['rc'] == 0"
 
 # 12-04 17:5x (Opus; user 17:48 offload A40 work to the A100, A100 descriptions only): card 42 e10 nine-task early look moved to the A100 (A100-v23-j9e10-*, closed_loop/a100v23)
@@ -94794,7 +96635,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-cover-s0
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-cover-s0); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-cover-s0); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-cover]
@@ -94812,7 +96653,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-cover-s1
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-cover-s1); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-cover-s1); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-cover]
@@ -94830,7 +96671,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-cover-s2
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-cover-s2); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-cover-s2); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-cover]
@@ -94848,7 +96689,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-cover-s3
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-cover-s3); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-cover-s3); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-cover]
@@ -94866,7 +96707,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-cover-s4
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-cover-s4); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-cover-s4); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-cover]
@@ -94884,7 +96725,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-cover-s5
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-cover-s5); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-cover-s5); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-cover]
@@ -94902,7 +96743,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-cover-s6
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-cover-s6); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-cover-s6); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-cover]
@@ -94920,7 +96761,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-cover-s7
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-cover-s7); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-cover-s7); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-cover]
@@ -94938,7 +96779,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-cover-s8
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-cover-s8); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-cover-s8); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-cover]
@@ -94956,7 +96797,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-cover-s9
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-cover-s9); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-cover-s9); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-cover]
@@ -94974,7 +96815,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-batt-s0
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-batt-s0); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-batt-s0); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-batt]
@@ -94992,7 +96833,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-batt-s1
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-batt-s1); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-batt-s1); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-batt]
@@ -95010,7 +96851,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-batt-s2
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-batt-s2); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-batt-s2); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-batt]
@@ -95028,7 +96869,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-batt-s3
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-batt-s3); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-batt-s3); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-batt]
@@ -95046,7 +96887,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-batt-s4
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-batt-s4); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-batt-s4); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-batt]
@@ -95064,7 +96905,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-batt-s5
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-batt-s5); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-batt-s5); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-batt]
@@ -95082,7 +96923,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-batt-s6
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-batt-s6); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-batt-s6); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-batt]
@@ -95100,7 +96941,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-batt-s7
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-batt-s7); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-batt-s7); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-batt]
@@ -95118,7 +96959,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-batt-s8
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-batt-s8); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-batt-s8); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-batt]
@@ -95136,7 +96977,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-batt-s9
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-batt-s9); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-batt-s9); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-batt]
@@ -95154,7 +96995,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-obs-s0
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-obs-s0); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-obs-s0); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-obs]
@@ -95172,7 +97013,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-obs-s1
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-obs-s1); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-obs-s1); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-obs]
@@ -95190,7 +97031,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-obs-s2
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-obs-s2); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-obs-s2); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-obs]
@@ -95208,7 +97049,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-obs-s3
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-obs-s3); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-obs-s3); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-obs]
@@ -95226,7 +97067,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-obs-s4
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-obs-s4); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-obs-s4); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-obs]
@@ -95244,7 +97085,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-obs-s5
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-obs-s5); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-obs-s5); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-obs]
@@ -95262,7 +97103,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-obs-s6
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-obs-s6); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-obs-s6); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-obs]
@@ -95280,7 +97121,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-obs-s7
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-obs-s7); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-obs-s7); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-obs]
@@ -95298,7 +97139,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-obs-s8
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-obs-s8); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-obs-s8); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-obs]
@@ -95316,7 +97157,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-obs-s9
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-obs-s9); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-obs-s9); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-obs]
@@ -95334,7 +97175,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-press-s0
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-press-s0); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-press-s0); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-press]
@@ -95352,7 +97193,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-press-s1
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-press-s1); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-press-s1); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-press]
@@ -95370,7 +97211,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-press-s2
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-press-s2); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-press-s2); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-press]
@@ -95388,7 +97229,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-press-s3
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-press-s3); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-press-s3); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-press]
@@ -95406,7 +97247,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-press-s4
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-press-s4); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-press-s4); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-press]
@@ -95424,7 +97265,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-press-s5
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-press-s5); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-press-s5); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-press]
@@ -95442,7 +97283,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-press-s6
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-press-s6); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-press-s6); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-press]
@@ -95460,7 +97301,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-press-s7
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-press-s7); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-press-s7); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-press]
@@ -95478,7 +97319,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-press-s8
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-press-s8); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-press-s8); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-press]
@@ -95496,7 +97337,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-press-s9
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-press-s9); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-press-s9); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-press]
@@ -95514,7 +97355,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-rank-s0
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-rank-s0); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-rank-s0); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-rank]
@@ -95532,7 +97373,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-rank-s1
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-rank-s1); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-rank-s1); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-rank]
@@ -95550,7 +97391,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-rank-s2
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-rank-s2); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-rank-s2); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-rank]
@@ -95568,7 +97409,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-rank-s3
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-rank-s3); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-rank-s3); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-rank]
@@ -95586,7 +97427,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-rank-s4
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-rank-s4); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-rank-s4); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-rank]
@@ -95604,7 +97445,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-rank-s5
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-rank-s5); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-rank-s5); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-rank]
@@ -95622,7 +97463,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-rank-s6
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-rank-s6); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-rank-s6); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-rank]
@@ -95640,7 +97481,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-rank-s7
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-rank-s7); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-rank-s7); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-rank]
@@ -95658,7 +97499,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-rank-s8
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-rank-s8); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-rank-s8); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-rank]
@@ -95676,7 +97517,7 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 - id: A100-v23-j9e10-rank-s9
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-rank-s9); the same shard is never evaluated on both machines
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): moved back to the A40 (A40-v23-joint9-e10-rank-s9); the same shard is never evaluated on both machines
   lane: loop
   kind: closed_loop
   after: [A100-v23-j9e10-smoke-rank]
@@ -95704,7 +97545,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A100-V23-j9e10-desc
-  hold: true  # 12-07 01:5x (Opus; plan v24, execution prompt 3.1): replaced by A100-V23-j9e10-desc-tr (swap_T, rearrange) and the A40's A40-V24-j9e10-desc-five
+  hold: true  # 12-07 01:2x (Opus; plan v24, execution prompt 3.1): replaced by A100-V23-j9e10-desc-tr (swap_T, rearrange) and the A40's A40-V24-j9e10-desc-five
   lane: cpu
   kind: shell
   after: [A100-v23-j9e10-put-s0, A100-v23-j9e10-put-s1, A100-v23-j9e10-put-s2, A100-v23-j9e10-put-s3, A100-v23-j9e10-put-s4, A100-v23-j9e10-put-s5, A100-v23-j9e10-put-s6, A100-v23-j9e10-put-s7, A100-v23-j9e10-put-s8, A100-v23-j9e10-put-s9, A100-v23-j9e10-swap-s0, A100-v23-j9e10-swap-s1, A100-v23-j9e10-swap-s2, A100-v23-j9e10-swap-s3, A100-v23-j9e10-swap-s4, A100-v23-j9e10-swap-s5, A100-v23-j9e10-swap-s6, A100-v23-j9e10-swap-s7, A100-v23-j9e10-swap-s8, A100-v23-j9e10-swap-s9, A100-v23-j9e10-swapT-s0, A100-v23-j9e10-swapT-s1, A100-v23-j9e10-swapT-s2, A100-v23-j9e10-swapT-s3, A100-v23-j9e10-swapT-s4, A100-v23-j9e10-swapT-s5, A100-v23-j9e10-swapT-s6, A100-v23-j9e10-swapT-s7, A100-v23-j9e10-swapT-s8, A100-v23-j9e10-swapT-s9, A100-v23-j9e10-rearr-s0, A100-v23-j9e10-rearr-s1, A100-v23-j9e10-rearr-s2, A100-v23-j9e10-rearr-s3, A100-v23-j9e10-rearr-s4, A100-v23-j9e10-rearr-s5, A100-v23-j9e10-rearr-s6, A100-v23-j9e10-rearr-s7, A100-v23-j9e10-rearr-s8, A100-v23-j9e10-rearr-s9, A100-v23-j9e10-cover-s0, A100-v23-j9e10-cover-s1, A100-v23-j9e10-cover-s2, A100-v23-j9e10-cover-s3, A100-v23-j9e10-cover-s4, A100-v23-j9e10-cover-s5, A100-v23-j9e10-cover-s6, A100-v23-j9e10-cover-s7, A100-v23-j9e10-cover-s8, A100-v23-j9e10-cover-s9, A100-v23-j9e10-batt-s0, A100-v23-j9e10-batt-s1, A100-v23-j9e10-batt-s2, A100-v23-j9e10-batt-s3, A100-v23-j9e10-batt-s4, A100-v23-j9e10-batt-s5, A100-v23-j9e10-batt-s6, A100-v23-j9e10-batt-s7, A100-v23-j9e10-batt-s8, A100-v23-j9e10-batt-s9, A100-v23-j9e10-obs-s0, A100-v23-j9e10-obs-s1, A100-v23-j9e10-obs-s2, A100-v23-j9e10-obs-s3, A100-v23-j9e10-obs-s4, A100-v23-j9e10-obs-s5, A100-v23-j9e10-obs-s6, A100-v23-j9e10-obs-s7, A100-v23-j9e10-obs-s8, A100-v23-j9e10-obs-s9, A100-v23-j9e10-press-s0, A100-v23-j9e10-press-s1, A100-v23-j9e10-press-s2, A100-v23-j9e10-press-s3, A100-v23-j9e10-press-s4, A100-v23-j9e10-press-s5, A100-v23-j9e10-press-s6, A100-v23-j9e10-press-s7, A100-v23-j9e10-press-s8, A100-v23-j9e10-press-s9, A100-v23-j9e10-rank-s0, A100-v23-j9e10-rank-s1, A100-v23-j9e10-rank-s2, A100-v23-j9e10-rank-s3, A100-v23-j9e10-rank-s4, A100-v23-j9e10-rank-s5, A100-v23-j9e10-rank-s6, A100-v23-j9e10-rank-s7, A100-v23-j9e10-rank-s8, A100-v23-j9e10-rank-s9]
@@ -95720,7 +97561,7 @@ tasks:
   after: [A100-v23-j9e10-rearr-s0, A100-v23-j9e10-rearr-s1, A100-v23-j9e10-rearr-s2, A100-v23-j9e10-rearr-s3, A100-v23-j9e10-rearr-s4, A100-v23-j9e10-rearr-s5, A100-v23-j9e10-rearr-s6, A100-v23-j9e10-rearr-s7, A100-v23-j9e10-rearr-s8, A100-v23-j9e10-rearr-s9, A100-v23-j9e10-swapT-s0, A100-v23-j9e10-swapT-s1, A100-v23-j9e10-swapT-s2, A100-v23-j9e10-swapT-s3, A100-v23-j9e10-swapT-s4, A100-v23-j9e10-swapT-s5, A100-v23-j9e10-swapT-s6, A100-v23-j9e10-swapT-s7, A100-v23-j9e10-swapT-s8, A100-v23-j9e10-swapT-s9]
   need_mib: 0
   timeout_h: 1
-  hypothesis: "12-07 01:5x (Opus; plan v24, execution prompt 3.1): card 42 joint9 e10 described on swap_T and rearrange (the A100's part; A100 class; not a verdict)"
+  hypothesis: "12-07 01:2x (Opus; plan v24, execution prompt 3.1): card 42 joint9 e10 described on swap_T and rearrange (the A100's part; A100 class; not a verdict)"
   command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v23_describe.py a100v23 joint9_e10 swap_T rearrange_blocks --name=joint9_e10_a100tr"
   pass_if: "m['rc'] == 0"
 
