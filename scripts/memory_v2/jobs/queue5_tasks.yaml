@@ -99021,6 +99021,537 @@ tasks:
   command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v23_describe.py a100v23 joint9_e10 swap_T rearrange_blocks --name=joint9_e10_a100tr"
   pass_if: "m['rc'] == 0"
 
+# 12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only). press_g400 e10 executing 16 steps (scenes 1-50; over the '8 more' line -> 1-100 on the A40), then rank_joint4 e20 on put / swap. File order = priority; waits only for the data each reads.
+
+- id: A100-fetch-press_g400-e10
+  lane: cpu
+  kind: shell
+  after: []
+  need_mib: 0
+  timeout_h: 240
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): fetch press_g400_e10 (sha256 checked; waits until it is there)"
+  command: "RUN=press_g400 TAG=e10 bash /workspace/FastWAM-memory2/scripts/fullft/export_fetch.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A100-v24-g400x16-smoke
+  lane: loop
+  kind: closed_loop
+  after: [A100-fetch-press_g400-e10, A100-v23-j9e10-prep-press]
+  requires_pass: [A100-fetch-press_g400-e10, A100-v23-j9e10-prep-press]
+  need_mib: 30000
+  timeout_h: 4
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): smoke: press_g400_e10 executing 16, press_button scene 1"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10_x16_smoke
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "16", "--limit", "1"]
+  output: closed_loop/a100v24smoke
+  env: {MWAM_TEXT_SOURCE: "cache"}
+  pass_if: "m.get('episodes', 0) >= 1"
+
+- id: A100-v24-g400x16-s0
+  lane: loop
+  kind: closed_loop
+  after: [A100-v24-g400x16-smoke]
+  requires_pass: [A100-v24-g400x16-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): press_g400_e10 executing 16 steps, press_button 1-50; shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "16", "--limit", "50", "--shard", "0/5"]
+  output: closed_loop/a100v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v24-g400x16-s1
+  lane: loop
+  kind: closed_loop
+  after: [A100-v24-g400x16-smoke]
+  requires_pass: [A100-v24-g400x16-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): press_g400_e10 executing 16 steps, press_button 1-50; shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "16", "--limit", "50", "--shard", "1/5"]
+  output: closed_loop/a100v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v24-g400x16-s2
+  lane: loop
+  kind: closed_loop
+  after: [A100-v24-g400x16-smoke]
+  requires_pass: [A100-v24-g400x16-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): press_g400_e10 executing 16 steps, press_button 1-50; shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "16", "--limit", "50", "--shard", "2/5"]
+  output: closed_loop/a100v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v24-g400x16-s3
+  lane: loop
+  kind: closed_loop
+  after: [A100-v24-g400x16-smoke]
+  requires_pass: [A100-v24-g400x16-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): press_g400_e10 executing 16 steps, press_button 1-50; shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "16", "--limit", "50", "--shard", "3/5"]
+  output: closed_loop/a100v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v24-g400x16-s4
+  lane: loop
+  kind: closed_loop
+  after: [A100-v24-g400x16-smoke]
+  requires_pass: [A100-v24-g400x16-smoke]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): press_g400_e10 executing 16 steps, press_button 1-50; shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10_x16
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "16", "--limit", "50", "--shard", "4/5"]
+  output: closed_loop/a100v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-V24-DESC-g400x16
+  lane: cpu
+  kind: shell
+  after: [A100-v24-g400x16-s0, A100-v24-g400x16-s1, A100-v24-g400x16-s2, A100-v24-g400x16-s3, A100-v24-g400x16-s4]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): press_g400 e10 executing 16 (A100) beside executing 8 (A40 v23) on 1-50 (different machine classes: described only)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v23_describe.py a100v24 press_g400_e10_x16 press_button --name=g400_x16_a100"
+  pass_if: "m['rc'] == 0"
+
+- id: A100-fetch-rank_joint4-e20
+  lane: cpu
+  kind: shell
+  after: []
+  need_mib: 0
+  timeout_h: 240
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): fetch rank_joint4_e20 (sha256 checked; waits until it is there)"
+  command: "RUN=rank_joint4 TAG=e20 bash /workspace/FastWAM-memory2/scripts/fullft/export_fetch.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A100-v24-rj4e20-smoke-put
+  lane: loop
+  kind: closed_loop
+  after: [A100-fetch-rank_joint4-e20, A100-v23-j9e10-prep2-put]
+  requires_pass: [A100-fetch-rank_joint4-e20, A100-v23-j9e10-prep2-put]
+  need_mib: 30000
+  timeout_h: 4
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): smoke: rank_joint4_e20, put_back_block scene 1"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20_smoke
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "1"]
+  output: closed_loop/a100v24smoke
+  env: {MWAM_TEXT_SOURCE: "cache"}
+  pass_if: "m.get('episodes', 0) >= 1"
+
+- id: A100-v24-rj4e20-put-s0
+  lane: loop
+  kind: closed_loop
+  after: [A100-v24-rj4e20-smoke-put]
+  requires_pass: [A100-v24-rj4e20-smoke-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): card 46 rank_joint4_e20 on put_back_block 1-100 (described); shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/a100v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v24-rj4e20-put-s1
+  lane: loop
+  kind: closed_loop
+  after: [A100-v24-rj4e20-smoke-put]
+  requires_pass: [A100-v24-rj4e20-smoke-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): card 46 rank_joint4_e20 on put_back_block 1-100 (described); shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/a100v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v24-rj4e20-put-s2
+  lane: loop
+  kind: closed_loop
+  after: [A100-v24-rj4e20-smoke-put]
+  requires_pass: [A100-v24-rj4e20-smoke-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): card 46 rank_joint4_e20 on put_back_block 1-100 (described); shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/a100v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v24-rj4e20-put-s3
+  lane: loop
+  kind: closed_loop
+  after: [A100-v24-rj4e20-smoke-put]
+  requires_pass: [A100-v24-rj4e20-smoke-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): card 46 rank_joint4_e20 on put_back_block 1-100 (described); shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/a100v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v24-rj4e20-put-s4
+  lane: loop
+  kind: closed_loop
+  after: [A100-v24-rj4e20-smoke-put]
+  requires_pass: [A100-v24-rj4e20-smoke-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): card 46 rank_joint4_e20 on put_back_block 1-100 (described); shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/a100v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v24-rj4e20-put-s5
+  lane: loop
+  kind: closed_loop
+  after: [A100-v24-rj4e20-smoke-put]
+  requires_pass: [A100-v24-rj4e20-smoke-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): card 46 rank_joint4_e20 on put_back_block 1-100 (described); shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/a100v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v24-rj4e20-put-s6
+  lane: loop
+  kind: closed_loop
+  after: [A100-v24-rj4e20-smoke-put]
+  requires_pass: [A100-v24-rj4e20-smoke-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): card 46 rank_joint4_e20 on put_back_block 1-100 (described); shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/a100v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v24-rj4e20-put-s7
+  lane: loop
+  kind: closed_loop
+  after: [A100-v24-rj4e20-smoke-put]
+  requires_pass: [A100-v24-rj4e20-smoke-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): card 46 rank_joint4_e20 on put_back_block 1-100 (described); shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/a100v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v24-rj4e20-put-s8
+  lane: loop
+  kind: closed_loop
+  after: [A100-v24-rj4e20-smoke-put]
+  requires_pass: [A100-v24-rj4e20-smoke-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): card 46 rank_joint4_e20 on put_back_block 1-100 (described); shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/a100v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v24-rj4e20-put-s9
+  lane: loop
+  kind: closed_loop
+  after: [A100-v24-rj4e20-smoke-put]
+  requires_pass: [A100-v24-rj4e20-smoke-put]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): card 46 rank_joint4_e20 on put_back_block 1-100 (described); shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/a100v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-V24-DESC-rj4e20-put
+  lane: cpu
+  kind: shell
+  after: [A100-v24-rj4e20-put-s0, A100-v24-rj4e20-put-s1, A100-v24-rj4e20-put-s2, A100-v24-rj4e20-put-s3, A100-v24-rj4e20-put-s4, A100-v24-rj4e20-put-s5, A100-v24-rj4e20-put-s6, A100-v24-rj4e20-put-s7, A100-v24-rj4e20-put-s8, A100-v24-rj4e20-put-s9]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): card 46 rank_joint4 e20 on put_back_block (A100 class; described)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v23_describe.py a100v24 rank_joint4_e20 put_back_block --name=rank_joint4_e20_put_a100"
+  pass_if: "m['rc'] == 0"
+
+- id: A100-v24-rj4e20-smoke-swap
+  lane: loop
+  kind: closed_loop
+  after: [A100-fetch-rank_joint4-e20, A100-v23-j9e10-prep2-swap]
+  requires_pass: [A100-fetch-rank_joint4-e20, A100-v23-j9e10-prep2-swap]
+  need_mib: 30000
+  timeout_h: 4
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): smoke: rank_joint4_e20, swap_blocks scene 1"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20_smoke
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "1"]
+  output: closed_loop/a100v24smoke
+  env: {MWAM_TEXT_SOURCE: "cache"}
+  pass_if: "m.get('episodes', 0) >= 1"
+
+- id: A100-v24-rj4e20-swap-s0
+  lane: loop
+  kind: closed_loop
+  after: [A100-v24-rj4e20-smoke-swap]
+  requires_pass: [A100-v24-rj4e20-smoke-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): card 46 rank_joint4_e20 on swap_blocks 1-100 (described); shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/a100v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v24-rj4e20-swap-s1
+  lane: loop
+  kind: closed_loop
+  after: [A100-v24-rj4e20-smoke-swap]
+  requires_pass: [A100-v24-rj4e20-smoke-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): card 46 rank_joint4_e20 on swap_blocks 1-100 (described); shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/a100v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v24-rj4e20-swap-s2
+  lane: loop
+  kind: closed_loop
+  after: [A100-v24-rj4e20-smoke-swap]
+  requires_pass: [A100-v24-rj4e20-smoke-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): card 46 rank_joint4_e20 on swap_blocks 1-100 (described); shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/a100v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v24-rj4e20-swap-s3
+  lane: loop
+  kind: closed_loop
+  after: [A100-v24-rj4e20-smoke-swap]
+  requires_pass: [A100-v24-rj4e20-smoke-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): card 46 rank_joint4_e20 on swap_blocks 1-100 (described); shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/a100v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v24-rj4e20-swap-s4
+  lane: loop
+  kind: closed_loop
+  after: [A100-v24-rj4e20-smoke-swap]
+  requires_pass: [A100-v24-rj4e20-smoke-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): card 46 rank_joint4_e20 on swap_blocks 1-100 (described); shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/a100v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v24-rj4e20-swap-s5
+  lane: loop
+  kind: closed_loop
+  after: [A100-v24-rj4e20-smoke-swap]
+  requires_pass: [A100-v24-rj4e20-smoke-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): card 46 rank_joint4_e20 on swap_blocks 1-100 (described); shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/a100v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v24-rj4e20-swap-s6
+  lane: loop
+  kind: closed_loop
+  after: [A100-v24-rj4e20-smoke-swap]
+  requires_pass: [A100-v24-rj4e20-smoke-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): card 46 rank_joint4_e20 on swap_blocks 1-100 (described); shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/a100v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v24-rj4e20-swap-s7
+  lane: loop
+  kind: closed_loop
+  after: [A100-v24-rj4e20-smoke-swap]
+  requires_pass: [A100-v24-rj4e20-smoke-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): card 46 rank_joint4_e20 on swap_blocks 1-100 (described); shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/a100v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v24-rj4e20-swap-s8
+  lane: loop
+  kind: closed_loop
+  after: [A100-v24-rj4e20-smoke-swap]
+  requires_pass: [A100-v24-rj4e20-smoke-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): card 46 rank_joint4_e20 on swap_blocks 1-100 (described); shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/a100v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-v24-rj4e20-swap-s9
+  lane: loop
+  kind: closed_loop
+  after: [A100-v24-rj4e20-smoke-swap]
+  requires_pass: [A100-v24-rj4e20-smoke-swap]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): card 46 rank_joint4_e20 on swap_blocks 1-100 (described); shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt
+  label: rank_joint4_e20
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/a100v24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A100-V24-DESC-rj4e20-swap
+  lane: cpu
+  kind: shell
+  after: [A100-v24-rj4e20-swap-s0, A100-v24-rj4e20-swap-s1, A100-v24-rj4e20-swap-s2, A100-v24-rj4e20-swap-s3, A100-v24-rj4e20-swap-s4, A100-v24-rj4e20-swap-s5, A100-v24-rj4e20-swap-s6, A100-v24-rj4e20-swap-s7, A100-v24-rj4e20-swap-s8, A100-v24-rj4e20-swap-s9]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "12-07 01:5x (Opus; plan v24b part 5 1.2, A100 items 2-3; A100 class, described only): card 46 rank_joint4 e20 on swap_blocks (A100 class; described)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v23_describe.py a100v24 rank_joint4_e20 swap_blocks --name=rank_joint4_e20_swap_a100"
+  pass_if: "m['rc'] == 0"
+
 - id: A40-C29-split-diag1
   lane: a40cpu
   kind: shell
