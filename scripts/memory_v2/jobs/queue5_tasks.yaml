@@ -49900,6 +49900,134 @@ tasks:
   command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v22_verdict.py desc press_button v23:press_g400_e5 v23:press_g400_e10 --name=c40e10vse5"
   pass_if: "m['rc'] == 0"
 
+# 12-07 02:xx (Opus; plan v24 diagnostics 21 / 22, defined in Status 14.2 before any of their numbers). File order = priority; each waits only for the data it reads.
+
+- id: A40-DIAG21-selftest
+  lane: a40cpu
+  kind: shell
+  after: []
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "plan v24 diagnostic 21: the report's synthetic self-test"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag21_press.py --selftest"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-DIAG21-abc
+  lane: a40cpu
+  kind: shell
+  after: [A40-DIAG21-selftest]
+  requires_pass: [A40-DIAG21-selftest]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "plan v24 diagnostic 21 (described) parts (a)-(c) and the check 50 column on the existing press_g400 e10 / press_fast e30 episodes (v23 / e17 + r2); check 41 first (counters per episode); training demos' events files fetched from the relay if not here"
+  command: "cd /workspace/FastWAM-memory2; F=outputs/fullft; mkdir -p $F/events $F/relay_in/press_fast $F/relay_in/press_button_fast_g360; [ -s $F/events/events_press_button_fast.json ] || { /opt/hf-tools/bin/python scripts/memory_v2/migrate/relay.py get --prefix diag/press_fast --out $F/relay_in/press_fast > /dev/null 2>&1; cp $F/relay_in/press_fast/events_press_button_fast.json $F/events/ 2>/dev/null; }; [ -s $F/events/events_press_button_fast_g360.json ] || { /opt/hf-tools/bin/python scripts/memory_v2/migrate/relay.py get --prefix diag/press_button_fast_g360 --out $F/relay_in/press_button_fast_g360 > /dev/null 2>&1; cp $F/relay_in/press_button_fast_g360/events_press_button_fast_g360.json $F/events/ 2>/dev/null; }; PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag21_press.py"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-d21-oracle-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-press_g400-e10, A40-prep2-press_button]
+  requires_pass: [A40-fetch-press_g400-e10, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 diagnostic 21(d) (described; privileged record, never a main-table entry): press_g400_e10 with the true counts in the record at zero delay (MWAM_LEDGER=oracle), press_button 1-50; shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10_oracle
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "0/5"]
+  output: closed_loop/d21
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "oracle"}
+
+- id: A40-d21-oracle-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-press_g400-e10, A40-prep2-press_button]
+  requires_pass: [A40-fetch-press_g400-e10, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 diagnostic 21(d) (described; privileged record, never a main-table entry): press_g400_e10 with the true counts in the record at zero delay (MWAM_LEDGER=oracle), press_button 1-50; shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10_oracle
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "1/5"]
+  output: closed_loop/d21
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "oracle"}
+
+- id: A40-d21-oracle-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-press_g400-e10, A40-prep2-press_button]
+  requires_pass: [A40-fetch-press_g400-e10, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 diagnostic 21(d) (described; privileged record, never a main-table entry): press_g400_e10 with the true counts in the record at zero delay (MWAM_LEDGER=oracle), press_button 1-50; shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10_oracle
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "2/5"]
+  output: closed_loop/d21
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "oracle"}
+
+- id: A40-d21-oracle-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-press_g400-e10, A40-prep2-press_button]
+  requires_pass: [A40-fetch-press_g400-e10, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 diagnostic 21(d) (described; privileged record, never a main-table entry): press_g400_e10 with the true counts in the record at zero delay (MWAM_LEDGER=oracle), press_button 1-50; shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10_oracle
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "3/5"]
+  output: closed_loop/d21
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "oracle"}
+
+- id: A40-d21-oracle-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-press_g400-e10, A40-prep2-press_button]
+  requires_pass: [A40-fetch-press_g400-e10, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v24 diagnostic 21(d) (described; privileged record, never a main-table entry): press_g400_e10 with the true counts in the record at zero delay (MWAM_LEDGER=oracle), press_button 1-50; shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt
+  label: press_g400_e10_oracle
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "4/5"]
+  output: closed_loop/d21
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "oracle"}
+
+- id: A40-DIAG21-report
+  lane: a40cpu
+  kind: shell
+  after: [A40-d21-oracle-s0, A40-d21-oracle-s1, A40-d21-oracle-s2, A40-d21-oracle-s3, A40-d21-oracle-s4, A40-DIAG21-abc]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "plan v24 diagnostic 21 report with part (d) (decision tree: condition_met -> tell the user)"
+  command: "cd /workspace/FastWAM-memory2; F=outputs/fullft; mkdir -p $F/events $F/relay_in/press_fast $F/relay_in/press_button_fast_g360; [ -s $F/events/events_press_button_fast.json ] || { /opt/hf-tools/bin/python scripts/memory_v2/migrate/relay.py get --prefix diag/press_fast --out $F/relay_in/press_fast > /dev/null 2>&1; cp $F/relay_in/press_fast/events_press_button_fast.json $F/events/ 2>/dev/null; }; [ -s $F/events/events_press_button_fast_g360.json ] || { /opt/hf-tools/bin/python scripts/memory_v2/migrate/relay.py get --prefix diag/press_button_fast_g360 --out $F/relay_in/press_button_fast_g360 > /dev/null 2>&1; cp $F/relay_in/press_button_fast_g360/events_press_button_fast_g360.json $F/events/ 2>/dev/null; }; PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag21_press.py"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-DIAG22
+  lane: a40cpu
+  kind: shell
+  after: []
+  need_mib: 0
+  timeout_h: 14
+  hypothesis: "plan v24 diagnostic 22 (described): jia / yi / bing angles of the co-trained T-block models' object-logged episodes (swaptdiag joint4_e30 1-50, swapT_joint3_s18_e30_from51 51-100); waits for the 5090's SWAPT_RELEASE_MAP.json (diag/swapT_map); decision tree: card 49 condition"
+  command: "cd /workspace/FastWAM-memory2; M=outputs/fullft/relay_in/swapT_map; mkdir -p $M; for i in $(seq 1 72); do [ -s $M/SWAPT_RELEASE_MAP.json ] && break; /opt/hf-tools/bin/python scripts/memory_v2/migrate/relay.py get --prefix diag/swapT_map --out $M > /dev/null 2>&1; [ -s $M/SWAPT_RELEASE_MAP.json ] && break; echo \"$(date '+%F %T') waiting for diag/swapT_map ($i)\"; sleep 600; done; PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag22_swapT.py --selftest && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag22_swapT.py"
+  pass_if: "m['rc'] == 0"
+
 - id: A40-d23-s50-s0
   lane: a40
   kind: closed_loop

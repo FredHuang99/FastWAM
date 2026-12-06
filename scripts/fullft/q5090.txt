@@ -14,6 +14,9 @@
 # job's readiness check run here first -> relay diag/swap_T_g400 (go/swapT_g400 waits for SWAPT_G400_PRECHECK.json). CPU
 # only; first in the file so it runs beside the R2 evaluations.
 swapT-g400-prep | cpu | - | bash scripts/fullft/swapT_g400_prep_5090.sh
+# 12-07 02:xx (Opus; plan v24 diagnostic 22, defined in Status 14.2 before any number): diagnostic 5(d)'s release map
+# fitted on all 50 swap_T demos (only here) -> relay diag/swapT_map; the A40's A40-DIAG22 applies it to its episodes. CPU.
+swapT-relmap | cpu | - | PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/swapT_relmap_5090.py --relay
 # card 8 (backup gate agreed by the user 11-24 20:31): caches of the generated scenes -> the cache relay -> the new
 # H200's obs_s200 / obs_s800. gen155 was started by hand 11-24 20:35 (this line only re-checks the upload).
 # 11-28 (Opus; plan v22 1.2 5090 order, GPU 1 only): (1) card 9b's failure split + diagnostic 12 measurements (after
