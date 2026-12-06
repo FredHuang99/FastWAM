@@ -50826,7 +50826,7 @@ tasks:
   command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v24_verdict.py c49"
   pass_if: "m['rc'] == 0"
 
-# 12-07 02:1x (Opus): plan v24 card 47R (registered 12-07 in gaas_queue.txt above rank_g200): material (due 12-08 18:00) first, then fetch / smoke / MAIN / verdict / extension / described, queued at registration; each waits only for the data it reads.
+# 12-07 02:0x (Opus): plan v24 card 47R (registered 12-07 in gaas_queue.txt above rank_g200): material (due 12-08 18:00) first, then fetch / smoke / MAIN / verdict / extension / described, queued at registration; each waits only for the data it reads.
 
 - id: A40-c47r-first
   lane: a40cpu
