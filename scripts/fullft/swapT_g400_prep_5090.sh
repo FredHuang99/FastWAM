@@ -8,7 +8,7 @@
 #   2 gen_events.py --task swap_T --writer A --tag g400 --expect 400: swapT_arprop_h2's writer and thresholds (rule A =
 #     fullft.events.EventRule defaults, delta 0.015 m, min_path 0.03 m, no provisional write; check 49); its check
 #     against the same writer on the official demos (>= 1 event per demo; >= 95 % of counts within the official
-#     [min - 2, max + 2]; median within 2) -> GEN_EVENTS_swap_T_g400.json, events/events_swap_T_g400.json
+#     [min - m, max + m]; median within m; m = max(2, 10 %)) -> GEN_EVENTS_swap_T_g400.json, events/events_swap_T_g400.json
 #   3 scripts/gaas/ready/swapT_g400 (ledger_ready over both caches with both events files), marker
 #     READY_arprop_swapT_g400_precheck5090 -> SWAPT_G400_PRECHECK.json ("pass")
 #   4 both passed -> relay diag/swap_T_g400: events_swap_T_g400.json, GEN_EVENTS_swap_T_g400.json, SWAPT_G400_PRECHECK.json

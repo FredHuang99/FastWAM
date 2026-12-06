@@ -14,6 +14,14 @@ line). A40, official seed-42 banks, default noise, 8 executed steps. Never re-ju
            frame 0 masked at test time (closed_loop/v24off, labels swapT_g400_e10_off / _mfirst, scenes 1-50).
          Written before: success >= 90; no "a block back at its own place"; first block's median angle < 5 deg.
   python3 scripts/fullft/v24_verdict.py c47t   -> outputs/fullft/V24_C47T.json
+  c47r   card 47R rank_g200 (ranking_v3a's line + the first 200 generated ranking scenes, 5 frame-epochs).
+         MAIN: D = success(rank_g200 e5, v24) - success(ranking_v3a e30, v20, 91), SESOI +0.05: CI lower > 0 and D >=
+           +0.05 -> COVERAGE HELPS RANKING; CI upper < +0.05 -> NO HELP; else UNCERTAIN (pre-set extension: both again
+           with r2, 200 pairs, the same rule).
+         Described: e3; ranking_split classes; success by the position of the sorted order (ranking_described);
+           diagnostic 1's first-repeat types (diag_cpu_v21.diag1); against 100.
+         Written before: positions 3 to 5 each reach 90 % or more; success >= 96.
+  python3 scripts/fullft/v24_verdict.py c47r -> outputs/fullft/V24_C47R.json ; gate V24_C47R UNCERTAIN
   c49    card 49 swapT_fd (swapT_arprop's exact line + history.first_drop_p 0.5, seed 17; H100 class) against swapT_arprop
          e30 (H100 class, seed 17), both with frame 0 masked at test time (MWAM_HIST_MASK=first), scenes 1-50:
          MAIN D = success(swapT_fd e30 masked) - success(swapT_arprop e30 masked = 11/50), SESOI +0.30: CI lower > +0.30
@@ -183,6 +191,45 @@ def g400_20():
     return out
 
 
+def c47r():
+    task, lab = "blocks_ranking_try", "rank_g200_e5"
+    out = {"run": "card 47R rank_g200 (ranking_v3a's line + 200 generated ranking scenes) against ranking_v3a e30",
+           "sesoi": 0.05}
+
+    def rule(x):
+        lo, hi = x["ci95"]
+        return ("COVERAGE HELPS RANKING" if lo > 0 and x["D"] >= 0.05 else "NO HELP" if hi < 0.05 else "UNCERTAIN")
+    new = judged(out, "main", task, lab, NEW, "ranking_v3a_e30", "v20", rule)
+    out["verdict"] = f"ranking (MAIN): {out['main'].get('verdict')}"
+    v23 = _module("v23_verdict", "v23_verdict.py")
+    desc = {}
+    _, e3 = success(NEW, "rank_g200_e3", task)
+    if e3:
+        desc["e3"] = {"success": sum(e3.values()), "finished": len(e3)}
+    try:
+        desc["e5_split"] = v23.ranking_described(NEW, lab)
+    except Exception as e:                                                  # noqa: BLE001
+        desc["e5_split"] = {"error": f"{type(e).__name__}: {e}"}
+    try:
+        d1 = _module("diag_cpu_v21", "diag_cpu_v21.py").diag1([f"{NEW}:{lab}"])
+        desc["diag1_first_repeat"] = ((d1.get("items") or {}).get(f"{NEW}:{lab}") or {}).get("summary")
+    except Exception as e:                                                  # noqa: BLE001
+        desc["diag1_first_repeat"] = {"error": f"{type(e).__name__}: {e}"}
+    desc["against_pure_wam_best"] = "100 (self-reported)"
+    out["described"] = desc
+    if new is not None:
+        pos = (desc.get("e5_split") or {}).get("success_by_expert_position") or {}
+
+        def rate(k):
+            a, b = (pos.get(k) or "0/0").split("/")
+            return int(a) / int(b) if int(b) else None
+        r = {k: rate(k) for k in ("3", "4", "5")}
+        out["expectation_written_before"] = {
+            "positions 3-5 each >= 90 %": all(v is not None and v >= 0.9 for v in r.values()) if pos else None,
+            "success >= 96": sum(new.values()) >= 96}
+    return out
+
+
 def c49():
     task = "swap_T"
     order, _ = success("e6", "swapT_arprop_e30", task)
@@ -256,7 +303,7 @@ def main():
     name = sys.argv[1] if len(sys.argv) > 1 else ""
     if name == "gate":
         return gate(sys.argv[2], sys.argv[3])
-    fns = {"c47t": c47t, "g400_20": g400_20, "c49": c49}
+    fns = {"c47t": c47t, "c47r": c47r, "g400_20": g400_20, "c49": c49}
     if name not in fns:
         print(__doc__)
         return 2

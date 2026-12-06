@@ -1018,6 +1018,38 @@ press_fast_long_more | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/
 # masked 1-50).
 swapT_g400 | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_swap_T_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_swap_T_g400_v1] data.tasks=[swap_T] history.variant=arprop history.event_max=32 history.lag=4 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_T.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_T_g400.json] schedule.frame_epochs=10 schedule.export_at_epochs=[5,10] | test -f outputs/memory_v2/press/dense_swap_T_v1/.verified && test -f outputs/memory_v2/press/dense_swap_T_g400_v1/.verified && test -f outputs/fullft/READY_arprop_swapT_g400
 #
+# Card 47R (plan v24; opens when card 46 reads below 98 on blocks_ranking_try or is still UNCERTAIN; listed apart
+# from the 50-demo row): rank_g200 = ranking_v3a's exact line (single task, body record with the timely writer, 69
+# entries, H200 class, seed 17) on the 45 official training demos + the first 200 generated ranking scenes that pass
+# the generation checks (the benchmark's own environment and scripted expert, seeds from 41,000,000 on, check 32; no
+# annotation); the events file of the generated demos by ranking_v3a's writer; 5 frame-epochs over the 245 demos
+# (about 28,585 updates; ranking_v3a's 30 epochs over 45 demos are 31,501), exports e3 / e5.
+# Question: is ranking limited by how few examples the 45 demos hold of each "start order x step of the walk"?
+# ranking_v3a succeeds 19/19, 24/26, 12/14, 16/17, 20/24 by the position of the sorted order in the expert's walk.
+# Registered reading (before any rank_g200 episode; A40, blocks_ranking_try 1-100, default noise, 8 executed steps):
+#   MAIN: D = success(rank_g200 e5) - success(ranking_v3a e30 = 91/100), paired by scene, paired bootstrap 95 % CI
+#   (10,000, seed 0); SESOI +0.05 (the room above 91 is 9, as card 46): CI lower > 0 and D >= +0.05 -> COVERAGE HELPS
+#   RANKING; CI upper < +0.05 -> NO HELP; otherwise UNCERTAIN (pre-set extension: both again with
+#   MWAM_NOISE_SALT=r2, 200 pairs, the same rule).
+#   Described: e3; ranking_split classes; success by the position of the sorted order; the first-repeat types of
+#   diagnostic 1; against 100 (pure-WAM best, self-reported).
+#   Written before the run: positions 3 to 5 each reach 90 % or more; success >= 96.
+#   The two arms have about the same number of updates; they differ in the number of scenes.
+#   Single trainings: the verdict is about these checkpoints. A main-table entry from this run carries a dagger.
+# 12-07 02:1x (Opus, registration; plan v24 upper 4.2 verbatim above, before any rank_g200 run or episode). Line =
+# ranking_v3a's line (above, H200 class; its writer = rule A's thresholds with the provisional write 0.002, "v3a") + the
+# generated cache dense_blocks_ranking_try_g200_v1 as a second root + its events file as a second events file +
+# schedule.frame_epochs=5 schedule.export_at_epochs=[3,5]; seed 17 = the default. Material (A40,
+# scripts/fullft/rank_g200_prep_a40.sh, three tasks first / cache / finish): the first 200 generated scenes (seed order)
+# -> card 8's statistics on them -> the cache (~54 GB) -> the cache relay; their events file (gen_events.py --writer
+# v3a, checked against events_blocks_ranking_try_v3a.json) and the A40's part of the readiness check (the generated
+# cache with its events file, 69 entries) -> relay diag/blocks_ranking_try_g200. go/rank_g200: scripts/fullft/v24_gate.py
+# rank_g200 (card 46 not "HELPS with >= 98"; closed while card 46 has no ranking verdict) + the cache on the relay + the
+# A40's check passed; the events file fetched. Readiness: scripts/gaas/ready/rank_g200 (ledger_ready over both caches
+# with both events files, 69 entries). Disk: 54 GB fetched by prepare_data (plan v24b part 5 section 6). Verdict:
+# scripts/fullft/v24_verdict.py c47r (synthetic: WAIT / HELPS / NO HELP); A40 tasks queued now.
+rank_g200 | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_blocks_ranking_try_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_blocks_ranking_try_g200_v1] data.tasks=[blocks_ranking_try] history.variant=arprop history.event_max=69 history.lag=0 history.event_provisional=0.002 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_blocks_ranking_try_v3a.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_blocks_ranking_try_g200.json] schedule.frame_epochs=5 schedule.export_at_epochs=[3,5] | test -f outputs/memory_v2/press/dense_blocks_ranking_try_v1/.verified && test -f outputs/memory_v2/press/dense_blocks_ranking_try_g200_v1/.verified && test -f outputs/fullft/READY_arprop_rank_g200
+#
 # New H200 fallback lines (plan v24 upper B1 / v24b part 5 1.1; execution prompt 3.6): trained only when nothing above
 # them is ready, so a slot never ends idle (a slot job with nothing ready waits at most 3 h and then ends, using up a
 # follower). Order in every list: obs_arprop_s18 -> press_fast_s18 -> cover_none (registered 11-24); the two rearrange

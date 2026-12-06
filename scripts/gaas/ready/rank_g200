@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# 12-07 (Opus; plan v24 card 47R, registered above rank_g200 in gaas_queue.txt): readiness of rank_g200 on this
+# machine's data, run by gaas_run.pbs in the container instead of the automatic arprop checks: ledger_ready.py over the
+# official and the generated ranking caches with ranking_v3a's events file and the generated demos' file read together,
+# 69 record entries -> outputs/fullft/READY_arprop_rank_g200.
+P=/workspace/FastWAM-memory2/outputs/memory_v2/press
+E=/workspace/FastWAM-memory2/outputs/fullft/events
+PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/ledger_ready.py --variant arprop --tasks blocks_ranking_try \
+  --roots $P/dense_blocks_ranking_try_v1 $P/dense_blocks_ranking_try_g200_v1 \
+  --events $E/events_blocks_ranking_try_v3a.json $E/events_blocks_ranking_try_g200.json \
+  --event-max 69 --marker ${MARKER:-READY_arprop_rank_g200} --skip-tests 2>&1 | grep -v '^\.\+$' | tail -n 8

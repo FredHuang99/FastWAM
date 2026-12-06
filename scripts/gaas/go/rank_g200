@@ -1,0 +1,13 @@
+# 12-07 (Opus; plan v24 card 47R, registered above rank_g200 in gaas_queue.txt): opens when card 46's ranking verdict is
+# not "CO-TRAINING HELPS RANKING with >= 98" (v24_gate.py rank_g200; closed while card 46 has none), the generated cache
+# is on the cache relay, and the A40's check of the generated cache with its events file passed (RANK_G200_PRECHECK.json,
+# relay diag/blocks_ranking_try_g200); the generated demos' events file is fetched here (ranking_v3a's own events file
+# is fetched by prepare_data from diag/blocks_ranking_try_v3a as before).
+H="${HFPY:-$HOME/mwam/envs/hf-tools/bin/python}"; F=outputs/fullft; IN=$F/relay_in
+"$H" scripts/fullft/v24_gate.py rank_g200 || exit 1
+"$H" scripts/fullft/cache_relay.py ls 2>/dev/null | grep -qx dense_blocks_ranking_try_g200_v1 || exit 1
+G=$IN/blocks_ranking_try_g200; mkdir -p $G $F/events
+test -s $G/RANK_G200_PRECHECK.json && test -s $G/events_blocks_ranking_try_g200.json || "$H" scripts/memory_v2/migrate/relay.py get --prefix diag/blocks_ranking_try_g200 --out $G > /dev/null 2>&1
+test -s $G/RANK_G200_PRECHECK.json && grep -q '"pass": true' $G/RANK_G200_PRECHECK.json || exit 1
+test -s $F/events/events_blocks_ranking_try_g200.json || cp $G/events_blocks_ranking_try_g200.json $F/events/events_blocks_ranking_try_g200.json
+test -s $F/events/events_blocks_ranking_try_g200.json
