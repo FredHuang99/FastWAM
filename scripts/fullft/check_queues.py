@@ -12,6 +12,9 @@ state of 12-01 when the check was introduced) blocks the commit.
   T4 one (output, label, task) never names two checkpoints or two environments (two arms would mix in one folder)
   T5 every A40 / A100 closed-loop task sets MWAM_TEXT_SOURCE=cache (the arms of one comparison read the same text)
   T6 every closed-loop shard of an id family (<prefix>-s<k>) has the same env and checkpoint as its siblings
+  T7 (12-07, plan v24b 5.3) a closed-loop task's `after` names only what produces the data it reads -- a fetch, a prep /
+     bank / check task, a smoke test, a gate -- never another evaluation (order between evaluations is set by file
+     order, not by waiting: 12-05 an A40 waited 3 h idle on such an `after`); tasks present 12-07 are the baseline
   python3 scripts/fullft/check_queues.py            -> exit 0 (no new violation) / 1 (prints the new ones)
   python3 scripts/fullft/check_queues.py --write-baseline   (only when introducing the check)
 """
@@ -100,6 +103,18 @@ def check():
     for k, v in seen.items():
         if len(v) > 1:
             out.append(f"T4 {k}: {len(v)} different checkpoints / environments write here")
+    data_like = re.compile(r"fetch|prep|smoke|gate|GATE|BANK|check\d|CHECK|bank|first|cache|finish|gen-", re.I)
+    for t in tasks:
+        if t.get("kind") != "closed_loop":
+            continue
+        for d in t.get("after") or []:
+            dt = by.get(d)
+            if dt is None:
+                out.append(f"T7 {t['id']}: after {d}: no such task")
+            elif dt.get("kind") == "closed_loop" and d not in smoke:
+                out.append(f"T7 {t['id']}: after {d}: waits for another evaluation (order by file position instead)")
+            elif dt.get("kind") != "closed_loop" and not data_like.search(d) and not data_like.search(str(dt.get("command", ""))):
+                out.append(f"T7 {t['id']}: after {d}: not a task that produces data this one reads")
     fam = defaultdict(set)
     for t in tasks:
         m = re.match(r"(.+)-s\d+$", t["id"])

@@ -176,6 +176,26 @@ h200n_part() {  # new H200 (GaaS): slot pick / run logs on the shared home, our 
     if [ $n -ge 2 ]; then echo "ok   lane $lane: $n followers waiting" >> $S/report/HEALTH.txt
     else echo "BAD  lane $lane: only $n followers waiting (submit_v23.sh on the login node tops it up to 4)" >> $S/report/HEALTH.txt; fi
   done
+  # 12-07 plan v24b 5.3 (Opus): (1) a 96-hour STOP hand-over must resume within 30 minutes: a run whose trainer log
+  # went quiet 30-60 min ago and is not finished is BAD here (the common check marks > 60 min); (2) the slot lists must
+  # hold at least one run that a follower starting now could pick (a line, a go file whose test passes, not finished,
+  # not running in another job), else a follower waits up to 3 h and then ends, wasting itself.
+  awk -F'last write' '{split($2, a, " "); m = a[1] + 0; if ($0 ~ /FINISHED|FAILED/) next;
+    if (m > 30 && m <= 60) print "BAD  trainer silent " m " min (a STOP hand-over must resume within 30 min): " $1}' \
+    $S/report/TRAINING.txt >> $S/report/HEALTH.txt
+  local cands c line ready="" runningj
+  cands=$(grep -v '^[[:space:]]*#' $R/scripts/gaas/slots.txt | awk -F'|' '{x = $1; gsub(/[[:space:]]/, "", x)} x ~ /^[ABCD][0-9]+$/ {print $2}' | tail -n 1)
+  for c in $cands; do
+    line=$(grep -v '^[[:space:]]*#' $R/scripts/gaas/gaas_queue.txt | awk -F'|' -v r="$c" '{x = $1; gsub(/[[:space:]]/, "", x)} x == r')
+    [ -n "$line" ] && [ -f $R/scripts/gaas/go/$c ] && [ ! -f $OUT/$c/SUMMARY.json ] || continue
+    runningj=$(cat $OUT/$c/.claimed_by 2>/dev/null)
+    if [ -n "$runningj" ] && echo "$q" | awk -v j="${runningj%%.*}" '$1 ~ "^"j"[.]" && $10 == "R"' | grep -q .; then continue; fi
+    if [ -s $R/scripts/gaas/go/$c ] && ! (cd $R && timeout 120 bash $R/scripts/gaas/go/$c) > /dev/null 2>&1; then continue; fi
+    ready="$ready $c"
+    [ $(echo $ready | wc -w) -ge 3 ] && break
+  done
+  if [ -n "$ready" ]; then echo "ok   slot lists: ready now:$ready" >> $S/report/HEALTH.txt
+  else echo "BAD  slot lists: no run a follower could pick now (it would wait up to 3 h, then end)" >> $S/report/HEALTH.txt; fi
   # 12-01 plan v23 automation item 1: disk forecast for the next two hand-overs (read-only, seconds)
   local P=$HOME/mwam/envs/hf-tools/bin/python; [ -x $P ] || P=python3
   timeout 120 $P $R/scripts/gaas/disk_forecast.py --root $R > $S/report/DISK_FORECAST.txt 2>&1
