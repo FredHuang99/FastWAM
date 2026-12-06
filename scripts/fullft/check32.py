@@ -53,7 +53,7 @@ def bank_seeds(folder, task):
     return sorted({int(s["seed"]) for s in rows if isinstance(s, dict) and s.get("task") == task and "seed" in s})
 
 
-def bank(tasks):
+def bank(tasks, outname="CHECK32.json"):
     out, worst = {"run": "plan v23 check 32: the seed-0 bank against every other seed we know of", "tasks": {}}, 0
     for t in tasks:
         b = O / "closed_loop" / f"scenes_seed0_n100_{t}"
@@ -82,7 +82,7 @@ def bank(tasks):
             out.setdefault("incomplete", []).append(t)
     out["verdict"] = ("INCOMPLETE BANK" if out.get("incomplete") else "NO OVERLAP" if worst == 0 else
                       f"OVERLAP {worst} (<= 10: drop and refill)" if worst <= 10 else f"OVERLAP {worst} (> 10: ask the user)")
-    (F / "CHECK32.json").write_text(json.dumps(out, indent=1) + "\n")
+    (F / outname).write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out)[:3000])
     print(f"CHECK 32: {out['verdict']}")
     return 1 if out.get("incomplete") else 0 if worst == 0 else 3 if worst <= 10 else 4
@@ -103,7 +103,10 @@ def official(tasks):
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "bank":
-        sys.exit(bank(sys.argv[2:]))
+        args = [a for a in sys.argv[2:] if not a.startswith("--out=")]
+        outs = [a[6:] for a in sys.argv[2:] if a.startswith("--out=")]
+        OUTNAME = outs[0] if outs else "CHECK32.json"       # 12-07 (plan v24 check 43): a second report file
+        sys.exit(bank(args, OUTNAME))
     if cmd == "official":
         sys.exit(official(sys.argv[2:]))
     print(__doc__)

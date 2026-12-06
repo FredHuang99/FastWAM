@@ -22,7 +22,10 @@ def main(argv):
     if len(argv) < 3:
         print(__doc__)
         return 2
+    names = [a[7:] for a in argv if a.startswith("--name=")]           # 12-07: optional output name
+    argv = [a for a in argv if not a.startswith("--name=")]
     folder, label, tasks = argv[0], argv[1], argv[2:]
+    name = names[0] if names else label
     out = {"run": f"described (not a verdict): {folder}:{label}", "tasks": {}}
     for t in tasks:
         _, x = v.success(folder, label, t)
@@ -33,7 +36,7 @@ def main(argv):
         d.pop("_rows", None)
         out["press_described"] = d
         print(f"[desc] press_button described: {json.dumps(d, default=str)[:2500]}")
-    (v.F / f"V23_DESC_{label}.json").write_text(json.dumps(out, indent=1, default=str) + "\n")
+    (v.F / f"V23_DESC_{name}.json").write_text(json.dumps(out, indent=1, default=str) + "\n")
     print("V23 DESCRIBED")
     return 0
 
