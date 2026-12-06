@@ -1,0 +1,6 @@
+machine h200o host conti-h200-0 at 2026-12-07 01:40:49
+ok   auto_pull alive (last log 7 min)
+ok   h200_queue alive (log 6126 min)
+BAD  nvidia-smi fails inside the container: Failed to initialize NVML: Unknown Error -- fix: scripts/fullft/container_restart.sh (user, on the host)
+ok   disk /workspace/FastWAM-memory2 67% used (1.2T free)
+ok   disk / 73% used (950G free)
