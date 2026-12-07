@@ -17,6 +17,10 @@
 set -u
 D=${D:-$HOME/robomme}
 G=${G:-0}
+# 12-07 15:0x: the first A40 build stopped in `uv sync` with "No file descriptors available (os error 24)" while
+# bytecode-compiling the venv (the build step's open-files limit on this host is low; the 5090's build passed with the
+# same Dockerfile). The build and both runs now set the open-files limit explicitly.
+NOFILE=${NOFILE:-65536:65536}
 COMMIT=582ab30fa95ce5503261e03dbc7d4f37937dc39e
 IMG=robomme:582ab30
 C=mwam-a40
@@ -36,11 +40,11 @@ build)
   if docker image inspect $IMG > /dev/null 2>&1; then say "$IMG exists"
   else
     say "docker build $IMG (about 10-30 min)"
-    (cd $D/robomme_benchmark && docker build -t $IMG . > $D/BUILD.log 2>&1) || { tail -n 25 $D/BUILD.log; fail "docker build (log $D/BUILD.log)"; }
+    (cd $D/robomme_benchmark && docker build --ulimit nofile=$NOFILE -t $IMG . > $D/BUILD.log 2>&1) || { tail -n 25 $D/BUILD.log; fail "docker build (log $D/BUILD.log)"; }
     say "built: $(docker image inspect $IMG --format '{{.Size}}' | awk '{printf "%.1f GB", $1/1e9}')"
   fi
   say "smoke: PickXtimes test episode 0, GPU $G ($(nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader -i $G 2>/dev/null))"
-  docker run --rm --gpus "device=$G" -e NVIDIA_DRIVER_CAPABILITIES=compute,graphics,utility,video -v $D/runs:/app/runs $IMG \
+  docker run --rm --ulimit nofile=$NOFILE --gpus "device=$G" -e NVIDIA_DRIVER_CAPABILITIES=compute,graphics,utility,video -v $D/runs:/app/runs $IMG \
     bash -c 'uv run --no-sync python -c "import torch, sapien, mani_skill; print(\"versions torch\", torch.__version__, \"sapien\", sapien.__version__, \"mani_skill\", mani_skill.__version__)" && uv run --no-sync scripts/run_example.py --dataset test --task-id PickXtimes --episode-idx 0 --action-space-type joint_angle' \
     > $D/SMOKE.log 2>&1 || { tail -n 30 $D/SMOKE.log; fail "smoke (log $D/SMOKE.log)"; }
   grep -E "^versions|Task goal|Outcome|Running task" $D/SMOKE.log
@@ -52,7 +56,7 @@ daemon)
   mkdir -p $HOME/robomme_cl_a40/daemon
   docker cp $C:/workspace/FastWAM-memory2/scripts/robomme/robomme_daemon.py $HOME/robomme_cl_a40/daemon/robomme_daemon.py \
     || fail "cannot copy robomme_daemon.py out of $C"
-  docker run -d --name mwam_robomme_a40 --restart unless-stopped --gpus "\"device=$G\"" --network container:$C \
+  docker run -d --name mwam_robomme_a40 --restart unless-stopped --ulimit nofile=$NOFILE --gpus "\"device=$G\"" --network container:$C \
     -e NVIDIA_DRIVER_CAPABILITIES=compute,graphics,utility,video -e MWAM_RPC_KEY=mwam-robomme-resident \
     -v $HOME/robomme_cl_a40/daemon:/cl $IMG bash -c "uv run --no-sync python /cl/robomme_daemon.py --port 47613" \
     > /dev/null || fail "docker run"
