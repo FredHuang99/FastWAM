@@ -44,8 +44,9 @@ esac
 busy_check() {
   # our own processes that a stop would kill (as container_restart.sh step 1); the A40's evaluations resume by
   # themselves (finished episodes are skipped), so only a fetch / upload counts there.
-  local pat='[f]astwam.fullft.train|[e]xport_relay|[r]elay.py put|[c]ache_relay'
-  [ $M = a40 ] && pat='[e]xport_relay|[r]elay.py put|[c]ache_relay'
+  # 12-07 14:4x: a dense-cache build counts too (A40-c47r-cache, about 54 GB, card 47R's material; a stop would lose it)
+  local pat='[f]astwam.fullft.train|[e]xport_relay|[r]elay.py put|[c]ache_relay|[b]uild_dense.py build'
+  [ $M = a40 ] && pat='[e]xport_relay|[r]elay.py put|[c]ache_relay|[b]uild_dense.py build'
   procs=$(inside "ps -eo pid,etime,cmd | grep -aE '$pat' | cut -c1-160") \
     || { say "docker exec into $C failed (is it running?): stop"; return 1; }
   if [ -n "$procs" ]; then say "processes a stop would kill, in $C (nothing changed):"; echo "$procs"; return 1; fi
