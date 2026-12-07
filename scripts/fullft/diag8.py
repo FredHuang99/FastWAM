@@ -85,6 +85,15 @@ SETTINGS = {
     # 73, execute 16 90; V22_DESC_C32S18_X8 / _X16): a split of finished episodes for the protocol question (plan v23
     # 1.10 "16 only if +8 on 1-50" vs the card's registered "higher two-seed mean"), not a choice and not a verdict.
     "rj3s18_x16": ("rearrange_blocks", "rearr_joint3_s18_e30_x16", "rearr_joint3_s18_e30", "v22"),
+    # 12-07 12:3x (Opus, round of 12:30; plan v24 B2, approved by the user 12-07 01:03 as item "yi": the execute setting
+    # is chosen per reported model on scenes 1-50, execute 16 only with 8 or more successes more than execute 8).
+    # press_g400 e10 (the dagger cell of press_button) at execute 16 on the A40. ADDED AFTER two numbers were known:
+    # the A40 execute-8 run on scenes 1-50 is 23/50 (V23_C40 record_off_1_50 "ref"), and the A100 run of the same
+    # export at execute 16 on scenes 1-50 is 38/50 (V23_DESC_g400_x16_a100, A100 class, described only; button 1
+    # over-pressed in 1 of 50 against 23 of 100 at execute 8 on the A40). The A100 number is what prompted this; the
+    # choice is made on the A40 by the same line and gate as every setting above. Described only; card 40's verdict
+    # (execute 8) is unchanged.
+    "g400_x16": ("press_button", "press_g400_e10_x16", "press_g400_e10", "v23"),
 }
 LINE = 8          # "8 or more successes more than the original on scenes 1-50"
 
