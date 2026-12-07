@@ -94,6 +94,15 @@ SETTINGS = {
     # choice is made on the A40 by the same line and gate as every setting above. Described only; card 40's verdict
     # (execute 8) is unchanged.
     "g400_x16": ("press_button", "press_g400_e10_x16", "press_g400_e10", "v23"),
+    # 12-07 18:3x (Opus, round of 18:30; plan v24b decision tree, diagnostic 21 row): diagnostic 21 met its condition
+    # ((d) the true counts in the record at zero delay, scenes 1-50: 37 vs 23, gain 14 >= 8) -> the test-time "write the
+    # press at its bottom" version, described only, no training: press_g400 e10 with MWAM_EVENT_PROVISIONAL=0.002 (the
+    # existing provisional write, events.EventRule.provisional: a reversal becomes visible once the height has come
+    # back 2 mm from the turning point instead of the trained 12 mm; whether the event exists is still decided at
+    # 12 mm; press_g400 trained with lag 0). It moves every press entry (and every top), not only the first: the
+    # closest non-privileged form of (d), which also corrected every press. Scenes 1-50, then 51-100 only with +8
+    # (the decision tree's line). Not a main-table setting unless the user agrees (it changes the writer at test time).
+    "g400_prov2": ("press_button", "press_g400_e10_prov2", "press_g400_e10", "v23"),
 }
 LINE = 8          # "8 or more successes more than the original on scenes 1-50"
 

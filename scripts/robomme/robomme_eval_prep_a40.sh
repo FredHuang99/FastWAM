@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# mwam-a40 (inside), 12-07 18:4x (Opus; round of 18:30). The R2 evaluations moved to the A40 (user 02:18, the 5090
+# mwam-a40 (inside), 12-07 18:3x (Opus; round of 18:30). The R2 evaluations moved to the A40 (user 02:18, the 5090
 # out) failed at the policy server's start: FileNotFoundError /workspace/FastWAM/resources/base/
 # libero_optional_idm_2cam224.pt -- the A40 never had Fast-WAM's LIBERO base, which the RoboMME models are built on
 # (the 5090 downloaded it 11-23 with the user's approval; the training machines through robomme_smoke_ready.sh).
