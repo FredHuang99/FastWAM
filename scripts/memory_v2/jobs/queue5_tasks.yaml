@@ -52004,6 +52004,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-R2-ar-PickXtimes
+  hold: true
   lane: a40
   kind: shell
   after: [A40-R2-presence]
@@ -52015,6 +52016,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-R2-ar-PickXtimes-r2
+  hold: true
   lane: a40
   kind: shell
   after: [A40-R2-ar-PickXtimes, A40-R2-presence]
@@ -52026,6 +52028,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-R2-arprop-PickXtimes
+  hold: true
   lane: a40
   kind: shell
   after: [A40-R2-ar-PickXtimes-r2, A40-R2-presence]
@@ -52037,6 +52040,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-R2-arprop-PickXtimes-r2
+  hold: true
   lane: a40
   kind: shell
   after: [A40-R2-arprop-PickXtimes, A40-R2-presence]
@@ -52048,6 +52052,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-R2-ar-BinFill
+  hold: true
   lane: a40
   kind: shell
   after: [A40-R2-arprop-PickXtimes-r2, A40-R2-presence]
@@ -52059,6 +52064,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-R2-ar-BinFill-r2
+  hold: true
   lane: a40
   kind: shell
   after: [A40-R2-ar-BinFill, A40-R2-presence]
@@ -52070,6 +52076,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-R2-arprop-BinFill
+  hold: true
   lane: a40
   kind: shell
   after: [A40-R2-ar-BinFill-r2, A40-R2-presence]
@@ -52081,6 +52088,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-R2-arprop-BinFill-r2
+  hold: true
   lane: a40
   kind: shell
   after: [A40-R2-arprop-BinFill, A40-R2-presence]
@@ -52092,6 +52100,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-R2-verdict
+  hold: true
   lane: a40cpu
   kind: shell
   after: [A40-R2-ar-PickXtimes, A40-R2-ar-PickXtimes-r2, A40-R2-arprop-PickXtimes, A40-R2-arprop-PickXtimes-r2, A40-R2-ar-BinFill, A40-R2-ar-BinFill-r2, A40-R2-arprop-BinFill, A40-R2-arprop-BinFill-r2]
@@ -52102,6 +52111,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-R2-clock-PickXtimes
+  hold: true
   lane: a40
   kind: shell
   after: [A40-R2-arprop-BinFill-r2, A40-R2-presence]
@@ -52113,6 +52123,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-R2-clock-PickXtimes-r2
+  hold: true
   lane: a40
   kind: shell
   after: [A40-R2-clock-PickXtimes, A40-R2-presence]
@@ -52124,6 +52135,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-R2-clock-BinFill
+  hold: true
   lane: a40
   kind: shell
   after: [A40-R2-clock-PickXtimes-r2, A40-R2-presence]
@@ -52135,6 +52147,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-R2-clock-BinFill-r2
+  hold: true
   lane: a40
   kind: shell
   after: [A40-R2-clock-BinFill, A40-R2-presence]
@@ -52146,6 +52159,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-R2-arprop-PickXtimes-r3
+  hold: true
   lane: a40
   kind: shell
   after: [A40-R2-clock-BinFill-r2, A40-R2-verdict]
@@ -52157,6 +52171,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-R2-ar-PickXtimes-r3
+  hold: true
   lane: a40
   kind: shell
   after: [A40-R2-arprop-PickXtimes-r3, A40-R2-verdict]
@@ -52168,6 +52183,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-R2-arprop-BinFill-r3
+  hold: true
   lane: a40
   kind: shell
   after: [A40-R2-ar-PickXtimes-r3, A40-R2-verdict]
@@ -52179,6 +52195,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-R2-ar-BinFill-r3
+  hold: true
   lane: a40
   kind: shell
   after: [A40-R2-arprop-BinFill-r3, A40-R2-verdict]
@@ -52190,12 +52207,221 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-R2-verdict-final
+  hold: true
   lane: a40cpu
   kind: shell
   after: [A40-R2-ar-BinFill-r3]
   need_mib: 0
   timeout_h: 2
   hypothesis: "card 43 verdict again after the clock arm and any extension"
+  command: "cd /workspace/FastWAM-memory2 && /opt/mwam/bin/python scripts/robomme/robomme_r2_verdict.py"
+  pass_if: "m['rc'] == 0"
+
+
+# 12-07 18:4x (Opus, round of 18:30): re-run of the R2 chain after A40-robomme-eval-prep (the first two evaluations stopped at the policy server's start: no LIBERO base on the A40); same exports, labels, jobs and order
+- id: A40-robomme-eval-prep
+  lane: a40cpu
+  kind: shell
+  after: [A40-R2-presence]
+  need_mib: 0
+  timeout_h: 6
+  hypothesis: "12-07 18:4x (Opus, round of 18:30): what the RoboMME policy server reads, made present on the A40 -- Fast-WAM's LIBERO base from yuanty/fastwam (size and sha256 against the 5090 copy of 11-23), the dense root at outputs/robomme/dense_robomme_v1 (a link to the A40's verified copy), the VAE / T5 / tokenizer of its IDENTITY.json"
+  command: "cd /workspace/FastWAM-memory2 && bash scripts/robomme/robomme_eval_prep_a40.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-R2-ar-PickXtimes-b
+  lane: a40
+  kind: shell
+  after: [A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "12-07 18:4x (Opus, round of 18:30): re-run of the R2 chain after A40-robomme-eval-prep (the first two evaluations stopped at the policy server's start: no LIBERO base on the A40); same exports, labels, jobs and order; 12-07 02:2x (Opus; user 02:18 \"暂时不给它任务了\": the 5090 is out after its 01:02 drop; plan v24b 5.2 item 3 -- all three R2 arms on the A40, one machine; a deviation from card 43's 'on the 5090', recorded in Status): card 43 R2 ar e20 on PickXtimes, 50 test episodes, noise default (closed loop through the resident client)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_ar TAG=e20 TASK=PickXtimes LABEL=robomme_r2_ar_e20_PickXtimes bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-R2-ar-PickXtimes-r2-b
+  lane: a40
+  kind: shell
+  after: [A40-R2-ar-PickXtimes-b, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "12-07 18:4x (Opus, round of 18:30): re-run of the R2 chain after A40-robomme-eval-prep (the first two evaluations stopped at the policy server's start: no LIBERO base on the A40); same exports, labels, jobs and order; 12-07 02:2x (Opus; user 02:18 \"暂时不给它任务了\": the 5090 is out after its 01:02 drop; plan v24b 5.2 item 3 -- all three R2 arms on the A40, one machine; a deviation from card 43's 'on the 5090', recorded in Status): card 43 R2 ar e20 on PickXtimes, 50 test episodes, noise r2 (closed loop through the resident client)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_ar TAG=e20 TASK=PickXtimes LABEL=robomme_r2_ar_e20_PickXtimes_r2 NOISE_SALT=r2 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-R2-arprop-PickXtimes-b
+  lane: a40
+  kind: shell
+  after: [A40-R2-ar-PickXtimes-r2-b, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "12-07 18:4x (Opus, round of 18:30): re-run of the R2 chain after A40-robomme-eval-prep (the first two evaluations stopped at the policy server's start: no LIBERO base on the A40); same exports, labels, jobs and order; 12-07 02:2x (Opus; user 02:18 \"暂时不给它任务了\": the 5090 is out after its 01:02 drop; plan v24b 5.2 item 3 -- all three R2 arms on the A40, one machine; a deviation from card 43's 'on the 5090', recorded in Status): card 43 R2 arprop e20 on PickXtimes, 50 test episodes, noise default (closed loop through the resident client)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=PickXtimes LABEL=robomme_r2_arprop_e20_PickXtimes bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-R2-arprop-PickXtimes-r2-b
+  lane: a40
+  kind: shell
+  after: [A40-R2-arprop-PickXtimes-b, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "12-07 18:4x (Opus, round of 18:30): re-run of the R2 chain after A40-robomme-eval-prep (the first two evaluations stopped at the policy server's start: no LIBERO base on the A40); same exports, labels, jobs and order; 12-07 02:2x (Opus; user 02:18 \"暂时不给它任务了\": the 5090 is out after its 01:02 drop; plan v24b 5.2 item 3 -- all three R2 arms on the A40, one machine; a deviation from card 43's 'on the 5090', recorded in Status): card 43 R2 arprop e20 on PickXtimes, 50 test episodes, noise r2 (closed loop through the resident client)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=PickXtimes LABEL=robomme_r2_arprop_e20_PickXtimes_r2 NOISE_SALT=r2 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-R2-ar-BinFill-b
+  lane: a40
+  kind: shell
+  after: [A40-R2-arprop-PickXtimes-r2-b, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "12-07 18:4x (Opus, round of 18:30): re-run of the R2 chain after A40-robomme-eval-prep (the first two evaluations stopped at the policy server's start: no LIBERO base on the A40); same exports, labels, jobs and order; 12-07 02:2x (Opus; user 02:18 \"暂时不给它任务了\": the 5090 is out after its 01:02 drop; plan v24b 5.2 item 3 -- all three R2 arms on the A40, one machine; a deviation from card 43's 'on the 5090', recorded in Status): card 43 R2 ar e20 on BinFill, 50 test episodes, noise default (closed loop through the resident client)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_ar TAG=e20 TASK=BinFill LABEL=robomme_r2_ar_e20_BinFill bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-R2-ar-BinFill-r2-b
+  lane: a40
+  kind: shell
+  after: [A40-R2-ar-BinFill-b, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "12-07 18:4x (Opus, round of 18:30): re-run of the R2 chain after A40-robomme-eval-prep (the first two evaluations stopped at the policy server's start: no LIBERO base on the A40); same exports, labels, jobs and order; 12-07 02:2x (Opus; user 02:18 \"暂时不给它任务了\": the 5090 is out after its 01:02 drop; plan v24b 5.2 item 3 -- all three R2 arms on the A40, one machine; a deviation from card 43's 'on the 5090', recorded in Status): card 43 R2 ar e20 on BinFill, 50 test episodes, noise r2 (closed loop through the resident client)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_ar TAG=e20 TASK=BinFill LABEL=robomme_r2_ar_e20_BinFill_r2 NOISE_SALT=r2 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-R2-arprop-BinFill-b
+  lane: a40
+  kind: shell
+  after: [A40-R2-ar-BinFill-r2-b, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "12-07 18:4x (Opus, round of 18:30): re-run of the R2 chain after A40-robomme-eval-prep (the first two evaluations stopped at the policy server's start: no LIBERO base on the A40); same exports, labels, jobs and order; 12-07 02:2x (Opus; user 02:18 \"暂时不给它任务了\": the 5090 is out after its 01:02 drop; plan v24b 5.2 item 3 -- all three R2 arms on the A40, one machine; a deviation from card 43's 'on the 5090', recorded in Status): card 43 R2 arprop e20 on BinFill, 50 test episodes, noise default (closed loop through the resident client)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=BinFill LABEL=robomme_r2_arprop_e20_BinFill bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-R2-arprop-BinFill-r2-b
+  lane: a40
+  kind: shell
+  after: [A40-R2-arprop-BinFill-b, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "12-07 18:4x (Opus, round of 18:30): re-run of the R2 chain after A40-robomme-eval-prep (the first two evaluations stopped at the policy server's start: no LIBERO base on the A40); same exports, labels, jobs and order; 12-07 02:2x (Opus; user 02:18 \"暂时不给它任务了\": the 5090 is out after its 01:02 drop; plan v24b 5.2 item 3 -- all three R2 arms on the A40, one machine; a deviation from card 43's 'on the 5090', recorded in Status): card 43 R2 arprop e20 on BinFill, 50 test episodes, noise r2 (closed loop through the resident client)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=BinFill LABEL=robomme_r2_arprop_e20_BinFill_r2 NOISE_SALT=r2 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-R2-verdict-b
+  lane: a40cpu
+  kind: shell
+  after: [A40-R2-ar-PickXtimes-b, A40-R2-ar-PickXtimes-r2-b, A40-R2-arprop-PickXtimes-b, A40-R2-arprop-PickXtimes-r2-b, A40-R2-ar-BinFill-b, A40-R2-ar-BinFill-r2-b, A40-R2-arprop-BinFill-b, A40-R2-arprop-BinFill-r2-b]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "12-07 18:4x (Opus, round of 18:30): re-run of the R2 chain after A40-robomme-eval-prep (the first two evaluations stopped at the policy server's start: no LIBERO base on the A40); same exports, labels, jobs and order; card 43 verdict (robomme_r2_verdict.py -> V23_C43.json) once the eight MAIN evaluations are in"
+  command: "cd /workspace/FastWAM-memory2 && /opt/mwam/bin/python scripts/robomme/robomme_r2_verdict.py"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-R2-clock-PickXtimes-b
+  lane: a40
+  kind: shell
+  after: [A40-R2-arprop-BinFill-r2-b, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "12-07 18:4x (Opus, round of 18:30): re-run of the R2 chain after A40-robomme-eval-prep (the first two evaluations stopped at the policy server's start: no LIBERO base on the A40); same exports, labels, jobs and order; 12-07 02:2x (Opus; user 02:18 \"暂时不给它任务了\": the 5090 is out after its 01:02 drop; plan v24b 5.2 item 3 -- all three R2 arms on the A40, one machine; a deviation from card 43's 'on the 5090', recorded in Status): card 43 R2 clock e20 on PickXtimes, 50 test episodes, noise default (closed loop through the resident client)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_clock TAG=e20 TASK=PickXtimes LABEL=robomme_r2_clock_e20_PickXtimes bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-R2-clock-PickXtimes-r2-b
+  lane: a40
+  kind: shell
+  after: [A40-R2-clock-PickXtimes-b, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "12-07 18:4x (Opus, round of 18:30): re-run of the R2 chain after A40-robomme-eval-prep (the first two evaluations stopped at the policy server's start: no LIBERO base on the A40); same exports, labels, jobs and order; 12-07 02:2x (Opus; user 02:18 \"暂时不给它任务了\": the 5090 is out after its 01:02 drop; plan v24b 5.2 item 3 -- all three R2 arms on the A40, one machine; a deviation from card 43's 'on the 5090', recorded in Status): card 43 R2 clock e20 on PickXtimes, 50 test episodes, noise r2 (closed loop through the resident client)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_clock TAG=e20 TASK=PickXtimes LABEL=robomme_r2_clock_e20_PickXtimes_r2 NOISE_SALT=r2 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-R2-clock-BinFill-b
+  lane: a40
+  kind: shell
+  after: [A40-R2-clock-PickXtimes-r2-b, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "12-07 18:4x (Opus, round of 18:30): re-run of the R2 chain after A40-robomme-eval-prep (the first two evaluations stopped at the policy server's start: no LIBERO base on the A40); same exports, labels, jobs and order; 12-07 02:2x (Opus; user 02:18 \"暂时不给它任务了\": the 5090 is out after its 01:02 drop; plan v24b 5.2 item 3 -- all three R2 arms on the A40, one machine; a deviation from card 43's 'on the 5090', recorded in Status): card 43 R2 clock e20 on BinFill, 50 test episodes, noise default (closed loop through the resident client)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_clock TAG=e20 TASK=BinFill LABEL=robomme_r2_clock_e20_BinFill bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-R2-clock-BinFill-r2-b
+  lane: a40
+  kind: shell
+  after: [A40-R2-clock-BinFill-b, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "12-07 18:4x (Opus, round of 18:30): re-run of the R2 chain after A40-robomme-eval-prep (the first two evaluations stopped at the policy server's start: no LIBERO base on the A40); same exports, labels, jobs and order; 12-07 02:2x (Opus; user 02:18 \"暂时不给它任务了\": the 5090 is out after its 01:02 drop; plan v24b 5.2 item 3 -- all three R2 arms on the A40, one machine; a deviation from card 43's 'on the 5090', recorded in Status): card 43 R2 clock e20 on BinFill, 50 test episodes, noise r2 (closed loop through the resident client)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_clock TAG=e20 TASK=BinFill LABEL=robomme_r2_clock_e20_BinFill_r2 NOISE_SALT=r2 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-R2-arprop-PickXtimes-r3-b
+  lane: a40
+  kind: shell
+  after: [A40-R2-clock-BinFill-r2-b, A40-R2-verdict-b, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "12-07 18:4x (Opus, round of 18:30): re-run of the R2 chain after A40-robomme-eval-prep (the first two evaluations stopped at the policy server's start: no LIBERO base on the A40); same exports, labels, jobs and order; card 43 pre-set extension (r3) for PickXtimes, only if due"
+  command: "cd /workspace/FastWAM-memory2 && if /opt/mwam/bin/python scripts/robomme/robomme_r2_verdict.py --due r3 PickXtimes; then GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=PickXtimes LABEL=robomme_r2_arprop_e20_PickXtimes_r3 NOISE_SALT=r3 bash scripts/robomme/robomme_eval_5090.sh; else echo extension not due for PickXtimes; fi"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-R2-ar-PickXtimes-r3-b
+  lane: a40
+  kind: shell
+  after: [A40-R2-arprop-PickXtimes-r3-b, A40-R2-verdict-b, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "12-07 18:4x (Opus, round of 18:30): re-run of the R2 chain after A40-robomme-eval-prep (the first two evaluations stopped at the policy server's start: no LIBERO base on the A40); same exports, labels, jobs and order; card 43 pre-set extension (r3) for PickXtimes, only if due"
+  command: "cd /workspace/FastWAM-memory2 && if /opt/mwam/bin/python scripts/robomme/robomme_r2_verdict.py --due r3 PickXtimes; then GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_ar TAG=e20 TASK=PickXtimes LABEL=robomme_r2_ar_e20_PickXtimes_r3 NOISE_SALT=r3 bash scripts/robomme/robomme_eval_5090.sh; else echo extension not due for PickXtimes; fi"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-R2-arprop-BinFill-r3-b
+  lane: a40
+  kind: shell
+  after: [A40-R2-ar-PickXtimes-r3-b, A40-R2-verdict-b, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "12-07 18:4x (Opus, round of 18:30): re-run of the R2 chain after A40-robomme-eval-prep (the first two evaluations stopped at the policy server's start: no LIBERO base on the A40); same exports, labels, jobs and order; card 43 pre-set extension (r3) for BinFill, only if due"
+  command: "cd /workspace/FastWAM-memory2 && if /opt/mwam/bin/python scripts/robomme/robomme_r2_verdict.py --due r3 BinFill; then GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=BinFill LABEL=robomme_r2_arprop_e20_BinFill_r3 NOISE_SALT=r3 bash scripts/robomme/robomme_eval_5090.sh; else echo extension not due for BinFill; fi"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-R2-ar-BinFill-r3-b
+  lane: a40
+  kind: shell
+  after: [A40-R2-arprop-BinFill-r3-b, A40-R2-verdict-b, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "12-07 18:4x (Opus, round of 18:30): re-run of the R2 chain after A40-robomme-eval-prep (the first two evaluations stopped at the policy server's start: no LIBERO base on the A40); same exports, labels, jobs and order; card 43 pre-set extension (r3) for BinFill, only if due"
+  command: "cd /workspace/FastWAM-memory2 && if /opt/mwam/bin/python scripts/robomme/robomme_r2_verdict.py --due r3 BinFill; then GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_ar TAG=e20 TASK=BinFill LABEL=robomme_r2_ar_e20_BinFill_r3 NOISE_SALT=r3 bash scripts/robomme/robomme_eval_5090.sh; else echo extension not due for BinFill; fi"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-R2-verdict-final-b
+  lane: a40cpu
+  kind: shell
+  after: [A40-R2-ar-BinFill-r3-b]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "12-07 18:4x (Opus, round of 18:30): re-run of the R2 chain after A40-robomme-eval-prep (the first two evaluations stopped at the policy server's start: no LIBERO base on the A40); same exports, labels, jobs and order; card 43 verdict again after the clock arm and any extension"
   command: "cd /workspace/FastWAM-memory2 && /opt/mwam/bin/python scripts/robomme/robomme_r2_verdict.py"
   pass_if: "m['rc'] == 0"
 
