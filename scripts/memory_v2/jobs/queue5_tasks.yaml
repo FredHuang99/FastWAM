@@ -48690,6 +48690,16 @@ tasks:
   command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag8.py report | grep -E 'g400_prov2|REPORT'"
   pass_if: "m['rc'] == 0"
 
+# 12-08 12:0x (Opus): the relay deletion the user approved at 11:59 ("123都删"): scripts/fullft/hf_prune_user_1208.py
+- id: A40-hf-prune-user-1208
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 3
+  hypothesis: "relay deletion approved by the user 12-08 11:59 (three groups: six caches of finished trainings ~88 GB; four final exports with a checked A40 copy ~48 GB; card 38's eight weight-averaged exports ~96 GB, the only copies); dry run printed first, then the deletion (one commit per repo + history squash), then the usage report"
+  command: "cd /workspace/FastWAM-memory2 && /opt/hf-tools/bin/python scripts/fullft/hf_prune_user_1208.py --dry && /opt/hf-tools/bin/python scripts/fullft/hf_prune_user_1208.py && /opt/hf-tools/bin/python scripts/fullft/hf_usage.py | head -n 3"
+  pass_if: "m['rc'] == 0"
+
 - id: A40-v23-joint9-e10-obs-s0
   lane: a40
   kind: closed_loop
