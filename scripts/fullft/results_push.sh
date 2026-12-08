@@ -198,7 +198,8 @@ h200n_part() {  # new H200 (GaaS): slot pick / run logs on the shared home, our 
   else echo "BAD  slot lists: no run a follower could pick now (it would wait up to 3 h, then end)" >> $S/report/HEALTH.txt; fi
   # 12-01 plan v23 automation item 1: disk forecast for the next two hand-overs (read-only, seconds)
   local P=$HOME/mwam/envs/hf-tools/bin/python; [ -x $P ] || P=python3
-  timeout 120 $P $R/scripts/gaas/disk_forecast.py --root $R > $S/report/DISK_FORECAST.txt 2>&1
+  # 12-08 (Opus): --next = the ready runs above, in order, so the caches hand-over 1 / 2 must fetch are counted
+  timeout 120 $P $R/scripts/gaas/disk_forecast.py --root $R --next $ready > $S/report/DISK_FORECAST.txt 2>&1
   local last; last=$(tail -n 1 $S/report/DISK_FORECAST.txt 2>/dev/null)
   case "$last" in
     "FORECAST OK") echo "ok   disk forecast: next two hand-overs pass the gate (report/DISK_FORECAST.txt)" >> $S/report/HEALTH.txt;;

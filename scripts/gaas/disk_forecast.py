@@ -10,6 +10,13 @@
     gaas_run.pbs), and the margin. Assumptions printed with it: a finishing run frees resume.pt + export_final.pt
     (12 GB assumed when not written yet) if AUTO_CLEAN applies; each hand-over's new run writes one resume.pt (72 GB)
     before the next hand-over; caches the next run must fetch are not counted (listed if known).
+    12-08 12:4x (Opus, round of 12:30): with --next RUN... (the slot lists' ready runs in order, as results_push.sh
+    finds them) hand-over k's new run is the k-th of them, and the dense caches it must fetch from the cache relay
+    (data.roots under outputs/memory_v2/press without .verified; gaas_run.pbs fetches them BEFORE its disk gate)
+    are counted with their relay manifest's total_bytes. The first version left them out: card 47T's
+    dense_swap_T_g400_v1 (~26 GB) turned 12-09's "passes, margin +15" into ~11 GB short. Every export_*.pt of a run
+    not training, and the exports a kept run already holds, are listed too (the first version listed only resume.pt
+    / export_final.pt / *.partial).
   Last line: "FORECAST OK" or "FORECAST BAD: ..." (the gate fails at a hand-over less than 6 h away) - the HEALTH report
   turns that into a BAD line, and the 4-hourly inspection tells the user (plan v23 notify item 3).
   python3 scripts/gaas/disk_forecast.py [--root ~/mwam/FastWAM-memory2] [--free-gb N  (drill: pretend this much free)]
@@ -69,10 +76,33 @@ def eta_of(log):
     return None, None
 
 
+def roots_of(queue, run):
+    """dense cache folder names of a gaas_queue.txt line's data.roots (outputs/memory_v2/press/dense_*)."""
+    for ln in queue:
+        if ln.lstrip().startswith("#") or "|" not in ln or ln.split("|")[0].strip() != run:
+            continue
+        m = re.search(r"data\.roots=\[([^\]]*)\]", ln)
+        return [Path(x).name for x in (m.group(1).split(",") if m else [])
+                if "/outputs/memory_v2/press/dense_" in x]
+    return []
+
+
+def relay_bytes(name):
+    """total_bytes of a cache on the cache relay (its RELAY_MANIFEST.json), None if it cannot be read."""
+    try:
+        import json
+        from huggingface_hub import hf_hub_download
+        return json.load(open(hf_hub_download("hhyfred/memwam-caches", f"{name}/RELAY_MANIFEST.json",
+                                              repo_type="model")))["total_bytes"]
+    except Exception:                                                     # noqa: BLE001
+        return None
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", default=os.path.expanduser("~/mwam/FastWAM-memory2"))
     ap.add_argument("--free-gb", type=float, default=None, help="drill: use this free space instead of df")
+    ap.add_argument("--next", nargs="*", default=[], help="ready runs of the slot lists, in order (results_push.sh)")
     a = ap.parse_args()
     R = Path(a.root)
     F = R / "outputs/fullft"
@@ -107,8 +137,10 @@ def main():
     names = {x["run"] for x in running}
     print("\nlarge files of runs not training (kept; candidates for the user's deletion list):")
     tot = 0
-    for p in sorted(list(F.glob("*/resume.pt")) + list(F.glob("*/export_final.pt")) + list(F.glob("*/*.partial"))):
-        if p.parent.name in names:
+    kept_running = {x["run"] for x in running if not x["clean"]}
+    for p in sorted(set(list(F.glob("*/resume.pt")) + list(F.glob("*/export_final.pt")) + list(F.glob("*/*.partial"))
+                        + list(F.glob("*/export_e*.pt")))):
+        if p.parent.name in names and not (p.parent.name in kept_running and p.name.startswith("export_")):
             continue
         s = size(p)
         tot += s
@@ -124,23 +156,37 @@ def main():
     # 12-01 20:3x: a run that is training but has not written its first resume.pt yet (joint4p at 20:18, 0 GB) writes
     # one (~72 GB) long before the next hand-over; the first version left it out and showed ~72 GB too much margin
     unwritten = [x["run"] for x in running if x["resume"] < 60 * GB]
+    fetched, fetch_notes = 0.0, []
     for k, x in enumerate(running[:2]):
         if not x["end"]:
             continue
+        nxt = a.next[k] if k < len(a.next) else None
+        if nxt:
+            for c in roots_of(queue, nxt):
+                if (R / "outputs/memory_v2/press" / c / ".verified").exists():
+                    continue
+                b = relay_bytes(c)
+                fetched += (b or 0) / GB
+                fetch_notes.append(f"hand-over {k + 1} ({nxt}) fetches {c}: "
+                                   + (f"{b / GB:.1f} GB (relay manifest)" if b else "size unknown (manifest not read), NOT counted"))
         f_k = (f_now + sum(y["freed"] - y["adds"] for y in running[:k + 1]) / GB - 72 * picks
-               - 72 * len(unwritten))
+               - 72 * len(unwritten) - fetched)
         others = len(running) - 1
         need = max(160, 72 * (others + 1) + 40)
         hours = (x["end"] - now).total_seconds() / 3600
         ok = f_k >= need
-        print(f"  {k + 1}. ~{x['end']:%m-%d %H:%M} ({hours:+.1f} h, after {x['run']}): free ~{f_k:.0f} GB, gate {need} GB "
+        print(f"  {k + 1}. ~{x['end']:%m-%d %H:%M} ({hours:+.1f} h, after {x['run']}"
+              + (f", picks {nxt}" if nxt else "") + f"): free ~{f_k:.0f} GB, gate {need} GB "
               f"({others} other runs training) -> {'passes' if ok else 'SHORT by %.0f GB' % (need - f_k)} (margin {f_k - need:+.0f})")
         if not ok and hours < 6:
             bad.append(f"hand-over {k + 1} at ~{x['end']:%m-%d %H:%M} short by {need - f_k:.0f} GB")
         picks += 1
     print("  assumptions: freed = resume.pt + export_final.pt (12 GB if not written yet) when AUTO_CLEAN applies; a run "
           "whose resume.pt is kept adds its last export + export_final.pt (12 GB each if not written yet); each "
-          "new run writes one resume.pt (72 GB) before the next hand-over; caches a new run fetches are not counted.")
+          "new run writes one resume.pt (72 GB) before the next hand-over; the caches the picked run fetches (with "
+          "--next) are counted, before the gate as gaas_run.pbs does.")
+    for n in fetch_notes:
+        print(f"  {n}")
     if unwritten:
         print(f"  counted as 72 GB each (training, no resume.pt written yet): {', '.join(unwritten)}")
     print("\nFORECAST " + ("OK" if not bad else "BAD: " + "; ".join(bad)))
