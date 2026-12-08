@@ -38254,6 +38254,29 @@ tasks:
   output: closed_loop/v23
   env: {MWAM_TEXT_SOURCE: "cache"}
 
+# 12-08 18:4x (Opus; round of 18:30, plan v24 decision tree "joint9 e20 interference alarm"): joint9 e20 had no
+# description task. The alarm reads put / swap / cover / battery (any < 80 -> tell the user), so a description of those four
+# runs as soon as their 40 shards are done; all nine after the rest. Reads only (V23_DESC_*.json, never a verdict file).
+- id: A40-V24-j9e20-desc-alarm4
+  lane: a40cpu
+  kind: shell
+  after: [A40-v23-joint9-e20-put-s0, A40-v23-joint9-e20-put-s1, A40-v23-joint9-e20-put-s2, A40-v23-joint9-e20-put-s3, A40-v23-joint9-e20-put-s4, A40-v23-joint9-e20-put-s5, A40-v23-joint9-e20-put-s6, A40-v23-joint9-e20-put-s7, A40-v23-joint9-e20-put-s8, A40-v23-joint9-e20-put-s9, A40-v23-joint9-e20-swap-s0, A40-v23-joint9-e20-swap-s1, A40-v23-joint9-e20-swap-s2, A40-v23-joint9-e20-swap-s3, A40-v23-joint9-e20-swap-s4, A40-v23-joint9-e20-swap-s5, A40-v23-joint9-e20-swap-s6, A40-v23-joint9-e20-swap-s7, A40-v23-joint9-e20-swap-s8, A40-v23-joint9-e20-swap-s9, A40-v23-joint9-e20-cover-s0, A40-v23-joint9-e20-cover-s1, A40-v23-joint9-e20-cover-s2, A40-v23-joint9-e20-cover-s3, A40-v23-joint9-e20-cover-s4, A40-v23-joint9-e20-cover-s5, A40-v23-joint9-e20-cover-s6, A40-v23-joint9-e20-cover-s7, A40-v23-joint9-e20-cover-s8, A40-v23-joint9-e20-cover-s9, A40-v23-joint9-e20-batt-s0, A40-v23-joint9-e20-batt-s1, A40-v23-joint9-e20-batt-s2, A40-v23-joint9-e20-batt-s3, A40-v23-joint9-e20-batt-s4, A40-v23-joint9-e20-batt-s5, A40-v23-joint9-e20-batt-s6, A40-v23-joint9-e20-batt-s7, A40-v23-joint9-e20-batt-s8, A40-v23-joint9-e20-batt-s9]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "card 42 joint9 e20 described on the four tasks of the plan v24 interference alarm (put, swap, cover, battery; any < 80 -> tell the user)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v23_describe.py v23 joint9_e20 put_back_block swap_blocks cover_blocks battery_try --name=joint9_e20_alarm4"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-V24-j9e20-desc-nine
+  lane: a40cpu
+  kind: shell
+  after: [A40-v23-joint9-e20-put-s0, A40-v23-joint9-e20-put-s1, A40-v23-joint9-e20-put-s2, A40-v23-joint9-e20-put-s3, A40-v23-joint9-e20-put-s4, A40-v23-joint9-e20-put-s5, A40-v23-joint9-e20-put-s6, A40-v23-joint9-e20-put-s7, A40-v23-joint9-e20-put-s8, A40-v23-joint9-e20-put-s9, A40-v23-joint9-e20-swap-s0, A40-v23-joint9-e20-swap-s1, A40-v23-joint9-e20-swap-s2, A40-v23-joint9-e20-swap-s3, A40-v23-joint9-e20-swap-s4, A40-v23-joint9-e20-swap-s5, A40-v23-joint9-e20-swap-s6, A40-v23-joint9-e20-swap-s7, A40-v23-joint9-e20-swap-s8, A40-v23-joint9-e20-swap-s9, A40-v23-joint9-e20-cover-s0, A40-v23-joint9-e20-cover-s1, A40-v23-joint9-e20-cover-s2, A40-v23-joint9-e20-cover-s3, A40-v23-joint9-e20-cover-s4, A40-v23-joint9-e20-cover-s5, A40-v23-joint9-e20-cover-s6, A40-v23-joint9-e20-cover-s7, A40-v23-joint9-e20-cover-s8, A40-v23-joint9-e20-cover-s9, A40-v23-joint9-e20-batt-s0, A40-v23-joint9-e20-batt-s1, A40-v23-joint9-e20-batt-s2, A40-v23-joint9-e20-batt-s3, A40-v23-joint9-e20-batt-s4, A40-v23-joint9-e20-batt-s5, A40-v23-joint9-e20-batt-s6, A40-v23-joint9-e20-batt-s7, A40-v23-joint9-e20-batt-s8, A40-v23-joint9-e20-batt-s9, A40-v23-joint9-e20-obs-s0, A40-v23-joint9-e20-obs-s1, A40-v23-joint9-e20-obs-s2, A40-v23-joint9-e20-obs-s3, A40-v23-joint9-e20-obs-s4, A40-v23-joint9-e20-obs-s5, A40-v23-joint9-e20-obs-s6, A40-v23-joint9-e20-obs-s7, A40-v23-joint9-e20-obs-s8, A40-v23-joint9-e20-obs-s9, A40-v23-joint9-e20-press-s0, A40-v23-joint9-e20-press-s1, A40-v23-joint9-e20-press-s2, A40-v23-joint9-e20-press-s3, A40-v23-joint9-e20-press-s4, A40-v23-joint9-e20-press-s5, A40-v23-joint9-e20-press-s6, A40-v23-joint9-e20-press-s7, A40-v23-joint9-e20-press-s8, A40-v23-joint9-e20-press-s9, A40-v23-joint9-e20-rank-s0, A40-v23-joint9-e20-rank-s1, A40-v23-joint9-e20-rank-s2, A40-v23-joint9-e20-rank-s3, A40-v23-joint9-e20-rank-s4, A40-v23-joint9-e20-rank-s5, A40-v23-joint9-e20-rank-s6, A40-v23-joint9-e20-rank-s7, A40-v23-joint9-e20-rank-s8, A40-v23-joint9-e20-rank-s9, A40-v23-joint9-e20-rearr-s0, A40-v23-joint9-e20-rearr-s1, A40-v23-joint9-e20-rearr-s2, A40-v23-joint9-e20-rearr-s3, A40-v23-joint9-e20-rearr-s4, A40-v23-joint9-e20-rearr-s5, A40-v23-joint9-e20-rearr-s6, A40-v23-joint9-e20-rearr-s7, A40-v23-joint9-e20-rearr-s8, A40-v23-joint9-e20-rearr-s9, A40-v23-joint9-e20-swapT-s0, A40-v23-joint9-e20-swapT-s1, A40-v23-joint9-e20-swapT-s2, A40-v23-joint9-e20-swapT-s3, A40-v23-joint9-e20-swapT-s4, A40-v23-joint9-e20-swapT-s5, A40-v23-joint9-e20-swapT-s6, A40-v23-joint9-e20-swapT-s7, A40-v23-joint9-e20-swapT-s8, A40-v23-joint9-e20-swapT-s9]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "card 42 joint9 e20 described on all nine tasks evaluated on the A40"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v23_describe.py v23 joint9_e20 put_back_block swap_blocks cover_blocks battery_try observe_and_pickup press_button blocks_ranking_try rearrange_blocks swap_T --name=joint9_e20_nine"
+  pass_if: "m['rc'] == 0"
+
 - id: A40-v23-rank_joint4-e30-swap-s9
   lane: a40
   kind: closed_loop
