@@ -20,6 +20,9 @@ for round in $(seq 1 48); do
     left=1
     echo "[backlog] $(date '+%F %T') round $round: $run$todo"
     ac=0; [ -f $OUT/$run/.auto_clean ] && ac=1            # 11-22: the job that trained it had AUTO_CLEAN=1 (user 13:16 / 13:19)
+    # 12-09 (Opus): and no line seeds from its resume.pt now (the queue as this checkout has it; gaas_run.pbs checks
+    # origin/memory2 at the job's end)
+    grep -v '^[[:space:]]*#' scripts/gaas/gaas_queue.txt 2>/dev/null | grep -q "schedule.resume_from=[^ ]*/outputs/fullft/$run/resume.pt" && ac=0
     RUN=$run TAGS="${todo# }" POLL=60 AUTO_CLEAN=$ac bash scripts/fullft/export_watch.sh > /dev/null 2>&1 < /dev/null
     echo "[backlog] $(date '+%F %T') $run relayed now: $(ls $OUT/$run/.relayed_* 2>/dev/null | xargs -n1 basename 2>/dev/null | tr '\n' ' ')"
     # 11-26 (user 02:17): the run's LAST export counts (last_export_relayed.sh); export_final.pt goes with resume.pt

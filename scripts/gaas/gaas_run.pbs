@@ -490,6 +490,17 @@ step "export watcher: $(ls $F/$RUN/.relayed_* 2>/dev/null | xargs -n1 basename 2
 # (.relayed_e30, or .relayed_final); otherwise it stays and this says why.
 # 11-26 (user 02:17 "同意你的做法"): the LAST export counts (e60 for a 60-epoch run; last_export_relayed.sh), and
 # export_final.pt (the same moment's weights as the last export; never relayed, 12 GB) goes with resume.pt.
+# 12-09 06:4x (Opus, round of 06:30): the seeding check is made again here against the pushed queue (origin/memory2),
+# not only at the job's start. press_fast_long's job started 12-07 00:42; the line that was to keep its resume.pt
+# (press_fast_long_more) was added 01:4x, so AUTO_CLEAN stayed 1 and removed it at 12-09 05:54.
+if [ "${AUTO_CLEAN:-0}" = 1 ] && [ -f $F/$RUN/resume.pt ]; then
+  git -C $R fetch -q origin memory2 2>/dev/null
+  if git -C $R show origin/memory2:scripts/gaas/gaas_queue.txt 2>/dev/null | grep -v '^[[:space:]]*#' \
+       | grep -q "schedule.resume_from=[^ ]*/outputs/fullft/$RUN/resume.pt"; then
+    AUTO_CLEAN=0; rm -f $F/$RUN/.auto_clean     # the relay backlog (relay_backlog.sh) reads this marker too
+    step "AUTO_CLEAN: off -- a line pushed since the job's start seeds from $RUN/resume.pt"
+  fi
+fi
 if [ "${AUTO_CLEAN:-0}" = 1 ] && { [ -f $F/$RUN/resume.pt ] || [ -f $F/$RUN/export_final.pt ]; }; then
   if bash $R/scripts/gaas/last_export_relayed.sh $F/$RUN; then
     for x in resume.pt export_final.pt; do [ -f $F/$RUN/$x ] || continue
