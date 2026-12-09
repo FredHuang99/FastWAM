@@ -971,7 +971,10 @@ press_fast_long | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press
 # schedule.resume_from) until card 45 has its verdict: TRAINING LENGTH SUFFICES -> training on is the cheapest next step
 # (its schedule and reading are written when it is opened); any other verdict -> this line is withdrawn and the cleanup
 # released. Plan v24b section 6: kept at most until joint4_s18 finishes; if card 45 still has no verdict then, withdrawn.
-press_fast_long_more | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1] data.tasks=[press_button] history.variant=arprop history.event_max=32 history.lag=0 history.event_rule_from=/workspace/FastWAM-memory2/outputs/fullft/PRESS_FAST_RULE.json data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast.json] schedule.frame_epochs=120 schedule.export_at_epochs=[120] schedule.resume_from=/workspace/FastWAM-memory2/outputs/fullft/press_fast_long/resume.pt | test -f outputs/fullft/press_fast_long/resume.pt
+# 12-09 18:3x (Opus, round of 18:30): WITHDRAWN -- card 45 read UNCERTAIN at 100 pairs -> UNCERTAIN at 200 pairs
+# (A40 V23_C45.json 15:53: press_g400 e10 110 vs press_fast_long e90 67 of 200, D +0.215, CI [+0.115, +0.315]),
+# not TRAINING LENGTH SUFFICES; the resume.pt it was to keep was already removed 12-09 05:54 (Status 14.16).
+# press_fast_long_more | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1] data.tasks=[press_button] history.variant=arprop history.event_max=32 history.lag=0 history.event_rule_from=/workspace/FastWAM-memory2/outputs/fullft/PRESS_FAST_RULE.json data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast.json] schedule.frame_epochs=120 schedule.export_at_epochs=[120] schedule.resume_from=/workspace/FastWAM-memory2/outputs/fullft/press_fast_long/resume.pt | test -f outputs/fullft/press_fast_long/resume.pt
 #
 # Card 47T (plan v24; a generated-scene result is listed apart from the 50-demo row, as for find-same and
 # press_button): swapT_g400 = swapT_arprop_h2's exact line (single task, body record, H200 class, seed 17) on the 45
