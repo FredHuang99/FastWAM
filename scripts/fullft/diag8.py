@@ -103,6 +103,11 @@ SETTINGS = {
     # closest non-privileged form of (d), which also corrected every press. Scenes 1-50, then 51-100 only with +8
     # (the decision tree's line). Not a main-table setting unless the user agrees (it changes the writer at test time).
     "g400_prov2": ("press_button", "press_g400_e10_prov2", "press_g400_e10", "v23"),
+    # 12-10 00:4x (Opus, round of 00:30; the A40 had nothing runnable): the swap_T cell uses 50 denoising steps since
+    # user item ji (12-08: joint4 e30 93 at 50 steps vs 89 at 10). joint9 e20 reached 91 at 10 steps on swap_T 1-100
+    # (V23_DESC_joint9_e20_nine, known before this was added), so the same 50-step protocol on 1-100, no gate (as
+    # rearr17_x16). Described only; a main-table change would need the seed-0 check of item ji as well.
+    "j9e20_s50": ("swap_T", "joint9_e20_s50", "joint9_e20", "v23"),
 }
 LINE = 8          # "8 or more successes more than the original on scenes 1-50"
 

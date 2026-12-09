@@ -101399,3 +101399,185 @@ tasks:
   hypothesis: "card 29's registered description (gaas_queue.txt above ranking_v3a_s18, 11-28: ranking_split.py classes, success by the sorted order's position in the expert's walk, diagnostic 1's first-repeat types, beside seed 17), written 12-05 19:1x after the success counts (59 / 81) were read; the earlier items are passed again so RANKING_SPLIT.json / DIAG_V21_DIAG1.json keep them"
   command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/ranking_split.py e6:ranking_ar_e30 e6:ranking_arprop_e30 v20:ranking_v3a_e30 v22:ranking_v3a_s18_e30 v22:ranking_v3a_s18_e20 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag_cpu_v21.py diag1 e6:ranking_ar_e30 e6:ranking_arprop_e30 v20:ranking_v3a_e30 v22:ranking_v3a_s18_e30 v22:ranking_v3a_s18_e20"
   pass_if: "m['rc'] == 0"
+# 12-10 00:4x (Opus, round of 00:30): joint9 e20 on swap_T with 50 denoising steps (the swap_T cell's protocol since
+# item ji), scenes 1-100, described only (diag8.py j9e20_s50 against joint9_e20 in closed_loop/v23). At the end of
+# the file: everything above waits for exports, so these run on the idle A40 now and never ahead of a verdict.
+- id: A40-d8-j9e20_s50-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-joint9-e20-smoke-put, A40-prep2-swap_T]
+  requires_pass: [A40-v23-joint9-e20-smoke-put, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "joint9 e20 on swap_T with 50 denoising steps (the swap_T cell's protocol), scenes 1-100; described only; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e20/export_e20.pt
+  label: joint9_e20_s50
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8-j9e20_s50-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-joint9-e20-smoke-put, A40-prep2-swap_T]
+  requires_pass: [A40-v23-joint9-e20-smoke-put, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "joint9 e20 on swap_T with 50 denoising steps (the swap_T cell's protocol), scenes 1-100; described only; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e20/export_e20.pt
+  label: joint9_e20_s50
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8-j9e20_s50-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-joint9-e20-smoke-put, A40-prep2-swap_T]
+  requires_pass: [A40-v23-joint9-e20-smoke-put, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "joint9 e20 on swap_T with 50 denoising steps (the swap_T cell's protocol), scenes 1-100; described only; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e20/export_e20.pt
+  label: joint9_e20_s50
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8-j9e20_s50-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-joint9-e20-smoke-put, A40-prep2-swap_T]
+  requires_pass: [A40-v23-joint9-e20-smoke-put, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "joint9 e20 on swap_T with 50 denoising steps (the swap_T cell's protocol), scenes 1-100; described only; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e20/export_e20.pt
+  label: joint9_e20_s50
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8-j9e20_s50-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-joint9-e20-smoke-put, A40-prep2-swap_T]
+  requires_pass: [A40-v23-joint9-e20-smoke-put, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "joint9 e20 on swap_T with 50 denoising steps (the swap_T cell's protocol), scenes 1-100; described only; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e20/export_e20.pt
+  label: joint9_e20_s50
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8-j9e20_s50-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-joint9-e20-smoke-put, A40-prep2-swap_T]
+  requires_pass: [A40-v23-joint9-e20-smoke-put, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "joint9 e20 on swap_T with 50 denoising steps (the swap_T cell's protocol), scenes 1-100; described only; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e20/export_e20.pt
+  label: joint9_e20_s50
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8-j9e20_s50-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-joint9-e20-smoke-put, A40-prep2-swap_T]
+  requires_pass: [A40-v23-joint9-e20-smoke-put, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "joint9 e20 on swap_T with 50 denoising steps (the swap_T cell's protocol), scenes 1-100; described only; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e20/export_e20.pt
+  label: joint9_e20_s50
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8-j9e20_s50-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-joint9-e20-smoke-put, A40-prep2-swap_T]
+  requires_pass: [A40-v23-joint9-e20-smoke-put, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "joint9 e20 on swap_T with 50 denoising steps (the swap_T cell's protocol), scenes 1-100; described only; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e20/export_e20.pt
+  label: joint9_e20_s50
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8-j9e20_s50-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-joint9-e20-smoke-put, A40-prep2-swap_T]
+  requires_pass: [A40-v23-joint9-e20-smoke-put, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "joint9 e20 on swap_T with 50 denoising steps (the swap_T cell's protocol), scenes 1-100; described only; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e20/export_e20.pt
+  label: joint9_e20_s50
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8-j9e20_s50-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-v23-joint9-e20-smoke-put, A40-prep2-swap_T]
+  requires_pass: [A40-v23-joint9-e20-smoke-put, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "joint9 e20 on swap_T with 50 denoising steps (the swap_T cell's protocol), scenes 1-100; described only; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e20/export_e20.pt
+  label: joint9_e20_s50
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8-j9e20_s50-report
+  lane: a40cpu
+  kind: shell
+  after: [A40-d8-j9e20_s50-s0, A40-d8-j9e20_s50-s1, A40-d8-j9e20_s50-s2, A40-d8-j9e20_s50-s3, A40-d8-j9e20_s50-s4, A40-d8-j9e20_s50-s5, A40-d8-j9e20_s50-s6, A40-d8-j9e20_s50-s7, A40-d8-j9e20_s50-s8, A40-d8-j9e20_s50-s9]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "diagnostic 8 report with j9e20_s50 (joint9 e20 swap_T at 50 denoising steps, described)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag8.py report"
+  pass_if: "m['rc'] == 0"
