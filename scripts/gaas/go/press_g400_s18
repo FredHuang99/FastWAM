@@ -1,0 +1,18 @@
+# 12-11 (Opus; new H200 fallback press_g400_s18): the same test as go/press_g400 (copied).
+# 12-01 (Opus; plan v23 card 40, registered above press_g400 in gaas_queue.txt): opens when the 5090's generation passed
+# its checks and the same readiness check as this job's (ledger_ready over both caches with both events files) passed
+# there (PRESS_G400_PRECHECK.json on the relay, diag/press_button_fast_g360), the generated cache is on the cache relay,
+# and press_fast's rule / events file and the generated events file are here (fetched from the relay if not).
+H="${HFPY:-$HOME/mwam/envs/hf-tools/bin/python}"; F=outputs/fullft; IN=$F/relay_in
+"$H" scripts/fullft/cache_relay.py ls 2>/dev/null | grep -qx dense_press_button_g360_v1 || exit 1
+G=$IN/press_button_fast_g360; mkdir -p $G $F/events
+test -s $G/PRESS_G400_PRECHECK.json && test -s $G/events_press_button_fast_g360.json || "$H" scripts/memory_v2/migrate/relay.py get --prefix diag/press_button_fast_g360 --out $G > /dev/null 2>&1
+test -s $G/PRESS_G400_PRECHECK.json && grep -q '"pass": true' $G/PRESS_G400_PRECHECK.json || exit 1
+test -s $F/events/events_press_button_fast_g360.json || cp $G/events_press_button_fast_g360.json $F/events/events_press_button_fast_g360.json
+PF=$IN/press_fast
+if [ ! -s $F/PRESS_FAST_RULE.json ] || [ ! -s $F/events/events_press_button_fast.json ]; then
+  mkdir -p $PF; test -s $PF/PRESS_FAST_RULE.json && test -s $PF/events_press_button_fast.json || "$H" scripts/memory_v2/migrate/relay.py get --prefix diag/press_fast --out $PF > /dev/null 2>&1
+  test -s $F/PRESS_FAST_RULE.json || cp $PF/PRESS_FAST_RULE.json $F/PRESS_FAST_RULE.json
+  test -s $F/events/events_press_button_fast.json || cp $PF/events_press_button_fast.json $F/events/events_press_button_fast.json
+fi
+test -s $F/PRESS_FAST_RULE.json && test -s $F/events/events_press_button_fast.json && test -s $F/events/events_press_button_fast_g360.json
