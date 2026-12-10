@@ -104115,3 +104115,15 @@ tasks:
   hypothesis: "12-11 seed-0 column of swapT_g400_e10 (described): success on the seed-0 bank beside its seed-42 number"
   command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v23_describe.py d24 swapT_g400_e10_s0 swap_T --name=d24_swapT_g400_e10_s0"
   pass_if: "m['rc'] == 0"
+
+# 12-11 06:3x (Opus): the A40-d24b-*-describe tasks read the seed-42 bank (deed_verdict.success) and found 0 / 0;
+# the seed-0 rows are read by diag_v24.py d24 (folder_rows), which now carries them as d24b_rows.
+- id: A40-d24b-report
+  lane: a40cpu
+  kind: shell
+  after: [A40-d24b-rank_joint4_e20-rank-s0, A40-d24b-rank_joint4_e20-rank-s1, A40-d24b-rank_joint4_e20-rank-s2, A40-d24b-rank_joint4_e20-rank-s3, A40-d24b-rank_joint4_e20-rank-s4, A40-d24b-rank_joint4_e20-rank-s5, A40-d24b-rank_joint4_e20-rank-s6, A40-d24b-rank_joint4_e20-rank-s7, A40-d24b-rank_joint4_e20-rank-s8, A40-d24b-rank_joint4_e20-rank-s9, A40-d24b-press_fast_long_e90-press-s0, A40-d24b-press_fast_long_e90-press-s1, A40-d24b-press_fast_long_e90-press-s2, A40-d24b-press_fast_long_e90-press-s3, A40-d24b-press_fast_long_e90-press-s4, A40-d24b-press_fast_long_e90-press-s5, A40-d24b-press_fast_long_e90-press-s6, A40-d24b-press_fast_long_e90-press-s7, A40-d24b-press_fast_long_e90-press-s8, A40-d24b-press_fast_long_e90-press-s9, A40-d24b-swapT_g400_e10-swapT-s0, A40-d24b-swapT_g400_e10-swapT-s1, A40-d24b-swapT_g400_e10-swapT-s2, A40-d24b-swapT_g400_e10-swapT-s3, A40-d24b-swapT_g400_e10-swapT-s4, A40-d24b-swapT_g400_e10-swapT-s5, A40-d24b-swapT_g400_e10-swapT-s6, A40-d24b-swapT_g400_e10-swapT-s7, A40-d24b-swapT_g400_e10-swapT-s8, A40-d24b-swapT_g400_e10-swapT-s9]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "diagnostic 24 report again with d24b_rows (rank_joint4 e20, press_fast_long e90, swapT_g400 e10 on the seed-0 bank; described; a difference >= 10 from seed 42 is switch-back condition 3)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag_v24.py d24"
+  pass_if: "m['rc'] == 0"

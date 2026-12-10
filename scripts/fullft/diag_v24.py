@@ -164,6 +164,10 @@ D24 = [("swap_T", "joint4_e30", "v23", "joint4_e30_s0", 8),
        ("press_button", "press_fast_e30", "e17", "press_fast_e30_s0", 8),
        ("observe_and_pickup", "obs_arprop_e30", "e6", "obs_arprop_e30_s0", 8),
        ("observe_and_pickup", "obs_cf800_e10_x16", "d8", "obs_cf800_e10_x16_s0", 16)]
+# 12-11 (Opus): the three best-single cells that lacked the seed-0 column (A40-d24b-*, closed_loop/d24), reported beside.
+D24B = [("blocks_ranking_try", "rank_joint4_e20", "v23", "rank_joint4_e20_s0", 8),
+        ("press_button", "press_fast_long_e90", "v23", "press_fast_long_e90_s0", 8),
+        ("swap_T", "swapT_g400_e10", "v24", "swapT_g400_e10_s0", 8)]
 D19 = [("rearrange_blocks", "rearr_joint3_e30", "v22", 8), ("swap_T", "swapT_joint3_e30", "v20", 8),
        ("observe_and_pickup", "obs_s1600_e10", "v21", 8), ("observe_and_pickup", "obs_ar_e30", "e6", 8)]
 
@@ -189,6 +193,11 @@ def d24():
     for task, label, folder, x in D19:
         row = row_for(task, label, folder, "d19", f"{label}_s0", x)
         out["d19_rows"][f"{task}:{label}"] = row
+    out["d24b_rows"] = {}
+    for task, label, folder, s0label, x in D24B:
+        row = row_for(task, label, folder, "d24", s0label, x)
+        notify |= abs(row.get("difference", 0)) >= 10
+        out["d24b_rows"][f"{task}:{label}"] = row
     out["notify_user"] = notify
     out["switch_back_condition_3"] = notify
     out["verdict"] = "DESCRIBED" if all(v["seed0"]["finished"] >= 100 for v in out["models"].values()) else "PARTIAL"
