@@ -1,0 +1,12 @@
+# 12-10 (Opus; new H200 fallback swapT_g400_s18, registered above its line in gaas_queue.txt): opens only when card 47T's
+# MAIN reads COVERAGE HELPS SWAP-T (v24_gate.py j47t_s18, A40 V24_C47T.json via the results-a40 branch), then
+# swapT_g400's own test (generated cache on the relay, the 5090 precheck passed, the generated events file here).
+H="${HFPY:-$HOME/mwam/envs/hf-tools/bin/python}"
+"$H" scripts/fullft/v24_gate.py j47t_s18 || exit 1
+H="${HFPY:-$HOME/mwam/envs/hf-tools/bin/python}"; F=outputs/fullft; IN=$F/relay_in
+"$H" scripts/fullft/cache_relay.py ls 2>/dev/null | grep -qx dense_swap_T_g400_v1 || exit 1
+G=$IN/swap_T_g400; mkdir -p $G $F/events
+test -s $G/SWAPT_G400_PRECHECK.json && test -s $G/events_swap_T_g400.json || "$H" scripts/memory_v2/migrate/relay.py get --prefix diag/swap_T_g400 --out $G > /dev/null 2>&1
+test -s $G/SWAPT_G400_PRECHECK.json && grep -q '"pass": true' $G/SWAPT_G400_PRECHECK.json || exit 1
+test -s $F/events/events_swap_T_g400.json || cp $G/events_swap_T_g400.json $F/events/events_swap_T_g400.json
+test -s $F/events/events_swap_T_g400.json

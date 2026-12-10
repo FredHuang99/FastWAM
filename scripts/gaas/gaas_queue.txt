@@ -1070,6 +1070,35 @@ obs_arprop_s18 | seed=18 data.roots=[/workspace/FastWAM-memory2/outputs/memory_v
 # scripts/gaas/ready/press_fast_s18 (= ready/press_fast_long's check, marker READY_arprop_press_fast_s18); go fetches
 # press_fast's rule / events file as go/press_fast_long.
 press_fast_s18 | seed=18 data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1] data.tasks=[press_button] history.variant=arprop history.event_max=32 history.lag=0 history.event_rule_from=/workspace/FastWAM-memory2/outputs/fullft/PRESS_FAST_RULE.json data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast.json] | test -f outputs/memory_v2/press/dense_press_button_v1/.verified && test -f outputs/fullft/READY_arprop_press_fast_s18
+#
+# 12-10 12:5x (Opus; plan v24b part 5 1.1 and 5.3 "the fallback list is never empty", execution prompt section 8 "each card
+# leaves an inspection with >= 12 h of ready work behind it"): the three plan v24 fallbacks are taken (obs_arprop_s18 at
+# 09:01, press_fast_s18 at 12:10, cover_none at ~14:05), card 50 is not opened (card 49 NOT READ FROM THE RECORD) and R2
+# read no DEED RECORD HELPS, so nothing would be ready when swapT_g400 (~20:29), press_fast_s18 (~12-11 04:20) and
+# rank_g200 (~12-11 06:00) finish, and each slot would wait 3 h and end, using up a follower. Three more fallbacks behind
+# cover_none in every list (user 12-01: approvals follow Opus's recommendation; user 12-05 19:19: the main table reports
+# the best single training, so one more training of a recipe is one more chance at its cell). All described only;
+# no verdict is read from them.
+# joint4_s19 (fallback, H200 class): joint4's exact line with seed 19 -- a third training of the four-task co-trained
+# recipe, which holds the swap_T best (joint4 e30: 89 at 10, 93 at 50 denoising steps; joint4_s18 e30: 82 at 10).
+# Registered reading (12-10, before any joint4_s19 episode; A40, official seed-42 scenes 1-100, default noise, 8 executed
+# steps): described only -- swap_T at 10 and at 50 denoising steps (50 = the swap_T cell's protocol since user item
+# "ji"), rearrange_blocks, put_back_block, swap_blocks; each beside joint4 e30 and joint4_s18 e30, paired by scene. The
+# main-table cells are the best single training (user 12-05 19:19). Single trainings.
+joint4_s19 | seed=19 data.roots=[/workspace/FastWAM/outputs/s1_dense_joint_h100_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_swap_T_v1] data.tasks=[put_back_block,swap_blocks,rearrange_blocks,swap_T] history.variant=arprop history.event_max=32 history.lag=0 history.event_delta=0.012 history.event_min_path=0.015 history.event_provisional=0.002 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_put_back_block_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_rearrange_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_T_v3c.json] | test -f outputs/memory_v2/press/dense_rearrange_blocks_v1/.verified && test -f outputs/fullft/READY_arprop_events_put_back_block_v3c && test -f outputs/fullft/READY_arprop_events_swap_blocks_v3c && test -f outputs/fullft/READY_arprop_events_rearrange_blocks_v3c && test -f outputs/memory_v2/press/dense_swap_T_v1/.verified && test -f outputs/fullft/READY_arprop_events_swap_T_v3c
+# swapT_g400_s18 (fallback, H200 class; opens only when card 47T's MAIN reads COVERAGE HELPS SWAP-T: go ->
+# scripts/fullft/v24_gate.py j47t_s18): swapT_g400's exact line with seed 18. Registered reading (12-10, before any
+# swapT_g400_s18 episode; A40, swap_T 1-100, default noise, 8 executed steps): described only -- e10 at 10 and at 50
+# denoising steps beside swapT_g400 e10, paired by scene. A main-table entry from it carries a dagger, as card 47T's.
+# Single trainings. Readiness: scripts/gaas/ready/swapT_g400_s18 (= ready/swapT_g400 with the marker
+# READY_arprop_swapT_g400_s18).
+swapT_g400_s18 | seed=18 data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_swap_T_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_swap_T_g400_v1] data.tasks=[swap_T] history.variant=arprop history.event_max=32 history.lag=4 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_T.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_T_g400.json] schedule.frame_epochs=10 schedule.export_at_epochs=[5,10] | test -f outputs/memory_v2/press/dense_swap_T_v1/.verified && test -f outputs/memory_v2/press/dense_swap_T_g400_v1/.verified && test -f outputs/fullft/READY_arprop_swapT_g400_s18
+# ar_joint4_s18 (fallback, H200 class): card 44's registered seed extension ("seed extension as in plan v21 5.5 item
+# 6"); opens only when V23_C44.json's seed_extension says DUE for a MAIN task (go -> v24_gate.py c44_s18). ar_joint4's
+# exact line with seed 18; its pair joint4_s18 exists. Reading: card 44's registered reading, unchanged; the seed-17
+# verdict stands and the pooled interval over both seeds' pairs is reported beside it, per task (that report is written
+# before ar_joint4_s18's export). Single trainings.
+ar_joint4_s18 | seed=18 data.roots=[/workspace/FastWAM/outputs/s1_dense_joint_h100_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_swap_T_v1] data.tasks=[put_back_block,swap_blocks,rearrange_blocks,swap_T] history.variant=ar | test -f outputs/memory_v2/press/dense_rearrange_blocks_v1/.verified && test -f outputs/memory_v2/press/dense_swap_T_v1/.verified
 
 #
 # 11-28 (Opus): plan v22 card 31 (approved by the user 11-28 15:52, decision A: a diagnostic, never a main-table entry),

@@ -63,7 +63,28 @@ def c49():
                                               f"deg, jia (yaw) {(a.get('jia_yaw') or {}).get('median')} deg")
 
 
-GATES = {"g400_20": g400_20, "rank_g200": rank_g200, "c49": c49}
+def j47t_s18():
+    """12-10 (Opus; new H200 fallback swapT_g400_s18): open only when card 47T's MAIN reads COVERAGE HELPS SWAP-T
+    (final word, after the pre-set extension if it ran); closed while WAIT / UNCERTAIN / NOT COVERAGE-LIMITED."""
+    j = g.a40_json("V24_C47T.json")
+    if not j:
+        return False, "V24_C47T.json not there"
+    word = str((j.get("main") or {}).get("verdict") or "")
+    return g.final(word) == "COVERAGE HELPS SWAP-T", f"card 47T MAIN: {word or 'none'}"
+
+
+def c44_s18():
+    """12-10 (Opus; new H200 fallback ar_joint4_s18 = card 44's registered seed extension): open only when
+    V23_C44.json's seed_extension says DUE for at least one MAIN task (plan v21 5.5 item 6 via v21_verdict)."""
+    j = g.a40_json("V23_C44.json")
+    if not j:
+        return False, "V23_C44.json not there"
+    se = j.get("seed_extension") or {}
+    due = [k for k, v in se.items() if str(v).startswith("DUE")]
+    return bool(due), f"card 44 seed extension: {se or 'none'}"
+
+
+GATES = {"g400_20": g400_20, "rank_g200": rank_g200, "c49": c49, "j47t_s18": j47t_s18, "c44_s18": c44_s18}
 
 if __name__ == "__main__":
     name = sys.argv[1] if len(sys.argv) > 1 else ""

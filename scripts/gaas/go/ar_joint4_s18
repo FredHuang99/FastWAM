@@ -1,0 +1,3 @@
+# 12-10 (Opus; new H200 fallback ar_joint4_s18 = card 44's registered seed extension, registered above its line in
+# gaas_queue.txt): opens only when V23_C44.json's seed_extension says DUE for a MAIN task (v24_gate.py c44_s18).
+"${HFPY:-$HOME/mwam/envs/hf-tools/bin/python}" scripts/fullft/v24_gate.py c44_s18
