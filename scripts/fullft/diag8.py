@@ -110,6 +110,8 @@ SETTINGS = {
     "j9e20_s50": ("swap_T", "joint9_e20_s50", "joint9_e20", "v23"),
     # 12-11 (Opus): joint9 e30 on swap_T at 50 denoising steps (the swap_T cell's protocol), beside its 10-step MAIN run; described.
     "j9e30_s50": ("swap_T", "joint9_e30_s50", "joint9_e30", "v23"),
+    # 12-11 (Opus): joint4_s18 e30 on swap_T at 50 denoising steps (the swap_T cell's protocol; its 10-step run is 82); described.
+    "j4s18_s50": ("swap_T", "joint4_s18_e30_s50", "joint4_s18_e30", "v23"),
 }
 LINE = 8          # "8 or more successes more than the original on scenes 1-50"
 

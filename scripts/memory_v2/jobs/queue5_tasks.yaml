@@ -104521,3 +104521,185 @@ tasks:
   hypothesis: "diagnostic 8 report with j9e30_s50 (joint9 e30 swap_T at 50 denoising steps, described)"
   command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag8.py report"
   pass_if: "m['rc'] == 0"
+
+# 12-11 06:4x (Opus; A40 idle until rank_g200 e5 arrives ~08:10): joint4_s18 e30 on swap_T at 50 denoising steps, the swap_T
+# cell's protocol (joint4 e30: 89 -> 93), so the four-task rolls are compared on one protocol; described only.
+- id: A40-d8-j4s18_s50-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-swap_T]
+  requires_pass: [A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "joint4_s18 e30 on swap_T with 50 denoising steps (the swap_T cell's protocol), scenes 1-100; described only; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint4_s18_e30/export_e30.pt
+  label: joint4_s18_e30_s50
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8-j4s18_s50-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-swap_T]
+  requires_pass: [A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "joint4_s18 e30 on swap_T with 50 denoising steps (the swap_T cell's protocol), scenes 1-100; described only; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint4_s18_e30/export_e30.pt
+  label: joint4_s18_e30_s50
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8-j4s18_s50-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-swap_T]
+  requires_pass: [A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "joint4_s18 e30 on swap_T with 50 denoising steps (the swap_T cell's protocol), scenes 1-100; described only; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint4_s18_e30/export_e30.pt
+  label: joint4_s18_e30_s50
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8-j4s18_s50-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-swap_T]
+  requires_pass: [A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "joint4_s18 e30 on swap_T with 50 denoising steps (the swap_T cell's protocol), scenes 1-100; described only; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint4_s18_e30/export_e30.pt
+  label: joint4_s18_e30_s50
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8-j4s18_s50-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-swap_T]
+  requires_pass: [A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "joint4_s18 e30 on swap_T with 50 denoising steps (the swap_T cell's protocol), scenes 1-100; described only; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint4_s18_e30/export_e30.pt
+  label: joint4_s18_e30_s50
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8-j4s18_s50-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-swap_T]
+  requires_pass: [A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "joint4_s18 e30 on swap_T with 50 denoising steps (the swap_T cell's protocol), scenes 1-100; described only; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint4_s18_e30/export_e30.pt
+  label: joint4_s18_e30_s50
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8-j4s18_s50-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-swap_T]
+  requires_pass: [A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "joint4_s18 e30 on swap_T with 50 denoising steps (the swap_T cell's protocol), scenes 1-100; described only; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint4_s18_e30/export_e30.pt
+  label: joint4_s18_e30_s50
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8-j4s18_s50-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-swap_T]
+  requires_pass: [A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "joint4_s18 e30 on swap_T with 50 denoising steps (the swap_T cell's protocol), scenes 1-100; described only; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint4_s18_e30/export_e30.pt
+  label: joint4_s18_e30_s50
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8-j4s18_s50-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-swap_T]
+  requires_pass: [A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "joint4_s18 e30 on swap_T with 50 denoising steps (the swap_T cell's protocol), scenes 1-100; described only; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint4_s18_e30/export_e30.pt
+  label: joint4_s18_e30_s50
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8-j4s18_s50-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-prep2-swap_T]
+  requires_pass: [A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "joint4_s18 e30 on swap_T with 50 denoising steps (the swap_T cell's protocol), scenes 1-100; described only; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint4_s18_e30/export_e30.pt
+  label: joint4_s18_e30_s50
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/d8
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d8-j4s18_s50-report
+  lane: a40cpu
+  kind: shell
+  after: [A40-d8-j4s18_s50-s0, A40-d8-j4s18_s50-s1, A40-d8-j4s18_s50-s2, A40-d8-j4s18_s50-s3, A40-d8-j4s18_s50-s4, A40-d8-j4s18_s50-s5, A40-d8-j4s18_s50-s6, A40-d8-j4s18_s50-s7, A40-d8-j4s18_s50-s8, A40-d8-j4s18_s50-s9]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "diagnostic 8 report with j4s18_s50 (described)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag8.py report"
+  pass_if: "m['rc'] == 0"
