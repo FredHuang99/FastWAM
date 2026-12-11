@@ -309,6 +309,31 @@ def c44():
             "swap_T does not (within 10 of joint4)": abs(sum(ar_t.values()) - sum(j_t.values())) <= 10}
     v21 = _module("v21_verdict", "v21_verdict.py")
     out["seed_extension"] = {k: v21.seed_extension(out[k]) if "main" in out[k] else "not due" for k, _ in C44_MAIN}
+    # 12-11 (Opus; card 44's registered seed extension, plan v21 5.5 item 6; ar_joint4_s18 = the new H200 fallback opened by
+    # this field): for each task whose extension is DUE, D = joint4 - ar_joint4 pooled over seeds 17 and 18 (stratified
+    # paired bootstrap, v22.strat_ci, as cards 27 / 28), the same SESOI and rule, REPORTED BESIDE: the seed-17 verdict
+    # above stands. Seed 18: joint4_s18 e30 (closed_loop/v23) against ar_joint4_s18 e30 (closed_loop/v24).
+    pooled = {}
+    for key, task in C44_MAIN:
+        if not str(out["seed_extension"].get(key, "")).startswith("DUE"):
+            continue
+        _, a17 = success(NEW, "joint4_e30", task)
+        _, b17 = success(NEW, "ar_joint4_e30", task)
+        _, a18 = success(NEW, "joint4_s18_e30", task)
+        _, b18 = success("v24", "ar_joint4_s18_e30", task)
+        row = {"finished_seed18": {"joint4_s18_e30": len(a18), "ar_joint4_s18_e30": len(b18)}}
+        if min(len(a17), len(b17), len(a18), len(b18)) < 100:
+            row["reading"] = "WAIT (seed-18 arms not finished)"
+        else:
+            strata = [[(a17[x], b17[x]) for x in sorted(set(a17) & set(b17))],
+                      [(a18[x], b18[x]) for x in sorted(set(a18) & set(b18))]]
+            d, ci = v22.strat_ci(strata)
+            row.update(D=d, ci95=ci, pairs_per_seed=[len(q) for q in strata],
+                       seed18={"joint4_s18_e30": sum(a18.values()), "ar_joint4_s18_e30": sum(b18.values())},
+                       reading=rule({"ci95": ci}))
+        pooled[key] = row
+    if pooled:
+        out["pooled_two_seeds"] = pooled
     return out
 
 

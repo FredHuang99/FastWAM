@@ -54197,6 +54197,16 @@ tasks:
   command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v23_describe.py v24 ar_joint4_s18_e30 swap_T rearrange_blocks put_back_block swap_blocks"
   pass_if: "m['rc'] == 0"
 
+- id: A40-V23-C44-pooled
+  lane: a40cpu
+  kind: shell
+  after: [A40-v24fb-ar_joint4_s18-e30-rearr-s0, A40-v24fb-ar_joint4_s18-e30-rearr-s1, A40-v24fb-ar_joint4_s18-e30-rearr-s2, A40-v24fb-ar_joint4_s18-e30-rearr-s3, A40-v24fb-ar_joint4_s18-e30-rearr-s4, A40-v24fb-ar_joint4_s18-e30-rearr-s5, A40-v24fb-ar_joint4_s18-e30-rearr-s6, A40-v24fb-ar_joint4_s18-e30-rearr-s7, A40-v24fb-ar_joint4_s18-e30-rearr-s8, A40-v24fb-ar_joint4_s18-e30-rearr-s9, A40-v24fb-ar_joint4_s18-e30-swapT-s0, A40-v24fb-ar_joint4_s18-e30-swapT-s1, A40-v24fb-ar_joint4_s18-e30-swapT-s2, A40-v24fb-ar_joint4_s18-e30-swapT-s3, A40-v24fb-ar_joint4_s18-e30-swapT-s4, A40-v24fb-ar_joint4_s18-e30-swapT-s5, A40-v24fb-ar_joint4_s18-e30-swapT-s6, A40-v24fb-ar_joint4_s18-e30-swapT-s7, A40-v24fb-ar_joint4_s18-e30-swapT-s8, A40-v24fb-ar_joint4_s18-e30-swapT-s9]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "card 44 seed extension (registered; plan v21 5.5 item 6): V23_C44.json again with pooled_two_seeds (joint4 - ar_joint4 over seeds 17 and 18, stratified paired bootstrap, the same SESOI +0.15 and rule) for the DUE tasks (rearrange, swap_T); reported beside, the seed-17 verdict stands"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v23_verdict.py c44"
+  pass_if: "m['rc'] == 0"
+
 # -------------------------------------------------------------------------------------------------------------------
 # 12-11 06:3x (Opus): press_g400_s18 e10 (new H200 fallback, registered 12-11 in gaas_queue.txt): press_button 1-100,
 # execute 8, closed_loop/v24, described only (beside press_g400 e10 = 50).
