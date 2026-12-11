@@ -167,7 +167,10 @@ D24 = [("swap_T", "joint4_e30", "v23", "joint4_e30_s0", 8),
 # 12-11 (Opus): the three best-single cells that lacked the seed-0 column (A40-d24b-*, closed_loop/d24), reported beside.
 D24B = [("blocks_ranking_try", "rank_joint4_e20", "v23", "rank_joint4_e20_s0", 8),
         ("press_button", "press_fast_long_e90", "v23", "press_fast_long_e90_s0", 8),
-        ("swap_T", "swapT_g400_e10", "v24", "swapT_g400_e10_s0", 8)]
+        ("swap_T", "swapT_g400_e10", "v24", "swapT_g400_e10_s0", 8),
+        # 12-12 (Opus): joint9 e30 became the best single on swap_T (96) and ranking (100) on 12-11.
+        ("swap_T", "joint9_e30", "v23", "joint9_e30_s0", 8),
+        ("blocks_ranking_try", "joint9_e30", "v23", "joint9_e30_s0", 8)]
 D19 = [("rearrange_blocks", "rearr_joint3_e30", "v22", 8), ("swap_T", "swapT_joint3_e30", "v20", 8),
        ("observe_and_pickup", "obs_s1600_e10", "v21", 8), ("observe_and_pickup", "obs_ar_e30", "e6", 8)]
 
