@@ -37,22 +37,13 @@ case $MODE in
 esac
 TAG=${TAG:-r2}     # 12-12 16:4x: a new folder per attempt (the first smoke recorded no step: save_video was off); nothing deleted
 W_OUT=$R/outputs/robomme_gen/${MODE}_$TAG     # the folder as mwam-a40 sees it
-# 12-12 17:0x: the host folder behind W_OUT is the source of mwam-a40's MOST SPECIFIC mount covering it (the smoke r2 run
-# wrote under the /workspace/FastWAM-memory2 volume while mwam-a40 has its own mount below it, so mwam-a40 never saw it)
-OUT=$(docker inspect $C --format '{{range .Mounts}}{{.Destination}}|{{.Source}}{{"\n"}}{{end}}' | python3 -c "
-import sys
-w = sys.argv[1]; best = None
-for line in sys.stdin:
-    line = line.strip()
-    if '|' not in line: continue
-    d, s = line.split('|', 1)
-    if (w == d or w.startswith(d.rstrip('/') + '/')) and (best is None or len(d) > len(best[0])): best = (d, s)
-print(best[1].rstrip('/') + w[len(best[0].rstrip('/')):] if best else '')
-" "$W_OUT")
-[ -n "$OUT" ] || fail "cannot find the host folder behind $C:$W_OUT"
+# 12-12 17:3x: RoboMME's container gets mwam-a40's own mounts (--volumes-from) and writes to the SAME container path,
+# so nothing depends on which host folder backs it (two host-path guesses, 17:0x and 17:3x, were not what mwam-a40 sees)
+VF="--volumes-from $C"
+OUT=$W_OUT
 docker exec $C mkdir -p $W_OUT/convert || fail "cannot create $W_OUT in $C"
-docker run --rm -v $OUT:/out $IMG bash -c "date +%s > /out/.visible_from_robomme" > /dev/null 2>&1
-docker exec $C test -s $W_OUT/.visible_from_robomme || fail "a file written by RoboMME's container to $OUT is not seen by $C at $W_OUT"
+docker run --rm $VF $IMG bash -c "date +%s > $W_OUT/.visible_from_robomme" 2>&1 | tail -n 3
+docker exec $C test -s $W_OUT/.visible_from_robomme || fail "a file written by RoboMME's container at $W_OUT (--volumes-from $C) is not seen by $C"
 T=$HOME/robomme_gen_tools
 mkdir -p $T
 docker exec $C bash -c "cd $R && git -c safe.directory='*' pull -q --ff-only origin memory2" > /dev/null 2>&1
@@ -63,14 +54,14 @@ done
 say "start $MODE on $(hostname); code $COMMIT; $N episodes per task, $W process(es) per task, GPU $G ($(nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader -i $G 2>/dev/null)); out $OUT ($(docker exec $C df -h $W_OUT | tail -n 1 | awk '{print $4}') free)"
 say "===== 1 generation (robomme_gen.py, RoboMME's oracle, new seeds 9.0M / 9.5M+)"
 docker run --rm --ulimit nofile=$NOFILE --gpus "device=$G" -e NVIDIA_DRIVER_CAPABILITIES=compute,graphics,utility,video \
-  -v $T:/tools:ro -v $OUT:/out $IMG uv run --no-sync python /tools/robomme_gen.py --out /out --n $N --workers $W \
+  -v $T:/tools:ro $VF $IMG uv run --no-sync python /tools/robomme_gen.py --out $W_OUT --n $N --workers $W \
   2>&1 | grep -E "^\[robomme-gen\]|Error|error|Traceback" | tail -n 400
 rc=${PIPESTATUS[0]}
 for t in PickXtimes BinFill; do say "GEN_$t: $(docker exec $C cat $W_OUT/GEN_$t.json 2>/dev/null | tr -d '\n' | cut -c1-400)"; done
 [ $rc = 0 ] || fail "robomme_gen.py exit $rc (rows in $W_OUT/<Task>/gen_w*.jsonl)"
 say "===== 2 conversion (robomme_convert.py, CPU)"
-docker run --rm -v $OUT/data:/data:ro -v $T:/tools:ro -v $OUT/convert:/out $IMG uv run --no-sync python \
-  /tools/robomme_convert.py --data /data --out /out --metadata /app/src/robomme/env_metadata --tasks PickXtimes BinFill \
+docker run --rm -v $T:/tools:ro $VF $IMG uv run --no-sync python \
+  /tools/robomme_convert.py --data $W_OUT/data --out $W_OUT/convert --metadata /app/src/robomme/env_metadata --tasks PickXtimes BinFill \
   --commit "$COMMIT" 2>&1 | tail -n 12 || fail "robomme_convert.py"
 docker exec $C test -s $W_OUT/convert/RECORDS.json || fail "no RECORDS.json from the conversion"
 say "converted: $(docker exec $C /opt/mwam/bin/python -c "import json;r=json.load(open('$W_OUT/convert/RECORDS.json'));print(len(r),'episodes')" 2>/dev/null) ($(docker exec $C du -sh $W_OUT/convert | cut -f1)) in $W_OUT/convert"
