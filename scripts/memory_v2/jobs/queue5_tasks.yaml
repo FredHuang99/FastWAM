@@ -43356,6 +43356,82 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 
+# -------------------------------------------------------------------------------------------------------------------
+# 12-13 00:3x (Opus; plan v25): generation progress for the inspections (read-only, CPU), now and then every 3 h.
+
+- id: A40-v25-genprogress-1
+  lane: a40cpu
+  kind: shell
+  after: []
+  need_mib: 0
+  timeout_h: 8
+  hypothesis: "plan v25 (12-13): progress of the press and RoboMME generation jobs into fullft/GEN_PROGRESS_V25.json for the inspections; round 1 of 8, then 3 h apart"
+  command: "cd /workspace/FastWAM-memory2 && bash scripts/fullft/gen_progress_v25.sh"
+  pass_if: "m['rc'] == 0"
+- id: A40-v25-genprogress-2
+  lane: a40cpu
+  kind: shell
+  after: [A40-v25-genprogress-1]
+  need_mib: 0
+  timeout_h: 8
+  hypothesis: "plan v25 (12-13): progress of the press and RoboMME generation jobs into fullft/GEN_PROGRESS_V25.json for the inspections; round 2 of 8, then 3 h apart"
+  command: "for i in 1 2 3 4 5 6; do sleep 1800; echo waiting $i; done && cd /workspace/FastWAM-memory2 && bash scripts/fullft/gen_progress_v25.sh"
+  pass_if: "m['rc'] == 0"
+- id: A40-v25-genprogress-3
+  lane: a40cpu
+  kind: shell
+  after: [A40-v25-genprogress-2]
+  need_mib: 0
+  timeout_h: 8
+  hypothesis: "plan v25 (12-13): progress of the press and RoboMME generation jobs into fullft/GEN_PROGRESS_V25.json for the inspections; round 3 of 8, then 3 h apart"
+  command: "for i in 1 2 3 4 5 6; do sleep 1800; echo waiting $i; done && cd /workspace/FastWAM-memory2 && bash scripts/fullft/gen_progress_v25.sh"
+  pass_if: "m['rc'] == 0"
+- id: A40-v25-genprogress-4
+  lane: a40cpu
+  kind: shell
+  after: [A40-v25-genprogress-3]
+  need_mib: 0
+  timeout_h: 8
+  hypothesis: "plan v25 (12-13): progress of the press and RoboMME generation jobs into fullft/GEN_PROGRESS_V25.json for the inspections; round 4 of 8, then 3 h apart"
+  command: "for i in 1 2 3 4 5 6; do sleep 1800; echo waiting $i; done && cd /workspace/FastWAM-memory2 && bash scripts/fullft/gen_progress_v25.sh"
+  pass_if: "m['rc'] == 0"
+- id: A40-v25-genprogress-5
+  lane: a40cpu
+  kind: shell
+  after: [A40-v25-genprogress-4]
+  need_mib: 0
+  timeout_h: 8
+  hypothesis: "plan v25 (12-13): progress of the press and RoboMME generation jobs into fullft/GEN_PROGRESS_V25.json for the inspections; round 5 of 8, then 3 h apart"
+  command: "for i in 1 2 3 4 5 6; do sleep 1800; echo waiting $i; done && cd /workspace/FastWAM-memory2 && bash scripts/fullft/gen_progress_v25.sh"
+  pass_if: "m['rc'] == 0"
+- id: A40-v25-genprogress-6
+  lane: a40cpu
+  kind: shell
+  after: [A40-v25-genprogress-5]
+  need_mib: 0
+  timeout_h: 8
+  hypothesis: "plan v25 (12-13): progress of the press and RoboMME generation jobs into fullft/GEN_PROGRESS_V25.json for the inspections; round 6 of 8, then 3 h apart"
+  command: "for i in 1 2 3 4 5 6; do sleep 1800; echo waiting $i; done && cd /workspace/FastWAM-memory2 && bash scripts/fullft/gen_progress_v25.sh"
+  pass_if: "m['rc'] == 0"
+- id: A40-v25-genprogress-7
+  lane: a40cpu
+  kind: shell
+  after: [A40-v25-genprogress-6]
+  need_mib: 0
+  timeout_h: 8
+  hypothesis: "plan v25 (12-13): progress of the press and RoboMME generation jobs into fullft/GEN_PROGRESS_V25.json for the inspections; round 7 of 8, then 3 h apart"
+  command: "for i in 1 2 3 4 5 6; do sleep 1800; echo waiting $i; done && cd /workspace/FastWAM-memory2 && bash scripts/fullft/gen_progress_v25.sh"
+  pass_if: "m['rc'] == 0"
+- id: A40-v25-genprogress-8
+  lane: a40cpu
+  kind: shell
+  after: [A40-v25-genprogress-7]
+  need_mib: 0
+  timeout_h: 8
+  hypothesis: "plan v25 (12-13): progress of the press and RoboMME generation jobs into fullft/GEN_PROGRESS_V25.json for the inspections; round 8 of 8, then 3 h apart"
+  command: "for i in 1 2 3 4 5 6; do sleep 1800; echo waiting $i; done && cd /workspace/FastWAM-memory2 && bash scripts/fullft/gen_progress_v25.sh"
+  pass_if: "m['rc'] == 0"
+
 # 12-01 (Opus; plan v23 tonight-doc 6.5, diagnostics 16-18(a), described only; definitions and the expectations written
 # before are in diag_v23.py's docstring and Status 12.34; committed before any of their episodes). Order: after the new
 # runs' evaluations above (cards 28 / 33), d16 -> d17 -> d18(a).
