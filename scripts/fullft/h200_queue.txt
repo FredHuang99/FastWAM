@@ -287,3 +287,24 @@ robomme_r1_pick | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press
 # only with GO_ranking_v3a_s18_h200o (committed by Opus if the joint9 smoke fails).
 joint9 | data.roots=[/workspace/FastWAM/outputs/s1_dense_joint_h100_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_blocks_ranking_try_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_cover_blocks_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_battery_try_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_swap_T_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_v1] data.tasks=[put_back_block,swap_blocks,rearrange_blocks,press_button,blocks_ranking_try,cover_blocks,battery_try,swap_T,observe_and_pickup] history.variant=arprop history.event_max=32 history.lag=0 history.event_delta=0.012 history.event_min_path=0.015 history.event_provisional=0.002 history.entries_by_task=[blocks_ranking_try:69,cover_blocks:42,battery_try:40] data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_put_back_block_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_rearrange_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_blocks_ranking_try_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_cover_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_battery_try_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_T_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_observe_and_pickup_v3c.json] | bash scripts/fullft/joint9_go.sh
 ranking_v3a_s18 | seed=18 data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_blocks_ranking_try_v1] data.tasks=[blocks_ranking_try] history.variant=arprop history.event_max=69 history.lag=0 history.event_provisional=0.002 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_blocks_ranking_try_v3a.json] schedule.export_at_epochs=[20,30] | bash scripts/fullft/joint9_go.sh fallback
+# Card 52 press_evframes (12-12 14:5x, Opus; plan v25 2.1 = claude/MemWAM_Plan_v25_20261212.md, user approved 14:38
+# "按这个计划执行吧"; old H200 GPU0, free since 12-12 12:16; GO_press_evframes_h200o committed with this line). Row 1 of
+# the paper (official demos only): can the press cell (best single 32) be raised without generated scenes? The other
+# untried lever beside card 51 (dense recent frames, new H200): whole frames at the body events, the analogue of the
+# self-reported EM-WAM press ablation's "selected whole frames" (91).
+# Line = press_fast's line above (same data, PRESS_FAST_RULE.json, events_press_button_fast.json, lag 0, base_2task.yaml,
+# 30 frame-epochs, seed 17 = default; H200 class) with history.variant=arev history.event_max=8: frame 0 + t-16, t-32 +
+# the frames of the last 8 body events known at t (history.py; max_frames 11; checked on CPU 12-12 14:4x); no record
+# tokens (arev has none). Exports e10 / e20 / e30 (export_watch.sh -> relay).
+# Registered reading (before any press_evframes episode; A40, press_button 1-100, default noise, 8 executed steps):
+#   MAIN: D = success(press_evframes e30) - success(press_fast e30 = 26/100, e17), paired by scene, paired bootstrap
+#   95 % CI (10,000, seed 0): D >= +0.15 and CI lower > 0 -> EVENT FRAMES HELP PRESS; CI upper < +0.15 -> NO HELP;
+#   otherwise UNCERTAIN (pre-set extension: both again with MWAM_NOISE_SALT=r2 on the same scenes, 200 pairs, same rule).
+#   Described: each button's over / right / under; beside press_fast_long e90 (32) and press_fast_s18 e30 (6).
+#   Written before: button 2 right >= 60 (press_fast_long e90: 39).
+#   Decision (plan v25 2.1): HELPS -> this recipe at 90 frame-epochs on the official demos (the row 1 press cell) and
+#   the recipe of card 53; otherwise the row 1 press cell stays 32. Single trainings.
+# Verdict: scripts/fullft/v25_verdict.py c52 (synthetic data 12-12). Condition: press_evframes_ready.sh (GO file, the
+# official press cache via cache_ready.sh, press_fast's rule / events file (relay diag/press_fast if missing),
+# ledger_ready.py over them -> READY_arev_press_evframes). The queue itself waits for GPU0 < 2000 MiB used.
+press_evframes | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1] data.tasks=[press_button] history.variant=arev history.event_max=8 history.lag=0 history.event_rule_from=/workspace/FastWAM-memory2/outputs/fullft/PRESS_FAST_RULE.json data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast.json] | bash scripts/fullft/press_evframes_ready.sh

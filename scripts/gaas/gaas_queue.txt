@@ -1111,6 +1111,29 @@ ar_joint4_s18 | seed=18 data.roots=[/workspace/FastWAM/outputs/s1_dense_joint_h1
 # entry from it carries a dagger. Single trainings. Readiness: scripts/gaas/ready/press_g400_s18 (= ready/press_g400 with
 # the marker READY_arprop_press_g400_s18); go/press_g400_s18 = go/press_g400.
 press_g400_s18 | seed=18 data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_g360_v1] data.tasks=[press_button] history.variant=arprop history.event_max=32 history.lag=0 history.event_rule_from=/workspace/FastWAM-memory2/outputs/fullft/PRESS_FAST_RULE.json data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast_g360.json] schedule.frame_epochs=10 schedule.export_at_epochs=[5,10] | test -f outputs/memory_v2/press/dense_press_button_v1/.verified && test -f outputs/memory_v2/press/dense_press_button_g360_v1/.verified && test -f outputs/fullft/READY_arprop_press_g400_s18
+#
+# Card 51 press_dense (12-12 14:5x, Opus; plan v25 2.1 = claude/MemWAM_Plan_v25_20261212.md, user approved 14:38
+# "按这个计划执行吧"). Row 1 of the paper (official demos only, the ablation without generated scenes): can the press
+# cell (best single 32) be raised without generated scenes? Never tried for press: dense recent frames. Self-reported
+# EM-WAM press ablation (its table 3): any dense visual history >= 77 (all frames 90, selected frames 91).
+# Line = press_fast's line (h200_queue.txt, old H200; both H200 class, IDENTICAL; base_2task.yaml; seed 17 = default)
+# with history.recent=[4,8,12,16,32] (press_fast: the default (16, 32)); nothing else changed: body record (arprop,
+# event_max 32, lag 0), press_fast's PRESS_FAST_RULE.json and events_press_button_fast.json, 45 official demos,
+# 30 frame-epochs (about 11,200 updates), exports e10 / e20 / e30. Config only (history.py select: frame 0 + t-4, t-8,
+# t-12, t-16, t-32, max_frames 6; checked on CPU 12-12 14:4x).
+# Registered reading (before any press_dense episode; A40, press_button 1-100, default noise, 8 executed steps):
+#   MAIN: D = success(press_dense e30) - success(press_fast e30 = 26/100, e17), paired by scene, paired bootstrap 95 %
+#   CI (10,000, seed 0): D >= +0.15 and CI lower > 0 -> DENSE HISTORY HELPS PRESS; CI upper < +0.15 -> NO HELP;
+#   otherwise UNCERTAIN (pre-set extension: both again with MWAM_NOISE_SALT=r2 on the same scenes, 200 pairs, same rule).
+#   Described: each button's over / right / under; beside press_fast_long e90 (32) and press_fast_s18 e30 (6).
+#   Written before: button 2 right >= 60 (press_fast_long e90: 39).
+#   Decision (plan v25 2.1): HELPS -> this recipe at 90 frame-epochs on the official demos (the row 1 press cell) and
+#   the recipe of card 53 (about 1600 generated press scenes); otherwise the row 1 press cell stays 32.
+#   Single trainings (press_fast seed 17 26, seed 18 6: the bar is the better one).
+# Verdict: scripts/fullft/v25_verdict.py c51 (synthetic data 12-12: HELPS / NO HELP / UNCERTAIN -> extension / WAIT).
+# Readiness: scripts/gaas/ready/press_dense (= ready/press_fast_long's check, marker READY_arprop_press_dense);
+# go/press_dense = go/press_fast_s18 (fetches press_fast's rule / events file). Slot lists: behind press_g400_s18.
+press_dense | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1] data.tasks=[press_button] history.variant=arprop history.event_max=32 history.lag=0 history.event_rule_from=/workspace/FastWAM-memory2/outputs/fullft/PRESS_FAST_RULE.json data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast.json] history.recent=[4,8,12,16,32] | test -f outputs/memory_v2/press/dense_press_button_v1/.verified && test -f outputs/fullft/READY_arprop_press_dense
 
 #
 # 11-28 (Opus): plan v22 card 31 (approved by the user 11-28 15:52, decision A: a diagnostic, never a main-table entry),

@@ -1,0 +1,12 @@
+# 12-12 (Opus; plan v25 card 51, registered above press_dense in gaas_queue.txt): the same test as go/press_fast_s18
+# (official press_button cache on the relay or here; press_fast's rule / events file here, fetched if not).
+H="${HFPY:-$HOME/mwam/envs/hf-tools/bin/python}"; F=outputs/fullft; IN=$F/relay_in
+"$H" scripts/fullft/cache_relay.py ls 2>/dev/null | grep -qx dense_press_button_v1 || test -f outputs/memory_v2/press/dense_press_button_v1/.verified || exit 1
+mkdir -p $F/events
+PF=$IN/press_fast
+if [ ! -s $F/PRESS_FAST_RULE.json ] || [ ! -s $F/events/events_press_button_fast.json ]; then
+  mkdir -p $PF; test -s $PF/PRESS_FAST_RULE.json && test -s $PF/events_press_button_fast.json || "$H" scripts/memory_v2/migrate/relay.py get --prefix diag/press_fast --out $PF > /dev/null 2>&1
+  test -s $F/PRESS_FAST_RULE.json || cp $PF/PRESS_FAST_RULE.json $F/PRESS_FAST_RULE.json
+  test -s $F/events/events_press_button_fast.json || cp $PF/events_press_button_fast.json $F/events/events_press_button_fast.json
+fi
+test -s $F/PRESS_FAST_RULE.json && test -s $F/events/events_press_button_fast.json
