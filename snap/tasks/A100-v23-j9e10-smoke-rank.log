@@ -1,0 +1,133 @@
+
+[queue5] 2026-12-05 22:09:46 $ /opt/mwam/bin/python -m fastwam.memory_v2.online run --checkpoint /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt --label joint9_e10_smoke --modes on --scenes /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed42_n100_blocks_ranking_try --output /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/a100v23smoke --tasks blocks_ranking_try --execute 8 --limit 1
+[dense] WARNING runtime packages differ from the dense preparation receipt (cache is read, not re-encoded): {"python": {"recorded": "3.12.3 (main, Aug 14 2025, 17:47:21) [GCC 13.3.0]", "actual": "3.12.3 (main, Nov  6 2024, 18:32:19) [GCC 13.2.0]"}, "packages.numpy": {"recorded": "2.1.0", "actual": "1.26.4"}, "packages.torch": {"recorded": "2.10.0a0+b558c986e8.nv25.11", "actual": "2.6.0a0+df5bbc09d1.nv24.12"}, "packages.torchvision": {"recorded": "0.25.0a0+7a13ad0f", "actual": "0.20.0a0"}}
+[closed-loop] 2026-12-05 14:12:17 1 scenes x modes ['on'] -> labels {'on': 'joint9_e10_smoke'}; checkpoint /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt; T5 on CPU; max_targets=official
+[closed-loop] WARNING dense config was recorded for sm9.0; this GPU is sm8.0: TORCH_EXTENSIONS_DIR -> /workspace/FastWAM/outputs/fused_environment_memory_v2_sm80/torch_extensions (give --extensions-dir to reuse built kernels)
+[closed-loop] 2026-12-05 14:12:17 start joint9_e10_smoke/on blocks_ranking_try seed=4300000 target_limit=3500 -> /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/a100v23smoke/joint9_e10_smoke/on/blocks_ranking_try/seed_4300000
+[fullft] text from the training cache (blocks_ranking_try/episode_0000000, 50 episodes share it; fingerprint fb87cfdef741)
+/restore-tmp/dense_joint_v1/data_path.py:16: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:206.)
+  return torch.stack([TF.resize(torch.from_numpy(np.ascontiguousarray(a)).permute(2,0,1).float()/255.,
+[decide] 2026-12-05 14:13:46 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=0/3500 hist=0 policy=1.3s elapsed=13s
+[decide] 2026-12-05 14:14:10 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=32/3500 hist=2 policy=0.9s elapsed=37s
+[decide] 2026-12-05 14:14:36 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=64/3500 hist=3 policy=0.9s elapsed=63s
+[decide] 2026-12-05 14:15:01 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=96/3500 hist=3 policy=0.9s elapsed=88s
+[decide] 2026-12-05 14:15:30 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=128/3500 hist=3 policy=0.9s elapsed=117s
+[decide] 2026-12-05 14:15:58 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=160/3500 hist=3 policy=0.8s elapsed=146s
+[decide] 2026-12-05 14:16:27 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=192/3500 hist=3 policy=0.9s elapsed=174s
+[decide] 2026-12-05 14:16:55 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=224/3500 hist=3 policy=0.9s elapsed=202s
+[decide] 2026-12-05 14:17:22 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=256/3500 hist=3 policy=0.9s elapsed=229s
+[decide] 2026-12-05 14:17:49 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=288/3500 hist=3 policy=1.0s elapsed=256s
+[decide] 2026-12-05 14:18:17 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=320/3500 hist=3 policy=0.9s elapsed=284s
+[decide] 2026-12-05 14:18:44 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=352/3500 hist=3 policy=0.7s elapsed=311s
+[decide] 2026-12-05 14:19:12 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=384/3500 hist=3 policy=0.8s elapsed=339s
+[decide] 2026-12-05 14:19:41 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=416/3500 hist=3 policy=0.9s elapsed=368s
+[decide] 2026-12-05 14:20:09 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=448/3500 hist=3 policy=0.9s elapsed=396s
+[decide] 2026-12-05 14:20:35 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=480/3500 hist=3 policy=0.9s elapsed=422s
+[decide] 2026-12-05 14:21:00 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=512/3500 hist=3 policy=0.9s elapsed=448s
+[decide] 2026-12-05 14:21:26 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=544/3500 hist=3 policy=1.0s elapsed=473s
+[decide] 2026-12-05 14:21:54 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=576/3500 hist=3 policy=1.0s elapsed=501s
+[decide] 2026-12-05 14:22:23 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=608/3500 hist=3 policy=0.8s elapsed=530s
+[decide] 2026-12-05 14:22:52 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=640/3500 hist=3 policy=0.9s elapsed=559s
+[decide] 2026-12-05 14:23:21 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=672/3500 hist=3 policy=0.9s elapsed=588s
+[decide] 2026-12-05 14:23:49 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=704/3500 hist=3 policy=0.8s elapsed=616s
+[decide] 2026-12-05 14:24:15 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=736/3500 hist=3 policy=1.0s elapsed=642s
+[decide] 2026-12-05 14:24:42 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=768/3500 hist=3 policy=0.7s elapsed=669s
+[decide] 2026-12-05 14:25:10 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=800/3500 hist=3 policy=0.7s elapsed=698s
+[decide] 2026-12-05 14:25:38 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=832/3500 hist=3 policy=0.9s elapsed=725s
+[decide] 2026-12-05 14:26:08 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=864/3500 hist=3 policy=0.8s elapsed=755s
+[decide] 2026-12-05 14:26:37 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=896/3500 hist=3 policy=0.9s elapsed=784s
+[decide] 2026-12-05 14:27:05 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=928/3500 hist=3 policy=0.9s elapsed=812s
+[decide] 2026-12-05 14:27:31 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=960/3500 hist=3 policy=0.9s elapsed=838s
+[decide] 2026-12-05 14:27:57 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=992/3500 hist=3 policy=0.9s elapsed=864s
+[decide] 2026-12-05 14:28:23 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=1024/3500 hist=3 policy=0.9s elapsed=890s
+[decide] 2026-12-05 14:28:51 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=1056/3500 hist=3 policy=0.7s elapsed=919s
+[decide] 2026-12-05 14:29:21 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=1088/3500 hist=3 policy=0.9s elapsed=948s
+[decide] 2026-12-05 14:29:49 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=1120/3500 hist=3 policy=1.0s elapsed=977s
+[decide] 2026-12-05 14:30:18 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=1152/3500 hist=3 policy=1.0s elapsed=1006s
+[decide] 2026-12-05 14:30:46 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=1184/3500 hist=3 policy=1.0s elapsed=1033s
+[decide] 2026-12-05 14:31:12 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=1216/3500 hist=3 policy=0.9s elapsed=1060s
+[decide] 2026-12-05 14:31:40 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=1248/3500 hist=3 policy=0.8s elapsed=1087s
+[decide] 2026-12-05 14:32:09 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=1280/3500 hist=3 policy=0.9s elapsed=1116s
+[decide] 2026-12-05 14:32:37 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=1312/3500 hist=3 policy=1.0s elapsed=1144s
+[decide] 2026-12-05 14:33:06 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=1344/3500 hist=3 policy=0.9s elapsed=1174s
+[decide] 2026-12-05 14:33:36 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=1376/3500 hist=3 policy=1.0s elapsed=1203s
+[decide] 2026-12-05 14:34:02 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=1408/3500 hist=3 policy=0.9s elapsed=1230s
+[decide] 2026-12-05 14:34:28 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=1440/3500 hist=3 policy=1.0s elapsed=1256s
+[decide] 2026-12-05 14:34:53 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=1472/3500 hist=3 policy=1.0s elapsed=1281s
+[decide] 2026-12-05 14:35:20 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=1504/3500 hist=3 policy=1.0s elapsed=1307s
+[decide] 2026-12-05 14:35:49 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=1536/3500 hist=3 policy=0.9s elapsed=1336s
+[decide] 2026-12-05 14:36:18 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=1568/3500 hist=3 policy=1.0s elapsed=1365s
+[decide] 2026-12-05 14:36:47 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=1600/3500 hist=3 policy=0.8s elapsed=1394s
+[decide] 2026-12-05 14:37:15 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=1632/3500 hist=3 policy=0.9s elapsed=1422s
+[decide] 2026-12-05 14:37:43 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=1664/3500 hist=3 policy=1.0s elapsed=1450s
+[decide] 2026-12-05 14:38:11 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=1696/3500 hist=3 policy=0.9s elapsed=1478s
+[decide] 2026-12-05 14:38:40 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=1728/3500 hist=3 policy=0.9s elapsed=1507s
+[decide] 2026-12-05 14:39:07 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=1760/3500 hist=3 policy=0.8s elapsed=1534s
+[decide] 2026-12-05 14:39:36 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=1792/3500 hist=3 policy=1.0s elapsed=1563s
+[decide] 2026-12-05 14:40:06 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=1824/3500 hist=3 policy=0.9s elapsed=1593s
+[decide] 2026-12-05 14:40:34 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=1856/3500 hist=3 policy=0.9s elapsed=1622s
+[decide] 2026-12-05 14:41:02 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=1888/3500 hist=3 policy=0.8s elapsed=1649s
+[decide] 2026-12-05 14:41:28 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=1920/3500 hist=3 policy=0.9s elapsed=1675s
+[decide] 2026-12-05 14:41:56 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=1952/3500 hist=3 policy=0.9s elapsed=1703s
+[decide] 2026-12-05 14:42:24 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=1984/3500 hist=3 policy=0.9s elapsed=1731s
+[decide] 2026-12-05 14:42:52 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=2016/3500 hist=3 policy=0.8s elapsed=1759s
+[decide] 2026-12-05 14:43:20 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=2048/3500 hist=3 policy=0.9s elapsed=1787s
+[decide] 2026-12-05 14:43:47 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=2080/3500 hist=3 policy=1.0s elapsed=1814s
+[decide] 2026-12-05 14:44:14 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=2112/3500 hist=3 policy=0.9s elapsed=1841s
+[decide] 2026-12-05 14:44:41 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=2144/3500 hist=3 policy=0.9s elapsed=1868s
+[decide] 2026-12-05 14:45:09 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=2176/3500 hist=3 policy=0.9s elapsed=1896s
+[decide] 2026-12-05 14:45:36 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=2208/3500 hist=3 policy=0.9s elapsed=1923s
+[decide] 2026-12-05 14:46:05 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=2240/3500 hist=3 policy=1.0s elapsed=1952s
+[decide] 2026-12-05 14:46:33 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=2272/3500 hist=3 policy=0.9s elapsed=1981s
+[decide] 2026-12-05 14:47:00 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=2304/3500 hist=3 policy=1.0s elapsed=2008s
+[decide] 2026-12-05 14:47:27 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=2336/3500 hist=3 policy=1.0s elapsed=2034s
+[decide] 2026-12-05 14:47:52 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=2368/3500 hist=3 policy=1.0s elapsed=2060s
+[decide] 2026-12-05 14:48:19 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=2400/3500 hist=3 policy=0.9s elapsed=2086s
+[decide] 2026-12-05 14:48:48 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=2432/3500 hist=3 policy=1.0s elapsed=2115s
+[decide] 2026-12-05 14:49:17 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=2464/3500 hist=3 policy=1.0s elapsed=2144s
+[decide] 2026-12-05 14:49:46 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=2496/3500 hist=3 policy=0.9s elapsed=2173s
+[decide] 2026-12-05 14:50:15 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=2528/3500 hist=3 policy=1.0s elapsed=2202s
+[decide] 2026-12-05 14:50:42 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=2560/3500 hist=3 policy=0.9s elapsed=2229s
+[decide] 2026-12-05 14:51:09 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=2592/3500 hist=3 policy=0.9s elapsed=2256s
+[decide] 2026-12-05 14:51:37 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=2624/3500 hist=3 policy=0.7s elapsed=2284s
+[decide] 2026-12-05 14:52:05 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=2656/3500 hist=3 policy=1.0s elapsed=2312s
+[decide] 2026-12-05 14:52:34 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=2688/3500 hist=3 policy=0.9s elapsed=2341s
+[decide] 2026-12-05 14:53:04 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=2720/3500 hist=3 policy=0.8s elapsed=2371s
+[decide] 2026-12-05 14:53:31 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=2752/3500 hist=3 policy=0.8s elapsed=2399s
+[decide] 2026-12-05 14:53:58 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=2784/3500 hist=3 policy=0.9s elapsed=2425s
+[decide] 2026-12-05 14:54:23 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=2816/3500 hist=3 policy=0.9s elapsed=2451s
+[decide] 2026-12-05 14:54:49 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=2848/3500 hist=3 policy=0.9s elapsed=2476s
+[decide] 2026-12-05 14:55:18 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=2880/3500 hist=3 policy=0.9s elapsed=2505s
+[decide] 2026-12-05 14:55:47 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=2912/3500 hist=3 policy=0.9s elapsed=2534s
+[decide] 2026-12-05 14:56:16 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=2944/3500 hist=3 policy=0.9s elapsed=2563s
+[decide] 2026-12-05 14:56:45 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=2976/3500 hist=3 policy=0.9s elapsed=2592s
+[decide] 2026-12-05 14:57:12 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=3008/3500 hist=3 policy=0.9s elapsed=2620s
+[decide] 2026-12-05 14:57:40 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=3040/3500 hist=3 policy=0.9s elapsed=2647s
+[decide] 2026-12-05 14:58:07 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=3072/3500 hist=3 policy=1.0s elapsed=2674s
+[decide] 2026-12-05 14:58:36 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=3104/3500 hist=3 policy=0.9s elapsed=2703s
+[decide] 2026-12-05 14:59:05 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=3136/3500 hist=3 policy=0.9s elapsed=2732s
+[decide] 2026-12-05 14:59:34 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=3168/3500 hist=3 policy=0.9s elapsed=2761s
+[decide] 2026-12-05 15:00:03 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=3200/3500 hist=3 policy=0.9s elapsed=2791s
+[decide] 2026-12-05 15:00:30 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=3232/3500 hist=3 policy=0.9s elapsed=2818s
+[decide] 2026-12-05 15:00:57 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=3264/3500 hist=3 policy=0.9s elapsed=2844s
+[decide] 2026-12-05 15:01:22 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=3296/3500 hist=3 policy=0.9s elapsed=2869s
+[decide] 2026-12-05 15:01:49 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=3328/3500 hist=3 policy=1.0s elapsed=2896s
+[decide] 2026-12-05 15:02:18 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=3360/3500 hist=3 policy=0.9s elapsed=2925s
+[decide] 2026-12-05 15:02:47 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=3392/3500 hist=3 policy=0.8s elapsed=2954s
+[decide] 2026-12-05 15:03:16 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=3424/3500 hist=3 policy=0.9s elapsed=2983s
+[decide] 2026-12-05 15:03:44 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=3456/3500 hist=3 policy=1.0s elapsed=3011s
+[decide] 2026-12-05 15:04:12 joint9_e10_smoke/on blocks_ranking_try seed=4300000 frame=3488/3500 hist=3 policy=0.9s elapsed=3040s
+[closed-loop] 2026-12-05 15:04:32 done  joint9_e10_smoke/on blocks_ranking_try seed=4300000 success=False targets=3500/3500 reward=0.0 lift=0.10499703884124756  3135s
+
+label/mode              task               n  success  95% CI        lift5cm  reward  targets dep_null  dep_off   dep_on  pol_s
+joint9_e10_smoke/on     battery_try        1     0.00  [0.00,0.79]         -    0.00     1000        -        -        -    0.7
+joint9_e10_smoke/on     blocks_ranking_try   1     0.00  [0.00,0.79]      1.00    0.00     3500        -        -        -    0.9
+joint9_e10_smoke/on     cover_blocks       1     0.00  [0.00,0.79]         -    0.60     1500        -        -        -    0.7
+joint9_e10_smoke/on     observe_and_pickup   1     0.00  [0.00,0.79]         -    0.00      250        -        -        -    0.7
+joint9_e10_smoke/on     press_button       1     0.00  [0.00,0.79]         -    0.00     1500        -        -        -    0.8
+joint9_e10_smoke/on     put_back_block     1     1.00  [0.21,1.00]      1.00    1.00      337        -        -        -    0.7
+joint9_e10_smoke/on     rearrange_blocks   1     0.00  [0.00,0.79]      1.00    0.00      700        -        -        -    0.7
+joint9_e10_smoke/on     swap_T             1     1.00  [0.21,1.00]         -    1.00      289        -        -        -    0.7
+joint9_e10_smoke/on     swap_blocks        1     1.00  [0.21,1.00]      1.00    1.00      611        -        -        -    0.7
+
+[summary] 9 episodes, 0 open errors -> /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/a100v23smoke/SUMMARY.json

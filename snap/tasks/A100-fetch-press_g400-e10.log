@@ -1,0 +1,12 @@
+
+[queue5] 2026-12-07 02:03:08 $ bash -c RUN=press_g400 TAG=e10 bash /workspace/FastWAM-memory2/scripts/fullft/export_fetch.sh
+[fetch] disk before: /dev/nvme1n1p1  7.0T  6.2T  477G  93% /migration
+[fetch] 2026-12-06 18:03:10 fetching press_g400_e10 (attempt 1)
+[relay] get hhyfred/memwam-fullft/exports/press_g400_e10/export_e10.pt -> /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt (12042506629 bytes)
+[relay] get hhyfred/memwam-fullft/exports/press_g400_e10/export_e10.pt.sha256 -> /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt.sha256 (80 bytes)
+export_e10.pt: OK
+total 11760288
+drwxr-xr-x  2 root root        4096 Dec  6 18:18 .
+drwxr-xr-x 10 root root        4096 Dec  6 18:18 ..
+-rw-r--r--  1 root root 12042506629 Dec  6 18:18 export_e10.pt
+-rw-r--r--  1 root root          80 Dec  6 18:18 export_e10.pt.sha256

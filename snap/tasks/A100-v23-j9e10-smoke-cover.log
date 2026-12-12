@@ -1,0 +1,66 @@
+
+[queue5] 2026-12-05 20:55:32 $ /opt/mwam/bin/python -m fastwam.memory_v2.online run --checkpoint /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt --label joint9_e10_smoke --modes on --scenes /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed42_n100_cover_blocks --output /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/a100v23smoke --tasks cover_blocks --execute 8 --limit 1
+[dense] WARNING runtime packages differ from the dense preparation receipt (cache is read, not re-encoded): {"python": {"recorded": "3.12.3 (main, Aug 14 2025, 17:47:21) [GCC 13.3.0]", "actual": "3.12.3 (main, Nov  6 2024, 18:32:19) [GCC 13.2.0]"}, "packages.numpy": {"recorded": "2.1.0", "actual": "1.26.4"}, "packages.torch": {"recorded": "2.10.0a0+b558c986e8.nv25.11", "actual": "2.6.0a0+df5bbc09d1.nv24.12"}, "packages.torchvision": {"recorded": "0.25.0a0+7a13ad0f", "actual": "0.20.0a0"}}
+[closed-loop] 2026-12-05 12:57:19 1 scenes x modes ['on'] -> labels {'on': 'joint9_e10_smoke'}; checkpoint /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e10/export_e10.pt; T5 on CPU; max_targets=official
+[closed-loop] WARNING dense config was recorded for sm9.0; this GPU is sm8.0: TORCH_EXTENSIONS_DIR -> /workspace/FastWAM/outputs/fused_environment_memory_v2_sm80/torch_extensions (give --extensions-dir to reuse built kernels)
+[closed-loop] 2026-12-05 12:57:19 start joint9_e10_smoke/on cover_blocks seed=4300000 target_limit=1500 -> /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/a100v23smoke/joint9_e10_smoke/on/cover_blocks/seed_4300000
+[fullft] text from the training cache (cover_blocks/episode_0000000, 50 episodes share it; fingerprint 4be5f4b2ed31)
+/restore-tmp/dense_joint_v1/data_path.py:16: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:206.)
+  return torch.stack([TF.resize(torch.from_numpy(np.ascontiguousarray(a)).permute(2,0,1).float()/255.,
+[decide] 2026-12-05 12:58:32 joint9_e10_smoke/on cover_blocks seed=4300000 frame=0/1500 hist=0 policy=0.9s elapsed=9s
+[decide] 2026-12-05 12:58:54 joint9_e10_smoke/on cover_blocks seed=4300000 frame=32/1500 hist=2 policy=0.7s elapsed=32s
+[decide] 2026-12-05 12:59:18 joint9_e10_smoke/on cover_blocks seed=4300000 frame=64/1500 hist=3 policy=0.6s elapsed=56s
+[decide] 2026-12-05 12:59:42 joint9_e10_smoke/on cover_blocks seed=4300000 frame=96/1500 hist=3 policy=0.6s elapsed=80s
+[decide] 2026-12-05 13:00:06 joint9_e10_smoke/on cover_blocks seed=4300000 frame=128/1500 hist=3 policy=0.6s elapsed=103s
+[decide] 2026-12-05 13:00:29 joint9_e10_smoke/on cover_blocks seed=4300000 frame=160/1500 hist=3 policy=0.6s elapsed=127s
+[decide] 2026-12-05 13:00:54 joint9_e10_smoke/on cover_blocks seed=4300000 frame=192/1500 hist=3 policy=0.6s elapsed=151s
+[decide] 2026-12-05 13:01:18 joint9_e10_smoke/on cover_blocks seed=4300000 frame=224/1500 hist=3 policy=0.7s elapsed=176s
+[decide] 2026-12-05 13:01:43 joint9_e10_smoke/on cover_blocks seed=4300000 frame=256/1500 hist=3 policy=0.6s elapsed=201s
+[decide] 2026-12-05 13:02:09 joint9_e10_smoke/on cover_blocks seed=4300000 frame=288/1500 hist=3 policy=0.7s elapsed=226s
+[decide] 2026-12-05 13:02:33 joint9_e10_smoke/on cover_blocks seed=4300000 frame=320/1500 hist=3 policy=0.7s elapsed=250s
+[decide] 2026-12-05 13:02:55 joint9_e10_smoke/on cover_blocks seed=4300000 frame=352/1500 hist=3 policy=0.7s elapsed=272s
+[decide] 2026-12-05 13:03:18 joint9_e10_smoke/on cover_blocks seed=4300000 frame=384/1500 hist=3 policy=0.6s elapsed=296s
+[decide] 2026-12-05 13:03:42 joint9_e10_smoke/on cover_blocks seed=4300000 frame=416/1500 hist=3 policy=0.6s elapsed=319s
+[decide] 2026-12-05 13:04:06 joint9_e10_smoke/on cover_blocks seed=4300000 frame=448/1500 hist=3 policy=0.7s elapsed=343s
+[decide] 2026-12-05 13:04:30 joint9_e10_smoke/on cover_blocks seed=4300000 frame=480/1500 hist=3 policy=0.6s elapsed=367s
+[decide] 2026-12-05 13:04:54 joint9_e10_smoke/on cover_blocks seed=4300000 frame=512/1500 hist=3 policy=0.6s elapsed=391s
+[decide] 2026-12-05 13:05:16 joint9_e10_smoke/on cover_blocks seed=4300000 frame=544/1500 hist=3 policy=0.7s elapsed=413s
+[decide] 2026-12-05 13:05:39 joint9_e10_smoke/on cover_blocks seed=4300000 frame=576/1500 hist=3 policy=0.6s elapsed=437s
+[decide] 2026-12-05 13:06:03 joint9_e10_smoke/on cover_blocks seed=4300000 frame=608/1500 hist=3 policy=0.6s elapsed=460s
+[decide] 2026-12-05 13:06:26 joint9_e10_smoke/on cover_blocks seed=4300000 frame=640/1500 hist=3 policy=0.6s elapsed=484s
+[decide] 2026-12-05 13:06:50 joint9_e10_smoke/on cover_blocks seed=4300000 frame=672/1500 hist=3 policy=0.6s elapsed=507s
+[decide] 2026-12-05 13:07:12 joint9_e10_smoke/on cover_blocks seed=4300000 frame=704/1500 hist=3 policy=0.6s elapsed=530s
+[decide] 2026-12-05 13:07:37 joint9_e10_smoke/on cover_blocks seed=4300000 frame=736/1500 hist=3 policy=0.7s elapsed=555s
+[decide] 2026-12-05 13:08:03 joint9_e10_smoke/on cover_blocks seed=4300000 frame=768/1500 hist=3 policy=0.7s elapsed=581s
+[decide] 2026-12-05 13:08:29 joint9_e10_smoke/on cover_blocks seed=4300000 frame=800/1500 hist=3 policy=0.7s elapsed=606s
+[decide] 2026-12-05 13:08:54 joint9_e10_smoke/on cover_blocks seed=4300000 frame=832/1500 hist=3 policy=0.6s elapsed=631s
+[decide] 2026-12-05 13:09:19 joint9_e10_smoke/on cover_blocks seed=4300000 frame=864/1500 hist=3 policy=0.7s elapsed=656s
+[decide] 2026-12-05 13:09:45 joint9_e10_smoke/on cover_blocks seed=4300000 frame=896/1500 hist=3 policy=0.7s elapsed=682s
+[decide] 2026-12-05 13:10:10 joint9_e10_smoke/on cover_blocks seed=4300000 frame=928/1500 hist=3 policy=0.6s elapsed=708s
+[decide] 2026-12-05 13:10:35 joint9_e10_smoke/on cover_blocks seed=4300000 frame=960/1500 hist=3 policy=0.7s elapsed=732s
+[decide] 2026-12-05 13:10:59 joint9_e10_smoke/on cover_blocks seed=4300000 frame=992/1500 hist=3 policy=0.6s elapsed=756s
+[decide] 2026-12-05 13:11:21 joint9_e10_smoke/on cover_blocks seed=4300000 frame=1024/1500 hist=3 policy=0.7s elapsed=779s
+[decide] 2026-12-05 13:11:45 joint9_e10_smoke/on cover_blocks seed=4300000 frame=1056/1500 hist=3 policy=0.6s elapsed=803s
+[decide] 2026-12-05 13:12:09 joint9_e10_smoke/on cover_blocks seed=4300000 frame=1088/1500 hist=3 policy=0.6s elapsed=827s
+[decide] 2026-12-05 13:12:34 joint9_e10_smoke/on cover_blocks seed=4300000 frame=1120/1500 hist=3 policy=0.7s elapsed=851s
+[decide] 2026-12-05 13:12:58 joint9_e10_smoke/on cover_blocks seed=4300000 frame=1152/1500 hist=3 policy=0.7s elapsed=876s
+[decide] 2026-12-05 13:13:22 joint9_e10_smoke/on cover_blocks seed=4300000 frame=1184/1500 hist=3 policy=0.6s elapsed=899s
+[decide] 2026-12-05 13:13:44 joint9_e10_smoke/on cover_blocks seed=4300000 frame=1216/1500 hist=3 policy=0.7s elapsed=922s
+[decide] 2026-12-05 13:14:09 joint9_e10_smoke/on cover_blocks seed=4300000 frame=1248/1500 hist=3 policy=0.7s elapsed=947s
+[decide] 2026-12-05 13:14:34 joint9_e10_smoke/on cover_blocks seed=4300000 frame=1280/1500 hist=3 policy=0.7s elapsed=972s
+[decide] 2026-12-05 13:14:59 joint9_e10_smoke/on cover_blocks seed=4300000 frame=1312/1500 hist=3 policy=0.7s elapsed=996s
+[decide] 2026-12-05 13:15:24 joint9_e10_smoke/on cover_blocks seed=4300000 frame=1344/1500 hist=3 policy=0.6s elapsed=1021s
+[decide] 2026-12-05 13:15:49 joint9_e10_smoke/on cover_blocks seed=4300000 frame=1376/1500 hist=3 policy=0.7s elapsed=1047s
+[decide] 2026-12-05 13:16:12 joint9_e10_smoke/on cover_blocks seed=4300000 frame=1408/1500 hist=3 policy=0.6s elapsed=1069s
+[decide] 2026-12-05 13:16:35 joint9_e10_smoke/on cover_blocks seed=4300000 frame=1440/1500 hist=3 policy=0.7s elapsed=1093s
+[decide] 2026-12-05 13:17:00 joint9_e10_smoke/on cover_blocks seed=4300000 frame=1472/1500 hist=3 policy=0.7s elapsed=1117s
+[closed-loop] 2026-12-05 13:17:26 done  joint9_e10_smoke/on cover_blocks seed=4300000 success=False targets=1500/1500 reward=0.6 lift=None  1207s
+
+label/mode              task               n  success  95% CI        lift5cm  reward  targets dep_null  dep_off   dep_on  pol_s
+joint9_e10_smoke/on     cover_blocks       1     0.00  [0.00,0.79]         -    0.60     1500        -        -        -    0.7
+joint9_e10_smoke/on     put_back_block     1     1.00  [0.21,1.00]      1.00    1.00      337        -        -        -    0.7
+joint9_e10_smoke/on     rearrange_blocks   1     0.00  [0.00,0.79]      1.00    0.00      700        -        -        -    0.7
+joint9_e10_smoke/on     swap_T             1     1.00  [0.21,1.00]         -    1.00      289        -        -        -    0.7
+joint9_e10_smoke/on     swap_blocks        1     1.00  [0.21,1.00]      1.00    1.00      611        -        -        -    0.7
+
+[summary] 5 episodes, 0 open errors -> /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/a100v23smoke/SUMMARY.json

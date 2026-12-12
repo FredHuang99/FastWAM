@@ -1,0 +1,39 @@
+
+[queue5] 2026-12-07 02:18:48 $ /opt/mwam/bin/python -m fastwam.memory_v2.online run --checkpoint /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt --label press_g400_e10_x16_smoke --modes on --scenes /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed42_n100_press_button --output /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/a100v24smoke --tasks press_button --execute 16 --limit 1
+[dense] WARNING runtime packages differ from the dense preparation receipt (cache is read, not re-encoded): {"python": {"recorded": "3.12.3 (main, Aug 14 2025, 17:47:21) [GCC 13.3.0]", "actual": "3.12.3 (main, Nov  6 2024, 18:32:19) [GCC 13.2.0]"}, "packages.numpy": {"recorded": "2.1.0", "actual": "1.26.4"}, "packages.torch": {"recorded": "2.10.0a0+b558c986e8.nv25.11", "actual": "2.6.0a0+df5bbc09d1.nv24.12"}, "packages.torchvision": {"recorded": "0.25.0a0+7a13ad0f", "actual": "0.20.0a0"}}
+[closed-loop] 2026-12-06 18:20:28 1 scenes x modes ['on'] -> labels {'on': 'press_g400_e10_x16_smoke'}; checkpoint /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_e10/export_e10.pt; T5 on CPU; max_targets=official
+[closed-loop] WARNING dense config was recorded for sm9.0; this GPU is sm8.0: TORCH_EXTENSIONS_DIR -> /workspace/FastWAM/outputs/fused_environment_memory_v2_sm80/torch_extensions (give --extensions-dir to reuse built kernels)
+[closed-loop] 2026-12-06 18:20:28 start press_g400_e10_x16_smoke/on press_button seed=4300000 target_limit=1500 -> /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/a100v24smoke/press_g400_e10_x16_smoke/on/press_button/seed_4300000
+[fullft] text from the training cache (press_button/episode_0000000, 50 episodes share it; fingerprint 86b7d3c298c6)
+/restore-tmp/dense_joint_v1/data_path.py:16: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:206.)
+  return torch.stack([TF.resize(torch.from_numpy(np.ascontiguousarray(a)).permute(2,0,1).float()/255.,
+[decide] 2026-12-06 18:21:32 press_g400_e10_x16_smoke/on press_button seed=4300000 frame=0/1500 hist=0 policy=0.9s elapsed=9s
+[decide] 2026-12-06 18:22:15 press_g400_e10_x16_smoke/on press_button seed=4300000 frame=64/1500 hist=3 policy=0.6s elapsed=52s
+[decide] 2026-12-06 18:23:00 press_g400_e10_x16_smoke/on press_button seed=4300000 frame=128/1500 hist=3 policy=0.7s elapsed=97s
+[decide] 2026-12-06 18:23:44 press_g400_e10_x16_smoke/on press_button seed=4300000 frame=192/1500 hist=3 policy=0.6s elapsed=141s
+[decide] 2026-12-06 18:24:31 press_g400_e10_x16_smoke/on press_button seed=4300000 frame=256/1500 hist=3 policy=0.6s elapsed=188s
+[decide] 2026-12-06 18:25:15 press_g400_e10_x16_smoke/on press_button seed=4300000 frame=320/1500 hist=3 policy=0.6s elapsed=232s
+[decide] 2026-12-06 18:26:02 press_g400_e10_x16_smoke/on press_button seed=4300000 frame=384/1500 hist=3 policy=0.7s elapsed=279s
+[decide] 2026-12-06 18:26:50 press_g400_e10_x16_smoke/on press_button seed=4300000 frame=448/1500 hist=3 policy=0.6s elapsed=327s
+[decide] 2026-12-06 18:27:37 press_g400_e10_x16_smoke/on press_button seed=4300000 frame=512/1500 hist=3 policy=0.6s elapsed=374s
+[decide] 2026-12-06 18:28:24 press_g400_e10_x16_smoke/on press_button seed=4300000 frame=576/1500 hist=3 policy=0.6s elapsed=421s
+[decide] 2026-12-06 18:29:12 press_g400_e10_x16_smoke/on press_button seed=4300000 frame=640/1500 hist=3 policy=0.6s elapsed=469s
+[decide] 2026-12-06 18:29:59 press_g400_e10_x16_smoke/on press_button seed=4300000 frame=704/1500 hist=3 policy=0.6s elapsed=516s
+[decide] 2026-12-06 18:30:47 press_g400_e10_x16_smoke/on press_button seed=4300000 frame=768/1500 hist=3 policy=0.7s elapsed=564s
+[decide] 2026-12-06 18:31:34 press_g400_e10_x16_smoke/on press_button seed=4300000 frame=832/1500 hist=3 policy=0.6s elapsed=611s
+[decide] 2026-12-06 18:32:22 press_g400_e10_x16_smoke/on press_button seed=4300000 frame=896/1500 hist=3 policy=0.6s elapsed=659s
+[decide] 2026-12-06 18:33:09 press_g400_e10_x16_smoke/on press_button seed=4300000 frame=960/1500 hist=3 policy=0.6s elapsed=706s
+[decide] 2026-12-06 18:33:57 press_g400_e10_x16_smoke/on press_button seed=4300000 frame=1024/1500 hist=3 policy=0.6s elapsed=754s
+[decide] 2026-12-06 18:34:44 press_g400_e10_x16_smoke/on press_button seed=4300000 frame=1088/1500 hist=3 policy=0.6s elapsed=801s
+[decide] 2026-12-06 18:35:32 press_g400_e10_x16_smoke/on press_button seed=4300000 frame=1152/1500 hist=3 policy=0.6s elapsed=849s
+[decide] 2026-12-06 18:36:19 press_g400_e10_x16_smoke/on press_button seed=4300000 frame=1216/1500 hist=3 policy=0.6s elapsed=896s
+[decide] 2026-12-06 18:37:07 press_g400_e10_x16_smoke/on press_button seed=4300000 frame=1280/1500 hist=3 policy=0.6s elapsed=944s
+[decide] 2026-12-06 18:37:54 press_g400_e10_x16_smoke/on press_button seed=4300000 frame=1344/1500 hist=3 policy=0.7s elapsed=991s
+[decide] 2026-12-06 18:38:47 press_g400_e10_x16_smoke/on press_button seed=4300000 frame=1408/1500 hist=3 policy=0.6s elapsed=1044s
+[decide] 2026-12-06 18:39:35 press_g400_e10_x16_smoke/on press_button seed=4300000 frame=1472/1500 hist=3 policy=0.6s elapsed=1091s
+[closed-loop] 2026-12-06 18:39:59 done  press_g400_e10_x16_smoke/on press_button seed=4300000 success=False targets=1500/1500 reward=0.0 lift=None  1171s
+
+label/mode              task               n  success  95% CI        lift5cm  reward  targets dep_null  dep_off   dep_on  pol_s
+press_g400_e10_x16_smoke/onpress_button       1     0.00  [0.00,0.79]         -    0.00     1500        -        -        -    0.6
+
+[summary] 1 episodes, 0 open errors -> /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/a100v24smoke/SUMMARY.json
