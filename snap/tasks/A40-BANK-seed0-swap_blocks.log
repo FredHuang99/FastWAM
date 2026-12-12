@@ -1,0 +1,978 @@
+
+[queue5] 2026-12-07 20:44:51 $ bash -c C=/workspace/FastWAM-memory2/outputs/memory_v2/closed_loop; P=/opt/mwam/bin/python; S=/workspace/FastWAM-memory2/scripts/memory_v2/official_scenes.py; t=swap_blocks; B=$C/scenes_seed0_n100_$t; cd /workspace/FastWAM-memory2; for i in $(seq 1 60); do $P $S complete $B $t 100 && break; PYTHONPATH=src CUDA_VISIBLE_DEVICES=2 $P -m fastwam.memory_v2.online plan --seed 0 --episodes 100 --tasks $t --output $B && continue; $P $S skip-expert-error $B $t; rc=$?; [ $rc -eq 1 ] && exit 1; done; $P $S complete $B $t 100
+swap_blocks: /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_swap_blocks/swap_blocks.json NOT complete (0 scenes, next seed None)
+[closed-loop] WARNING dense config was recorded for sm9.0; this GPU is sm8.6: TORCH_EXTENSIONS_DIR -> /workspace/FastWAM/outputs/fused_environment_memory_v2_sm86/torch_extensions (give --extensions-dir to reuse built kernels)
+[plan] 2026-12-07 12:44:53 swap_blocks: 100 expert-feasible scenes, seed 0 -> /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_swap_blocks/swap_blocks.json
+[backend] pid=174531 fused_graph_v1; native guards retained; launch_blocking unset
+[simulator_import] running 
+============= Config =============
+
+[95mMessy Table:[0m False
+[95mRandom Background:[0m False
+[95mRandom Light:[0m False
+[95mRandom Table Height:[0m 0
+[95mRandom Head Camera Distance:[0m 0
+[94mHead Camera Config:[0m LargeView, True
+[94mWrist Camera Config:[0m LargeView, True
+[94mEmbodiment Config:[0m aloha-agilex
+
+==================================
+[scene_setup] running task=swap_blocks seed=100000
+[backend] pid=174846 fused_graph_v1; native guards retained; launch_blocking unset
+[backend] pid=174845 fused_graph_v1; native guards retained; launch_blocking unset
+Warp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.
+[planner_warmup] waiting batch=1
+[planner_warmup] running batch=1 wait_seconds=0.0001026039244607091
+Warp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.
+[planner_warmup] waiting batch=1
+[planner_warmup] complete batch=1 seconds=4.866862756083719
+[planner_warmup] running batch=1 wait_seconds=3.605672297999263
+[fused verified] pid=174846 optimizers=5 captures=10 replays=284
+[planner_warmup] waiting batch=10
+[planner_warmup] complete batch=1 seconds=5.043194485013373
+[planner_warmup] running batch=10 wait_seconds=4.719328969949856
+[fused verified] pid=174845 optimizers=5 captures=10 replays=284
+[planner_warmup] waiting batch=10
+[planner_warmup] complete batch=10 seconds=3.8028355459682643
+[planner_warmup] running batch=10 wait_seconds=3.421282810973935
+[fused verified] pid=174846 optimizers=10 captures=20 replays=599
+[planner_warmup] complete batch=10 seconds=3.992057349998504
+[fused verified] pid=174845 optimizers=10 captures=20 replays=599
+[expert_filter] running task=swap_blocks seed=100000
+[candidate] complete task=swap_blocks seed=100000 accepted=False seconds=35.10954765602946
+[scene-plan] swap_blocks accepted=0/100 candidate=100000 feasible=False seconds=35.1
+[scene_setup] running task=swap_blocks seed=100001
+[expert_filter] running task=swap_blocks seed=100001
+[freeze_instruction] running task=swap_blocks seed=100001
+[candidate] complete task=swap_blocks seed=100001 accepted=True seconds=11.512389241019264
+[scene-plan] swap_blocks accepted=1/100 candidate=100001 feasible=True seconds=11.5
+[scene_setup] running task=swap_blocks seed=100002
+[expert_filter] running task=swap_blocks seed=100002
+Traceback (most recent call last):
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 115, in freeze
+    info = environment.play_once()
+  File "/workspace/FastWAM/resources/RMBench/envs/swap_blocks.py", line 168, in play_once
+    self.move(self.grasp_actor(self.block2, arm_tag=arm_tag, pre_grasp_dis=0.09, grasp_dis=0.02), language_annotation=f"Use {arm_tag} arm to pick up the {self.get_block_pose(2)} block and move it to the {self.backset_name[self.with_block_basket_idx_1]} tray.")
+  File "/workspace/FastWAM/resources/RMBench/envs/_base_task.py", line 1258, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/workspace/FastWAM/resources/RMBench/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 328, in <module>
+    main()
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 322, in main
+    plan_scenes(args, official)
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 156, in plan_scenes
+    official.main({"task_name": args.task, "task_config": "demo_clean", "ckpt_setting": "memory_s1_scene_plan",
+  File "/workspace/FastWAM/resources/RMBench/scripts/eval_policy.py", line 172, in main
+    st_seed, suc_num, task_total_reward = eval_policy(task_name,
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 127, in freeze
+    raise RuntimeError("Scene infrastructure failed; the candidate seed was not skipped. " + error)
+RuntimeError: Scene infrastructure failed; the candidate seed was not skipped. Traceback (most recent call last):
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 115, in freeze
+    info = environment.play_once()
+  File "/workspace/FastWAM/resources/RMBench/envs/swap_blocks.py", line 168, in play_once
+    self.move(self.grasp_actor(self.block2, arm_tag=arm_tag, pre_grasp_dis=0.09, grasp_dis=0.02), language_annotation=f"Use {arm_tag} arm to pick up the {self.get_block_pose(2)} block and move it to the {self.backset_name[self.with_block_basket_idx_1]} tray.")
+  File "/workspace/FastWAM/resources/RMBench/envs/_base_task.py", line 1258, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/workspace/FastWAM/resources/RMBench/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/FastWAM-memory2/src/fastwam/memory_v2/online.py", line 1378, in <module>
+    main()
+  File "/workspace/FastWAM-memory2/src/fastwam/memory_v2/online.py", line 1374, in main
+    {"preflight": cmd_preflight, "parity": cmd_parity, "plan": cmd_plan, "run": cmd_run, "summary": cmd_summary, "gen": cmd_gen}[args.command](args)
+  File "/workspace/FastWAM-memory2/src/fastwam/memory_v2/online.py", line 903, in cmd_plan
+    subprocess.run(cmd, cwd=Path(spec.root) / sim_cfg["closed_loop"]["simulator_root"], env=env, check=True)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/opt/rmbench-fused-env/bin/python', '-B', '-u', '/workspace/FastWAM/scripts/memory_s1/sim_eval.py', '--operation', 'plan', '--task', 'swap_blocks', '--episodes', '100', '--seed', '0', '--output', '/workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_swap_blocks/swap_blocks.json', '--contract', '/workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_swap_blocks/swap_blocks.contract.json', '--gpu-uuid', 'GPU-eb24a0df-95a6-bd8a-9d38-4555753ea46d', '--stop-root', '/workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_swap_blocks']' returned non-zero exit status 1.
+swap_blocks: seed 100002 rejected (expert exception: AssertionError: target_pose cannot be None for move action.); next_seed -> 100003
+swap_blocks: /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_swap_blocks/swap_blocks.json NOT complete (1 scenes, next seed 100003)
+[closed-loop] WARNING dense config was recorded for sm9.0; this GPU is sm8.6: TORCH_EXTENSIONS_DIR -> /workspace/FastWAM/outputs/fused_environment_memory_v2_sm86/torch_extensions (give --extensions-dir to reuse built kernels)
+[plan] 2026-12-07 12:46:10 swap_blocks: 100 expert-feasible scenes, seed 0 -> /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_swap_blocks/swap_blocks.json
+[backend] pid=175496 fused_graph_v1; native guards retained; launch_blocking unset
+[simulator_import] running 
+============= Config =============
+
+[95mMessy Table:[0m False
+[95mRandom Background:[0m False
+[95mRandom Light:[0m False
+[95mRandom Table Height:[0m 0
+[95mRandom Head Camera Distance:[0m 0
+[94mHead Camera Config:[0m LargeView, True
+[94mWrist Camera Config:[0m LargeView, True
+[94mEmbodiment Config:[0m aloha-agilex
+
+==================================
+[scene_setup] running task=swap_blocks seed=100003
+[backend] pid=175572 fused_graph_v1; native guards retained; launch_blocking unset
+[backend] pid=175573 fused_graph_v1; native guards retained; launch_blocking unset
+Warp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.
+Warp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.
+[planner_warmup] waiting batch=1
+[planner_warmup] waiting batch=1
+[planner_warmup] running batch=1 wait_seconds=5.841010715812445e-05
+[planner_warmup] complete batch=1 seconds=5.0003983459901065
+[planner_warmup] running batch=1 wait_seconds=5.075031679938547
+[fused verified] pid=175573 optimizers=5 captures=10 replays=284
+[planner_warmup] waiting batch=10
+[planner_warmup] complete batch=1 seconds=5.122016548062675
+[fused verified] pid=175572 optimizers=5 captures=10 replays=284
+[planner_warmup] running batch=10 wait_seconds=4.749042993062176
+[planner_warmup] waiting batch=10
+[planner_warmup] complete batch=10 seconds=3.9209674060111865
+[planner_warmup] running batch=10 wait_seconds=3.5557318730279803
+[fused verified] pid=175573 optimizers=10 captures=20 replays=599
+[planner_warmup] complete batch=10 seconds=3.927023519994691
+[fused verified] pid=175572 optimizers=10 captures=20 replays=599
+[expert_filter] running task=swap_blocks seed=100003
+[candidate] complete task=swap_blocks seed=100003 accepted=False seconds=32.62950606003869
+[scene-plan] swap_blocks accepted=1/100 candidate=100003 feasible=False seconds=32.7
+[scene_setup] running task=swap_blocks seed=100004
+[expert_filter] running task=swap_blocks seed=100004
+[candidate] complete task=swap_blocks seed=100004 accepted=False seconds=9.134631086955778
+[scene-plan] swap_blocks accepted=1/100 candidate=100004 feasible=False seconds=9.2
+[scene_setup] running task=swap_blocks seed=100005
+[expert_filter] running task=swap_blocks seed=100005
+[candidate] complete task=swap_blocks seed=100005 accepted=False seconds=1.4095433240290731
+[scene-plan] swap_blocks accepted=1/100 candidate=100005 feasible=False seconds=1.5
+[scene_setup] running task=swap_blocks seed=100006
+[expert_filter] running task=swap_blocks seed=100006
+[candidate] complete task=swap_blocks seed=100006 accepted=False seconds=6.068603113060817
+[scene-plan] swap_blocks accepted=1/100 candidate=100006 feasible=False seconds=6.2
+[scene_setup] running task=swap_blocks seed=100007
+[expert_filter] running task=swap_blocks seed=100007
+[candidate] complete task=swap_blocks seed=100007 accepted=False seconds=2.542312775971368
+[scene-plan] swap_blocks accepted=1/100 candidate=100007 feasible=False seconds=2.6
+[scene_setup] running task=swap_blocks seed=100008
+[expert_filter] running task=swap_blocks seed=100008
+[freeze_instruction] running task=swap_blocks seed=100008
+[candidate] complete task=swap_blocks seed=100008 accepted=True seconds=12.665830638958141
+[scene-plan] swap_blocks accepted=2/100 candidate=100008 feasible=True seconds=12.7
+[scene_setup] running task=swap_blocks seed=100009
+[expert_filter] running task=swap_blocks seed=100009
+[freeze_instruction] running task=swap_blocks seed=100009
+[candidate] complete task=swap_blocks seed=100009 accepted=True seconds=12.598677722970024
+[scene-plan] swap_blocks accepted=3/100 candidate=100009 feasible=True seconds=12.6
+[scene_setup] running task=swap_blocks seed=100010
+[expert_filter] running task=swap_blocks seed=100010
+[candidate] complete task=swap_blocks seed=100010 accepted=False seconds=5.107079287990928
+[scene-plan] swap_blocks accepted=3/100 candidate=100010 feasible=False seconds=5.1
+[scene_setup] running task=swap_blocks seed=100011
+[expert_filter] running task=swap_blocks seed=100011
+[candidate] complete task=swap_blocks seed=100011 accepted=False seconds=6.217898942064494
+[scene-plan] swap_blocks accepted=3/100 candidate=100011 feasible=False seconds=6.3
+[scene_setup] running task=swap_blocks seed=100012
+[expert_filter] running task=swap_blocks seed=100012
+[freeze_instruction] running task=swap_blocks seed=100012
+[candidate] complete task=swap_blocks seed=100012 accepted=True seconds=10.289178282953799
+[scene-plan] swap_blocks accepted=4/100 candidate=100012 feasible=True seconds=10.3
+[scene_setup] running task=swap_blocks seed=100013
+[expert_filter] running task=swap_blocks seed=100013
+[freeze_instruction] running task=swap_blocks seed=100013
+[candidate] complete task=swap_blocks seed=100013 accepted=True seconds=14.528193862992339
+[scene-plan] swap_blocks accepted=5/100 candidate=100013 feasible=True seconds=14.6
+[scene_setup] running task=swap_blocks seed=100014
+[expert_filter] running task=swap_blocks seed=100014
+[freeze_instruction] running task=swap_blocks seed=100014
+[candidate] complete task=swap_blocks seed=100014 accepted=True seconds=14.886760923895054
+[scene-plan] swap_blocks accepted=6/100 candidate=100014 feasible=True seconds=14.9
+[scene_setup] running task=swap_blocks seed=100015
+[expert_filter] running task=swap_blocks seed=100015
+[freeze_instruction] running task=swap_blocks seed=100015
+[candidate] complete task=swap_blocks seed=100015 accepted=True seconds=12.33204793697223
+[scene-plan] swap_blocks accepted=7/100 candidate=100015 feasible=True seconds=12.4
+[scene_setup] running task=swap_blocks seed=100016
+[expert_filter] running task=swap_blocks seed=100016
+[freeze_instruction] running task=swap_blocks seed=100016
+[candidate] complete task=swap_blocks seed=100016 accepted=True seconds=12.418447496020235
+[scene-plan] swap_blocks accepted=8/100 candidate=100016 feasible=True seconds=12.5
+[scene_setup] running task=swap_blocks seed=100017
+[expert_filter] running task=swap_blocks seed=100017
+[candidate] complete task=swap_blocks seed=100017 accepted=False seconds=3.007004462997429
+[scene-plan] swap_blocks accepted=8/100 candidate=100017 feasible=False seconds=3.0
+[scene_setup] running task=swap_blocks seed=100018
+[expert_filter] running task=swap_blocks seed=100018
+[freeze_instruction] running task=swap_blocks seed=100018
+[candidate] complete task=swap_blocks seed=100018 accepted=True seconds=14.809317701030523
+[scene-plan] swap_blocks accepted=9/100 candidate=100018 feasible=True seconds=14.8
+[scene_setup] running task=swap_blocks seed=100019
+[expert_filter] running task=swap_blocks seed=100019
+[candidate] complete task=swap_blocks seed=100019 accepted=False seconds=2.6419946260284632
+[scene-plan] swap_blocks accepted=9/100 candidate=100019 feasible=False seconds=2.7
+[scene_setup] running task=swap_blocks seed=100020
+[expert_filter] running task=swap_blocks seed=100020
+[candidate] complete task=swap_blocks seed=100020 accepted=False seconds=1.3545597529737279
+[scene-plan] swap_blocks accepted=9/100 candidate=100020 feasible=False seconds=1.4
+[scene_setup] running task=swap_blocks seed=100021
+[expert_filter] running task=swap_blocks seed=100021
+[candidate] complete task=swap_blocks seed=100021 accepted=False seconds=6.839289219002239
+[scene-plan] swap_blocks accepted=9/100 candidate=100021 feasible=False seconds=6.9
+[scene_setup] running task=swap_blocks seed=100022
+[expert_filter] running task=swap_blocks seed=100022
+[freeze_instruction] running task=swap_blocks seed=100022
+[candidate] complete task=swap_blocks seed=100022 accepted=True seconds=12.329524178989232
+[scene-plan] swap_blocks accepted=10/100 candidate=100022 feasible=True seconds=12.4
+[scene_setup] running task=swap_blocks seed=100023
+[expert_filter] running task=swap_blocks seed=100023
+[freeze_instruction] running task=swap_blocks seed=100023
+[candidate] complete task=swap_blocks seed=100023 accepted=True seconds=12.319858200964518
+[scene-plan] swap_blocks accepted=11/100 candidate=100023 feasible=True seconds=12.4
+[scene_setup] running task=swap_blocks seed=100024
+[expert_filter] running task=swap_blocks seed=100024
+[freeze_instruction] running task=swap_blocks seed=100024
+[candidate] complete task=swap_blocks seed=100024 accepted=True seconds=12.971162075991742
+[scene-plan] swap_blocks accepted=12/100 candidate=100024 feasible=True seconds=13.0
+[scene_setup] running task=swap_blocks seed=100025
+[expert_filter] running task=swap_blocks seed=100025
+[candidate] complete task=swap_blocks seed=100025 accepted=False seconds=6.408513479982503
+[scene-plan] swap_blocks accepted=12/100 candidate=100025 feasible=False seconds=6.4
+[scene_setup] running task=swap_blocks seed=100026
+[expert_filter] running task=swap_blocks seed=100026
+[candidate] complete task=swap_blocks seed=100026 accepted=False seconds=1.5975707900943235
+[scene-plan] swap_blocks accepted=12/100 candidate=100026 feasible=False seconds=1.6
+[scene_setup] running task=swap_blocks seed=100027
+[expert_filter] running task=swap_blocks seed=100027
+[freeze_instruction] running task=swap_blocks seed=100027
+[candidate] complete task=swap_blocks seed=100027 accepted=True seconds=9.574471847037785
+[scene-plan] swap_blocks accepted=13/100 candidate=100027 feasible=True seconds=9.6
+[scene_setup] running task=swap_blocks seed=100028
+[expert_filter] running task=swap_blocks seed=100028
+[freeze_instruction] running task=swap_blocks seed=100028
+[candidate] complete task=swap_blocks seed=100028 accepted=True seconds=13.558349056984298
+[scene-plan] swap_blocks accepted=14/100 candidate=100028 feasible=True seconds=13.6
+[scene_setup] running task=swap_blocks seed=100029
+[expert_filter] running task=swap_blocks seed=100029
+[candidate] complete task=swap_blocks seed=100029 accepted=False seconds=9.449704502010718
+[scene-plan] swap_blocks accepted=14/100 candidate=100029 feasible=False seconds=9.5
+[scene_setup] running task=swap_blocks seed=100030
+[expert_filter] running task=swap_blocks seed=100030
+[freeze_instruction] running task=swap_blocks seed=100030
+[candidate] complete task=swap_blocks seed=100030 accepted=True seconds=12.748968610074371
+[scene-plan] swap_blocks accepted=15/100 candidate=100030 feasible=True seconds=12.8
+[scene_setup] running task=swap_blocks seed=100031
+[expert_filter] running task=swap_blocks seed=100031
+[freeze_instruction] running task=swap_blocks seed=100031
+[candidate] complete task=swap_blocks seed=100031 accepted=True seconds=11.29583986394573
+[scene-plan] swap_blocks accepted=16/100 candidate=100031 feasible=True seconds=11.3
+[scene_setup] running task=swap_blocks seed=100032
+[expert_filter] running task=swap_blocks seed=100032
+[candidate] complete task=swap_blocks seed=100032 accepted=False seconds=3.4400931110139936
+[scene-plan] swap_blocks accepted=16/100 candidate=100032 feasible=False seconds=3.5
+[scene_setup] running task=swap_blocks seed=100033
+[expert_filter] running task=swap_blocks seed=100033
+[freeze_instruction] running task=swap_blocks seed=100033
+[candidate] complete task=swap_blocks seed=100033 accepted=True seconds=13.333748934906907
+[scene-plan] swap_blocks accepted=17/100 candidate=100033 feasible=True seconds=13.4
+[scene_setup] running task=swap_blocks seed=100034
+[expert_filter] running task=swap_blocks seed=100034
+[candidate] complete task=swap_blocks seed=100034 accepted=False seconds=7.1740256999619305
+[scene-plan] swap_blocks accepted=17/100 candidate=100034 feasible=False seconds=7.2
+[scene_setup] running task=swap_blocks seed=100035
+[expert_filter] running task=swap_blocks seed=100035
+[candidate] complete task=swap_blocks seed=100035 accepted=False seconds=2.0814959870185703
+[scene-plan] swap_blocks accepted=17/100 candidate=100035 feasible=False seconds=2.1
+[scene_setup] running task=swap_blocks seed=100036
+[expert_filter] running task=swap_blocks seed=100036
+[candidate] complete task=swap_blocks seed=100036 accepted=False seconds=1.7429473419906572
+[scene-plan] swap_blocks accepted=17/100 candidate=100036 feasible=False seconds=1.9
+[scene_setup] running task=swap_blocks seed=100037
+[expert_filter] running task=swap_blocks seed=100037
+[candidate] complete task=swap_blocks seed=100037 accepted=False seconds=7.549030194059014
+[scene-plan] swap_blocks accepted=17/100 candidate=100037 feasible=False seconds=7.6
+[scene_setup] running task=swap_blocks seed=100038
+[expert_filter] running task=swap_blocks seed=100038
+[freeze_instruction] running task=swap_blocks seed=100038
+[candidate] complete task=swap_blocks seed=100038 accepted=True seconds=10.481288403039798
+[scene-plan] swap_blocks accepted=18/100 candidate=100038 feasible=True seconds=10.5
+[scene_setup] running task=swap_blocks seed=100039
+[expert_filter] running task=swap_blocks seed=100039
+[freeze_instruction] running task=swap_blocks seed=100039
+[candidate] complete task=swap_blocks seed=100039 accepted=True seconds=15.095979548059404
+[scene-plan] swap_blocks accepted=19/100 candidate=100039 feasible=True seconds=15.1
+[scene_setup] running task=swap_blocks seed=100040
+[expert_filter] running task=swap_blocks seed=100040
+[candidate] complete task=swap_blocks seed=100040 accepted=False seconds=2.9777908170362934
+[scene-plan] swap_blocks accepted=19/100 candidate=100040 feasible=False seconds=3.0
+[scene_setup] running task=swap_blocks seed=100041
+[expert_filter] running task=swap_blocks seed=100041
+[freeze_instruction] running task=swap_blocks seed=100041
+[candidate] complete task=swap_blocks seed=100041 accepted=True seconds=15.025081568048336
+[scene-plan] swap_blocks accepted=20/100 candidate=100041 feasible=True seconds=15.1
+[scene_setup] running task=swap_blocks seed=100042
+[expert_filter] running task=swap_blocks seed=100042
+[freeze_instruction] running task=swap_blocks seed=100042
+[candidate] complete task=swap_blocks seed=100042 accepted=True seconds=11.959786628955044
+[scene-plan] swap_blocks accepted=21/100 candidate=100042 feasible=True seconds=12.0
+[scene_setup] running task=swap_blocks seed=100043
+[expert_filter] running task=swap_blocks seed=100043
+[freeze_instruction] running task=swap_blocks seed=100043
+[candidate] complete task=swap_blocks seed=100043 accepted=True seconds=14.711477168020792
+[scene-plan] swap_blocks accepted=22/100 candidate=100043 feasible=True seconds=14.7
+[scene_setup] running task=swap_blocks seed=100044
+[expert_filter] running task=swap_blocks seed=100044
+[freeze_instruction] running task=swap_blocks seed=100044
+[candidate] complete task=swap_blocks seed=100044 accepted=True seconds=13.547723970958032
+[scene-plan] swap_blocks accepted=23/100 candidate=100044 feasible=True seconds=13.6
+[scene_setup] running task=swap_blocks seed=100045
+[expert_filter] running task=swap_blocks seed=100045
+[candidate] complete task=swap_blocks seed=100045 accepted=False seconds=3.243727238033898
+[scene-plan] swap_blocks accepted=23/100 candidate=100045 feasible=False seconds=3.3
+[scene_setup] running task=swap_blocks seed=100046
+[expert_filter] running task=swap_blocks seed=100046
+[candidate] complete task=swap_blocks seed=100046 accepted=False seconds=1.6362117700045928
+[scene-plan] swap_blocks accepted=23/100 candidate=100046 feasible=False seconds=1.8
+[scene_setup] running task=swap_blocks seed=100047
+[expert_filter] running task=swap_blocks seed=100047
+[candidate] complete task=swap_blocks seed=100047 accepted=False seconds=3.032899694982916
+[scene-plan] swap_blocks accepted=23/100 candidate=100047 feasible=False seconds=3.1
+[scene_setup] running task=swap_blocks seed=100048
+[expert_filter] running task=swap_blocks seed=100048
+[freeze_instruction] running task=swap_blocks seed=100048
+[candidate] complete task=swap_blocks seed=100048 accepted=True seconds=12.127033213968389
+[scene-plan] swap_blocks accepted=24/100 candidate=100048 feasible=True seconds=12.5
+[scene_setup] running task=swap_blocks seed=100049
+[expert_filter] running task=swap_blocks seed=100049
+[candidate] complete task=swap_blocks seed=100049 accepted=False seconds=1.833098208066076
+[scene-plan] swap_blocks accepted=24/100 candidate=100049 feasible=False seconds=1.9
+[scene_setup] running task=swap_blocks seed=100050
+[expert_filter] running task=swap_blocks seed=100050
+[candidate] complete task=swap_blocks seed=100050 accepted=False seconds=3.5506727600004524
+[scene-plan] swap_blocks accepted=24/100 candidate=100050 feasible=False seconds=3.6
+[scene_setup] running task=swap_blocks seed=100051
+[expert_filter] running task=swap_blocks seed=100051
+[freeze_instruction] running task=swap_blocks seed=100051
+[candidate] complete task=swap_blocks seed=100051 accepted=True seconds=10.531112788943574
+[scene-plan] swap_blocks accepted=25/100 candidate=100051 feasible=True seconds=10.9
+[scene_setup] running task=swap_blocks seed=100052
+[expert_filter] running task=swap_blocks seed=100052
+[freeze_instruction] running task=swap_blocks seed=100052
+[candidate] complete task=swap_blocks seed=100052 accepted=True seconds=14.868395501980558
+[scene-plan] swap_blocks accepted=26/100 candidate=100052 feasible=True seconds=15.4
+[scene_setup] running task=swap_blocks seed=100053
+[expert_filter] running task=swap_blocks seed=100053
+[freeze_instruction] running task=swap_blocks seed=100053
+[candidate] complete task=swap_blocks seed=100053 accepted=True seconds=10.528447547927499
+[scene-plan] swap_blocks accepted=27/100 candidate=100053 feasible=True seconds=10.6
+[scene_setup] running task=swap_blocks seed=100054
+[expert_filter] running task=swap_blocks seed=100054
+[freeze_instruction] running task=swap_blocks seed=100054
+[candidate] complete task=swap_blocks seed=100054 accepted=True seconds=15.299343582009897
+[scene-plan] swap_blocks accepted=28/100 candidate=100054 feasible=True seconds=15.3
+[scene_setup] running task=swap_blocks seed=100055
+[expert_filter] running task=swap_blocks seed=100055
+[freeze_instruction] running task=swap_blocks seed=100055
+[candidate] complete task=swap_blocks seed=100055 accepted=True seconds=12.888666403014213
+[scene-plan] swap_blocks accepted=29/100 candidate=100055 feasible=True seconds=12.9
+[scene_setup] running task=swap_blocks seed=100056
+[expert_filter] running task=swap_blocks seed=100056
+[candidate] complete task=swap_blocks seed=100056 accepted=False seconds=10.34443136700429
+[scene-plan] swap_blocks accepted=29/100 candidate=100056 feasible=False seconds=10.4
+[scene_setup] running task=swap_blocks seed=100057
+[expert_filter] running task=swap_blocks seed=100057
+[freeze_instruction] running task=swap_blocks seed=100057
+[candidate] complete task=swap_blocks seed=100057 accepted=True seconds=13.897603424964473
+[scene-plan] swap_blocks accepted=30/100 candidate=100057 feasible=True seconds=13.9
+[scene_setup] running task=swap_blocks seed=100058
+[expert_filter] running task=swap_blocks seed=100058
+[freeze_instruction] running task=swap_blocks seed=100058
+[candidate] complete task=swap_blocks seed=100058 accepted=True seconds=13.033850173931569
+[scene-plan] swap_blocks accepted=31/100 candidate=100058 feasible=True seconds=13.1
+[scene_setup] running task=swap_blocks seed=100059
+[expert_filter] running task=swap_blocks seed=100059
+[freeze_instruction] running task=swap_blocks seed=100059
+[candidate] complete task=swap_blocks seed=100059 accepted=True seconds=11.31781585200224
+[scene-plan] swap_blocks accepted=32/100 candidate=100059 feasible=True seconds=11.4
+[scene_setup] running task=swap_blocks seed=100060
+[expert_filter] running task=swap_blocks seed=100060
+[candidate] complete task=swap_blocks seed=100060 accepted=False seconds=8.606800116947852
+[scene-plan] swap_blocks accepted=32/100 candidate=100060 feasible=False seconds=8.6
+[scene_setup] running task=swap_blocks seed=100061
+[expert_filter] running task=swap_blocks seed=100061
+[freeze_instruction] running task=swap_blocks seed=100061
+[candidate] complete task=swap_blocks seed=100061 accepted=True seconds=14.494623153936118
+[scene-plan] swap_blocks accepted=33/100 candidate=100061 feasible=True seconds=14.5
+[scene_setup] running task=swap_blocks seed=100062
+[expert_filter] running task=swap_blocks seed=100062
+[freeze_instruction] running task=swap_blocks seed=100062
+[candidate] complete task=swap_blocks seed=100062 accepted=True seconds=15.151371152955107
+[scene-plan] swap_blocks accepted=34/100 candidate=100062 feasible=True seconds=15.2
+[scene_setup] running task=swap_blocks seed=100063
+[expert_filter] running task=swap_blocks seed=100063
+[freeze_instruction] running task=swap_blocks seed=100063
+[candidate] complete task=swap_blocks seed=100063 accepted=True seconds=10.744398863054812
+[scene-plan] swap_blocks accepted=35/100 candidate=100063 feasible=True seconds=10.8
+[scene_setup] running task=swap_blocks seed=100064
+[expert_filter] running task=swap_blocks seed=100064
+[candidate] complete task=swap_blocks seed=100064 accepted=False seconds=4.133112065028399
+[scene-plan] swap_blocks accepted=35/100 candidate=100064 feasible=False seconds=4.3
+[scene_setup] running task=swap_blocks seed=100065
+[expert_filter] running task=swap_blocks seed=100065
+[candidate] complete task=swap_blocks seed=100065 accepted=False seconds=2.3684245799668133
+[scene-plan] swap_blocks accepted=35/100 candidate=100065 feasible=False seconds=2.4
+[scene_setup] running task=swap_blocks seed=100066
+[expert_filter] running task=swap_blocks seed=100066
+[freeze_instruction] running task=swap_blocks seed=100066
+[candidate] complete task=swap_blocks seed=100066 accepted=True seconds=10.756590722943656
+[scene-plan] swap_blocks accepted=36/100 candidate=100066 feasible=True seconds=10.8
+[scene_setup] running task=swap_blocks seed=100067
+[expert_filter] running task=swap_blocks seed=100067
+[freeze_instruction] running task=swap_blocks seed=100067
+[candidate] complete task=swap_blocks seed=100067 accepted=True seconds=12.166622519027442
+[scene-plan] swap_blocks accepted=37/100 candidate=100067 feasible=True seconds=12.2
+[scene_setup] running task=swap_blocks seed=100068
+[expert_filter] running task=swap_blocks seed=100068
+[freeze_instruction] running task=swap_blocks seed=100068
+[candidate] complete task=swap_blocks seed=100068 accepted=True seconds=11.138826512964442
+[scene-plan] swap_blocks accepted=38/100 candidate=100068 feasible=True seconds=11.2
+[scene_setup] running task=swap_blocks seed=100069
+[expert_filter] running task=swap_blocks seed=100069
+[candidate] complete task=swap_blocks seed=100069 accepted=False seconds=2.110630456940271
+[scene-plan] swap_blocks accepted=38/100 candidate=100069 feasible=False seconds=2.2
+[scene_setup] running task=swap_blocks seed=100070
+[expert_filter] running task=swap_blocks seed=100070
+[candidate] complete task=swap_blocks seed=100070 accepted=False seconds=6.583864565938711
+[scene-plan] swap_blocks accepted=38/100 candidate=100070 feasible=False seconds=6.6
+[scene_setup] running task=swap_blocks seed=100071
+[expert_filter] running task=swap_blocks seed=100071
+[freeze_instruction] running task=swap_blocks seed=100071
+[candidate] complete task=swap_blocks seed=100071 accepted=True seconds=11.26638882199768
+[scene-plan] swap_blocks accepted=39/100 candidate=100071 feasible=True seconds=11.3
+[scene_setup] running task=swap_blocks seed=100072
+[expert_filter] running task=swap_blocks seed=100072
+[candidate] complete task=swap_blocks seed=100072 accepted=False seconds=6.665631787967868
+[scene-plan] swap_blocks accepted=39/100 candidate=100072 feasible=False seconds=6.7
+[scene_setup] running task=swap_blocks seed=100073
+[expert_filter] running task=swap_blocks seed=100073
+[freeze_instruction] running task=swap_blocks seed=100073
+[candidate] complete task=swap_blocks seed=100073 accepted=True seconds=10.73736878996715
+[scene-plan] swap_blocks accepted=40/100 candidate=100073 feasible=True seconds=10.8
+[scene_setup] running task=swap_blocks seed=100074
+[expert_filter] running task=swap_blocks seed=100074
+[candidate] complete task=swap_blocks seed=100074 accepted=False seconds=2.9671824399847537
+[scene-plan] swap_blocks accepted=40/100 candidate=100074 feasible=False seconds=3.0
+[scene_setup] running task=swap_blocks seed=100075
+[expert_filter] running task=swap_blocks seed=100075
+[candidate] complete task=swap_blocks seed=100075 accepted=False seconds=1.3856271690456197
+[scene-plan] swap_blocks accepted=40/100 candidate=100075 feasible=False seconds=1.4
+[scene_setup] running task=swap_blocks seed=100076
+[expert_filter] running task=swap_blocks seed=100076
+[freeze_instruction] running task=swap_blocks seed=100076
+[candidate] complete task=swap_blocks seed=100076 accepted=True seconds=11.62803844793234
+[scene-plan] swap_blocks accepted=41/100 candidate=100076 feasible=True seconds=11.7
+[scene_setup] running task=swap_blocks seed=100077
+[expert_filter] running task=swap_blocks seed=100077
+[candidate] complete task=swap_blocks seed=100077 accepted=False seconds=1.9219270941102877
+[scene-plan] swap_blocks accepted=41/100 candidate=100077 feasible=False seconds=2.0
+[scene_setup] running task=swap_blocks seed=100078
+[expert_filter] running task=swap_blocks seed=100078
+[candidate] complete task=swap_blocks seed=100078 accepted=False seconds=3.8996122339740396
+[scene-plan] swap_blocks accepted=41/100 candidate=100078 feasible=False seconds=3.9
+[scene_setup] running task=swap_blocks seed=100079
+[expert_filter] running task=swap_blocks seed=100079
+[freeze_instruction] running task=swap_blocks seed=100079
+[candidate] complete task=swap_blocks seed=100079 accepted=True seconds=12.781788306077942
+[scene-plan] swap_blocks accepted=42/100 candidate=100079 feasible=True seconds=12.8
+[scene_setup] running task=swap_blocks seed=100080
+[expert_filter] running task=swap_blocks seed=100080
+[candidate] complete task=swap_blocks seed=100080 accepted=False seconds=7.843183432938531
+[scene-plan] swap_blocks accepted=42/100 candidate=100080 feasible=False seconds=7.9
+[scene_setup] running task=swap_blocks seed=100081
+[expert_filter] running task=swap_blocks seed=100081
+[candidate] complete task=swap_blocks seed=100081 accepted=False seconds=6.883069457020611
+[scene-plan] swap_blocks accepted=42/100 candidate=100081 feasible=False seconds=6.9
+[scene_setup] running task=swap_blocks seed=100082
+[expert_filter] running task=swap_blocks seed=100082
+[candidate] complete task=swap_blocks seed=100082 accepted=False seconds=9.878402176080272
+[scene-plan] swap_blocks accepted=42/100 candidate=100082 feasible=False seconds=9.9
+[scene_setup] running task=swap_blocks seed=100083
+[expert_filter] running task=swap_blocks seed=100083
+[freeze_instruction] running task=swap_blocks seed=100083
+[candidate] complete task=swap_blocks seed=100083 accepted=True seconds=15.62282424501609
+[scene-plan] swap_blocks accepted=43/100 candidate=100083 feasible=True seconds=15.6
+[scene_setup] running task=swap_blocks seed=100084
+[expert_filter] running task=swap_blocks seed=100084
+[freeze_instruction] running task=swap_blocks seed=100084
+[candidate] complete task=swap_blocks seed=100084 accepted=True seconds=11.910192808019929
+[scene-plan] swap_blocks accepted=44/100 candidate=100084 feasible=True seconds=11.9
+[scene_setup] running task=swap_blocks seed=100085
+[expert_filter] running task=swap_blocks seed=100085
+[freeze_instruction] running task=swap_blocks seed=100085
+[candidate] complete task=swap_blocks seed=100085 accepted=True seconds=14.975865129032172
+[scene-plan] swap_blocks accepted=45/100 candidate=100085 feasible=True seconds=15.1
+[scene_setup] running task=swap_blocks seed=100086
+[expert_filter] running task=swap_blocks seed=100086
+[freeze_instruction] running task=swap_blocks seed=100086
+[candidate] complete task=swap_blocks seed=100086 accepted=True seconds=11.60699152003508
+[scene-plan] swap_blocks accepted=46/100 candidate=100086 feasible=True seconds=11.6
+[scene_setup] running task=swap_blocks seed=100087
+[expert_filter] running task=swap_blocks seed=100087
+[candidate] complete task=swap_blocks seed=100087 accepted=False seconds=5.039009038009681
+[scene-plan] swap_blocks accepted=46/100 candidate=100087 feasible=False seconds=5.1
+[scene_setup] running task=swap_blocks seed=100088
+[expert_filter] running task=swap_blocks seed=100088
+[freeze_instruction] running task=swap_blocks seed=100088
+[candidate] complete task=swap_blocks seed=100088 accepted=True seconds=10.142708821920678
+[scene-plan] swap_blocks accepted=47/100 candidate=100088 feasible=True seconds=10.2
+[scene_setup] running task=swap_blocks seed=100089
+[expert_filter] running task=swap_blocks seed=100089
+[freeze_instruction] running task=swap_blocks seed=100089
+[candidate] complete task=swap_blocks seed=100089 accepted=True seconds=14.822193201980554
+[scene-plan] swap_blocks accepted=48/100 candidate=100089 feasible=True seconds=14.8
+[scene_setup] running task=swap_blocks seed=100090
+[expert_filter] running task=swap_blocks seed=100090
+[freeze_instruction] running task=swap_blocks seed=100090
+[candidate] complete task=swap_blocks seed=100090 accepted=True seconds=12.411294060060754
+[scene-plan] swap_blocks accepted=49/100 candidate=100090 feasible=True seconds=12.4
+[scene_setup] running task=swap_blocks seed=100091
+[expert_filter] running task=swap_blocks seed=100091
+[candidate] complete task=swap_blocks seed=100091 accepted=False seconds=8.513038318953477
+[scene-plan] swap_blocks accepted=49/100 candidate=100091 feasible=False seconds=8.5
+[scene_setup] running task=swap_blocks seed=100092
+[expert_filter] running task=swap_blocks seed=100092
+[candidate] complete task=swap_blocks seed=100092 accepted=False seconds=5.403896491974592
+[scene-plan] swap_blocks accepted=49/100 candidate=100092 feasible=False seconds=5.4
+[scene_setup] running task=swap_blocks seed=100093
+[expert_filter] running task=swap_blocks seed=100093
+[freeze_instruction] running task=swap_blocks seed=100093
+[candidate] complete task=swap_blocks seed=100093 accepted=True seconds=9.87690760102123
+[scene-plan] swap_blocks accepted=50/100 candidate=100093 feasible=True seconds=9.9
+[scene_setup] running task=swap_blocks seed=100094
+[expert_filter] running task=swap_blocks seed=100094
+[freeze_instruction] running task=swap_blocks seed=100094
+[candidate] complete task=swap_blocks seed=100094 accepted=True seconds=12.334489734028466
+[scene-plan] swap_blocks accepted=51/100 candidate=100094 feasible=True seconds=12.4
+[scene_setup] running task=swap_blocks seed=100095
+[expert_filter] running task=swap_blocks seed=100095
+[freeze_instruction] running task=swap_blocks seed=100095
+[candidate] complete task=swap_blocks seed=100095 accepted=True seconds=15.890648877015337
+[scene-plan] swap_blocks accepted=52/100 candidate=100095 feasible=True seconds=15.9
+[scene_setup] running task=swap_blocks seed=100096
+[expert_filter] running task=swap_blocks seed=100096
+[candidate] complete task=swap_blocks seed=100096 accepted=False seconds=1.656837703078054
+[scene-plan] swap_blocks accepted=52/100 candidate=100096 feasible=False seconds=1.7
+[scene_setup] running task=swap_blocks seed=100097
+[expert_filter] running task=swap_blocks seed=100097
+[candidate] complete task=swap_blocks seed=100097 accepted=False seconds=11.678343459963799
+[scene-plan] swap_blocks accepted=52/100 candidate=100097 feasible=False seconds=11.7
+[scene_setup] running task=swap_blocks seed=100098
+[expert_filter] running task=swap_blocks seed=100098
+[candidate] complete task=swap_blocks seed=100098 accepted=False seconds=2.065302183968015
+[scene-plan] swap_blocks accepted=52/100 candidate=100098 feasible=False seconds=2.1
+[scene_setup] running task=swap_blocks seed=100099
+[expert_filter] running task=swap_blocks seed=100099
+[candidate] complete task=swap_blocks seed=100099 accepted=False seconds=5.203508018050343
+[scene-plan] swap_blocks accepted=52/100 candidate=100099 feasible=False seconds=5.2
+[scene_setup] running task=swap_blocks seed=100100
+[expert_filter] running task=swap_blocks seed=100100
+[candidate] complete task=swap_blocks seed=100100 accepted=False seconds=1.3139270590618253
+[scene-plan] swap_blocks accepted=52/100 candidate=100100 feasible=False seconds=1.4
+[scene_setup] running task=swap_blocks seed=100101
+[expert_filter] running task=swap_blocks seed=100101
+[candidate] complete task=swap_blocks seed=100101 accepted=False seconds=6.539007196086459
+[scene-plan] swap_blocks accepted=52/100 candidate=100101 feasible=False seconds=6.6
+[scene_setup] running task=swap_blocks seed=100102
+[expert_filter] running task=swap_blocks seed=100102
+[freeze_instruction] running task=swap_blocks seed=100102
+[candidate] complete task=swap_blocks seed=100102 accepted=True seconds=12.770212018978782
+[scene-plan] swap_blocks accepted=53/100 candidate=100102 feasible=True seconds=12.8
+[scene_setup] running task=swap_blocks seed=100103
+[expert_filter] running task=swap_blocks seed=100103
+[freeze_instruction] running task=swap_blocks seed=100103
+[candidate] complete task=swap_blocks seed=100103 accepted=True seconds=15.556978586013429
+[scene-plan] swap_blocks accepted=54/100 candidate=100103 feasible=True seconds=15.6
+[scene_setup] running task=swap_blocks seed=100104
+[expert_filter] running task=swap_blocks seed=100104
+[freeze_instruction] running task=swap_blocks seed=100104
+[candidate] complete task=swap_blocks seed=100104 accepted=True seconds=10.071059876005165
+[scene-plan] swap_blocks accepted=55/100 candidate=100104 feasible=True seconds=10.1
+[scene_setup] running task=swap_blocks seed=100105
+[expert_filter] running task=swap_blocks seed=100105
+[candidate] complete task=swap_blocks seed=100105 accepted=False seconds=1.3154387709219009
+[scene-plan] swap_blocks accepted=55/100 candidate=100105 feasible=False seconds=1.3
+[scene_setup] running task=swap_blocks seed=100106
+[expert_filter] running task=swap_blocks seed=100106
+[freeze_instruction] running task=swap_blocks seed=100106
+[candidate] complete task=swap_blocks seed=100106 accepted=True seconds=10.383057600003667
+[scene-plan] swap_blocks accepted=56/100 candidate=100106 feasible=True seconds=10.4
+[scene_setup] running task=swap_blocks seed=100107
+[expert_filter] running task=swap_blocks seed=100107
+[candidate] complete task=swap_blocks seed=100107 accepted=False seconds=6.2194920720066875
+[scene-plan] swap_blocks accepted=56/100 candidate=100107 feasible=False seconds=6.3
+[scene_setup] running task=swap_blocks seed=100108
+[expert_filter] running task=swap_blocks seed=100108
+[candidate] complete task=swap_blocks seed=100108 accepted=False seconds=2.755199517006986
+[scene-plan] swap_blocks accepted=56/100 candidate=100108 feasible=False seconds=2.8
+[scene_setup] running task=swap_blocks seed=100109
+[expert_filter] running task=swap_blocks seed=100109
+[candidate] complete task=swap_blocks seed=100109 accepted=False seconds=2.99753494001925
+[scene-plan] swap_blocks accepted=56/100 candidate=100109 feasible=False seconds=3.0
+[scene_setup] running task=swap_blocks seed=100110
+[expert_filter] running task=swap_blocks seed=100110
+[candidate] complete task=swap_blocks seed=100110 accepted=False seconds=4.456028897082433
+[scene-plan] swap_blocks accepted=56/100 candidate=100110 feasible=False seconds=4.5
+[scene_setup] running task=swap_blocks seed=100111
+[expert_filter] running task=swap_blocks seed=100111
+[candidate] complete task=swap_blocks seed=100111 accepted=False seconds=5.850387304089963
+[scene-plan] swap_blocks accepted=56/100 candidate=100111 feasible=False seconds=5.9
+[scene_setup] running task=swap_blocks seed=100112
+[expert_filter] running task=swap_blocks seed=100112
+[freeze_instruction] running task=swap_blocks seed=100112
+[candidate] complete task=swap_blocks seed=100112 accepted=True seconds=11.828770846012048
+[scene-plan] swap_blocks accepted=57/100 candidate=100112 feasible=True seconds=11.9
+[scene_setup] running task=swap_blocks seed=100113
+[expert_filter] running task=swap_blocks seed=100113
+[freeze_instruction] running task=swap_blocks seed=100113
+[candidate] complete task=swap_blocks seed=100113 accepted=True seconds=16.44260002905503
+[scene-plan] swap_blocks accepted=58/100 candidate=100113 feasible=True seconds=16.5
+[scene_setup] running task=swap_blocks seed=100114
+[expert_filter] running task=swap_blocks seed=100114
+[freeze_instruction] running task=swap_blocks seed=100114
+[candidate] complete task=swap_blocks seed=100114 accepted=True seconds=10.984582311008126
+[scene-plan] swap_blocks accepted=59/100 candidate=100114 feasible=True seconds=11.1
+[scene_setup] running task=swap_blocks seed=100115
+[expert_filter] running task=swap_blocks seed=100115
+[freeze_instruction] running task=swap_blocks seed=100115
+[candidate] complete task=swap_blocks seed=100115 accepted=True seconds=13.211975858081132
+[scene-plan] swap_blocks accepted=60/100 candidate=100115 feasible=True seconds=13.3
+[scene_setup] running task=swap_blocks seed=100116
+[expert_filter] running task=swap_blocks seed=100116
+[candidate] complete task=swap_blocks seed=100116 accepted=False seconds=7.173198246979155
+[scene-plan] swap_blocks accepted=60/100 candidate=100116 feasible=False seconds=7.2
+[scene_setup] running task=swap_blocks seed=100117
+[expert_filter] running task=swap_blocks seed=100117
+[candidate] complete task=swap_blocks seed=100117 accepted=False seconds=1.8219990150537342
+[scene-plan] swap_blocks accepted=60/100 candidate=100117 feasible=False seconds=2.0
+[scene_setup] running task=swap_blocks seed=100118
+[expert_filter] running task=swap_blocks seed=100118
+[candidate] complete task=swap_blocks seed=100118 accepted=False seconds=6.782827828079462
+[scene-plan] swap_blocks accepted=60/100 candidate=100118 feasible=False seconds=6.9
+[scene_setup] running task=swap_blocks seed=100119
+[expert_filter] running task=swap_blocks seed=100119
+[freeze_instruction] running task=swap_blocks seed=100119
+[candidate] complete task=swap_blocks seed=100119 accepted=True seconds=10.627726576989517
+[scene-plan] swap_blocks accepted=61/100 candidate=100119 feasible=True seconds=10.7
+[scene_setup] running task=swap_blocks seed=100120
+[expert_filter] running task=swap_blocks seed=100120
+[candidate] complete task=swap_blocks seed=100120 accepted=False seconds=8.451150075998157
+[scene-plan] swap_blocks accepted=61/100 candidate=100120 feasible=False seconds=8.5
+[scene_setup] running task=swap_blocks seed=100121
+[expert_filter] running task=swap_blocks seed=100121
+[candidate] complete task=swap_blocks seed=100121 accepted=False seconds=4.236650289036334
+[scene-plan] swap_blocks accepted=61/100 candidate=100121 feasible=False seconds=4.3
+[scene_setup] running task=swap_blocks seed=100122
+[expert_filter] running task=swap_blocks seed=100122
+[candidate] complete task=swap_blocks seed=100122 accepted=False seconds=7.353142234031111
+[scene-plan] swap_blocks accepted=61/100 candidate=100122 feasible=False seconds=7.4
+[scene_setup] running task=swap_blocks seed=100123
+[expert_filter] running task=swap_blocks seed=100123
+[candidate] complete task=swap_blocks seed=100123 accepted=False seconds=4.428795026033185
+[scene-plan] swap_blocks accepted=61/100 candidate=100123 feasible=False seconds=4.7
+[scene_setup] running task=swap_blocks seed=100124
+[expert_filter] running task=swap_blocks seed=100124
+[candidate] complete task=swap_blocks seed=100124 accepted=False seconds=3.128632453037426
+[scene-plan] swap_blocks accepted=61/100 candidate=100124 feasible=False seconds=3.2
+[scene_setup] running task=swap_blocks seed=100125
+[expert_filter] running task=swap_blocks seed=100125
+[candidate] complete task=swap_blocks seed=100125 accepted=False seconds=2.949827688978985
+[scene-plan] swap_blocks accepted=61/100 candidate=100125 feasible=False seconds=3.0
+[scene_setup] running task=swap_blocks seed=100126
+[expert_filter] running task=swap_blocks seed=100126
+[candidate] complete task=swap_blocks seed=100126 accepted=False seconds=1.2751175729790702
+[scene-plan] swap_blocks accepted=61/100 candidate=100126 feasible=False seconds=1.3
+[scene_setup] running task=swap_blocks seed=100127
+[expert_filter] running task=swap_blocks seed=100127
+[freeze_instruction] running task=swap_blocks seed=100127
+[candidate] complete task=swap_blocks seed=100127 accepted=True seconds=10.331010314985178
+[scene-plan] swap_blocks accepted=62/100 candidate=100127 feasible=True seconds=10.4
+[scene_setup] running task=swap_blocks seed=100128
+[expert_filter] running task=swap_blocks seed=100128
+[freeze_instruction] running task=swap_blocks seed=100128
+[candidate] complete task=swap_blocks seed=100128 accepted=True seconds=15.318890102906153
+[scene-plan] swap_blocks accepted=63/100 candidate=100128 feasible=True seconds=15.3
+[scene_setup] running task=swap_blocks seed=100129
+[expert_filter] running task=swap_blocks seed=100129
+[freeze_instruction] running task=swap_blocks seed=100129
+[candidate] complete task=swap_blocks seed=100129 accepted=True seconds=16.26339142001234
+[scene-plan] swap_blocks accepted=64/100 candidate=100129 feasible=True seconds=16.3
+[scene_setup] running task=swap_blocks seed=100130
+[expert_filter] running task=swap_blocks seed=100130
+[candidate] complete task=swap_blocks seed=100130 accepted=False seconds=2.867138331057504
+[scene-plan] swap_blocks accepted=64/100 candidate=100130 feasible=False seconds=2.9
+[scene_setup] running task=swap_blocks seed=100131
+[expert_filter] running task=swap_blocks seed=100131
+[candidate] complete task=swap_blocks seed=100131 accepted=False seconds=3.9670194319915026
+[scene-plan] swap_blocks accepted=64/100 candidate=100131 feasible=False seconds=4.0
+[scene_setup] running task=swap_blocks seed=100132
+[expert_filter] running task=swap_blocks seed=100132
+[freeze_instruction] running task=swap_blocks seed=100132
+[candidate] complete task=swap_blocks seed=100132 accepted=True seconds=10.889487643027678
+[scene-plan] swap_blocks accepted=65/100 candidate=100132 feasible=True seconds=10.9
+[scene_setup] running task=swap_blocks seed=100133
+[expert_filter] running task=swap_blocks seed=100133
+[freeze_instruction] running task=swap_blocks seed=100133
+[candidate] complete task=swap_blocks seed=100133 accepted=True seconds=9.940105148940347
+[scene-plan] swap_blocks accepted=66/100 candidate=100133 feasible=True seconds=10.0
+[scene_setup] running task=swap_blocks seed=100134
+[expert_filter] running task=swap_blocks seed=100134
+[freeze_instruction] running task=swap_blocks seed=100134
+[candidate] complete task=swap_blocks seed=100134 accepted=True seconds=10.966512399027124
+[scene-plan] swap_blocks accepted=67/100 candidate=100134 feasible=True seconds=11.0
+[scene_setup] running task=swap_blocks seed=100135
+[expert_filter] running task=swap_blocks seed=100135
+[candidate] complete task=swap_blocks seed=100135 accepted=False seconds=1.3945776469772682
+[scene-plan] swap_blocks accepted=67/100 candidate=100135 feasible=False seconds=1.9
+[scene_setup] running task=swap_blocks seed=100136
+[expert_filter] running task=swap_blocks seed=100136
+[freeze_instruction] running task=swap_blocks seed=100136
+[candidate] complete task=swap_blocks seed=100136 accepted=True seconds=12.672164952964522
+[scene-plan] swap_blocks accepted=68/100 candidate=100136 feasible=True seconds=12.7
+[scene_setup] running task=swap_blocks seed=100137
+[expert_filter] running task=swap_blocks seed=100137
+[freeze_instruction] running task=swap_blocks seed=100137
+[candidate] complete task=swap_blocks seed=100137 accepted=True seconds=14.654560026014224
+[scene-plan] swap_blocks accepted=69/100 candidate=100137 feasible=True seconds=14.7
+[scene_setup] running task=swap_blocks seed=100138
+[expert_filter] running task=swap_blocks seed=100138
+[freeze_instruction] running task=swap_blocks seed=100138
+[candidate] complete task=swap_blocks seed=100138 accepted=True seconds=12.437965072109364
+[scene-plan] swap_blocks accepted=70/100 candidate=100138 feasible=True seconds=12.5
+[scene_setup] running task=swap_blocks seed=100139
+[expert_filter] running task=swap_blocks seed=100139
+[freeze_instruction] running task=swap_blocks seed=100139
+[candidate] complete task=swap_blocks seed=100139 accepted=True seconds=17.08424417290371
+[scene-plan] swap_blocks accepted=71/100 candidate=100139 feasible=True seconds=17.1
+[scene_setup] running task=swap_blocks seed=100140
+[expert_filter] running task=swap_blocks seed=100140
+[candidate] complete task=swap_blocks seed=100140 accepted=False seconds=3.1957162379985675
+[scene-plan] swap_blocks accepted=71/100 candidate=100140 feasible=False seconds=3.2
+[scene_setup] running task=swap_blocks seed=100141
+[expert_filter] running task=swap_blocks seed=100141
+[candidate] complete task=swap_blocks seed=100141 accepted=False seconds=3.769072270952165
+[scene-plan] swap_blocks accepted=71/100 candidate=100141 feasible=False seconds=3.9
+[scene_setup] running task=swap_blocks seed=100142
+[expert_filter] running task=swap_blocks seed=100142
+[freeze_instruction] running task=swap_blocks seed=100142
+[candidate] complete task=swap_blocks seed=100142 accepted=True seconds=10.662257445044816
+[scene-plan] swap_blocks accepted=72/100 candidate=100142 feasible=True seconds=10.8
+[scene_setup] running task=swap_blocks seed=100143
+[expert_filter] running task=swap_blocks seed=100143
+[freeze_instruction] running task=swap_blocks seed=100143
+[candidate] complete task=swap_blocks seed=100143 accepted=True seconds=13.975831207935698
+[scene-plan] swap_blocks accepted=73/100 candidate=100143 feasible=True seconds=14.0
+[scene_setup] running task=swap_blocks seed=100144
+[expert_filter] running task=swap_blocks seed=100144
+[candidate] complete task=swap_blocks seed=100144 accepted=False seconds=2.6604935119394213
+[scene-plan] swap_blocks accepted=73/100 candidate=100144 feasible=False seconds=2.7
+[scene_setup] running task=swap_blocks seed=100145
+[expert_filter] running task=swap_blocks seed=100145
+[freeze_instruction] running task=swap_blocks seed=100145
+[candidate] complete task=swap_blocks seed=100145 accepted=True seconds=15.359198604011908
+[scene-plan] swap_blocks accepted=74/100 candidate=100145 feasible=True seconds=15.4
+[scene_setup] running task=swap_blocks seed=100146
+[expert_filter] running task=swap_blocks seed=100146
+[freeze_instruction] running task=swap_blocks seed=100146
+[candidate] complete task=swap_blocks seed=100146 accepted=True seconds=11.569452009978704
+[scene-plan] swap_blocks accepted=75/100 candidate=100146 feasible=True seconds=11.6
+[scene_setup] running task=swap_blocks seed=100147
+[expert_filter] running task=swap_blocks seed=100147
+[freeze_instruction] running task=swap_blocks seed=100147
+[candidate] complete task=swap_blocks seed=100147 accepted=True seconds=10.79343906394206
+[scene-plan] swap_blocks accepted=76/100 candidate=100147 feasible=True seconds=10.8
+[scene_setup] running task=swap_blocks seed=100148
+[expert_filter] running task=swap_blocks seed=100148
+[freeze_instruction] running task=swap_blocks seed=100148
+[candidate] complete task=swap_blocks seed=100148 accepted=True seconds=10.862540943082422
+[scene-plan] swap_blocks accepted=77/100 candidate=100148 feasible=True seconds=10.9
+[scene_setup] running task=swap_blocks seed=100149
+[expert_filter] running task=swap_blocks seed=100149
+[freeze_instruction] running task=swap_blocks seed=100149
+[candidate] complete task=swap_blocks seed=100149 accepted=True seconds=15.513296666089445
+[scene-plan] swap_blocks accepted=78/100 candidate=100149 feasible=True seconds=15.5
+[scene_setup] running task=swap_blocks seed=100150
+[expert_filter] running task=swap_blocks seed=100150
+[freeze_instruction] running task=swap_blocks seed=100150
+[candidate] complete task=swap_blocks seed=100150 accepted=True seconds=15.37339870701544
+[scene-plan] swap_blocks accepted=79/100 candidate=100150 feasible=True seconds=15.4
+[scene_setup] running task=swap_blocks seed=100151
+[expert_filter] running task=swap_blocks seed=100151
+[freeze_instruction] running task=swap_blocks seed=100151
+[candidate] complete task=swap_blocks seed=100151 accepted=True seconds=13.585531999007799
+[scene-plan] swap_blocks accepted=80/100 candidate=100151 feasible=True seconds=13.6
+[scene_setup] running task=swap_blocks seed=100152
+[expert_filter] running task=swap_blocks seed=100152
+[candidate] complete task=swap_blocks seed=100152 accepted=False seconds=1.9661363650811836
+[scene-plan] swap_blocks accepted=80/100 candidate=100152 feasible=False seconds=2.0
+[scene_setup] running task=swap_blocks seed=100153
+[expert_filter] running task=swap_blocks seed=100153
+[candidate] complete task=swap_blocks seed=100153 accepted=False seconds=4.216890785028227
+[scene-plan] swap_blocks accepted=80/100 candidate=100153 feasible=False seconds=4.4
+[scene_setup] running task=swap_blocks seed=100154
+[expert_filter] running task=swap_blocks seed=100154
+[freeze_instruction] running task=swap_blocks seed=100154
+[candidate] complete task=swap_blocks seed=100154 accepted=True seconds=9.837394388043322
+[scene-plan] swap_blocks accepted=81/100 candidate=100154 feasible=True seconds=9.9
+[scene_setup] running task=swap_blocks seed=100155
+[expert_filter] running task=swap_blocks seed=100155
+[candidate] complete task=swap_blocks seed=100155 accepted=False seconds=4.198071883060038
+[scene-plan] swap_blocks accepted=81/100 candidate=100155 feasible=False seconds=4.2
+[scene_setup] running task=swap_blocks seed=100156
+[expert_filter] running task=swap_blocks seed=100156
+[freeze_instruction] running task=swap_blocks seed=100156
+[candidate] complete task=swap_blocks seed=100156 accepted=True seconds=10.735686838044785
+[scene-plan] swap_blocks accepted=82/100 candidate=100156 feasible=True seconds=10.8
+[scene_setup] running task=swap_blocks seed=100157
+[expert_filter] running task=swap_blocks seed=100157
+[freeze_instruction] running task=swap_blocks seed=100157
+[candidate] complete task=swap_blocks seed=100157 accepted=True seconds=12.589717668946832
+[scene-plan] swap_blocks accepted=83/100 candidate=100157 feasible=True seconds=12.8
+[scene_setup] running task=swap_blocks seed=100158
+[expert_filter] running task=swap_blocks seed=100158
+[freeze_instruction] running task=swap_blocks seed=100158
+[candidate] complete task=swap_blocks seed=100158 accepted=True seconds=11.527731553069316
+[scene-plan] swap_blocks accepted=84/100 candidate=100158 feasible=True seconds=11.6
+[scene_setup] running task=swap_blocks seed=100159
+[expert_filter] running task=swap_blocks seed=100159
+[candidate] complete task=swap_blocks seed=100159 accepted=False seconds=9.89512599306181
+[scene-plan] swap_blocks accepted=84/100 candidate=100159 feasible=False seconds=10.1
+[scene_setup] running task=swap_blocks seed=100160
+[expert_filter] running task=swap_blocks seed=100160
+[candidate] complete task=swap_blocks seed=100160 accepted=False seconds=6.709672175929882
+[scene-plan] swap_blocks accepted=84/100 candidate=100160 feasible=False seconds=6.7
+[scene_setup] running task=swap_blocks seed=100161
+[expert_filter] running task=swap_blocks seed=100161
+[candidate] complete task=swap_blocks seed=100161 accepted=False seconds=8.969835235970095
+[scene-plan] swap_blocks accepted=84/100 candidate=100161 feasible=False seconds=9.0
+[scene_setup] running task=swap_blocks seed=100162
+[expert_filter] running task=swap_blocks seed=100162
+[freeze_instruction] running task=swap_blocks seed=100162
+[candidate] complete task=swap_blocks seed=100162 accepted=True seconds=13.30609116400592
+[scene-plan] swap_blocks accepted=85/100 candidate=100162 feasible=True seconds=13.3
+[scene_setup] running task=swap_blocks seed=100163
+[expert_filter] running task=swap_blocks seed=100163
+[freeze_instruction] running task=swap_blocks seed=100163
+[candidate] complete task=swap_blocks seed=100163 accepted=True seconds=10.400413461960852
+[scene-plan] swap_blocks accepted=86/100 candidate=100163 feasible=True seconds=10.4
+[scene_setup] running task=swap_blocks seed=100164
+[expert_filter] running task=swap_blocks seed=100164
+[candidate] complete task=swap_blocks seed=100164 accepted=False seconds=6.993310648947954
+[scene-plan] swap_blocks accepted=86/100 candidate=100164 feasible=False seconds=7.0
+[scene_setup] running task=swap_blocks seed=100165
+[expert_filter] running task=swap_blocks seed=100165
+[freeze_instruction] running task=swap_blocks seed=100165
+[candidate] complete task=swap_blocks seed=100165 accepted=True seconds=12.77007466100622
+[scene-plan] swap_blocks accepted=87/100 candidate=100165 feasible=True seconds=12.9
+[scene_setup] running task=swap_blocks seed=100166
+[expert_filter] running task=swap_blocks seed=100166
+[freeze_instruction] running task=swap_blocks seed=100166
+[candidate] complete task=swap_blocks seed=100166 accepted=True seconds=13.017287636059336
+[scene-plan] swap_blocks accepted=88/100 candidate=100166 feasible=True seconds=13.1
+[scene_setup] running task=swap_blocks seed=100167
+[expert_filter] running task=swap_blocks seed=100167
+[candidate] complete task=swap_blocks seed=100167 accepted=False seconds=3.0134723319206387
+[scene-plan] swap_blocks accepted=88/100 candidate=100167 feasible=False seconds=3.1
+[scene_setup] running task=swap_blocks seed=100168
+[expert_filter] running task=swap_blocks seed=100168
+[candidate] complete task=swap_blocks seed=100168 accepted=False seconds=1.470982120023109
+[scene-plan] swap_blocks accepted=88/100 candidate=100168 feasible=False seconds=1.5
+[scene_setup] running task=swap_blocks seed=100169
+[expert_filter] running task=swap_blocks seed=100169
+[freeze_instruction] running task=swap_blocks seed=100169
+[candidate] complete task=swap_blocks seed=100169 accepted=True seconds=12.762140729930252
+[scene-plan] swap_blocks accepted=89/100 candidate=100169 feasible=True seconds=12.8
+[scene_setup] running task=swap_blocks seed=100170
+[expert_filter] running task=swap_blocks seed=100170
+[freeze_instruction] running task=swap_blocks seed=100170
+[candidate] complete task=swap_blocks seed=100170 accepted=True seconds=15.585177295957692
+[scene-plan] swap_blocks accepted=90/100 candidate=100170 feasible=True seconds=15.7
+[scene_setup] running task=swap_blocks seed=100171
+[expert_filter] running task=swap_blocks seed=100171
+[freeze_instruction] running task=swap_blocks seed=100171
+[candidate] complete task=swap_blocks seed=100171 accepted=True seconds=11.299200225039385
+[scene-plan] swap_blocks accepted=91/100 candidate=100171 feasible=True seconds=11.3
+[scene_setup] running task=swap_blocks seed=100172
+[expert_filter] running task=swap_blocks seed=100172
+[candidate] complete task=swap_blocks seed=100172 accepted=False seconds=2.3116112429415807
+[scene-plan] swap_blocks accepted=91/100 candidate=100172 feasible=False seconds=2.4
+[scene_setup] running task=swap_blocks seed=100173
+[expert_filter] running task=swap_blocks seed=100173
+[freeze_instruction] running task=swap_blocks seed=100173
+[candidate] complete task=swap_blocks seed=100173 accepted=True seconds=14.624772589071654
+[scene-plan] swap_blocks accepted=92/100 candidate=100173 feasible=True seconds=14.7
+[scene_setup] running task=swap_blocks seed=100174
+[expert_filter] running task=swap_blocks seed=100174
+[candidate] complete task=swap_blocks seed=100174 accepted=False seconds=5.7521731309825554
+[scene-plan] swap_blocks accepted=92/100 candidate=100174 feasible=False seconds=5.8
+[scene_setup] running task=swap_blocks seed=100175
+[expert_filter] running task=swap_blocks seed=100175
+[freeze_instruction] running task=swap_blocks seed=100175
+[candidate] complete task=swap_blocks seed=100175 accepted=True seconds=12.32807472301647
+[scene-plan] swap_blocks accepted=93/100 candidate=100175 feasible=True seconds=12.4
+[scene_setup] running task=swap_blocks seed=100176
+[expert_filter] running task=swap_blocks seed=100176
+[freeze_instruction] running task=swap_blocks seed=100176
+[candidate] complete task=swap_blocks seed=100176 accepted=True seconds=11.449443598976359
+[scene-plan] swap_blocks accepted=94/100 candidate=100176 feasible=True seconds=11.5
+[scene_setup] running task=swap_blocks seed=100177
+[expert_filter] running task=swap_blocks seed=100177
+[freeze_instruction] running task=swap_blocks seed=100177
+[candidate] complete task=swap_blocks seed=100177 accepted=True seconds=11.606823631911539
+[scene-plan] swap_blocks accepted=95/100 candidate=100177 feasible=True seconds=11.6
+[scene_setup] running task=swap_blocks seed=100178
+[expert_filter] running task=swap_blocks seed=100178
+[freeze_instruction] running task=swap_blocks seed=100178
+[candidate] complete task=swap_blocks seed=100178 accepted=True seconds=10.40620965801645
+[scene-plan] swap_blocks accepted=96/100 candidate=100178 feasible=True seconds=10.4
+[scene_setup] running task=swap_blocks seed=100179
+[expert_filter] running task=swap_blocks seed=100179
+[freeze_instruction] running task=swap_blocks seed=100179
+[candidate] complete task=swap_blocks seed=100179 accepted=True seconds=13.110532602993771
+[scene-plan] swap_blocks accepted=97/100 candidate=100179 feasible=True seconds=13.2
+[scene_setup] running task=swap_blocks seed=100180
+[expert_filter] running task=swap_blocks seed=100180
+[candidate] complete task=swap_blocks seed=100180 accepted=False seconds=1.580161681980826
+[scene-plan] swap_blocks accepted=97/100 candidate=100180 feasible=False seconds=1.6
+[scene_setup] running task=swap_blocks seed=100181
+[expert_filter] running task=swap_blocks seed=100181
+[candidate] complete task=swap_blocks seed=100181 accepted=False seconds=8.704843537067063
+[scene-plan] swap_blocks accepted=97/100 candidate=100181 feasible=False seconds=8.7
+[scene_setup] running task=swap_blocks seed=100182
+[expert_filter] running task=swap_blocks seed=100182
+[freeze_instruction] running task=swap_blocks seed=100182
+[candidate] complete task=swap_blocks seed=100182 accepted=True seconds=11.542308419942856
+[scene-plan] swap_blocks accepted=98/100 candidate=100182 feasible=True seconds=11.6
+[scene_setup] running task=swap_blocks seed=100183
+[expert_filter] running task=swap_blocks seed=100183
+[candidate] complete task=swap_blocks seed=100183 accepted=False seconds=2.6580678489990532
+[scene-plan] swap_blocks accepted=98/100 candidate=100183 feasible=False seconds=2.7
+[scene_setup] running task=swap_blocks seed=100184
+[expert_filter] running task=swap_blocks seed=100184
+[candidate] complete task=swap_blocks seed=100184 accepted=False seconds=3.629543124930933
+[scene-plan] swap_blocks accepted=98/100 candidate=100184 feasible=False seconds=3.7
+[scene_setup] running task=swap_blocks seed=100185
+[expert_filter] running task=swap_blocks seed=100185
+[freeze_instruction] running task=swap_blocks seed=100185
+[candidate] complete task=swap_blocks seed=100185 accepted=True seconds=11.802772997063585
+[scene-plan] swap_blocks accepted=99/100 candidate=100185 feasible=True seconds=11.8
+[scene_setup] running task=swap_blocks seed=100186
+[expert_filter] running task=swap_blocks seed=100186
+[candidate] complete task=swap_blocks seed=100186 accepted=False seconds=1.3273220569826663
+[scene-plan] swap_blocks accepted=99/100 candidate=100186 feasible=False seconds=1.4
+[scene_setup] running task=swap_blocks seed=100187
+[expert_filter] running task=swap_blocks seed=100187
+[freeze_instruction] running task=swap_blocks seed=100187
+[candidate] complete task=swap_blocks seed=100187 accepted=True seconds=12.213033025036566
+[scene-plan] swap_blocks accepted=100/100 candidate=100187 feasible=True seconds=12.3
+Data has been saved to eval_result/swap_blocks/deploy_policy/demo_clean/memory_s1_scene_plan/2026-12-07 12:46:19/_result.txt
+[plan] 2026-12-07 13:14:21 swap_blocks: complete=True scenes=100
+swap_blocks: /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_swap_blocks/swap_blocks.json complete (100 scenes, next seed 100188)
+swap_blocks: /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_swap_blocks/swap_blocks.json complete (100 scenes, next seed 100188)

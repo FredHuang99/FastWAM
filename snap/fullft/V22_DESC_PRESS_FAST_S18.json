@@ -1,0 +1,24 @@
+{
+ "run": "plan v22 described: v24:press_fast_s18_e30 beside e17:press_fast_e30 (press_button)",
+ "reference": "e17:press_fast_e30",
+ "reference_success": 26,
+ "items": {
+  "v24:press_fast_s18_e30": {
+   "finished": 100,
+   "success": 6,
+   "against_reference": {
+    "scenes": 100,
+    "new": 6,
+    "ref": 26,
+    "D": -0.2,
+    "ci95": [
+     -0.29,
+     -0.11
+    ],
+    "only_new": 3,
+    "only_ref": 23
+   }
+  }
+ },
+ "verdict": "DESCRIBED"
+}

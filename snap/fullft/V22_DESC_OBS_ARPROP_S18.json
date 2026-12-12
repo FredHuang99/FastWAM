@@ -1,0 +1,24 @@
+{
+ "run": "plan v22 described: v24:obs_arprop_s18_e30 beside e6:obs_arprop_e30 (observe_and_pickup)",
+ "reference": "e6:obs_arprop_e30",
+ "reference_success": 16,
+ "items": {
+  "v24:obs_arprop_s18_e30": {
+   "finished": 100,
+   "success": 16,
+   "against_reference": {
+    "scenes": 100,
+    "new": 16,
+    "ref": 16,
+    "D": 0.0,
+    "ci95": [
+     -0.07,
+     0.07
+    ],
+    "only_new": 7,
+    "only_ref": 7
+   }
+  }
+ },
+ "verdict": "DESCRIBED"
+}

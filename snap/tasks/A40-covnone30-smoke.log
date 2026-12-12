@@ -1,0 +1,100 @@
+
+[queue5] 2026-12-11 22:34:57 $ /opt/mwam/bin/python -m fastwam.memory_v2.online run --checkpoint /workspace/FastWAM-memory2/outputs/fullft/exports/cover_none_e30/export_e30.pt --label cover_none_e30_smoke --modes on --scenes /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed42_n100_cover_blocks --output /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/e6smoke --tasks cover_blocks --execute 8 --limit 1
+[dense] WARNING runtime packages differ from the dense preparation receipt (cache is read, not re-encoded): {"python": {"recorded": "3.12.3 (main, Aug 14 2025, 17:47:21) [GCC 13.3.0]", "actual": "3.12.3 (main, Nov  6 2024, 18:32:19) [GCC 13.2.0]"}, "packages.Pillow": {"recorded": "12.0.0", "actual": "11.0.0"}, "packages.numpy": {"recorded": "2.1.0", "actual": "1.26.4"}, "packages.torch": {"recorded": "2.10.0a0+b558c986e8.nv25.11", "actual": "2.6.0a0+df5bbc09d1.nv24.12"}, "packages.torchvision": {"recorded": "0.25.0a0+7a13ad0f", "actual": "0.20.0a0"}}
+[closed-loop] 2026-12-11 14:36:15 1 scenes x modes ['on'] -> labels {'on': 'cover_none_e30_smoke'}; checkpoint /workspace/FastWAM-memory2/outputs/fullft/exports/cover_none_e30/export_e30.pt; T5 on CPU; max_targets=official
+[closed-loop] WARNING dense config was recorded for sm9.0; this GPU is sm8.6: TORCH_EXTENSIONS_DIR -> /workspace/FastWAM/outputs/fused_environment_memory_v2_sm86/torch_extensions (give --extensions-dir to reuse built kernels)
+[closed-loop] 2026-12-11 14:36:15 start cover_none_e30_smoke/on cover_blocks seed=4300000 target_limit=1500 -> /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/e6smoke/cover_none_e30_smoke/on/cover_blocks/seed_4300000
+[fullft] text from the training cache (cover_blocks/episode_0000000, 50 episodes share it; fingerprint 4be5f4b2ed31)
+/restore-tmp/dense_joint_v1/data_path.py:16: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:206.)
+  return torch.stack([TF.resize(torch.from_numpy(np.ascontiguousarray(a)).permute(2,0,1).float()/255.,
+[decide] 2026-12-11 14:37:07 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=0/1500 hist=0 policy=0.6s elapsed=5s
+[decide] 2026-12-11 14:37:16 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=32/1500 hist=0 policy=0.4s elapsed=15s
+[decide] 2026-12-11 14:37:33 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=64/1500 hist=0 policy=0.4s elapsed=32s
+[decide] 2026-12-11 14:37:51 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=96/1500 hist=0 policy=0.5s elapsed=49s
+[decide] 2026-12-11 14:38:05 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=128/1500 hist=0 policy=0.5s elapsed=63s
+[decide] 2026-12-11 14:38:17 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=160/1500 hist=0 policy=0.4s elapsed=76s
+[decide] 2026-12-11 14:38:32 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=192/1500 hist=0 policy=0.4s elapsed=90s
+[decide] 2026-12-11 14:38:43 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=224/1500 hist=0 policy=0.4s elapsed=102s
+[decide] 2026-12-11 14:38:57 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=256/1500 hist=0 policy=0.5s elapsed=116s
+[decide] 2026-12-11 14:39:07 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=288/1500 hist=0 policy=0.5s elapsed=126s
+[decide] 2026-12-11 14:39:17 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=320/1500 hist=0 policy=0.4s elapsed=136s
+[decide] 2026-12-11 14:39:27 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=352/1500 hist=0 policy=0.4s elapsed=145s
+[decide] 2026-12-11 14:39:37 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=384/1500 hist=0 policy=0.4s elapsed=156s
+[decide] 2026-12-11 14:39:48 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=416/1500 hist=0 policy=0.4s elapsed=167s
+[decide] 2026-12-11 14:40:03 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=448/1500 hist=0 policy=0.4s elapsed=181s
+[decide] 2026-12-11 14:40:12 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=480/1500 hist=0 policy=0.4s elapsed=191s
+[decide] 2026-12-11 14:40:22 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=512/1500 hist=0 policy=0.4s elapsed=200s
+[decide] 2026-12-11 14:40:31 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=544/1500 hist=0 policy=0.4s elapsed=210s
+[decide] 2026-12-11 14:40:43 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=576/1500 hist=0 policy=0.4s elapsed=222s
+[decide] 2026-12-11 14:40:57 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=608/1500 hist=0 policy=0.4s elapsed=236s
+[decide] 2026-12-11 14:41:09 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=640/1500 hist=0 policy=0.4s elapsed=248s
+[decide] 2026-12-11 14:41:23 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=672/1500 hist=0 policy=0.4s elapsed=262s
+[decide] 2026-12-11 14:41:33 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=704/1500 hist=0 policy=0.4s elapsed=272s
+[decide] 2026-12-11 14:41:43 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=736/1500 hist=0 policy=0.4s elapsed=282s
+[decide] 2026-12-11 14:42:00 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=768/1500 hist=0 policy=0.5s elapsed=298s
+[decide] 2026-12-11 14:42:09 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=800/1500 hist=0 policy=0.5s elapsed=308s
+[decide] 2026-12-11 14:42:18 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=832/1500 hist=0 policy=0.4s elapsed=317s
+[decide] 2026-12-11 14:42:35 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=864/1500 hist=0 policy=0.4s elapsed=333s
+[decide] 2026-12-11 14:42:44 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=896/1500 hist=0 policy=0.4s elapsed=343s
+[decide] 2026-12-11 14:42:53 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=928/1500 hist=0 policy=0.4s elapsed=352s
+[decide] 2026-12-11 14:43:05 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=960/1500 hist=0 policy=0.4s elapsed=364s
+[decide] 2026-12-11 14:43:19 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=992/1500 hist=0 policy=0.4s elapsed=378s
+[decide] 2026-12-11 14:43:29 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=1024/1500 hist=0 policy=0.4s elapsed=387s
+[decide] 2026-12-11 14:43:41 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=1056/1500 hist=0 policy=0.5s elapsed=399s
+[decide] 2026-12-11 14:43:54 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=1088/1500 hist=0 policy=0.4s elapsed=413s
+[decide] 2026-12-11 14:44:04 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=1120/1500 hist=0 policy=0.5s elapsed=423s
+[decide] 2026-12-11 14:44:13 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=1152/1500 hist=0 policy=0.5s elapsed=432s
+[decide] 2026-12-11 14:44:25 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=1184/1500 hist=0 policy=0.4s elapsed=443s
+[decide] 2026-12-11 14:44:38 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=1216/1500 hist=0 policy=0.4s elapsed=457s
+[decide] 2026-12-11 14:44:48 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=1248/1500 hist=0 policy=0.5s elapsed=467s
+[decide] 2026-12-11 14:45:01 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=1280/1500 hist=0 policy=0.4s elapsed=479s
+[decide] 2026-12-11 14:45:15 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=1312/1500 hist=0 policy=0.4s elapsed=494s
+[decide] 2026-12-11 14:45:24 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=1344/1500 hist=0 policy=0.4s elapsed=503s
+[decide] 2026-12-11 14:45:34 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=1376/1500 hist=0 policy=0.4s elapsed=512s
+[decide] 2026-12-11 14:45:45 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=1408/1500 hist=0 policy=0.4s elapsed=524s
+[decide] 2026-12-11 14:45:59 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=1440/1500 hist=0 policy=0.4s elapsed=538s
+[decide] 2026-12-11 14:46:13 cover_none_e30_smoke/on cover_blocks seed=4300000 frame=1472/1500 hist=0 policy=0.4s elapsed=552s
+[closed-loop] 2026-12-11 14:46:29 done  cover_none_e30_smoke/on cover_blocks seed=4300000 success=False targets=1500/1500 reward=0.15 lift=None  613s
+
+label/mode              task               n  success  95% CI        lift5cm  reward  targets dep_null  dep_off   dep_on  pol_s
+battery_ar_e30_smoke/on battery_try        1     1.00  [0.21,1.00]         -    0.00      587        -        -        -    0.6
+battery_arprop_e30_smoke/onbattery_try        1     1.00  [0.21,1.00]         -    0.00      581        -        -        -    0.6
+battery_clock_e30_smoke/onbattery_try        1     1.00  [0.21,1.00]         -    0.00      570        -        -        -    0.6
+battery_none_e30_smoke/onbattery_try        1     1.00  [0.21,1.00]         -    0.00      962        -        -        -    0.5
+cover_ar_e30_smoke/on   cover_blocks       1     1.00  [0.21,1.00]         -    1.00      943        -        -        -    0.6
+cover_arprop_e30_smoke/oncover_blocks       1     1.00  [0.21,1.00]         -    1.00      938        -        -        -    0.6
+cover_none_e30_smoke/on cover_blocks       1     0.00  [0.00,0.79]         -    0.15     1500        -        -        -    0.4
+obs_ar_e30_smoke/on     observe_and_pickup   1     0.00  [0.00,0.79]         -    0.00      250        -        -        -    0.6
+obs_arprop_e30_smoke/on observe_and_pickup   1     0.00  [0.00,0.79]         -    0.00      250        -        -        -    0.6
+ranking_ar_e30_smoke/on blocks_ranking_try   1     0.00  [0.00,0.79]      1.00    0.00     3500        -        -        -    0.6
+ranking_arprop_e30_smoke/onblocks_ranking_try   1     1.00  [0.21,1.00]      1.00    0.00     1855        -        -        -    0.6
+ranking_none_e30_smoke/onblocks_ranking_try   1     1.00  [0.21,1.00]      1.00    0.00     1672        -        -        -    0.5
+rearrange_ar_e30_smoke/onrearrange_blocks   1     0.00  [0.00,0.79]      1.00    0.00      700        -        -        -    0.6
+rearrange_arprop_e30_smoke/onrearrange_blocks   1     1.00  [0.21,1.00]      1.00    1.00      389        -        -        -    0.6
+rearrange_none_e30_smoke/onrearrange_blocks   1     0.00  [0.00,0.79]      1.00    0.00      700        -        -        -    0.5
+swapT_ar_e30_smoke/on   swap_T             1     0.00  [0.00,0.79]         -    0.00      600        -        -        -    0.5
+swapT_arprop_e30_smoke/onswap_T             1     0.00  [0.00,0.79]         -    0.00      600        -        -        -    0.6
+swapT_none_e30_smoke/on swap_T             1     0.00  [0.00,0.79]         -    0.00      600        -        -        -    0.5
+
+paired on common scenes (A vs B):                         n  both  only A  only B  neither  McNemar p
+  battery_ar_e30_smoke/on  vs battery_arprop_e30_smoke/on   1     1       0       0        0  1.000
+  battery_ar_e30_smoke/on  vs battery_clock_e30_smoke/on   1     1       0       0        0  1.000
+  battery_ar_e30_smoke/on  vs battery_none_e30_smoke/on   1     1       0       0        0  1.000
+  battery_arprop_e30_smoke/on vs battery_clock_e30_smoke/on   1     1       0       0        0  1.000
+  battery_arprop_e30_smoke/on vs battery_none_e30_smoke/on   1     1       0       0        0  1.000
+  battery_clock_e30_smoke/on vs battery_none_e30_smoke/on   1     1       0       0        0  1.000
+  cover_ar_e30_smoke/on    vs cover_arprop_e30_smoke/on   1     1       0       0        0  1.000
+  cover_ar_e30_smoke/on    vs cover_none_e30_smoke/on    1     0       1       0        0  1.000
+  cover_arprop_e30_smoke/on vs cover_none_e30_smoke/on    1     0       1       0        0  1.000
+  obs_ar_e30_smoke/on      vs obs_arprop_e30_smoke/on    1     0       0       0        1  1.000
+  ranking_ar_e30_smoke/on  vs ranking_arprop_e30_smoke/on   1     0       0       1        0  1.000
+  ranking_ar_e30_smoke/on  vs ranking_none_e30_smoke/on   1     0       0       1        0  1.000
+  ranking_arprop_e30_smoke/on vs ranking_none_e30_smoke/on   1     1       0       0        0  1.000
+  rearrange_ar_e30_smoke/on vs rearrange_arprop_e30_smoke/on   1     0       0       1        0  1.000
+  rearrange_ar_e30_smoke/on vs rearrange_none_e30_smoke/on   1     0       0       0        1  1.000
+  rearrange_arprop_e30_smoke/on vs rearrange_none_e30_smoke/on   1     0       1       0        0  1.000
+  swapT_ar_e30_smoke/on    vs swapT_arprop_e30_smoke/on   1     0       0       0        1  1.000
+  swapT_ar_e30_smoke/on    vs swapT_none_e30_smoke/on    1     0       0       0        1  1.000
+  swapT_arprop_e30_smoke/on vs swapT_none_e30_smoke/on    1     0       0       0        1  1.000
+
+[summary] 18 episodes, 0 open errors -> /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/e6smoke/SUMMARY.json

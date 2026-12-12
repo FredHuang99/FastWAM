@@ -1,0 +1,543 @@
+
+[queue5] 2026-12-07 20:52:06 $ bash -c C=/workspace/FastWAM-memory2/outputs/memory_v2/closed_loop; P=/opt/mwam/bin/python; S=/workspace/FastWAM-memory2/scripts/memory_v2/official_scenes.py; t=press_button; B=$C/scenes_seed0_n100_$t; cd /workspace/FastWAM-memory2; for i in $(seq 1 60); do $P $S complete $B $t 100 && break; PYTHONPATH=src CUDA_VISIBLE_DEVICES=7 $P -m fastwam.memory_v2.online plan --seed 0 --episodes 100 --tasks $t --output $B && continue; $P $S skip-expert-error $B $t; rc=$?; [ $rc -eq 1 ] && exit 1; done; $P $S complete $B $t 100
+press_button: /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_press_button/press_button.json NOT complete (0 scenes, next seed None)
+[closed-loop] WARNING dense config was recorded for sm9.0; this GPU is sm8.6: TORCH_EXTENSIONS_DIR -> /workspace/FastWAM/outputs/fused_environment_memory_v2_sm86/torch_extensions (give --extensions-dir to reuse built kernels)
+[plan] 2026-12-07 12:52:08 press_button: 100 expert-feasible scenes, seed 0 -> /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_press_button/press_button.json
+[backend] pid=177119 fused_graph_v1; native guards retained; launch_blocking unset
+[simulator_import] running 
+============= Config =============
+
+[95mMessy Table:[0m False
+[95mRandom Background:[0m False
+[95mRandom Light:[0m False
+[95mRandom Table Height:[0m 0
+[95mRandom Head Camera Distance:[0m 0
+[94mHead Camera Config:[0m LargeView, True
+[94mWrist Camera Config:[0m LargeView, True
+[94mEmbodiment Config:[0m aloha-agilex
+
+==================================
+[scene_setup] running task=press_button seed=100000
+[backend] pid=177189 fused_graph_v1; native guards retained; launch_blocking unset
+[backend] pid=177190 fused_graph_v1; native guards retained; launch_blocking unset
+Warp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.
+[planner_warmup] waiting batch=1
+[planner_warmup] running batch=1 wait_seconds=7.26180151104927e-05
+Warp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.
+[planner_warmup] waiting batch=1
+[planner_warmup] complete batch=1 seconds=5.029915635008365
+[planner_warmup] running batch=1 wait_seconds=3.60996550694108
+[fused verified] pid=177189 optimizers=5 captures=10 replays=284
+[planner_warmup] waiting batch=10
+[planner_warmup] complete batch=1 seconds=5.296570900012739
+[planner_warmup] running batch=10 wait_seconds=4.986217782017775
+[fused verified] pid=177190 optimizers=5 captures=10 replays=284
+[planner_warmup] waiting batch=10
+[planner_warmup] complete batch=10 seconds=3.9173856750130653
+[planner_warmup] running batch=10 wait_seconds=3.5235936919925734
+[fused verified] pid=177189 optimizers=10 captures=20 replays=599
+[planner_warmup] complete batch=10 seconds=4.112692982074805
+[fused verified] pid=177190 optimizers=10 captures=20 replays=599
+[expert_filter] running task=press_button seed=100000
+[freeze_instruction] running task=press_button seed=100000
+[candidate] complete task=press_button seed=100000 accepted=True seconds=37.24671825196128
+[scene-plan] press_button accepted=1/100 candidate=100000 feasible=True seconds=37.3
+[scene_setup] running task=press_button seed=100001
+[expert_filter] running task=press_button seed=100001
+[freeze_instruction] running task=press_button seed=100001
+[candidate] complete task=press_button seed=100001 accepted=True seconds=10.449259224929847
+[scene-plan] press_button accepted=2/100 candidate=100001 feasible=True seconds=10.5
+[scene_setup] running task=press_button seed=100002
+[expert_filter] running task=press_button seed=100002
+[freeze_instruction] running task=press_button seed=100002
+[candidate] complete task=press_button seed=100002 accepted=True seconds=9.37625163292978
+[scene-plan] press_button accepted=3/100 candidate=100002 feasible=True seconds=9.4
+[scene_setup] running task=press_button seed=100003
+[expert_filter] running task=press_button seed=100003
+[freeze_instruction] running task=press_button seed=100003
+[candidate] complete task=press_button seed=100003 accepted=True seconds=10.436025441042148
+[scene-plan] press_button accepted=4/100 candidate=100003 feasible=True seconds=10.8
+[scene_setup] running task=press_button seed=100004
+[expert_filter] running task=press_button seed=100004
+[freeze_instruction] running task=press_button seed=100004
+[candidate] complete task=press_button seed=100004 accepted=True seconds=6.799112694920041
+[scene-plan] press_button accepted=5/100 candidate=100004 feasible=True seconds=6.8
+[scene_setup] running task=press_button seed=100005
+[expert_filter] running task=press_button seed=100005
+[freeze_instruction] running task=press_button seed=100005
+[candidate] complete task=press_button seed=100005 accepted=True seconds=4.197853439021856
+[scene-plan] press_button accepted=6/100 candidate=100005 feasible=True seconds=4.2
+[scene_setup] running task=press_button seed=100006
+[expert_filter] running task=press_button seed=100006
+[freeze_instruction] running task=press_button seed=100006
+[candidate] complete task=press_button seed=100006 accepted=True seconds=6.933636297937483
+[scene-plan] press_button accepted=7/100 candidate=100006 feasible=True seconds=7.0
+[scene_setup] running task=press_button seed=100007
+[expert_filter] running task=press_button seed=100007
+[freeze_instruction] running task=press_button seed=100007
+[candidate] complete task=press_button seed=100007 accepted=True seconds=7.425514308037236
+[scene-plan] press_button accepted=8/100 candidate=100007 feasible=True seconds=7.5
+[scene_setup] running task=press_button seed=100008
+[expert_filter] running task=press_button seed=100008
+[freeze_instruction] running task=press_button seed=100008
+[candidate] complete task=press_button seed=100008 accepted=True seconds=7.046643990906887
+[scene-plan] press_button accepted=9/100 candidate=100008 feasible=True seconds=7.4
+[scene_setup] running task=press_button seed=100009
+[expert_filter] running task=press_button seed=100009
+[freeze_instruction] running task=press_button seed=100009
+[candidate] complete task=press_button seed=100009 accepted=True seconds=8.42862270900514
+[scene-plan] press_button accepted=10/100 candidate=100009 feasible=True seconds=8.5
+[scene_setup] running task=press_button seed=100010
+[expert_filter] running task=press_button seed=100010
+[freeze_instruction] running task=press_button seed=100010
+[candidate] complete task=press_button seed=100010 accepted=True seconds=9.045349229010753
+[scene-plan] press_button accepted=11/100 candidate=100010 feasible=True seconds=9.1
+[scene_setup] running task=press_button seed=100011
+[expert_filter] running task=press_button seed=100011
+[freeze_instruction] running task=press_button seed=100011
+[candidate] complete task=press_button seed=100011 accepted=True seconds=15.224924937007017
+[scene-plan] press_button accepted=12/100 candidate=100011 feasible=True seconds=15.3
+[scene_setup] running task=press_button seed=100012
+[expert_filter] running task=press_button seed=100012
+[freeze_instruction] running task=press_button seed=100012
+[candidate] complete task=press_button seed=100012 accepted=True seconds=11.39809031796176
+[scene-plan] press_button accepted=13/100 candidate=100012 feasible=True seconds=11.4
+[scene_setup] running task=press_button seed=100013
+[expert_filter] running task=press_button seed=100013
+[freeze_instruction] running task=press_button seed=100013
+[candidate] complete task=press_button seed=100013 accepted=True seconds=8.936270870966837
+[scene-plan] press_button accepted=14/100 candidate=100013 feasible=True seconds=9.1
+[scene_setup] running task=press_button seed=100014
+[expert_filter] running task=press_button seed=100014
+[freeze_instruction] running task=press_button seed=100014
+[candidate] complete task=press_button seed=100014 accepted=True seconds=16.156387066002935
+[scene-plan] press_button accepted=15/100 candidate=100014 feasible=True seconds=16.2
+[scene_setup] running task=press_button seed=100015
+[expert_filter] running task=press_button seed=100015
+[freeze_instruction] running task=press_button seed=100015
+[candidate] complete task=press_button seed=100015 accepted=True seconds=17.004889762029052
+[scene-plan] press_button accepted=16/100 candidate=100015 feasible=True seconds=17.0
+[scene_setup] running task=press_button seed=100016
+[expert_filter] running task=press_button seed=100016
+[freeze_instruction] running task=press_button seed=100016
+[candidate] complete task=press_button seed=100016 accepted=True seconds=8.683099671034142
+[scene-plan] press_button accepted=17/100 candidate=100016 feasible=True seconds=8.7
+[scene_setup] running task=press_button seed=100017
+[expert_filter] running task=press_button seed=100017
+[freeze_instruction] running task=press_button seed=100017
+[candidate] complete task=press_button seed=100017 accepted=True seconds=14.233639648999088
+[scene-plan] press_button accepted=18/100 candidate=100017 feasible=True seconds=14.3
+[scene_setup] running task=press_button seed=100018
+[expert_filter] running task=press_button seed=100018
+[freeze_instruction] running task=press_button seed=100018
+[candidate] complete task=press_button seed=100018 accepted=True seconds=10.726465867017396
+[scene-plan] press_button accepted=19/100 candidate=100018 feasible=True seconds=10.8
+[scene_setup] running task=press_button seed=100019
+[expert_filter] running task=press_button seed=100019
+[freeze_instruction] running task=press_button seed=100019
+[candidate] complete task=press_button seed=100019 accepted=True seconds=12.572205870063044
+[scene-plan] press_button accepted=20/100 candidate=100019 feasible=True seconds=12.6
+[scene_setup] running task=press_button seed=100020
+[expert_filter] running task=press_button seed=100020
+[freeze_instruction] running task=press_button seed=100020
+[candidate] complete task=press_button seed=100020 accepted=True seconds=16.08385529590305
+[scene-plan] press_button accepted=21/100 candidate=100020 feasible=True seconds=16.1
+[scene_setup] running task=press_button seed=100021
+[expert_filter] running task=press_button seed=100021
+[freeze_instruction] running task=press_button seed=100021
+[candidate] complete task=press_button seed=100021 accepted=True seconds=9.347938520018943
+[scene-plan] press_button accepted=22/100 candidate=100021 feasible=True seconds=9.4
+[scene_setup] running task=press_button seed=100022
+[expert_filter] running task=press_button seed=100022
+[freeze_instruction] running task=press_button seed=100022
+[candidate] complete task=press_button seed=100022 accepted=True seconds=12.286058304947801
+[scene-plan] press_button accepted=23/100 candidate=100022 feasible=True seconds=12.3
+[scene_setup] running task=press_button seed=100023
+[expert_filter] running task=press_button seed=100023
+[freeze_instruction] running task=press_button seed=100023
+[candidate] complete task=press_button seed=100023 accepted=True seconds=15.764499943004921
+[scene-plan] press_button accepted=24/100 candidate=100023 feasible=True seconds=15.8
+[scene_setup] running task=press_button seed=100024
+[expert_filter] running task=press_button seed=100024
+[freeze_instruction] running task=press_button seed=100024
+[candidate] complete task=press_button seed=100024 accepted=True seconds=6.439749525976367
+[scene-plan] press_button accepted=25/100 candidate=100024 feasible=True seconds=6.5
+[scene_setup] running task=press_button seed=100025
+[expert_filter] running task=press_button seed=100025
+[freeze_instruction] running task=press_button seed=100025
+[candidate] complete task=press_button seed=100025 accepted=True seconds=13.668940661009401
+[scene-plan] press_button accepted=26/100 candidate=100025 feasible=True seconds=13.7
+[scene_setup] running task=press_button seed=100026
+[expert_filter] running task=press_button seed=100026
+[freeze_instruction] running task=press_button seed=100026
+[candidate] complete task=press_button seed=100026 accepted=True seconds=8.345183726982214
+[scene-plan] press_button accepted=27/100 candidate=100026 feasible=True seconds=8.4
+[scene_setup] running task=press_button seed=100027
+[expert_filter] running task=press_button seed=100027
+[freeze_instruction] running task=press_button seed=100027
+[candidate] complete task=press_button seed=100027 accepted=True seconds=13.44997834705282
+[scene-plan] press_button accepted=28/100 candidate=100027 feasible=True seconds=13.5
+[scene_setup] running task=press_button seed=100028
+[expert_filter] running task=press_button seed=100028
+[freeze_instruction] running task=press_button seed=100028
+[candidate] complete task=press_button seed=100028 accepted=True seconds=7.384329225053079
+[scene-plan] press_button accepted=29/100 candidate=100028 feasible=True seconds=7.4
+[scene_setup] running task=press_button seed=100029
+[expert_filter] running task=press_button seed=100029
+[freeze_instruction] running task=press_button seed=100029
+[candidate] complete task=press_button seed=100029 accepted=True seconds=8.171946784015745
+[scene-plan] press_button accepted=30/100 candidate=100029 feasible=True seconds=8.8
+[scene_setup] running task=press_button seed=100030
+[expert_filter] running task=press_button seed=100030
+[freeze_instruction] running task=press_button seed=100030
+[candidate] complete task=press_button seed=100030 accepted=True seconds=10.808417967986315
+[scene-plan] press_button accepted=31/100 candidate=100030 feasible=True seconds=10.8
+[scene_setup] running task=press_button seed=100031
+[expert_filter] running task=press_button seed=100031
+[freeze_instruction] running task=press_button seed=100031
+[candidate] complete task=press_button seed=100031 accepted=True seconds=13.83409160899464
+[scene-plan] press_button accepted=32/100 candidate=100031 feasible=True seconds=13.9
+[scene_setup] running task=press_button seed=100032
+[expert_filter] running task=press_button seed=100032
+[freeze_instruction] running task=press_button seed=100032
+[candidate] complete task=press_button seed=100032 accepted=True seconds=8.686077688005753
+[scene-plan] press_button accepted=33/100 candidate=100032 feasible=True seconds=8.7
+[scene_setup] running task=press_button seed=100033
+[expert_filter] running task=press_button seed=100033
+[freeze_instruction] running task=press_button seed=100033
+[candidate] complete task=press_button seed=100033 accepted=True seconds=6.340621705981903
+[scene-plan] press_button accepted=34/100 candidate=100033 feasible=True seconds=6.4
+[scene_setup] running task=press_button seed=100034
+[expert_filter] running task=press_button seed=100034
+[freeze_instruction] running task=press_button seed=100034
+[candidate] complete task=press_button seed=100034 accepted=True seconds=9.447107175015844
+[scene-plan] press_button accepted=35/100 candidate=100034 feasible=True seconds=9.5
+[scene_setup] running task=press_button seed=100035
+[expert_filter] running task=press_button seed=100035
+[freeze_instruction] running task=press_button seed=100035
+[candidate] complete task=press_button seed=100035 accepted=True seconds=11.402587254997343
+[scene-plan] press_button accepted=36/100 candidate=100035 feasible=True seconds=11.6
+[scene_setup] running task=press_button seed=100036
+[expert_filter] running task=press_button seed=100036
+[freeze_instruction] running task=press_button seed=100036
+[candidate] complete task=press_button seed=100036 accepted=True seconds=11.100473567959853
+[scene-plan] press_button accepted=37/100 candidate=100036 feasible=True seconds=11.2
+[scene_setup] running task=press_button seed=100037
+[expert_filter] running task=press_button seed=100037
+[freeze_instruction] running task=press_button seed=100037
+[candidate] complete task=press_button seed=100037 accepted=True seconds=9.980590247083455
+[scene-plan] press_button accepted=38/100 candidate=100037 feasible=True seconds=10.1
+[scene_setup] running task=press_button seed=100038
+[expert_filter] running task=press_button seed=100038
+[freeze_instruction] running task=press_button seed=100038
+[candidate] complete task=press_button seed=100038 accepted=True seconds=7.900245530996472
+[scene-plan] press_button accepted=39/100 candidate=100038 feasible=True seconds=7.9
+[scene_setup] running task=press_button seed=100039
+[expert_filter] running task=press_button seed=100039
+[freeze_instruction] running task=press_button seed=100039
+[candidate] complete task=press_button seed=100039 accepted=True seconds=20.9374626459321
+[scene-plan] press_button accepted=40/100 candidate=100039 feasible=True seconds=21.0
+[scene_setup] running task=press_button seed=100040
+[expert_filter] running task=press_button seed=100040
+[freeze_instruction] running task=press_button seed=100040
+[candidate] complete task=press_button seed=100040 accepted=True seconds=10.421488091000356
+[scene-plan] press_button accepted=41/100 candidate=100040 feasible=True seconds=10.5
+[scene_setup] running task=press_button seed=100041
+[expert_filter] running task=press_button seed=100041
+[freeze_instruction] running task=press_button seed=100041
+[candidate] complete task=press_button seed=100041 accepted=True seconds=11.111825139960274
+[scene-plan] press_button accepted=42/100 candidate=100041 feasible=True seconds=11.1
+[scene_setup] running task=press_button seed=100042
+[expert_filter] running task=press_button seed=100042
+[freeze_instruction] running task=press_button seed=100042
+[candidate] complete task=press_button seed=100042 accepted=True seconds=10.456830712966621
+[scene-plan] press_button accepted=43/100 candidate=100042 feasible=True seconds=10.5
+[scene_setup] running task=press_button seed=100043
+[expert_filter] running task=press_button seed=100043
+[freeze_instruction] running task=press_button seed=100043
+[candidate] complete task=press_button seed=100043 accepted=True seconds=9.9335439739516
+[scene-plan] press_button accepted=44/100 candidate=100043 feasible=True seconds=10.0
+[scene_setup] running task=press_button seed=100044
+[expert_filter] running task=press_button seed=100044
+[freeze_instruction] running task=press_button seed=100044
+[candidate] complete task=press_button seed=100044 accepted=True seconds=21.90079290396534
+[scene-plan] press_button accepted=45/100 candidate=100044 feasible=True seconds=21.9
+[scene_setup] running task=press_button seed=100045
+[expert_filter] running task=press_button seed=100045
+[freeze_instruction] running task=press_button seed=100045
+[candidate] complete task=press_button seed=100045 accepted=True seconds=14.470831794082187
+[scene-plan] press_button accepted=46/100 candidate=100045 feasible=True seconds=14.5
+[scene_setup] running task=press_button seed=100046
+[expert_filter] running task=press_button seed=100046
+[freeze_instruction] running task=press_button seed=100046
+[candidate] complete task=press_button seed=100046 accepted=True seconds=8.460217265994288
+[scene-plan] press_button accepted=47/100 candidate=100046 feasible=True seconds=8.5
+[scene_setup] running task=press_button seed=100047
+[expert_filter] running task=press_button seed=100047
+[freeze_instruction] running task=press_button seed=100047
+[candidate] complete task=press_button seed=100047 accepted=True seconds=15.123257606988773
+[scene-plan] press_button accepted=48/100 candidate=100047 feasible=True seconds=15.2
+[scene_setup] running task=press_button seed=100048
+[expert_filter] running task=press_button seed=100048
+[freeze_instruction] running task=press_button seed=100048
+[candidate] complete task=press_button seed=100048 accepted=True seconds=20.611375167034566
+[scene-plan] press_button accepted=49/100 candidate=100048 feasible=True seconds=20.6
+[scene_setup] running task=press_button seed=100049
+[expert_filter] running task=press_button seed=100049
+[freeze_instruction] running task=press_button seed=100049
+[candidate] complete task=press_button seed=100049 accepted=True seconds=7.0063324340153486
+[scene-plan] press_button accepted=50/100 candidate=100049 feasible=True seconds=7.0
+[scene_setup] running task=press_button seed=100050
+[expert_filter] running task=press_button seed=100050
+[freeze_instruction] running task=press_button seed=100050
+[candidate] complete task=press_button seed=100050 accepted=True seconds=6.120007151039317
+[scene-plan] press_button accepted=51/100 candidate=100050 feasible=True seconds=6.1
+[scene_setup] running task=press_button seed=100051
+[expert_filter] running task=press_button seed=100051
+[freeze_instruction] running task=press_button seed=100051
+[candidate] complete task=press_button seed=100051 accepted=True seconds=10.61277881404385
+[scene-plan] press_button accepted=52/100 candidate=100051 feasible=True seconds=10.6
+[scene_setup] running task=press_button seed=100052
+[expert_filter] running task=press_button seed=100052
+[freeze_instruction] running task=press_button seed=100052
+[candidate] complete task=press_button seed=100052 accepted=True seconds=6.620620507048443
+[scene-plan] press_button accepted=53/100 candidate=100052 feasible=True seconds=6.7
+[scene_setup] running task=press_button seed=100053
+[expert_filter] running task=press_button seed=100053
+[freeze_instruction] running task=press_button seed=100053
+[candidate] complete task=press_button seed=100053 accepted=True seconds=11.387091640965082
+[scene-plan] press_button accepted=54/100 candidate=100053 feasible=True seconds=11.4
+[scene_setup] running task=press_button seed=100054
+[expert_filter] running task=press_button seed=100054
+[freeze_instruction] running task=press_button seed=100054
+[candidate] complete task=press_button seed=100054 accepted=True seconds=7.070243788999505
+[scene-plan] press_button accepted=55/100 candidate=100054 feasible=True seconds=7.1
+[scene_setup] running task=press_button seed=100055
+[expert_filter] running task=press_button seed=100055
+[freeze_instruction] running task=press_button seed=100055
+[candidate] complete task=press_button seed=100055 accepted=True seconds=6.793558788020164
+[scene-plan] press_button accepted=56/100 candidate=100055 feasible=True seconds=6.8
+[scene_setup] running task=press_button seed=100056
+[expert_filter] running task=press_button seed=100056
+[freeze_instruction] running task=press_button seed=100056
+[candidate] complete task=press_button seed=100056 accepted=True seconds=10.22446245199535
+[scene-plan] press_button accepted=57/100 candidate=100056 feasible=True seconds=10.3
+[scene_setup] running task=press_button seed=100057
+[expert_filter] running task=press_button seed=100057
+[freeze_instruction] running task=press_button seed=100057
+[candidate] complete task=press_button seed=100057 accepted=True seconds=7.694019392016344
+[scene-plan] press_button accepted=58/100 candidate=100057 feasible=True seconds=7.8
+[scene_setup] running task=press_button seed=100058
+[expert_filter] running task=press_button seed=100058
+[freeze_instruction] running task=press_button seed=100058
+[candidate] complete task=press_button seed=100058 accepted=True seconds=18.807057606987655
+[scene-plan] press_button accepted=59/100 candidate=100058 feasible=True seconds=18.9
+[scene_setup] running task=press_button seed=100059
+[expert_filter] running task=press_button seed=100059
+[freeze_instruction] running task=press_button seed=100059
+[candidate] complete task=press_button seed=100059 accepted=True seconds=9.536859196028672
+[scene-plan] press_button accepted=60/100 candidate=100059 feasible=True seconds=9.6
+[scene_setup] running task=press_button seed=100060
+[expert_filter] running task=press_button seed=100060
+[freeze_instruction] running task=press_button seed=100060
+[candidate] complete task=press_button seed=100060 accepted=True seconds=8.711001328891143
+[scene-plan] press_button accepted=61/100 candidate=100060 feasible=True seconds=8.7
+[scene_setup] running task=press_button seed=100061
+[expert_filter] running task=press_button seed=100061
+[freeze_instruction] running task=press_button seed=100061
+[candidate] complete task=press_button seed=100061 accepted=True seconds=9.746676773997024
+[scene-plan] press_button accepted=62/100 candidate=100061 feasible=True seconds=9.8
+[scene_setup] running task=press_button seed=100062
+[expert_filter] running task=press_button seed=100062
+[freeze_instruction] running task=press_button seed=100062
+[candidate] complete task=press_button seed=100062 accepted=True seconds=6.272335225949064
+[scene-plan] press_button accepted=63/100 candidate=100062 feasible=True seconds=6.3
+[scene_setup] running task=press_button seed=100063
+[expert_filter] running task=press_button seed=100063
+[freeze_instruction] running task=press_button seed=100063
+[candidate] complete task=press_button seed=100063 accepted=True seconds=6.065071362070739
+[scene-plan] press_button accepted=64/100 candidate=100063 feasible=True seconds=6.2
+[scene_setup] running task=press_button seed=100064
+[expert_filter] running task=press_button seed=100064
+[freeze_instruction] running task=press_button seed=100064
+[candidate] complete task=press_button seed=100064 accepted=True seconds=8.694623675080948
+[scene-plan] press_button accepted=65/100 candidate=100064 feasible=True seconds=8.7
+[scene_setup] running task=press_button seed=100065
+[expert_filter] running task=press_button seed=100065
+[freeze_instruction] running task=press_button seed=100065
+[candidate] complete task=press_button seed=100065 accepted=True seconds=5.607980170985684
+[scene-plan] press_button accepted=66/100 candidate=100065 feasible=True seconds=5.6
+[scene_setup] running task=press_button seed=100066
+[expert_filter] running task=press_button seed=100066
+[freeze_instruction] running task=press_button seed=100066
+[candidate] complete task=press_button seed=100066 accepted=True seconds=8.836278922040947
+[scene-plan] press_button accepted=67/100 candidate=100066 feasible=True seconds=8.9
+[scene_setup] running task=press_button seed=100067
+[expert_filter] running task=press_button seed=100067
+[freeze_instruction] running task=press_button seed=100067
+[candidate] complete task=press_button seed=100067 accepted=True seconds=16.2085039409576
+[scene-plan] press_button accepted=68/100 candidate=100067 feasible=True seconds=16.2
+[scene_setup] running task=press_button seed=100068
+[expert_filter] running task=press_button seed=100068
+[freeze_instruction] running task=press_button seed=100068
+[candidate] complete task=press_button seed=100068 accepted=True seconds=7.184839038993232
+[scene-plan] press_button accepted=69/100 candidate=100068 feasible=True seconds=7.2
+[scene_setup] running task=press_button seed=100069
+[expert_filter] running task=press_button seed=100069
+[freeze_instruction] running task=press_button seed=100069
+[candidate] complete task=press_button seed=100069 accepted=True seconds=12.205990961985663
+[scene-plan] press_button accepted=70/100 candidate=100069 feasible=True seconds=13.1
+[scene_setup] running task=press_button seed=100070
+[expert_filter] running task=press_button seed=100070
+[freeze_instruction] running task=press_button seed=100070
+[candidate] complete task=press_button seed=100070 accepted=True seconds=10.349626878043637
+[scene-plan] press_button accepted=71/100 candidate=100070 feasible=True seconds=10.4
+[scene_setup] running task=press_button seed=100071
+[expert_filter] running task=press_button seed=100071
+[freeze_instruction] running task=press_button seed=100071
+[candidate] complete task=press_button seed=100071 accepted=True seconds=10.630668857949786
+[scene-plan] press_button accepted=72/100 candidate=100071 feasible=True seconds=10.7
+[scene_setup] running task=press_button seed=100072
+[expert_filter] running task=press_button seed=100072
+[freeze_instruction] running task=press_button seed=100072
+[candidate] complete task=press_button seed=100072 accepted=True seconds=9.301217825035565
+[scene-plan] press_button accepted=73/100 candidate=100072 feasible=True seconds=9.3
+[scene_setup] running task=press_button seed=100073
+[expert_filter] running task=press_button seed=100073
+[freeze_instruction] running task=press_button seed=100073
+[candidate] complete task=press_button seed=100073 accepted=True seconds=7.334795159986243
+[scene-plan] press_button accepted=74/100 candidate=100073 feasible=True seconds=7.4
+[scene_setup] running task=press_button seed=100074
+[expert_filter] running task=press_button seed=100074
+[freeze_instruction] running task=press_button seed=100074
+[candidate] complete task=press_button seed=100074 accepted=True seconds=8.70351236499846
+[scene-plan] press_button accepted=75/100 candidate=100074 feasible=True seconds=8.8
+[scene_setup] running task=press_button seed=100075
+[expert_filter] running task=press_button seed=100075
+[freeze_instruction] running task=press_button seed=100075
+[candidate] complete task=press_button seed=100075 accepted=True seconds=9.459807906066999
+[scene-plan] press_button accepted=76/100 candidate=100075 feasible=True seconds=9.5
+[scene_setup] running task=press_button seed=100076
+[expert_filter] running task=press_button seed=100076
+[freeze_instruction] running task=press_button seed=100076
+[candidate] complete task=press_button seed=100076 accepted=True seconds=9.219152528094128
+[scene-plan] press_button accepted=77/100 candidate=100076 feasible=True seconds=9.3
+[scene_setup] running task=press_button seed=100077
+[expert_filter] running task=press_button seed=100077
+[freeze_instruction] running task=press_button seed=100077
+[candidate] complete task=press_button seed=100077 accepted=True seconds=9.528591450070962
+[scene-plan] press_button accepted=78/100 candidate=100077 feasible=True seconds=9.6
+[scene_setup] running task=press_button seed=100078
+[expert_filter] running task=press_button seed=100078
+[freeze_instruction] running task=press_button seed=100078
+[candidate] complete task=press_button seed=100078 accepted=True seconds=6.555769758997485
+[scene-plan] press_button accepted=79/100 candidate=100078 feasible=True seconds=6.6
+[scene_setup] running task=press_button seed=100079
+[expert_filter] running task=press_button seed=100079
+[freeze_instruction] running task=press_button seed=100079
+[candidate] complete task=press_button seed=100079 accepted=True seconds=9.585383747005835
+[scene-plan] press_button accepted=80/100 candidate=100079 feasible=True seconds=9.6
+[scene_setup] running task=press_button seed=100080
+[expert_filter] running task=press_button seed=100080
+[freeze_instruction] running task=press_button seed=100080
+[candidate] complete task=press_button seed=100080 accepted=True seconds=15.800843526027165
+[scene-plan] press_button accepted=81/100 candidate=100080 feasible=True seconds=15.8
+[scene_setup] running task=press_button seed=100081
+[expert_filter] running task=press_button seed=100081
+[freeze_instruction] running task=press_button seed=100081
+[candidate] complete task=press_button seed=100081 accepted=True seconds=11.573759487015195
+[scene-plan] press_button accepted=82/100 candidate=100081 feasible=True seconds=11.6
+[scene_setup] running task=press_button seed=100082
+[expert_filter] running task=press_button seed=100082
+[freeze_instruction] running task=press_button seed=100082
+[candidate] complete task=press_button seed=100082 accepted=True seconds=4.850780958076939
+[scene-plan] press_button accepted=83/100 candidate=100082 feasible=True seconds=4.9
+[scene_setup] running task=press_button seed=100083
+[expert_filter] running task=press_button seed=100083
+[freeze_instruction] running task=press_button seed=100083
+[candidate] complete task=press_button seed=100083 accepted=True seconds=15.535772638046183
+[scene-plan] press_button accepted=84/100 candidate=100083 feasible=True seconds=15.6
+[scene_setup] running task=press_button seed=100084
+[expert_filter] running task=press_button seed=100084
+[freeze_instruction] running task=press_button seed=100084
+[candidate] complete task=press_button seed=100084 accepted=True seconds=15.419528057915159
+[scene-plan] press_button accepted=85/100 candidate=100084 feasible=True seconds=15.4
+[scene_setup] running task=press_button seed=100085
+[expert_filter] running task=press_button seed=100085
+[freeze_instruction] running task=press_button seed=100085
+[candidate] complete task=press_button seed=100085 accepted=True seconds=9.151429102988914
+[scene-plan] press_button accepted=86/100 candidate=100085 feasible=True seconds=9.2
+[scene_setup] running task=press_button seed=100086
+[expert_filter] running task=press_button seed=100086
+[freeze_instruction] running task=press_button seed=100086
+[candidate] complete task=press_button seed=100086 accepted=True seconds=9.442900605034083
+[scene-plan] press_button accepted=87/100 candidate=100086 feasible=True seconds=9.5
+[scene_setup] running task=press_button seed=100087
+[expert_filter] running task=press_button seed=100087
+[freeze_instruction] running task=press_button seed=100087
+[candidate] complete task=press_button seed=100087 accepted=True seconds=14.56740996404551
+[scene-plan] press_button accepted=88/100 candidate=100087 feasible=True seconds=14.6
+[scene_setup] running task=press_button seed=100088
+[expert_filter] running task=press_button seed=100088
+[freeze_instruction] running task=press_button seed=100088
+[candidate] complete task=press_button seed=100088 accepted=True seconds=7.54020288400352
+[scene-plan] press_button accepted=89/100 candidate=100088 feasible=True seconds=7.6
+[scene_setup] running task=press_button seed=100089
+[expert_filter] running task=press_button seed=100089
+[freeze_instruction] running task=press_button seed=100089
+[candidate] complete task=press_button seed=100089 accepted=True seconds=11.624454783974215
+[scene-plan] press_button accepted=90/100 candidate=100089 feasible=True seconds=11.7
+[scene_setup] running task=press_button seed=100090
+[expert_filter] running task=press_button seed=100090
+[freeze_instruction] running task=press_button seed=100090
+[candidate] complete task=press_button seed=100090 accepted=True seconds=7.750796381966211
+[scene-plan] press_button accepted=91/100 candidate=100090 feasible=True seconds=7.8
+[scene_setup] running task=press_button seed=100091
+[expert_filter] running task=press_button seed=100091
+[freeze_instruction] running task=press_button seed=100091
+[candidate] complete task=press_button seed=100091 accepted=True seconds=8.129995484021492
+[scene-plan] press_button accepted=92/100 candidate=100091 feasible=True seconds=8.2
+[scene_setup] running task=press_button seed=100092
+[expert_filter] running task=press_button seed=100092
+[freeze_instruction] running task=press_button seed=100092
+[candidate] complete task=press_button seed=100092 accepted=True seconds=11.978703225031495
+[scene-plan] press_button accepted=93/100 candidate=100092 feasible=True seconds=12.0
+[scene_setup] running task=press_button seed=100093
+[expert_filter] running task=press_button seed=100093
+[freeze_instruction] running task=press_button seed=100093
+[candidate] complete task=press_button seed=100093 accepted=True seconds=7.797996112029068
+[scene-plan] press_button accepted=94/100 candidate=100093 feasible=True seconds=7.8
+[scene_setup] running task=press_button seed=100094
+[expert_filter] running task=press_button seed=100094
+[freeze_instruction] running task=press_button seed=100094
+[candidate] complete task=press_button seed=100094 accepted=True seconds=12.685693676001392
+[scene-plan] press_button accepted=95/100 candidate=100094 feasible=True seconds=12.8
+[scene_setup] running task=press_button seed=100095
+[expert_filter] running task=press_button seed=100095
+[freeze_instruction] running task=press_button seed=100095
+[candidate] complete task=press_button seed=100095 accepted=True seconds=23.41872711700853
+[scene-plan] press_button accepted=96/100 candidate=100095 feasible=True seconds=23.5
+[scene_setup] running task=press_button seed=100096
+[expert_filter] running task=press_button seed=100096
+[freeze_instruction] running task=press_button seed=100096
+[candidate] complete task=press_button seed=100096 accepted=True seconds=14.45910089602694
+[scene-plan] press_button accepted=97/100 candidate=100096 feasible=True seconds=14.5
+[scene_setup] running task=press_button seed=100097
+[expert_filter] running task=press_button seed=100097
+[freeze_instruction] running task=press_button seed=100097
+[candidate] complete task=press_button seed=100097 accepted=True seconds=7.905343672959134
+[scene-plan] press_button accepted=98/100 candidate=100097 feasible=True seconds=7.9
+[scene_setup] running task=press_button seed=100098
+[expert_filter] running task=press_button seed=100098
+[freeze_instruction] running task=press_button seed=100098
+[candidate] complete task=press_button seed=100098 accepted=True seconds=10.905934294918552
+[scene-plan] press_button accepted=99/100 candidate=100098 feasible=True seconds=11.0
+[scene_setup] running task=press_button seed=100099
+[expert_filter] running task=press_button seed=100099
+[freeze_instruction] running task=press_button seed=100099
+[candidate] complete task=press_button seed=100099 accepted=True seconds=20.590050501050428
+[scene-plan] press_button accepted=100/100 candidate=100099 feasible=True seconds=20.6
+Data has been saved to eval_result/press_button/deploy_policy/demo_clean/memory_s1_scene_plan/2026-12-07 12:52:16/_result.txt
+[plan] 2026-12-07 13:10:44 press_button: complete=True scenes=100
+press_button: /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_press_button/press_button.json complete (100 scenes, next seed 100100)
+press_button: /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_press_button/press_button.json complete (100 scenes, next seed 100100)

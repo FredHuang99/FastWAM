@@ -1,0 +1,24 @@
+{
+ "run": "plan v22 described: v24:battery_arprop_s18_e30 beside e6:battery_arprop_e30 (battery_try)",
+ "reference": "e6:battery_arprop_e30",
+ "reference_success": 91,
+ "items": {
+  "v24:battery_arprop_s18_e30": {
+   "finished": 100,
+   "success": 88,
+   "against_reference": {
+    "scenes": 100,
+    "new": 88,
+    "ref": 91,
+    "D": -0.03,
+    "ci95": [
+     -0.08,
+     0.02
+    ],
+    "only_new": 2,
+    "only_ref": 5
+   }
+  }
+ },
+ "verdict": "DESCRIBED"
+}

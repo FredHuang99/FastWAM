@@ -1,0 +1,208 @@
+{
+ "run": "card 45 press_fast_long (45 official demos, 90 frame-epochs = press_g400 e10's updates) against press_g400 e10",
+ "sesoi": 0.15,
+ "finished": {
+  "press_g400_e10": 100,
+  "press_fast_long_e90": 100
+ },
+ "main": {
+  "scenes": 100,
+  "new": 50,
+  "ref": 32,
+  "D": 0.18,
+  "ci95": [
+   0.04,
+   0.32
+  ],
+  "only_new": 36,
+  "only_ref": 18
+ },
+ "verdict": "UNCERTAIN at 100 pairs -> UNCERTAIN at 200 pairs (pre-set extension)",
+ "extension": {
+  "r2_finished": {
+   "press_g400_e10": 100,
+   "press_fast_long_e90": 100
+  },
+  "pooled": {
+   "scenes": 200,
+   "new": 110,
+   "ref": 67,
+   "D": 0.215,
+   "ci95": [
+    0.115,
+    0.315
+   ],
+   "only_new": 77,
+   "only_ref": 34
+  },
+  "verdict": "UNCERTAIN"
+ },
+ "described": {
+  "press_fast_long_e90": {
+   "n1_error": {
+    "over": 12,
+    "right": 85,
+    "under": 3
+   },
+   "n2_error": {
+    "over": 17,
+    "right": 39,
+    "under": 44
+   },
+   "success": 32,
+   "pressed_x_card": {
+    "button1": {
+     "episodes": 100,
+     "slope_pressed_on_card": 0.946,
+     "table_card_to_pressed": {
+      "1": {
+       "1": 7,
+       "2": 3
+      },
+      "2": {
+       "1": 1,
+       "2": 9
+      },
+      "3": {
+       "3": 12,
+       "4": 1,
+       "5": 1,
+       "6": 1,
+       "10": 1
+      },
+      "4": {
+       "4": 10
+      },
+      "5": {
+       "5": 15,
+       "6": 2
+      },
+      "6": {
+       "6": 12,
+       "7": 1
+      },
+      "7": {
+       "6": 1,
+       "7": 12
+      },
+      "8": {
+       "6": 1,
+       "8": 3
+      },
+      "9": {
+       "9": 5,
+       "10": 2
+      }
+     }
+    },
+    "button2": {
+     "episodes": 100,
+     "slope_pressed_on_card": 0.457,
+     "table_card_to_pressed": {
+      "1": {
+       "1": 22,
+       "2": 4,
+       "3": 1
+      },
+      "2": {
+       "1": 12,
+       "2": 6,
+       "3": 1
+      },
+      "3": {
+       "1": 5,
+       "2": 7,
+       "3": 5,
+       "4": 1,
+       "6": 1
+      },
+      "4": {
+       "1": 4,
+       "2": 2,
+       "4": 4,
+       "5": 4,
+       "6": 1,
+       "7": 1
+      },
+      "5": {
+       "2": 4,
+       "3": 1,
+       "5": 2,
+       "6": 2
+      },
+      "6": {
+       "2": 1,
+       "3": 2,
+       "5": 1,
+       "9": 1
+      },
+      "7": {
+       "1": 1,
+       "2": 1,
+       "5": 1
+      },
+      "8": {
+       "2": 1
+      },
+      "9": {
+       "2": 1
+      }
+     }
+    },
+    "success": 32
+   },
+   "lstsq_button2_on_N1_N2": {
+    "n": 100,
+    "coef": {
+     "intercept": 1.493,
+     "N1": -0.088,
+     "N2": 0.4
+    },
+    "r2": 0.263
+   },
+   "lstsq_button2_on_N1_N2_n1": {
+    "n": 100,
+    "coef": {
+     "intercept": 1.539,
+     "N1": -0.052,
+     "N2": 0.394,
+     "n1": -0.04
+    },
+    "r2": 0.263
+   },
+   "lstsq_button1_on_N1": {
+    "n": 100,
+    "coef": {
+     "intercept": 0.422,
+     "N1": 0.946
+    },
+    "r2": 0.866
+   },
+   "success_by_N1_plus_N2": {
+    "2": "1/2",
+    "3": "1/3",
+    "4": "1/2",
+    "5": "3/10",
+    "6": "4/10",
+    "7": "5/16",
+    "8": "4/13",
+    "9": "6/21",
+    "10": "7/23"
+   }
+  },
+  "press_fast_long_e90_against_press_fast_e30": {
+   "scenes": 100,
+   "new": 32,
+   "ref": 26,
+   "D": 0.06,
+   "ci95": [
+    -0.06,
+    0.18
+   ],
+   "only_new": 22,
+   "only_ref": 16,
+   "success": 32
+  }
+ },
+ "seed_extension": "not due"
+}

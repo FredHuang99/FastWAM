@@ -1,0 +1,12 @@
+[pgen+] 2026-12-12 06:56:48 render: checkout 1686e0e Plan v25 section 3 (ablation 2, zero training): diag; GPU 0
+xargs: echo: terminated by signal 13
+Terminated
+[pgen+] 2026-12-12 07:06:02 render: render seeds 0 1 2 : gen exit 0
+[gencheck] episode 0: PASS; cam 0 mean 0.0 >8 0.0; cam 1 mean 0.0 >8 0.0; cam 2 mean 0.0 >8 0.0 (away 0.0, 0.0, 0.0); frames [574, 573]; instruction same True
+[gencheck] episode 1: PASS; cam 0 mean 0.0 >8 0.0; cam 1 mean 0.0 >8 0.0; cam 2 mean 0.0 >8 0.0 (away 0.0, 0.0, 0.0); frames [525, 526]; instruction same True
+[gencheck] episode 2: PASS; cam 0 mean 0.0 >8 0.0; cam 1 mean 0.0 >8 0.0; cam 2 mean 0.0 >8 0.0 (away 0.0, 0.0, 0.0); frames [625, 625]; instruction same True
+GEN CHECK (background) PASS
+[pgen+] 2026-12-12 07:06:06 render: card 8's render gate (background): exit 0
+[pgen+] 2026-12-12 07:06:06 render: render gate PASS
+Terminated
+[pgen+] 2026-12-12 07:06:06 render finished, exit code 0; log /workspace/FastWAM-memory2/outputs/fullft/PRESS_GEN_MORE_render_20261212_0656.txt

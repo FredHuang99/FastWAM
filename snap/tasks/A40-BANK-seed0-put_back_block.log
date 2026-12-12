@@ -1,0 +1,543 @@
+
+[queue5] 2026-12-07 20:32:22 $ bash -c C=/workspace/FastWAM-memory2/outputs/memory_v2/closed_loop; P=/opt/mwam/bin/python; S=/workspace/FastWAM-memory2/scripts/memory_v2/official_scenes.py; t=put_back_block; B=$C/scenes_seed0_n100_$t; cd /workspace/FastWAM-memory2; for i in $(seq 1 60); do $P $S complete $B $t 100 && break; PYTHONPATH=src CUDA_VISIBLE_DEVICES=2 $P -m fastwam.memory_v2.online plan --seed 0 --episodes 100 --tasks $t --output $B && continue; $P $S skip-expert-error $B $t; rc=$?; [ $rc -eq 1 ] && exit 1; done; $P $S complete $B $t 100
+put_back_block: /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_put_back_block/put_back_block.json NOT complete (0 scenes, next seed None)
+[closed-loop] WARNING dense config was recorded for sm9.0; this GPU is sm8.6: TORCH_EXTENSIONS_DIR -> /workspace/FastWAM/outputs/fused_environment_memory_v2_sm86/torch_extensions (give --extensions-dir to reuse built kernels)
+[plan] 2026-12-07 12:32:24 put_back_block: 100 expert-feasible scenes, seed 0 -> /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_put_back_block/put_back_block.json
+[backend] pid=169566 fused_graph_v1; native guards retained; launch_blocking unset
+[simulator_import] running 
+============= Config =============
+
+[95mMessy Table:[0m False
+[95mRandom Background:[0m False
+[95mRandom Light:[0m False
+[95mRandom Table Height:[0m 0
+[95mRandom Head Camera Distance:[0m 0
+[94mHead Camera Config:[0m LargeView, True
+[94mWrist Camera Config:[0m LargeView, True
+[94mEmbodiment Config:[0m aloha-agilex
+
+==================================
+[scene_setup] running task=put_back_block seed=100000
+[backend] pid=169636 fused_graph_v1; native guards retained; launch_blocking unset
+[backend] pid=169635 fused_graph_v1; native guards retained; launch_blocking unset
+Warp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.
+[planner_warmup] waiting batch=1
+[planner_warmup] running batch=1 wait_seconds=9.522901382297277e-05
+Warp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.
+[planner_warmup] waiting batch=1
+[planner_warmup] complete batch=1 seconds=5.004051250987686
+[planner_warmup] running batch=1 wait_seconds=3.7476532749133185
+[fused verified] pid=169636 optimizers=5 captures=10 replays=284
+[planner_warmup] waiting batch=10
+[planner_warmup] complete batch=1 seconds=5.063220284995623
+[planner_warmup] running batch=10 wait_seconds=4.741203951998614
+[fused verified] pid=169635 optimizers=5 captures=10 replays=284
+[planner_warmup] waiting batch=10
+[planner_warmup] complete batch=10 seconds=5.100347419036552
+[planner_warmup] running batch=10 wait_seconds=4.71538152906578
+[fused verified] pid=169636 optimizers=10 captures=20 replays=599
+[planner_warmup] complete batch=10 seconds=7.442418328020722
+[fused verified] pid=169635 optimizers=10 captures=20 replays=599
+[expert_filter] running task=put_back_block seed=100000
+[freeze_instruction] running task=put_back_block seed=100000
+[candidate] complete task=put_back_block seed=100000 accepted=True seconds=38.8962996120099
+[scene-plan] put_back_block accepted=1/100 candidate=100000 feasible=True seconds=38.9
+[scene_setup] running task=put_back_block seed=100001
+[expert_filter] running task=put_back_block seed=100001
+[freeze_instruction] running task=put_back_block seed=100001
+[candidate] complete task=put_back_block seed=100001 accepted=True seconds=6.879328230046667
+[scene-plan] put_back_block accepted=2/100 candidate=100001 feasible=True seconds=6.9
+[scene_setup] running task=put_back_block seed=100002
+[expert_filter] running task=put_back_block seed=100002
+[freeze_instruction] running task=put_back_block seed=100002
+[candidate] complete task=put_back_block seed=100002 accepted=True seconds=8.546033196034841
+[scene-plan] put_back_block accepted=3/100 candidate=100002 feasible=True seconds=8.6
+[scene_setup] running task=put_back_block seed=100003
+[expert_filter] running task=put_back_block seed=100003
+[freeze_instruction] running task=put_back_block seed=100003
+[candidate] complete task=put_back_block seed=100003 accepted=True seconds=6.404577074106783
+[scene-plan] put_back_block accepted=4/100 candidate=100003 feasible=True seconds=6.4
+[scene_setup] running task=put_back_block seed=100004
+[expert_filter] running task=put_back_block seed=100004
+[freeze_instruction] running task=put_back_block seed=100004
+[candidate] complete task=put_back_block seed=100004 accepted=True seconds=6.662274603033438
+[scene-plan] put_back_block accepted=5/100 candidate=100004 feasible=True seconds=6.7
+[scene_setup] running task=put_back_block seed=100005
+[expert_filter] running task=put_back_block seed=100005
+[freeze_instruction] running task=put_back_block seed=100005
+[candidate] complete task=put_back_block seed=100005 accepted=True seconds=4.8191595919197425
+[scene-plan] put_back_block accepted=6/100 candidate=100005 feasible=True seconds=4.9
+[scene_setup] running task=put_back_block seed=100006
+[expert_filter] running task=put_back_block seed=100006
+[freeze_instruction] running task=put_back_block seed=100006
+[candidate] complete task=put_back_block seed=100006 accepted=True seconds=6.4651250939350575
+[scene-plan] put_back_block accepted=7/100 candidate=100006 feasible=True seconds=6.5
+[scene_setup] running task=put_back_block seed=100007
+[expert_filter] running task=put_back_block seed=100007
+[freeze_instruction] running task=put_back_block seed=100007
+[candidate] complete task=put_back_block seed=100007 accepted=True seconds=4.7969022180186585
+[scene-plan] put_back_block accepted=8/100 candidate=100007 feasible=True seconds=4.8
+[scene_setup] running task=put_back_block seed=100008
+[expert_filter] running task=put_back_block seed=100008
+[freeze_instruction] running task=put_back_block seed=100008
+[candidate] complete task=put_back_block seed=100008 accepted=True seconds=6.636596277938224
+[scene-plan] put_back_block accepted=9/100 candidate=100008 feasible=True seconds=6.7
+[scene_setup] running task=put_back_block seed=100009
+[expert_filter] running task=put_back_block seed=100009
+[freeze_instruction] running task=put_back_block seed=100009
+[candidate] complete task=put_back_block seed=100009 accepted=True seconds=6.461158397956751
+[scene-plan] put_back_block accepted=10/100 candidate=100009 feasible=True seconds=6.5
+[scene_setup] running task=put_back_block seed=100010
+[expert_filter] running task=put_back_block seed=100010
+[freeze_instruction] running task=put_back_block seed=100010
+[candidate] complete task=put_back_block seed=100010 accepted=True seconds=6.10341412294656
+[scene-plan] put_back_block accepted=11/100 candidate=100010 feasible=True seconds=6.1
+[scene_setup] running task=put_back_block seed=100011
+[expert_filter] running task=put_back_block seed=100011
+[freeze_instruction] running task=put_back_block seed=100011
+[candidate] complete task=put_back_block seed=100011 accepted=True seconds=4.156654981896281
+[scene-plan] put_back_block accepted=12/100 candidate=100011 feasible=True seconds=4.2
+[scene_setup] running task=put_back_block seed=100012
+[expert_filter] running task=put_back_block seed=100012
+[freeze_instruction] running task=put_back_block seed=100012
+[candidate] complete task=put_back_block seed=100012 accepted=True seconds=10.602886507986113
+[scene-plan] put_back_block accepted=13/100 candidate=100012 feasible=True seconds=10.6
+[scene_setup] running task=put_back_block seed=100013
+[expert_filter] running task=put_back_block seed=100013
+[freeze_instruction] running task=put_back_block seed=100013
+[candidate] complete task=put_back_block seed=100013 accepted=True seconds=8.678449471015483
+[scene-plan] put_back_block accepted=14/100 candidate=100013 feasible=True seconds=8.7
+[scene_setup] running task=put_back_block seed=100014
+[expert_filter] running task=put_back_block seed=100014
+[freeze_instruction] running task=put_back_block seed=100014
+[candidate] complete task=put_back_block seed=100014 accepted=True seconds=4.4184965080348775
+[scene-plan] put_back_block accepted=15/100 candidate=100014 feasible=True seconds=4.4
+[scene_setup] running task=put_back_block seed=100015
+[expert_filter] running task=put_back_block seed=100015
+[freeze_instruction] running task=put_back_block seed=100015
+[candidate] complete task=put_back_block seed=100015 accepted=True seconds=7.7861097500426695
+[scene-plan] put_back_block accepted=16/100 candidate=100015 feasible=True seconds=7.8
+[scene_setup] running task=put_back_block seed=100016
+[expert_filter] running task=put_back_block seed=100016
+[freeze_instruction] running task=put_back_block seed=100016
+[candidate] complete task=put_back_block seed=100016 accepted=True seconds=7.586299763061106
+[scene-plan] put_back_block accepted=17/100 candidate=100016 feasible=True seconds=7.6
+[scene_setup] running task=put_back_block seed=100017
+[expert_filter] running task=put_back_block seed=100017
+[freeze_instruction] running task=put_back_block seed=100017
+[candidate] complete task=put_back_block seed=100017 accepted=True seconds=4.382341786986217
+[scene-plan] put_back_block accepted=18/100 candidate=100017 feasible=True seconds=4.4
+[scene_setup] running task=put_back_block seed=100018
+[expert_filter] running task=put_back_block seed=100018
+[freeze_instruction] running task=put_back_block seed=100018
+[candidate] complete task=put_back_block seed=100018 accepted=True seconds=6.036925590946339
+[scene-plan] put_back_block accepted=19/100 candidate=100018 feasible=True seconds=6.1
+[scene_setup] running task=put_back_block seed=100019
+[expert_filter] running task=put_back_block seed=100019
+[freeze_instruction] running task=put_back_block seed=100019
+[candidate] complete task=put_back_block seed=100019 accepted=True seconds=9.193366255029105
+[scene-plan] put_back_block accepted=20/100 candidate=100019 feasible=True seconds=9.2
+[scene_setup] running task=put_back_block seed=100020
+[expert_filter] running task=put_back_block seed=100020
+[freeze_instruction] running task=put_back_block seed=100020
+[candidate] complete task=put_back_block seed=100020 accepted=True seconds=6.42852253804449
+[scene-plan] put_back_block accepted=21/100 candidate=100020 feasible=True seconds=6.5
+[scene_setup] running task=put_back_block seed=100021
+[expert_filter] running task=put_back_block seed=100021
+[freeze_instruction] running task=put_back_block seed=100021
+[candidate] complete task=put_back_block seed=100021 accepted=True seconds=7.0970425279811025
+[scene-plan] put_back_block accepted=22/100 candidate=100021 feasible=True seconds=7.1
+[scene_setup] running task=put_back_block seed=100022
+[expert_filter] running task=put_back_block seed=100022
+[freeze_instruction] running task=put_back_block seed=100022
+[candidate] complete task=put_back_block seed=100022 accepted=True seconds=4.318569123046473
+[scene-plan] put_back_block accepted=23/100 candidate=100022 feasible=True seconds=4.3
+[scene_setup] running task=put_back_block seed=100023
+[expert_filter] running task=put_back_block seed=100023
+[freeze_instruction] running task=put_back_block seed=100023
+[candidate] complete task=put_back_block seed=100023 accepted=True seconds=4.567851033993065
+[scene-plan] put_back_block accepted=24/100 candidate=100023 feasible=True seconds=4.6
+[scene_setup] running task=put_back_block seed=100024
+[expert_filter] running task=put_back_block seed=100024
+[freeze_instruction] running task=put_back_block seed=100024
+[candidate] complete task=put_back_block seed=100024 accepted=True seconds=4.8683311339700595
+[scene-plan] put_back_block accepted=25/100 candidate=100024 feasible=True seconds=4.9
+[scene_setup] running task=put_back_block seed=100025
+[expert_filter] running task=put_back_block seed=100025
+[freeze_instruction] running task=put_back_block seed=100025
+[candidate] complete task=put_back_block seed=100025 accepted=True seconds=4.42389243200887
+[scene-plan] put_back_block accepted=26/100 candidate=100025 feasible=True seconds=4.5
+[scene_setup] running task=put_back_block seed=100026
+[expert_filter] running task=put_back_block seed=100026
+[freeze_instruction] running task=put_back_block seed=100026
+[candidate] complete task=put_back_block seed=100026 accepted=True seconds=4.203413670998998
+[scene-plan] put_back_block accepted=27/100 candidate=100026 feasible=True seconds=4.2
+[scene_setup] running task=put_back_block seed=100027
+[expert_filter] running task=put_back_block seed=100027
+[freeze_instruction] running task=put_back_block seed=100027
+[candidate] complete task=put_back_block seed=100027 accepted=True seconds=7.70769155502785
+[scene-plan] put_back_block accepted=28/100 candidate=100027 feasible=True seconds=7.7
+[scene_setup] running task=put_back_block seed=100028
+[expert_filter] running task=put_back_block seed=100028
+[freeze_instruction] running task=put_back_block seed=100028
+[candidate] complete task=put_back_block seed=100028 accepted=True seconds=5.0888694589957595
+[scene-plan] put_back_block accepted=29/100 candidate=100028 feasible=True seconds=5.1
+[scene_setup] running task=put_back_block seed=100029
+[expert_filter] running task=put_back_block seed=100029
+[freeze_instruction] running task=put_back_block seed=100029
+[candidate] complete task=put_back_block seed=100029 accepted=True seconds=4.655102883931249
+[scene-plan] put_back_block accepted=30/100 candidate=100029 feasible=True seconds=4.7
+[scene_setup] running task=put_back_block seed=100030
+[expert_filter] running task=put_back_block seed=100030
+[freeze_instruction] running task=put_back_block seed=100030
+[candidate] complete task=put_back_block seed=100030 accepted=True seconds=7.02421966008842
+[scene-plan] put_back_block accepted=31/100 candidate=100030 feasible=True seconds=7.1
+[scene_setup] running task=put_back_block seed=100031
+[expert_filter] running task=put_back_block seed=100031
+[freeze_instruction] running task=put_back_block seed=100031
+[candidate] complete task=put_back_block seed=100031 accepted=True seconds=6.957908406970091
+[scene-plan] put_back_block accepted=32/100 candidate=100031 feasible=True seconds=7.0
+[scene_setup] running task=put_back_block seed=100032
+[expert_filter] running task=put_back_block seed=100032
+[freeze_instruction] running task=put_back_block seed=100032
+[candidate] complete task=put_back_block seed=100032 accepted=True seconds=6.502991743036546
+[scene-plan] put_back_block accepted=33/100 candidate=100032 feasible=True seconds=6.5
+[scene_setup] running task=put_back_block seed=100033
+[expert_filter] running task=put_back_block seed=100033
+[freeze_instruction] running task=put_back_block seed=100033
+[candidate] complete task=put_back_block seed=100033 accepted=True seconds=6.584244146943092
+[scene-plan] put_back_block accepted=34/100 candidate=100033 feasible=True seconds=6.6
+[scene_setup] running task=put_back_block seed=100034
+[expert_filter] running task=put_back_block seed=100034
+[freeze_instruction] running task=put_back_block seed=100034
+[candidate] complete task=put_back_block seed=100034 accepted=True seconds=6.326187949976884
+[scene-plan] put_back_block accepted=35/100 candidate=100034 feasible=True seconds=6.4
+[scene_setup] running task=put_back_block seed=100035
+[expert_filter] running task=put_back_block seed=100035
+[freeze_instruction] running task=put_back_block seed=100035
+[candidate] complete task=put_back_block seed=100035 accepted=True seconds=8.699300756910816
+[scene-plan] put_back_block accepted=36/100 candidate=100035 feasible=True seconds=8.7
+[scene_setup] running task=put_back_block seed=100036
+[expert_filter] running task=put_back_block seed=100036
+[freeze_instruction] running task=put_back_block seed=100036
+[candidate] complete task=put_back_block seed=100036 accepted=True seconds=6.627498377929442
+[scene-plan] put_back_block accepted=37/100 candidate=100036 feasible=True seconds=6.7
+[scene_setup] running task=put_back_block seed=100037
+[expert_filter] running task=put_back_block seed=100037
+[freeze_instruction] running task=put_back_block seed=100037
+[candidate] complete task=put_back_block seed=100037 accepted=True seconds=7.807024382986128
+[scene-plan] put_back_block accepted=38/100 candidate=100037 feasible=True seconds=7.8
+[scene_setup] running task=put_back_block seed=100038
+[expert_filter] running task=put_back_block seed=100038
+[freeze_instruction] running task=put_back_block seed=100038
+[candidate] complete task=put_back_block seed=100038 accepted=True seconds=7.41857071290724
+[scene-plan] put_back_block accepted=39/100 candidate=100038 feasible=True seconds=7.5
+[scene_setup] running task=put_back_block seed=100039
+[expert_filter] running task=put_back_block seed=100039
+[freeze_instruction] running task=put_back_block seed=100039
+[candidate] complete task=put_back_block seed=100039 accepted=True seconds=5.077986428979784
+[scene-plan] put_back_block accepted=40/100 candidate=100039 feasible=True seconds=5.1
+[scene_setup] running task=put_back_block seed=100040
+[expert_filter] running task=put_back_block seed=100040
+[freeze_instruction] running task=put_back_block seed=100040
+[candidate] complete task=put_back_block seed=100040 accepted=True seconds=4.0689302909886464
+[scene-plan] put_back_block accepted=41/100 candidate=100040 feasible=True seconds=4.1
+[scene_setup] running task=put_back_block seed=100041
+[expert_filter] running task=put_back_block seed=100041
+[freeze_instruction] running task=put_back_block seed=100041
+[candidate] complete task=put_back_block seed=100041 accepted=True seconds=4.57932678097859
+[scene-plan] put_back_block accepted=42/100 candidate=100041 feasible=True seconds=4.6
+[scene_setup] running task=put_back_block seed=100042
+[expert_filter] running task=put_back_block seed=100042
+[freeze_instruction] running task=put_back_block seed=100042
+[candidate] complete task=put_back_block seed=100042 accepted=True seconds=4.776077246060595
+[scene-plan] put_back_block accepted=43/100 candidate=100042 feasible=True seconds=4.8
+[scene_setup] running task=put_back_block seed=100043
+[expert_filter] running task=put_back_block seed=100043
+[freeze_instruction] running task=put_back_block seed=100043
+[candidate] complete task=put_back_block seed=100043 accepted=True seconds=4.143234862945974
+[scene-plan] put_back_block accepted=44/100 candidate=100043 feasible=True seconds=4.2
+[scene_setup] running task=put_back_block seed=100044
+[expert_filter] running task=put_back_block seed=100044
+[freeze_instruction] running task=put_back_block seed=100044
+[candidate] complete task=put_back_block seed=100044 accepted=True seconds=4.901373276952654
+[scene-plan] put_back_block accepted=45/100 candidate=100044 feasible=True seconds=4.9
+[scene_setup] running task=put_back_block seed=100045
+[expert_filter] running task=put_back_block seed=100045
+[freeze_instruction] running task=put_back_block seed=100045
+[candidate] complete task=put_back_block seed=100045 accepted=True seconds=7.327626395970583
+[scene-plan] put_back_block accepted=46/100 candidate=100045 feasible=True seconds=7.4
+[scene_setup] running task=put_back_block seed=100046
+[expert_filter] running task=put_back_block seed=100046
+[freeze_instruction] running task=put_back_block seed=100046
+[candidate] complete task=put_back_block seed=100046 accepted=True seconds=6.413834193022922
+[scene-plan] put_back_block accepted=47/100 candidate=100046 feasible=True seconds=6.4
+[scene_setup] running task=put_back_block seed=100047
+[expert_filter] running task=put_back_block seed=100047
+[freeze_instruction] running task=put_back_block seed=100047
+[candidate] complete task=put_back_block seed=100047 accepted=True seconds=4.274632871965878
+[scene-plan] put_back_block accepted=48/100 candidate=100047 feasible=True seconds=4.3
+[scene_setup] running task=put_back_block seed=100048
+[expert_filter] running task=put_back_block seed=100048
+[freeze_instruction] running task=put_back_block seed=100048
+[candidate] complete task=put_back_block seed=100048 accepted=True seconds=8.521734112058766
+[scene-plan] put_back_block accepted=49/100 candidate=100048 feasible=True seconds=8.6
+[scene_setup] running task=put_back_block seed=100049
+[expert_filter] running task=put_back_block seed=100049
+[freeze_instruction] running task=put_back_block seed=100049
+[candidate] complete task=put_back_block seed=100049 accepted=True seconds=7.586939947097562
+[scene-plan] put_back_block accepted=50/100 candidate=100049 feasible=True seconds=7.6
+[scene_setup] running task=put_back_block seed=100050
+[expert_filter] running task=put_back_block seed=100050
+[freeze_instruction] running task=put_back_block seed=100050
+[candidate] complete task=put_back_block seed=100050 accepted=True seconds=6.922548950067721
+[scene-plan] put_back_block accepted=51/100 candidate=100050 feasible=True seconds=7.0
+[scene_setup] running task=put_back_block seed=100051
+[expert_filter] running task=put_back_block seed=100051
+[freeze_instruction] running task=put_back_block seed=100051
+[candidate] complete task=put_back_block seed=100051 accepted=True seconds=6.306021190015599
+[scene-plan] put_back_block accepted=52/100 candidate=100051 feasible=True seconds=6.3
+[scene_setup] running task=put_back_block seed=100052
+[expert_filter] running task=put_back_block seed=100052
+[freeze_instruction] running task=put_back_block seed=100052
+[candidate] complete task=put_back_block seed=100052 accepted=True seconds=6.700570937013254
+[scene-plan] put_back_block accepted=53/100 candidate=100052 feasible=True seconds=6.7
+[scene_setup] running task=put_back_block seed=100053
+[expert_filter] running task=put_back_block seed=100053
+[freeze_instruction] running task=put_back_block seed=100053
+[candidate] complete task=put_back_block seed=100053 accepted=True seconds=4.647783334949054
+[scene-plan] put_back_block accepted=54/100 candidate=100053 feasible=True seconds=4.7
+[scene_setup] running task=put_back_block seed=100054
+[expert_filter] running task=put_back_block seed=100054
+[freeze_instruction] running task=put_back_block seed=100054
+[candidate] complete task=put_back_block seed=100054 accepted=True seconds=5.431583232013509
+[scene-plan] put_back_block accepted=55/100 candidate=100054 feasible=True seconds=5.5
+[scene_setup] running task=put_back_block seed=100055
+[expert_filter] running task=put_back_block seed=100055
+[freeze_instruction] running task=put_back_block seed=100055
+[candidate] complete task=put_back_block seed=100055 accepted=True seconds=6.610977984964848
+[scene-plan] put_back_block accepted=56/100 candidate=100055 feasible=True seconds=6.6
+[scene_setup] running task=put_back_block seed=100056
+[expert_filter] running task=put_back_block seed=100056
+[freeze_instruction] running task=put_back_block seed=100056
+[candidate] complete task=put_back_block seed=100056 accepted=True seconds=7.089247850002721
+[scene-plan] put_back_block accepted=57/100 candidate=100056 feasible=True seconds=7.1
+[scene_setup] running task=put_back_block seed=100057
+[expert_filter] running task=put_back_block seed=100057
+[freeze_instruction] running task=put_back_block seed=100057
+[candidate] complete task=put_back_block seed=100057 accepted=True seconds=6.2450659919995815
+[scene-plan] put_back_block accepted=58/100 candidate=100057 feasible=True seconds=6.3
+[scene_setup] running task=put_back_block seed=100058
+[expert_filter] running task=put_back_block seed=100058
+[freeze_instruction] running task=put_back_block seed=100058
+[candidate] complete task=put_back_block seed=100058 accepted=True seconds=6.476100677042268
+[scene-plan] put_back_block accepted=59/100 candidate=100058 feasible=True seconds=6.6
+[scene_setup] running task=put_back_block seed=100059
+[expert_filter] running task=put_back_block seed=100059
+[freeze_instruction] running task=put_back_block seed=100059
+[candidate] complete task=put_back_block seed=100059 accepted=True seconds=6.076245184987783
+[scene-plan] put_back_block accepted=60/100 candidate=100059 feasible=True seconds=6.2
+[scene_setup] running task=put_back_block seed=100060
+[expert_filter] running task=put_back_block seed=100060
+[freeze_instruction] running task=put_back_block seed=100060
+[candidate] complete task=put_back_block seed=100060 accepted=True seconds=6.214142958982848
+[scene-plan] put_back_block accepted=61/100 candidate=100060 feasible=True seconds=6.2
+[scene_setup] running task=put_back_block seed=100061
+[expert_filter] running task=put_back_block seed=100061
+[freeze_instruction] running task=put_back_block seed=100061
+[candidate] complete task=put_back_block seed=100061 accepted=True seconds=5.342973884078674
+[scene-plan] put_back_block accepted=62/100 candidate=100061 feasible=True seconds=5.4
+[scene_setup] running task=put_back_block seed=100062
+[expert_filter] running task=put_back_block seed=100062
+[freeze_instruction] running task=put_back_block seed=100062
+[candidate] complete task=put_back_block seed=100062 accepted=True seconds=3.831469963071868
+[scene-plan] put_back_block accepted=63/100 candidate=100062 feasible=True seconds=3.9
+[scene_setup] running task=put_back_block seed=100063
+[expert_filter] running task=put_back_block seed=100063
+[freeze_instruction] running task=put_back_block seed=100063
+[candidate] complete task=put_back_block seed=100063 accepted=True seconds=6.630133341997862
+[scene-plan] put_back_block accepted=64/100 candidate=100063 feasible=True seconds=6.7
+[scene_setup] running task=put_back_block seed=100064
+[expert_filter] running task=put_back_block seed=100064
+[freeze_instruction] running task=put_back_block seed=100064
+[candidate] complete task=put_back_block seed=100064 accepted=True seconds=5.197815900086425
+[scene-plan] put_back_block accepted=65/100 candidate=100064 feasible=True seconds=5.2
+[scene_setup] running task=put_back_block seed=100065
+[expert_filter] running task=put_back_block seed=100065
+[freeze_instruction] running task=put_back_block seed=100065
+[candidate] complete task=put_back_block seed=100065 accepted=True seconds=4.779847664060071
+[scene-plan] put_back_block accepted=66/100 candidate=100065 feasible=True seconds=4.8
+[scene_setup] running task=put_back_block seed=100066
+[expert_filter] running task=put_back_block seed=100066
+[freeze_instruction] running task=put_back_block seed=100066
+[candidate] complete task=put_back_block seed=100066 accepted=True seconds=3.843464559991844
+[scene-plan] put_back_block accepted=67/100 candidate=100066 feasible=True seconds=3.9
+[scene_setup] running task=put_back_block seed=100067
+[expert_filter] running task=put_back_block seed=100067
+[freeze_instruction] running task=put_back_block seed=100067
+[candidate] complete task=put_back_block seed=100067 accepted=True seconds=7.317357279011048
+[scene-plan] put_back_block accepted=68/100 candidate=100067 feasible=True seconds=7.3
+[scene_setup] running task=put_back_block seed=100068
+[expert_filter] running task=put_back_block seed=100068
+[freeze_instruction] running task=put_back_block seed=100068
+[candidate] complete task=put_back_block seed=100068 accepted=True seconds=5.9295946029014885
+[scene-plan] put_back_block accepted=69/100 candidate=100068 feasible=True seconds=6.0
+[scene_setup] running task=put_back_block seed=100069
+[expert_filter] running task=put_back_block seed=100069
+[freeze_instruction] running task=put_back_block seed=100069
+[candidate] complete task=put_back_block seed=100069 accepted=True seconds=6.267976603936404
+[scene-plan] put_back_block accepted=70/100 candidate=100069 feasible=True seconds=6.3
+[scene_setup] running task=put_back_block seed=100070
+[expert_filter] running task=put_back_block seed=100070
+[freeze_instruction] running task=put_back_block seed=100070
+[candidate] complete task=put_back_block seed=100070 accepted=True seconds=4.195573450066149
+[scene-plan] put_back_block accepted=71/100 candidate=100070 feasible=True seconds=4.2
+[scene_setup] running task=put_back_block seed=100071
+[expert_filter] running task=put_back_block seed=100071
+[freeze_instruction] running task=put_back_block seed=100071
+[candidate] complete task=put_back_block seed=100071 accepted=True seconds=6.342382252099924
+[scene-plan] put_back_block accepted=72/100 candidate=100071 feasible=True seconds=6.4
+[scene_setup] running task=put_back_block seed=100072
+[expert_filter] running task=put_back_block seed=100072
+[freeze_instruction] running task=put_back_block seed=100072
+[candidate] complete task=put_back_block seed=100072 accepted=True seconds=7.650883176946081
+[scene-plan] put_back_block accepted=73/100 candidate=100072 feasible=True seconds=7.7
+[scene_setup] running task=put_back_block seed=100073
+[expert_filter] running task=put_back_block seed=100073
+[freeze_instruction] running task=put_back_block seed=100073
+[candidate] complete task=put_back_block seed=100073 accepted=True seconds=7.0448751139920205
+[scene-plan] put_back_block accepted=74/100 candidate=100073 feasible=True seconds=7.1
+[scene_setup] running task=put_back_block seed=100074
+[expert_filter] running task=put_back_block seed=100074
+[freeze_instruction] running task=put_back_block seed=100074
+[candidate] complete task=put_back_block seed=100074 accepted=True seconds=4.906973290024325
+[scene-plan] put_back_block accepted=75/100 candidate=100074 feasible=True seconds=4.9
+[scene_setup] running task=put_back_block seed=100075
+[expert_filter] running task=put_back_block seed=100075
+[freeze_instruction] running task=put_back_block seed=100075
+[candidate] complete task=put_back_block seed=100075 accepted=True seconds=4.675352119025774
+[scene-plan] put_back_block accepted=76/100 candidate=100075 feasible=True seconds=4.7
+[scene_setup] running task=put_back_block seed=100076
+[expert_filter] running task=put_back_block seed=100076
+[freeze_instruction] running task=put_back_block seed=100076
+[candidate] complete task=put_back_block seed=100076 accepted=True seconds=7.906889143981971
+[scene-plan] put_back_block accepted=77/100 candidate=100076 feasible=True seconds=7.9
+[scene_setup] running task=put_back_block seed=100077
+[expert_filter] running task=put_back_block seed=100077
+[freeze_instruction] running task=put_back_block seed=100077
+[candidate] complete task=put_back_block seed=100077 accepted=True seconds=8.577770401956514
+[scene-plan] put_back_block accepted=78/100 candidate=100077 feasible=True seconds=8.6
+[scene_setup] running task=put_back_block seed=100078
+[expert_filter] running task=put_back_block seed=100078
+[freeze_instruction] running task=put_back_block seed=100078
+[candidate] complete task=put_back_block seed=100078 accepted=True seconds=6.440748990047723
+[scene-plan] put_back_block accepted=79/100 candidate=100078 feasible=True seconds=6.5
+[scene_setup] running task=put_back_block seed=100079
+[expert_filter] running task=put_back_block seed=100079
+[freeze_instruction] running task=put_back_block seed=100079
+[candidate] complete task=put_back_block seed=100079 accepted=True seconds=6.840994864003733
+[scene-plan] put_back_block accepted=80/100 candidate=100079 feasible=True seconds=6.9
+[scene_setup] running task=put_back_block seed=100080
+[expert_filter] running task=put_back_block seed=100080
+[freeze_instruction] running task=put_back_block seed=100080
+[candidate] complete task=put_back_block seed=100080 accepted=True seconds=6.139489603927359
+[scene-plan] put_back_block accepted=81/100 candidate=100080 feasible=True seconds=6.2
+[scene_setup] running task=put_back_block seed=100081
+[expert_filter] running task=put_back_block seed=100081
+[freeze_instruction] running task=put_back_block seed=100081
+[candidate] complete task=put_back_block seed=100081 accepted=True seconds=4.188824750948697
+[scene-plan] put_back_block accepted=82/100 candidate=100081 feasible=True seconds=4.2
+[scene_setup] running task=put_back_block seed=100082
+[expert_filter] running task=put_back_block seed=100082
+[freeze_instruction] running task=put_back_block seed=100082
+[candidate] complete task=put_back_block seed=100082 accepted=True seconds=4.03665975201875
+[scene-plan] put_back_block accepted=83/100 candidate=100082 feasible=True seconds=4.1
+[scene_setup] running task=put_back_block seed=100083
+[expert_filter] running task=put_back_block seed=100083
+[freeze_instruction] running task=put_back_block seed=100083
+[candidate] complete task=put_back_block seed=100083 accepted=True seconds=6.200267410953529
+[scene-plan] put_back_block accepted=84/100 candidate=100083 feasible=True seconds=6.2
+[scene_setup] running task=put_back_block seed=100084
+[expert_filter] running task=put_back_block seed=100084
+[freeze_instruction] running task=put_back_block seed=100084
+[candidate] complete task=put_back_block seed=100084 accepted=True seconds=6.351478672004305
+[scene-plan] put_back_block accepted=85/100 candidate=100084 feasible=True seconds=6.4
+[scene_setup] running task=put_back_block seed=100085
+[expert_filter] running task=put_back_block seed=100085
+[freeze_instruction] running task=put_back_block seed=100085
+[candidate] complete task=put_back_block seed=100085 accepted=True seconds=5.8578821970149875
+[scene-plan] put_back_block accepted=86/100 candidate=100085 feasible=True seconds=5.9
+[scene_setup] running task=put_back_block seed=100086
+[expert_filter] running task=put_back_block seed=100086
+[freeze_instruction] running task=put_back_block seed=100086
+[candidate] complete task=put_back_block seed=100086 accepted=True seconds=4.166034879046492
+[scene-plan] put_back_block accepted=87/100 candidate=100086 feasible=True seconds=4.2
+[scene_setup] running task=put_back_block seed=100087
+[expert_filter] running task=put_back_block seed=100087
+[freeze_instruction] running task=put_back_block seed=100087
+[candidate] complete task=put_back_block seed=100087 accepted=True seconds=4.858603222994134
+[scene-plan] put_back_block accepted=88/100 candidate=100087 feasible=True seconds=4.9
+[scene_setup] running task=put_back_block seed=100088
+[expert_filter] running task=put_back_block seed=100088
+[freeze_instruction] running task=put_back_block seed=100088
+[candidate] complete task=put_back_block seed=100088 accepted=True seconds=7.750351870898157
+[scene-plan] put_back_block accepted=89/100 candidate=100088 feasible=True seconds=7.8
+[scene_setup] running task=put_back_block seed=100089
+[expert_filter] running task=put_back_block seed=100089
+[freeze_instruction] running task=put_back_block seed=100089
+[candidate] complete task=put_back_block seed=100089 accepted=True seconds=3.9615940720541403
+[scene-plan] put_back_block accepted=90/100 candidate=100089 feasible=True seconds=4.0
+[scene_setup] running task=put_back_block seed=100090
+[expert_filter] running task=put_back_block seed=100090
+[freeze_instruction] running task=put_back_block seed=100090
+[candidate] complete task=put_back_block seed=100090 accepted=True seconds=4.914131064899266
+[scene-plan] put_back_block accepted=91/100 candidate=100090 feasible=True seconds=5.0
+[scene_setup] running task=put_back_block seed=100091
+[expert_filter] running task=put_back_block seed=100091
+[freeze_instruction] running task=put_back_block seed=100091
+[candidate] complete task=put_back_block seed=100091 accepted=True seconds=5.158425603061914
+[scene-plan] put_back_block accepted=92/100 candidate=100091 feasible=True seconds=5.2
+[scene_setup] running task=put_back_block seed=100092
+[expert_filter] running task=put_back_block seed=100092
+[freeze_instruction] running task=put_back_block seed=100092
+[candidate] complete task=put_back_block seed=100092 accepted=True seconds=6.741860031033866
+[scene-plan] put_back_block accepted=93/100 candidate=100092 feasible=True seconds=6.8
+[scene_setup] running task=put_back_block seed=100093
+[expert_filter] running task=put_back_block seed=100093
+[freeze_instruction] running task=put_back_block seed=100093
+[candidate] complete task=put_back_block seed=100093 accepted=True seconds=5.214879511971958
+[scene-plan] put_back_block accepted=94/100 candidate=100093 feasible=True seconds=5.2
+[scene_setup] running task=put_back_block seed=100094
+[expert_filter] running task=put_back_block seed=100094
+[freeze_instruction] running task=put_back_block seed=100094
+[candidate] complete task=put_back_block seed=100094 accepted=True seconds=4.853593720938079
+[scene-plan] put_back_block accepted=95/100 candidate=100094 feasible=True seconds=4.9
+[scene_setup] running task=put_back_block seed=100095
+[expert_filter] running task=put_back_block seed=100095
+[freeze_instruction] running task=put_back_block seed=100095
+[candidate] complete task=put_back_block seed=100095 accepted=True seconds=6.876674144063145
+[scene-plan] put_back_block accepted=96/100 candidate=100095 feasible=True seconds=6.9
+[scene_setup] running task=put_back_block seed=100096
+[expert_filter] running task=put_back_block seed=100096
+[freeze_instruction] running task=put_back_block seed=100096
+[candidate] complete task=put_back_block seed=100096 accepted=True seconds=5.38762031798251
+[scene-plan] put_back_block accepted=97/100 candidate=100096 feasible=True seconds=5.4
+[scene_setup] running task=put_back_block seed=100097
+[expert_filter] running task=put_back_block seed=100097
+[freeze_instruction] running task=put_back_block seed=100097
+[candidate] complete task=put_back_block seed=100097 accepted=True seconds=6.516918394016102
+[scene-plan] put_back_block accepted=98/100 candidate=100097 feasible=True seconds=6.5
+[scene_setup] running task=put_back_block seed=100098
+[expert_filter] running task=put_back_block seed=100098
+[freeze_instruction] running task=put_back_block seed=100098
+[candidate] complete task=put_back_block seed=100098 accepted=True seconds=7.782913434901275
+[scene-plan] put_back_block accepted=99/100 candidate=100098 feasible=True seconds=7.8
+[scene_setup] running task=put_back_block seed=100099
+[expert_filter] running task=put_back_block seed=100099
+[freeze_instruction] running task=put_back_block seed=100099
+[candidate] complete task=put_back_block seed=100099 accepted=True seconds=7.7844934719614685
+[scene-plan] put_back_block accepted=100/100 candidate=100099 feasible=True seconds=7.8
+Data has been saved to eval_result/put_back_block/deploy_policy/demo_clean/memory_s1_scene_plan/2026-12-07 12:32:33/_result.txt
+[plan] 2026-12-07 12:43:21 put_back_block: complete=True scenes=100
+put_back_block: /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_put_back_block/put_back_block.json complete (100 scenes, next seed 100100)
+put_back_block: /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_put_back_block/put_back_block.json complete (100 scenes, next seed 100100)

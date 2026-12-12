@@ -1,0 +1,4 @@
+
+[queue5] 2026-12-09 02:16:16 $ bash -c cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v24_verdict.py c49
+{"run": "card 49 swapT_fd (first_drop_p 0.5) against swapT_arprop e30, frame 0 masked at test time", "sesoi": 0.3, "main": {"scenes_1_50": {"scenes": 50, "new": 6, "ref": 11, "D": -0.1, "ci95": [-0.22, 0.02], "only_new": 2, "only_ref": 7}, "verdict": "NOT READ FROM THE RECORD"}, "verdict": "MAIN: NOT READ FROM THE RECORD", "described": {"swapT_fd": {"unmodified_1_100": {"success": 7, "finished": 46}, "test_time_mfirst_1_50": {"success": 6, "finished": 50}}, "swapT_fd_s18": {}, "control_unmodified_swapT_arprop_e30": {"success": 49, "finished": 100}}, "expectation_written_before": {"masked >= 30/50": false, "record off <= 15/50": null, "first block median angle < 5 deg": null}}
+V24 C49: MAIN: NOT READ FROM THE RECORD

@@ -1,0 +1,4 @@
+
+[queue5] 2026-12-07 15:42:12 $ bash -c cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag8.py report | grep -E 'g400_x16|REPORT'
+g400_x16     1-50: 25 vs 23 of 50 (gain 2; line reached False)
+DIAG8 REPORT written /workspace/FastWAM-memory2/outputs/fullft/DIAG_V22_DIAG8.json
