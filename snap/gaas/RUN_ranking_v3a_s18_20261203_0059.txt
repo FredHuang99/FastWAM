@@ -1,0 +1,34 @@
+[run] 2026-12-03 00:59:57 run ranking_v3a_s18; host hpc-gaas-g03; job 119671.gaas; cores 12; CUDA_VISIBLE_DEVICES=GPU-7c1d4440-aa7c-e54a-dac9-de3b6e02401f
+GPU 0: NVIDIA H200 (UUID: GPU-7c1d4440-aa7c-e54a-dac9-de3b6e02401f)
+[run] 2026-12-03 00:59:58 code 13fba1c comment time 22:31 (commit time)
+[run] 2026-12-03 00:59:58 sets: seed=18 data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_blocks_ranking_try_v1] data.tasks=[blocks_ranking_try] history.variant=arprop history.event_max=69 history.lag=0 history.event_provisional=0.002 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_blocks_ranking_try_v3a.json] schedule.export_at_epochs=[20,30]
+[run] 2026-12-03 00:59:58 apptainer: module apptainer/1.4.1 (apptainer version 1.4.1)
+[run] 2026-12-03 00:59:58 1 container, environment, unit tests
+[run] 2026-12-03 00:59:58 node hpc-gaas-g03: /tmp 408G free; home 460G free
+[run] 2.10.0a0+b558c986e8.nv25.11 NVIDIA H200 SMs 132
+[W1203 01:00:30.203488838 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+109 passed, 1 warning in 6.72s
+[W1203 01:00:38.319068784 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-03 01:00:38 2 data checks
+[run] 2026-12-03 01:00:38 two-task cache verified (8.3G)
+[run] 2026-12-03 01:00:38 cache dense_blocks_ranking_try_v1 verified before
+[run] 2026-12-03 01:00:38 home 453 GB free
+[run] 2026-12-03 01:00:38 3 condition and training
+[run] 2026-12-03 01:00:38 relay backlog started in this job (scripts/gaas/relay_backlog.txt)
+[run] 2026-12-03 01:00:38 ranking_v3a_s18 attempt 1
+[run] 2026-12-05 03:09:40 trainer exit code 0; [fullft] 12-05 03:07:04 u 31500/31501 ep 30.000 lr 1.00e-05 video 0.0304 action 0.0002 gn 0.05 11.2 samples/s peak 93.8 GiB gate 0.4152 ETA 0.0 h
+[run] 2026-12-05 03:09:40 ranking_v3a_s18 finished: {
+ "status": "complete",
+ "updates": 31501,
+ "epochs": 30.000952366780258,
+ "samples_per_s": 11.171106103225155,
+ "peak_gib": 93.84880113601685,
+ "final_eval": {
+  "val_video": 0.06157587929374131,
+  "val_action": 0.001074525497363273,
+  "val_arm_rmse": 0.003972627280745655,
+  "val_arm_rmse_8": 0.00
+[run] 2026-12-05 03:19:40 export watcher: .relayed_e20 .relayed_e30 
+[run] 2026-12-05 03:19:40 AUTO_CLEAN: removed ranking_v3a_s18/resume.pt (68G)
+[run] 2026-12-05 03:19:40 AUTO_CLEAN: removed ranking_v3a_s18/export_final.pt (12G)
+[run] 2026-12-05 03:19:40 done

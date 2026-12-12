@@ -1,0 +1,44 @@
+[run] 2026-12-04 10:55:43 run rank_joint4; host hpc-gaas-g06; job 119682.gaas; cores 12; CUDA_VISIBLE_DEVICES=GPU-6497402e-23e6-9b63-c5b9-2415ed801e13
+GPU 0: NVIDIA H200 (UUID: GPU-6497402e-23e6-9b63-c5b9-2415ed801e13)
+[run] 2026-12-04 10:55:44 code f14c1a1 gaas pick: skip a run that failed in a job within the last 6 h
+[run] 2026-12-04 10:55:44 sets: data.roots=[/workspace/FastWAM/outputs/s1_dense_joint_h100_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_blocks_ranking_try_v1] data.tasks=[put_back_block,swap_blocks,rearrange_blocks,blocks_ranking_try] history.variant=arprop history.event_max=32 history.lag=0 history.event_delta=0.012 history.event_min_path=0.015 history.event_provisional=0.002 history.entries_by_task=[blocks_ranking_try:69] data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_put_back_block_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_rearrange_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_blocks_ranking_try_v3c.json]
+[run] 2026-12-04 10:55:44 apptainer: module apptainer/1.4.1 (apptainer version 1.4.1)
+[run] 2026-12-04 10:55:44 1 container, environment, unit tests
+[run] 2026-12-04 10:55:44 node hpc-gaas-g06: /tmp 668G free; home 429G free
+[run] 2.10.0a0+b558c986e8.nv25.11 NVIDIA H200 SMs 132
+[W1204 10:56:11.647618870 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+109 passed, 1 warning in 5.94s
+[W1204 10:56:19.944862032 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-04 10:56:19 2 data checks
+[run] 2026-12-04 10:56:19 two-task cache verified (8.3G)
+[run] 2026-12-04 10:56:19 cache dense_rearrange_blocks_v1 verified before
+[run] 2026-12-04 10:56:19 cache dense_blocks_ranking_try_v1 verified before
+[run] 2026-12-04 10:56:19 home 429 GB free
+[ready] rearrange_blocks: (check3 subset, deviation 44) event closes on crossings, every missing one after a same-arm event: 100/100 episode-arms (need all); crossings dropped by the debounce 0/150; unexplained []; text positions not padding in 0 episodes []
+[ready] ALL CHECKS PASSED -> /workspace/FastWAM-memory2/outputs/fullft/READY_rank_joint4_events_rearrange_blocks_v3c_n32
+[W1204 10:56:24.805191375 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[ready] events_blocks_ranking_try_v3c: ledger_ready.py --tasks blocks_ranking_try --event-max 69 
+[ready] blocks_ranking_try: 50 dense episodes (root /workspace/FastWAM-memory2/outputs/memory_v2/press/dense_blocks_ranking_try_v1); event lists: 50 by id, 50 after matching by episode number; e.g. dense ['blocks_ranking_try/episode_0000000', 'blocks_ranking_try/episode_0000001'] / events ['blocks_ranking_try/episode_0000000', 'blocks_ranking_try/episode_0000001']
+[ready] blocks_ranking_try: close frames equal in 100/100 episode-arms (1.000, need >= 0.95); text positions not padding in 0 episodes []
+[ready] ALL CHECKS PASSED -> /workspace/FastWAM-memory2/outputs/fullft/READY_rank_joint4_events_blocks_ranking_try_v3c_n69
+[W1204 10:56:27.754492738 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-04 10:56:28 READY_arprop_rank_joint4 (four events files checked (2026-12-04 10:56:28))
+[run] 2026-12-04 10:56:28 3 condition and training
+[run] 2026-12-04 10:56:28 relay backlog started in this job (scripts/gaas/relay_backlog.txt)
+[run] 2026-12-04 10:56:28 rank_joint4 attempt 1
+[run] 2026-12-08 09:48:28 trainer exit code 0; [fullft] 12-08 09:45:56 u 60050/60055 ep 30.010 lr 1.00e-05 video 0.0307 action 0.0003 gn 0.04 11.3 samples/s peak 93.8 GiB gate 0.5310 ETA 0.0 h
+[run] 2026-12-08 09:48:28 rank_joint4 finished: {
+ "status": "complete",
+ "updates": 60055,
+ "epochs": 30.012488682131817,
+ "samples_per_s": 11.260740690224496,
+ "peak_gib": 93.84880352020264,
+ "final_eval": {
+  "val_video": 0.07286684520424085,
+  "val_action": 0.003508313026623059,
+  "val_arm_rmse": 0.003738415842235554,
+  "val_arm_rmse_8": 0.00
+[run] 2026-12-08 09:53:28 export watcher: .relayed_e10 .relayed_e20 .relayed_e30 
+[run] 2026-12-08 09:53:28 AUTO_CLEAN: removed rank_joint4/resume.pt (68G)
+[run] 2026-12-08 09:53:28 AUTO_CLEAN: removed rank_joint4/export_final.pt (12G)
+[run] 2026-12-08 09:53:28 done

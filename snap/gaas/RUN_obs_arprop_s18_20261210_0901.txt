@@ -1,0 +1,38 @@
+[run] 2026-12-10 09:01:58 run obs_arprop_s18; host hpc-gaas-g03; job 122273.gaas; cores 12; CUDA_VISIBLE_DEVICES=GPU-cba67362-fdc3-2430-613d-0c864a15654b
+GPU 0: NVIDIA H200 (UUID: GPU-cba67362-fdc3-2430-613d-0c864a15654b)
+[run] 2026-12-10 09:01:58 code cd24df7 A40 (idle, nothing runnable): joint9 e20 on swap_T with 50 den
+[run] 2026-12-10 09:01:58 sets: seed=18 data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_v1] data.tasks=[observe_and_pickup] history.variant=arprop history.event_max=32 history.lag=4 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_observe_and_pickup.json]
+[run] 2026-12-10 09:01:58 apptainer: module apptainer/1.4.1 (apptainer version 1.4.1)
+[run] 2026-12-10 09:01:58 1 container, environment, unit tests
+[run] 2026-12-10 09:01:58 node hpc-gaas-g03: /tmp 430G free; home 427G free
+[run] 2.10.0a0+b558c986e8.nv25.11 NVIDIA H200 SMs 132
+[W1210 09:02:37.043675168 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+113 passed, 1 warning in 6.23s
+[W1210 09:02:44.941156469 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-10 09:02:45 2 data checks
+[run] 2026-12-10 09:02:45 two-task cache verified (8.3G)
+[run] 2026-12-10 09:02:45 cache dense_observe_and_pickup_v1 verified before
+[run] 2026-12-10 09:02:45 home 427 GB free
+[ready] observe_and_pickup: 50 dense episodes (root /workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_v1); event lists: 50 by id, 50 after matching by episode number; e.g. dense ['observe_and_pickup/episode_0000000', 'observe_and_pickup/episode_0000001'] / events ['observe_and_pickup/episode_0000000', 'observe_and_pickup/episode_0000001']
+[ready] observe_and_pickup: close frames equal in 100/100 episode-arms (1.000, need >= 0.95); text positions not padding in 0 episodes []
+[ready] ALL CHECKS PASSED -> /workspace/FastWAM-memory2/outputs/fullft/READY_arprop_observe_and_pickup
+[W1210 09:02:48.005256794 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-10 09:02:49 3 condition and training
+[run] 2026-12-10 09:02:49 relay backlog started in this job (scripts/gaas/relay_backlog.txt)
+[run] 2026-12-10 09:02:49 obs_arprop_s18 attempt 1
+[run] 2026-12-10 14:05:49 trainer exit code 0; [fullft] 12-10 14:03:45 u 3150/3152 ep 29.999 lr 1.00e-05 video 0.0298 action 0.0006 gn 0.06 11.2 samples/s peak 93.8 GiB gate 0.1194 ETA 0.0 h
+[run] 2026-12-10 14:05:49 obs_arprop_s18 finished: {
+ "status": "complete",
+ "updates": 3152,
+ "epochs": 30.019036287923853,
+ "samples_per_s": 11.13526383269357,
+ "peak_gib": 93.8463397026062,
+ "final_eval": {
+  "val_video": 0.1790218898037589,
+  "val_action": 0.0597771683665466,
+  "val_arm_rmse": 0.09884498012252152,
+  "val_arm_rmse_8": 0.014500602
+[run] 2026-12-10 14:15:49 export watcher: .relayed_e10 .relayed_e20 .relayed_e30 
+[run] 2026-12-10 14:15:50 AUTO_CLEAN: removed obs_arprop_s18/resume.pt (68G)
+[run] 2026-12-10 14:15:50 AUTO_CLEAN: removed obs_arprop_s18/export_final.pt (12G)
+[run] 2026-12-10 14:15:50 done

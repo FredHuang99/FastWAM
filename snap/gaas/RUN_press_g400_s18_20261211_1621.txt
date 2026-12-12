@@ -1,0 +1,24 @@
+[run] 2026-12-11 16:21:02 run press_g400_s18; host hpc-gaas-g03; job 125353.gaas; cores 12; CUDA_VISIBLE_DEVICES=GPU-cba67362-fdc3-2430-613d-0c864a15654b
+GPU 0: NVIDIA H200 (UUID: GPU-cba67362-fdc3-2430-613d-0c864a15654b)
+[run] 2026-12-11 16:21:03 code 597cfef8 card 44 seed extension: v23_verdict c44 reports pooled_two_se
+[run] 2026-12-11 16:21:03 sets: seed=18 data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_g360_v1] data.tasks=[press_button] history.variant=arprop history.event_max=32 history.lag=0 history.event_rule_from=/workspace/FastWAM-memory2/outputs/fullft/PRESS_FAST_RULE.json data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast_g360.json] schedule.frame_epochs=10 schedule.export_at_epochs=[5,10]
+[run] 2026-12-11 16:21:03 apptainer: module apptainer/1.4.1 (apptainer version 1.4.1)
+[run] 2026-12-11 16:21:03 1 container, environment, unit tests
+[run] 2026-12-11 16:21:03 node hpc-gaas-g03: /tmp 442G free; home 419G free
+[run] 2.10.0a0+b558c986e8.nv25.11 NVIDIA H200 SMs 132
+[W1211 16:21:39.113260170 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+113 passed, 1 warning in 6.12s
+[W1211 16:21:46.709598287 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-11 16:21:46 2 data checks
+[run] 2026-12-11 16:21:46 two-task cache verified (8.3G)
+[run] 2026-12-11 16:21:46 cache dense_press_button_v1 verified before
+[run] 2026-12-11 16:21:46 cache dense_press_button_g360_v1 verified before
+[run] 2026-12-11 16:21:46 home 419 GB free
+[ready] press_button: 410 dense episodes (root /workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_g360_v1); event lists: 410 by id, 410 after matching by episode number; e.g. dense ['press_button/episode_0000000', 'press_button/episode_0000001'] / events ['press_button/episode_0000000', 'press_button/episode_0000001']
+[ready] press_button: close frames equal in 820/820 episode-arms (1.000, need >= 0.95); text positions not padding in 0 episodes []
+[ready] ALL CHECKS PASSED -> /workspace/FastWAM-memory2/outputs/fullft/READY_arprop_press_g400_s18
+[W1211 16:21:55.304330463 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-11 16:21:55 READY_arprop_press_g400_s18 ({"tasks": ["press_button"]})
+[run] 2026-12-11 16:21:55 3 condition and training
+[run] 2026-12-11 16:21:55 relay backlog started in this job (scripts/gaas/relay_backlog.txt)
+[run] 2026-12-11 16:21:55 press_g400_s18 attempt 1

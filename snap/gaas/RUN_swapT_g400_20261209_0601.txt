@@ -1,0 +1,40 @@
+[run] 2026-12-09 06:01:19 run swapT_g400; host hpc-gaas-g03; job 120634.gaas; cores 12; CUDA_VISIBLE_DEVICES=GPU-7c1d4440-aa7c-e54a-dac9-de3b6e02401f
+GPU 0: NVIDIA H200 (UUID: GPU-7c1d4440-aa7c-e54a-dac9-de3b6e02401f)
+[run] 2026-12-09 06:01:19 code 1ccdb42 A40: card 49's evaluation block (fetch, smoke, MAIN, verdict, 
+[run] 2026-12-09 06:01:19 sets: data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_swap_T_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_swap_T_g400_v1] data.tasks=[swap_T] history.variant=arprop history.event_max=32 history.lag=4 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_T.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_T_g400.json] schedule.frame_epochs=10 schedule.export_at_epochs=[5,10]
+[run] 2026-12-09 06:01:20 apptainer: module apptainer/1.4.1 (apptainer version 1.4.1)
+[run] 2026-12-09 06:01:20 1 container, environment, unit tests
+[run] 2026-12-09 06:01:20 node hpc-gaas-g03: /tmp 417G free; home 479G free
+[run] 2.10.0a0+b558c986e8.nv25.11 NVIDIA H200 SMs 132
+[W1209 06:02:01.749776918 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+113 passed, 1 warning in 6.94s
+[W1209 06:02:10.628813238 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-09 06:02:10 2 data checks
+[run] 2026-12-09 06:02:10 two-task cache verified (8.3G)
+[run] 2026-12-09 06:02:10 cache dense_swap_T_v1 verified before
+[run] 2026-12-09 06:02:10 cache dense_swap_T_g400_v1 verified before
+[run] 2026-12-09 06:02:10 home 451 GB free
+[ready] swap_T: 450 dense episodes (root /workspace/FastWAM-memory2/outputs/memory_v2/press/dense_swap_T_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_swap_T_g400_v1); event lists: 450 by id, 450 after matching by episode number; e.g. dense ['swap_T/episode_0000000', 'swap_T/episode_0000001'] / events ['swap_T/episode_0000000', 'swap_T/episode_0000001']
+[ready] swap_T: close frames equal in 900/900 episode-arms (1.000, need >= 0.95); text positions not padding in 0 episodes []
+[ready] ALL CHECKS PASSED -> /workspace/FastWAM-memory2/outputs/fullft/READY_arprop_swapT_g400
+[W1209 06:02:13.069318517 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-09 06:02:13 READY_arprop_swapT_g400 ({"tasks": ["swap_T"]})
+[run] 2026-12-09 06:02:13 3 condition and training
+[run] 2026-12-09 06:02:13 relay backlog started in this job (scripts/gaas/relay_backlog.txt)
+[run] 2026-12-09 06:02:13 swapT_g400 attempt 1
+[run] 2026-12-10 20:38:17 trainer exit code 0; [fullft] 12-10 20:35:50 u 23850/23854 ep 10.000 lr 1.00e-05 video 0.0599 action 0.0005 gn 0.05 11.0 samples/s peak 93.8 GiB gate 0.3799 ETA 0.0 h
+[run] 2026-12-10 20:38:17 swapT_g400 finished: {
+ "status": "complete",
+ "updates": 23854,
+ "epochs": 10.001676918138882,
+ "samples_per_s": 10.992323061661441,
+ "peak_gib": 93.8463397026062,
+ "final_eval": {
+  "val_video": 0.08386055101800594,
+  "val_action": 0.0034701006871766063,
+  "val_arm_rmse": 0.00931849614426028,
+  "val_arm_rmse_8": 0.004
+[run] 2026-12-10 20:48:17 export watcher: .relayed_e10 .relayed_e5 
+[run] 2026-12-10 20:48:17 AUTO_CLEAN: removed swapT_g400/resume.pt (68G)
+[run] 2026-12-10 20:48:17 AUTO_CLEAN: removed swapT_g400/export_final.pt (12G)
+[run] 2026-12-10 20:48:17 done

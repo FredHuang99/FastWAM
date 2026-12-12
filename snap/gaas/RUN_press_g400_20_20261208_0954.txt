@@ -1,0 +1,42 @@
+[run] 2026-12-08 09:54:08 run press_g400_20; host hpc-gaas-g06; job 119683.gaas; cores 12; CUDA_VISIBLE_DEVICES=GPU-6497402e-23e6-9b63-c5b9-2415ed801e13
+GPU 0: NVIDIA H200 (UUID: GPU-6497402e-23e6-9b63-c5b9-2415ed801e13)
+[run] 2026-12-08 09:54:09 code 9e3368d diagnostic 21 condition met ((d) 37 vs 23 on scenes 1-50) -> t
+[run] 2026-12-08 09:54:09 sets: data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_g360_v1] data.tasks=[press_button] history.variant=arprop history.event_max=32 history.lag=0 history.event_rule_from=/workspace/FastWAM-memory2/outputs/fullft/PRESS_FAST_RULE.json data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast_g360.json] schedule.frame_epochs=20 schedule.export_at_epochs=[15,20] schedule.resume_from=/workspace/FastWAM-memory2/outputs/fullft/press_g400/resume.pt
+[run] 2026-12-08 09:54:09 apptainer: module apptainer/1.4.1 (apptainer version 1.4.1)
+[run] 2026-12-08 09:54:09 1 container, environment, unit tests
+[run] 2026-12-08 09:54:09 node hpc-gaas-g06: /tmp 659G free; home 340G free
+[run] 2.10.0a0+b558c986e8.nv25.11 NVIDIA H200 SMs 132
+[W1208 09:54:39.146232021 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+113 passed, 1 warning in 5.85s
+[W1208 09:54:46.349202018 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-08 09:54:46 2 data checks
+[run] 2026-12-08 09:54:46 two-task cache verified (8.3G)
+[run] 2026-12-08 09:54:46 cache dense_press_button_v1 verified before
+[run] 2026-12-08 09:54:46 cache dense_press_button_g360_v1 verified before
+[run] 2026-12-08 09:54:46 home has 340 GB free (< 400 GB: 72 x (4 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-08 10:04:46 home has 340 GB free (< 400 GB: 72 x (4 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-08 10:14:46 home 340 GB free
+[ready] press_button: 410 dense episodes (root /workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_g360_v1); event lists: 410 by id, 410 after matching by episode number; e.g. dense ['press_button/episode_0000000', 'press_button/episode_0000001'] / events ['press_button/episode_0000000', 'press_button/episode_0000001']
+[ready] press_button: close frames equal in 820/820 episode-arms (1.000, need >= 0.95); text positions not padding in 0 episodes []
+[ready] ALL CHECKS PASSED -> /workspace/FastWAM-memory2/outputs/fullft/READY_arprop_press_g400_20
+[W1208 10:14:54.762809218 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-08 10:14:55 READY_arprop_press_g400_20 ({"tasks": ["press_button"]})
+[run] 2026-12-08 10:14:55 3 condition and training
+[run] 2026-12-08 10:14:55 relay backlog started in this job (scripts/gaas/relay_backlog.txt)
+[run] 2026-12-08 10:14:55 press_g400_20 attempt 1
+[run] 2026-12-10 12:00:01 trainer exit code 0; [fullft] 12-10 11:58:22 u 62930/62932 ep 20.003 lr 1.00e-05 video 0.0292 action 0.0002 gn 0.03 11.3 samples/s peak 93.8 GiB gate 0.4743 ETA 0.0 h
+[run] 2026-12-10 12:00:01 press_g400_20 finished: {
+ "status": "complete",
+ "updates": 62932,
+ "epochs": 20.003813647694432,
+ "samples_per_s": 11.253539763457956,
+ "peak_gib": 93.8463397026062,
+ "final_eval": {
+  "val_video": 0.030297143708594376,
+  "val_action": 0.00026257066595292144,
+  "val_arm_rmse": 0.0022646297329629306,
+  "val_arm_rmse_8": 0
+[run] 2026-12-10 12:10:01 export watcher: .relayed_e15 .relayed_e20 
+[run] 2026-12-10 12:10:01 AUTO_CLEAN: removed press_g400_20/resume.pt (68G)
+[run] 2026-12-10 12:10:01 AUTO_CLEAN: removed press_g400_20/export_final.pt (12G)
+[run] 2026-12-10 12:10:01 done

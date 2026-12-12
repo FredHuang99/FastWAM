@@ -1,0 +1,40 @@
+[run] 2026-12-09 10:20:30 run rank_g200; host hpc-gaas-g03; job 120641.gaas; cores 12; CUDA_VISIBLE_DEVICES=GPU-d57764cb-1d20-834d-5464-e71c7c526df1
+GPU 0: NVIDIA H200 (UUID: GPU-d57764cb-1d20-834d-5464-e71c7c526df1)
+[run] 2026-12-09 10:20:31 code 07cae9b new H200: AUTO_CLEAN re-checks at the job's end, against origi
+[run] 2026-12-09 10:20:31 sets: data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_blocks_ranking_try_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_blocks_ranking_try_g200_v1] data.tasks=[blocks_ranking_try] history.variant=arprop history.event_max=69 history.lag=0 history.event_provisional=0.002 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_blocks_ranking_try_v3a.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_blocks_ranking_try_g200.json] schedule.frame_epochs=5 schedule.export_at_epochs=[3,5]
+[run] 2026-12-09 10:20:31 apptainer: module apptainer/1.4.1 (apptainer version 1.4.1)
+[run] 2026-12-09 10:20:31 1 container, environment, unit tests
+[run] 2026-12-09 10:20:31 node hpc-gaas-g03: /tmp 417G free; home 427G free
+[run] 2.10.0a0+b558c986e8.nv25.11 NVIDIA H200 SMs 132
+[W1209 10:21:07.439912556 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+113 passed, 1 warning in 5.98s
+[W1209 10:21:14.880356772 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-09 10:21:15 2 data checks
+[run] 2026-12-09 10:21:15 two-task cache verified (8.3G)
+[run] 2026-12-09 10:21:15 cache dense_blocks_ranking_try_v1 verified before
+[run] 2026-12-09 10:21:15 cache dense_blocks_ranking_try_g200_v1 verified before
+[run] 2026-12-09 10:21:15 home 427 GB free
+[ready] blocks_ranking_try: 250 dense episodes (root /workspace/FastWAM-memory2/outputs/memory_v2/press/dense_blocks_ranking_try_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_blocks_ranking_try_g200_v1); event lists: 250 by id, 250 after matching by episode number; e.g. dense ['blocks_ranking_try/episode_0000000', 'blocks_ranking_try/episode_0000001'] / events ['blocks_ranking_try/episode_0000000', 'blocks_ranking_try/episode_0000001']
+[ready] blocks_ranking_try: close frames equal in 500/500 episode-arms (1.000, need >= 0.95); text positions not padding in 0 episodes []
+[ready] ALL CHECKS PASSED -> /workspace/FastWAM-memory2/outputs/fullft/READY_arprop_rank_g200
+[W1209 10:21:26.474619712 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-09 10:21:26 READY_arprop_rank_g200 ({"tasks": ["blocks_ranking_try"]})
+[run] 2026-12-09 10:21:26 3 condition and training
+[run] 2026-12-09 10:21:26 relay backlog started in this job (scripts/gaas/relay_backlog.txt)
+[run] 2026-12-09 10:21:26 rank_g200 attempt 1
+[run] 2026-12-11 07:45:35 trainer exit code 0; [fullft] 12-11 07:43:27 u 28300/28303 ep 5.000 lr 1.00e-05 video 0.0474 action 0.0005 gn 0.08 11.1 samples/s peak 93.8 GiB gate 0.3595 ETA 0.0 h
+[run] 2026-12-11 07:45:35 rank_g200 finished: {
+ "status": "complete",
+ "updates": 28303,
+ "epochs": 5.0005299929058245,
+ "samples_per_s": 11.087329858691904,
+ "peak_gib": 93.84880113601685,
+ "final_eval": {
+  "val_video": 0.048209171144359665,
+  "val_action": 0.0007145605690179005,
+  "val_arm_rmse": 0.003997220501332777,
+  "val_arm_rmse_8": 0.
+[run] 2026-12-11 07:55:35 export watcher: .relayed_e3 .relayed_e5 
+[run] 2026-12-11 07:55:37 AUTO_CLEAN: removed rank_g200/resume.pt (68G)
+[run] 2026-12-11 07:55:37 AUTO_CLEAN: removed rank_g200/export_final.pt (12G)
+[run] 2026-12-11 07:55:37 done

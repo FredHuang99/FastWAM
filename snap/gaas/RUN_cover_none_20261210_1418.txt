@@ -1,0 +1,34 @@
+[run] 2026-12-10 14:18:38 run cover_none; host hpc-gaas-g03; job 122274.gaas; cores 12; CUDA_VISIBLE_DEVICES=GPU-cba67362-fdc3-2430-613d-0c864a15654b
+GPU 0: NVIDIA H200 (UUID: GPU-cba67362-fdc3-2430-613d-0c864a15654b)
+[run] 2026-12-10 14:18:39 code cae1208 new H200 fallbacks (v24b 5.1.1 / 5.3: the list is never empty)
+[run] 2026-12-10 14:18:39 sets: data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_cover_blocks_v1] data.tasks=[cover_blocks] history.variant=none
+[run] 2026-12-10 14:18:39 apptainer: module apptainer/1.4.1 (apptainer version 1.4.1)
+[run] 2026-12-10 14:18:39 1 container, environment, unit tests
+[run] 2026-12-10 14:18:39 node hpc-gaas-g03: /tmp 438G free; home 419G free
+[run] 2.10.0a0+b558c986e8.nv25.11 NVIDIA H200 SMs 132
+[W1210 14:19:14.619249846 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+113 passed, 1 warning in 6.09s
+[W1210 14:19:22.214977205 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-10 14:19:22 2 data checks
+[run] 2026-12-10 14:19:22 two-task cache verified (8.3G)
+[run] 2026-12-10 14:19:22 cache dense_cover_blocks_v1 verified before
+[run] 2026-12-10 14:19:22 home 419 GB free
+[run] 2026-12-10 14:19:22 3 condition and training
+[run] 2026-12-10 14:19:22 relay backlog started in this job (scripts/gaas/relay_backlog.txt)
+[run] 2026-12-10 14:19:22 cover_none attempt 1
+[run] 2026-12-11 16:09:45 trainer exit code 0; [fullft] 12-11 16:07:20 u 21520/21527 ep 30.014 lr 1.00e-05 video 0.0325 action 0.0008 gn 0.05 14.8 samples/s peak 92.2 GiB gate 0.0000 ETA 0.0 h
+[run] 2026-12-11 16:09:45 cover_none finished: {
+ "status": "complete",
+ "updates": 21527,
+ "epochs": 30.023691316087447,
+ "samples_per_s": 14.831341541456077,
+ "peak_gib": 92.21344900131226,
+ "final_eval": {
+  "val_video": 0.0558622116107775,
+  "val_action": 0.006814198382476396,
+  "val_arm_rmse": 0.015104188809345942,
+  "val_arm_rmse_8": 0.003
+[run] 2026-12-11 16:19:45 export watcher: .relayed_e10 .relayed_e20 .relayed_e30 
+[run] 2026-12-11 16:19:46 AUTO_CLEAN: removed cover_none/resume.pt (68G)
+[run] 2026-12-11 16:19:46 AUTO_CLEAN: removed cover_none/export_final.pt (12G)
+[run] 2026-12-11 16:19:46 done

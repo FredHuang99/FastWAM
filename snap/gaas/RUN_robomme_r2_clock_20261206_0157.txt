@@ -1,0 +1,38 @@
+[run] 2026-12-06 01:57:25 run robomme_r2_clock; host hpc-gaas-g03; job 120637.gaas; cores 12; CUDA_VISIBLE_DEVICES=GPU-cba67362-fdc3-2430-613d-0c864a15654b
+GPU 0: NVIDIA H200 (UUID: GPU-cba67362-fdc3-2430-613d-0c864a15654b)
+[run] 2026-12-06 01:57:26 code 5054d63 A40 order (12-05 22:4x inspection): the joint4 / swapT_joint3_
+[run] 2026-12-06 01:57:26 sets: data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_robomme_v1] data.tasks=[PickXtimes,BinFill] model.base=/workspace/FastWAM/resources/base/libero_optional_idm_2cam224.pt model.stats= schedule.frame_epochs=20 schedule.export_at_epochs=[20] history.variant=arclk history.event_max=32
+[run] 2026-12-06 01:57:26 apptainer: module apptainer/1.4.1 (apptainer version 1.4.1)
+[run] 2026-12-06 01:57:26 1 container, environment, unit tests
+[run] 2026-12-06 01:57:26 node hpc-gaas-g03: /tmp 395G free; home 340G free
+[run] 2.10.0a0+b558c986e8.nv25.11 NVIDIA H200 SMs 132
+[W1206 01:59:38.361543778 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+109 passed, 1 warning in 57.39s
+[W1206 02:01:00.162525699 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-06 02:01:00 2 data checks
+[run] 2026-12-06 02:01:00 two-task cache verified (8.3G)
+[run] 2026-12-06 02:01:00 cache dense_robomme_v1 verified before
+[run] 2026-12-06 02:01:00 home has 340 GB free (< 400 GB: 72 x (4 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-06 02:11:00 home 340 GB free
+[r2-ready] robomme_r2_clock: READY {"run": "robomme_r2_clock", "config": {"variant": "arclk", "event_max": 32, "frame_epochs": 20, "exports": [20], "seed": 17, "tasks": ["PickXtimes", "BinFill"]}, "episodes": {"PickXtimes": 100, "BinFill": 100}, "text_padding": "last 32 positions padding in 200 / 200 episodes", "samples": {"train_anchors": 101690, "read": 48, "with_history_entries": 47, "updates_about": 31779}}
+[W1206 02:11:02.485115426 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-06 02:11:02 READY_arprop_robomme_r2_clock ({"run": "robomme_r2_clock", "config": {"variant": "arclk", "event_max": 32, "frame_epochs": 20, "exports": [20], "seed":)
+[run] 2026-12-06 02:11:02 3 condition and training
+[run] 2026-12-06 02:11:02 relay backlog started in this job (scripts/gaas/relay_backlog.txt)
+[run] 2026-12-06 02:11:02 robomme_r2_clock attempt 1
+[run] 2026-12-07 23:45:01 trainer exit code 0; [fullft] 12-07 23:42:13 u 31770/31779 ep 20.006 lr 1.00e-05 video 0.0249 action 0.0012 gn 0.10 12.4 samples/s peak 93.2 GiB gate 0.4227 ETA 0.0 h
+[run] 2026-12-07 23:45:01 robomme_r2_clock finished: {
+ "status": "complete",
+ "updates": 31779,
+ "epochs": 20.011957911299046,
+ "samples_per_s": 12.410903126425767,
+ "peak_gib": 93.23306131362915,
+ "final_eval": {
+  "val_video": 0.1499721258454277,
+  "val_action": 0.06466614044222278
+ }
+}
+[run] 2026-12-07 23:50:01 export watcher: .relayed_e20 
+[run] 2026-12-07 23:50:01 AUTO_CLEAN: removed robomme_r2_clock/resume.pt (68G)
+[run] 2026-12-07 23:50:01 AUTO_CLEAN: removed robomme_r2_clock/export_final.pt (12G)
+[run] 2026-12-07 23:50:01 done

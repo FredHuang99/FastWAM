@@ -1,0 +1,36 @@
+[run] 2026-12-07 23:53:53 run ar_joint4; host hpc-gaas-g03; job 120638.gaas; cores 12; CUDA_VISIBLE_DEVICES=GPU-cba67362-fdc3-2430-613d-0c864a15654b
+GPU 0: NVIDIA H200 (UUID: GPU-cba67362-fdc3-2430-613d-0c864a15654b)
+[run] 2026-12-07 23:53:53 code 9e3368d diagnostic 21 condition met ((d) 37 vs 23 on scenes 1-50) -> t
+[run] 2026-12-07 23:53:53 sets: data.roots=[/workspace/FastWAM/outputs/s1_dense_joint_h100_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_swap_T_v1] data.tasks=[put_back_block,swap_blocks,rearrange_blocks,swap_T] history.variant=ar
+[run] 2026-12-07 23:53:54 apptainer: module apptainer/1.4.1 (apptainer version 1.4.1)
+[run] 2026-12-07 23:53:54 1 container, environment, unit tests
+[run] 2026-12-07 23:53:54 node hpc-gaas-g03: /tmp 412G free; home 340G free
+[run] 2.10.0a0+b558c986e8.nv25.11 NVIDIA H200 SMs 132
+[W1207 23:54:32.966011543 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+113 passed, 1 warning in 6.23s
+[W1207 23:54:40.608031057 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-07 23:54:40 2 data checks
+[run] 2026-12-07 23:54:40 two-task cache verified (8.3G)
+[run] 2026-12-07 23:54:40 cache dense_rearrange_blocks_v1 verified before
+[run] 2026-12-07 23:54:40 cache dense_swap_T_v1 verified before
+[run] 2026-12-07 23:54:40 home has 340 GB free (< 400 GB: 72 x (4 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-08 00:04:41 home 340 GB free
+[run] 2026-12-08 00:04:41 3 condition and training
+[run] 2026-12-08 00:04:41 relay backlog started in this job (scripts/gaas/relay_backlog.txt)
+[run] 2026-12-08 00:04:41 ar_joint4 attempt 1
+[run] 2026-12-10 08:50:52 trainer exit code 0; [fullft] 12-10 08:47:39 u 35780/35787 ep 30.017 lr 1.00e-05 video 0.0385 action 0.0004 gn 0.05 11.2 samples/s peak 93.8 GiB gate 0.4762 ETA 0.0 h
+[run] 2026-12-10 08:50:52 ar_joint4 finished: {
+ "status": "complete",
+ "updates": 35787,
+ "epochs": 30.02263409522562,
+ "samples_per_s": 11.219456183981823,
+ "peak_gib": 93.84296655654907,
+ "final_eval": {
+  "val_video": 0.09294991313072387,
+  "val_action": 0.004586040858468365,
+  "val_arm_rmse": 0.0036164959565212484,
+  "val_arm_rmse_8": 0.00
+[run] 2026-12-10 09:00:52 export watcher: .relayed_e10 .relayed_e20 .relayed_e30 
+[run] 2026-12-10 09:00:52 AUTO_CLEAN: removed ar_joint4/resume.pt (68G)
+[run] 2026-12-10 09:00:52 AUTO_CLEAN: removed ar_joint4/export_final.pt (12G)
+[run] 2026-12-10 09:00:52 done

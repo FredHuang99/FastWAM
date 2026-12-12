@@ -1,0 +1,38 @@
+disk forecast (new H200), 2026-12-13 01:13 Beijing time; home free 351 GB
+
+running (4):
+  joint4_s19               ends ~12-13 06:06 | resume now 67 GB | at its end: AUTO_CLEAN frees ~79 GB
+  press_dense              ends ~12-13 16:36 | resume now 67 GB | at its end: AUTO_CLEAN frees ~79 GB
+  ar_joint4_s18            ends ~12-13 16:55 | resume now 67 GB | at its end: AUTO_CLEAN frees ~79 GB
+  press_g400_s18           ends ~12-13 18:00 | resume now 67 GB | at its end: AUTO_CLEAN frees ~79 GB
+
+large files of runs not training (kept; candidates for the user's deletion list):
+      11 GB  ar2_clock/export_e20.pt  11-18 17:54  
+      11 GB  ar2_clock/export_e30.pt  11-19 04:25  
+      11 GB  ar2_long/export_e45.pt  11-18 14:37  
+      11 GB  ar2_long/export_e60.pt  11-19 06:21  
+      11 GB  cover_ar/export_e10.pt  11-19 17:59  
+      11 GB  cover_ar/export_e20.pt  11-20 05:17  
+      11 GB  ranking_ar/export_e10.pt  11-19 21:17  
+      11 GB  ranking_ar/export_e20.pt  11-20 13:54  
+      11 GB  swapT_arprop_h2/export_e10.pt  11-24 22:24  
+      11 GB  swapT_arprop_h2/export_e20.pt  11-25 02:13  
+  total 112 GB
+
+dense caches (outputs/memory_v2/press):
+    50.9 GB  dense_blocks_ranking_try_g200_v1
+    12.7 GB  dense_blocks_ranking_try_v1
+     8.8 GB  dense_cover_blocks_v1
+     1.3 GB  dense_observe_and_pickup_v1
+    30.9 GB  dense_press_button_g360_v1
+     4.6 GB  dense_press_button_v1
+     3.5 GB  dense_rearrange_blocks_v1
+    24.0 GB  dense_swap_T_g400_v1
+     3.0 GB  dense_swap_T_v1
+
+next hand-overs (a finishing run's GPU goes to the next ready run of its slot list):
+  1. ~12-13 06:06 (+4.9 h, after joint4_s19): free ~430 GB, gate 328 GB (3 other runs training) -> passes (margin +102)
+  2. ~12-13 16:36 (+15.4 h, after press_dense): free ~437 GB, gate 328 GB (3 other runs training) -> passes (margin +109)
+  assumptions: freed = resume.pt + export_final.pt (12 GB if not written yet) when AUTO_CLEAN applies; a run whose resume.pt is kept adds its last export + export_final.pt (12 GB each if not written yet); each new run writes one resume.pt (72 GB) before the next hand-over; the caches the picked run fetches (with --next) are counted, before the gate as gaas_run.pbs does.
+
+FORECAST OK

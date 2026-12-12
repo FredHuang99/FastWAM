@@ -1,0 +1,39 @@
+[run] 2026-12-10 12:10:51 run press_fast_s18; host hpc-gaas-g06; job 120642.gaas; cores 12; CUDA_VISIBLE_DEVICES=GPU-6497402e-23e6-9b63-c5b9-2415ed801e13
+GPU 0: NVIDIA H200 (UUID: GPU-6497402e-23e6-9b63-c5b9-2415ed801e13)
+[run] 2026-12-10 12:10:51 code cd24df7 A40 (idle, nothing runnable): joint9 e20 on swap_T with 50 den
+[run] 2026-12-10 12:10:51 sets: seed=18 data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1] data.tasks=[press_button] history.variant=arprop history.event_max=32 history.lag=0 history.event_rule_from=/workspace/FastWAM-memory2/outputs/fullft/PRESS_FAST_RULE.json data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast.json]
+[run] 2026-12-10 12:10:51 apptainer: module apptainer/1.4.1 (apptainer version 1.4.1)
+[run] 2026-12-10 12:10:51 1 container, environment, unit tests
+[run] 2026-12-10 12:10:51 node hpc-gaas-g06: /tmp 666G free; home 427G free
+[run] 2.10.0a0+b558c986e8.nv25.11 NVIDIA H200 SMs 132
+[W1210 12:11:19.579575299 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+113 passed, 1 warning in 5.93s
+[W1210 12:11:27.983861811 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-10 12:11:27 2 data checks
+[run] 2026-12-10 12:11:27 two-task cache verified (8.3G)
+[run] 2026-12-10 12:11:27 cache dense_press_button_v1 verified before
+[run] 2026-12-10 12:11:27 home 427 GB free
+[ready] press_button: 50 dense episodes (root /workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1); event lists: 50 by id, 50 after matching by episode number; e.g. dense ['press_button/episode_0000000', 'press_button/episode_0000001'] / events ['press_button/episode_0000000', 'press_button/episode_0000001']
+[ready] press_button: close frames equal in 100/100 episode-arms (1.000, need >= 0.95); text positions not padding in 0 episodes []
+[ready] ALL CHECKS PASSED -> /workspace/FastWAM-memory2/outputs/fullft/READY_arprop_press_fast_s18
+[W1210 12:11:29.928014902 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-10 12:11:29 READY_arprop_press_fast_s18 ({"tasks": ["press_button"]})
+[run] 2026-12-10 12:11:29 3 condition and training
+[run] 2026-12-10 12:11:29 relay backlog started in this job (scripts/gaas/relay_backlog.txt)
+[run] 2026-12-10 12:11:29 press_fast_s18 attempt 1
+[run] 2026-12-11 06:02:35 trainer exit code 0; [fullft] 12-11 05:59:59 u 11150/11159 ep 30.054 lr 1.00e-05 video 0.0258 action 0.0003 gn 0.07 11.2 samples/s peak 93.8 GiB gate 0.2334 ETA 0.0 h
+[run] 2026-12-11 06:02:35 press_fast_s18 finished: {
+ "status": "complete",
+ "updates": 11159,
+ "epochs": 30.077970089060663,
+ "samples_per_s": 11.150356063198661,
+ "peak_gib": 93.8463397026062,
+ "final_eval": {
+  "val_video": 0.03587175841767021,
+  "val_action": 0.0015670377733745984,
+  "val_arm_rmse": 0.00809756615126389,
+  "val_arm_rmse_8": 0.003
+[run] 2026-12-11 06:12:35 export watcher: .relayed_e10 .relayed_e20 .relayed_e30 
+[run] 2026-12-11 06:12:36 AUTO_CLEAN: removed press_fast_s18/resume.pt (68G)
+[run] 2026-12-11 06:12:36 AUTO_CLEAN: removed press_fast_s18/export_final.pt (12G)
+[run] 2026-12-11 06:12:36 done
