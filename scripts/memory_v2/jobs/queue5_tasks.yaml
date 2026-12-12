@@ -44014,6 +44014,20 @@ tasks:
   env: {MWAM_TEXT_SOURCE: "cache"}
 
 
+# -------------------------------------------------------------------------------------------------------------------
+# 12-13 06:5x (Opus; plan v25 5.3, card 54's data): encode the generated RoboMME demos (robomme_gen_encode_a40.sh),
+# after card 53's cache is built here (the pipeline check's reference); waits for the user's conversion.
+
+- id: A40-v25-robomme-gen-encode
+  lane: a40
+  kind: shell
+  after: [A40-v25-press-finish]
+  need_mib: 30000
+  timeout_h: 48
+  hypothesis: "plan v25 5.3 card 54 data: encode outputs/robomme_gen/full_r2/convert into dense_robomme_gen800_v1 (robomme_encode.py, pipeline check on dense_press_button_g1260_v1), then the cache relay"
+  command: "cd /workspace/FastWAM-memory2 && bash scripts/robomme/robomme_gen_encode_a40.sh"
+  pass_if: "m['rc'] == 0"
+
 # 12-01 (Opus; plan v23 tonight-doc 6.5, diagnostics 16-18(a), described only; definitions and the expectations written
 # before are in diag_v23.py's docstring and Status 12.34; committed before any of their episodes). Order: after the new
 # runs' evaluations above (cards 28 / 33), d16 -> d17 -> d18(a).
