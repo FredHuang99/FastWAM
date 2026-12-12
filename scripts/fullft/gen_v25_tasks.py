@@ -4,6 +4,8 @@ come first in the file = first in the A40 order). An id already in the file is n
   c51   card 51 press_dense (new H200): fetch e30, smoke, MAIN e30 on press_button 1-100 (closed_loop/v25), verdict
         v25_verdict.py c51, the pre-set r2 extension (gated; press_fast_e30's r2 episodes exist from card 40's extension)
   c52   card 52 press_evframes (old H200): the same with v25_verdict.py c52
+  g53   card 53's data: about 1260 more generated press scenes (press_gen_more_a40.sh: official, render, four
+        workers, probe, finish)
   python3 scripts/fullft/gen_v25_tasks.py c51 c52
 """
 from __future__ import annotations
@@ -54,7 +56,75 @@ def press_card(run, card_no, where):
     return "\n".join(out) + "\n"
 
 
-BLOCKS = {"c51": lambda: press_card("press_dense", 51, "new H200, recent frames (4, 8, 12, 16, 32)"),
+def g53():
+    """Card 53's data (plan v25 section 4): about 1260 more generated press_button scenes on the A40 (four workers)."""
+    S = "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES bash scripts/fullft/press_gen_more_a40.sh"
+    why = "plan v25 card 53 data (user approved 12-12 14:38): about 1260 more generated press_button scenes (seeds 42M+)"
+    out = ["# " + "-" * 115,
+           "# 12-12 (Opus; plan v25 section 4, card 53's data): press_gen_more_a40.sh -- the official demos and reader config,",
+           "# card 8's render gate, four generation workers (quota 7 per count pair each, seeds 42.0M / 42.2M / 42.4M / 42.6M+),",
+           "# the probe set (42.9M+), then the merge, card 40's checks (cards mode, quota 28), the events file, the dense cache",
+           "# dense_press_button_g1260_v1 -> the cache relay, diag/press_button_fast_g1260. A check FAIL stops before any cache.", ""]
+    out.append(f"""- id: A40-v25-press-official
+  lane: a40cpu
+  kind: shell
+  after: []
+  need_mib: 0
+  timeout_h: 12
+  hypothesis: {g23.q(why + ": the official press_button demos where the checks read them (fetch.py, RMBench at the pinned revision) and the official cache's reader config (cache relay, manifest sha256)")}
+  command: {g23.q(S.replace("GPU=$CUDA_VISIBLE_DEVICES ", "") + " official")}
+  pass_if: "m['rc'] == 0"
+""")
+    out.append(f"""- id: A40-v25-press-render
+  lane: a40
+  kind: shell
+  after: [A40-v25-press-official]
+  requires_pass: [A40-v25-press-official]
+  need_mib: 30000
+  timeout_h: 6
+  hypothesis: {g23.q(why + ": card 8's render gate on the official seeds 0-2 (FAIL -> nothing generated)")}
+  command: {g23.q(S + " render")}
+  pass_if: "m['rc'] == 0"
+""")
+    for k in range(4):
+        out.append(f"""- id: A40-v25-press-gen-w{k}
+  lane: a40
+  kind: shell
+  after: [A40-v25-press-render]
+  requires_pass: [A40-v25-press-render]
+  need_mib: 30000
+  timeout_h: 72
+  hypothesis: {g23.q(why + f": worker {k}, quota 7 per count pair (315 scenes) from seed {42000000 + k * 200000}")}
+  command: {g23.q(S + f" worker {k}")}
+  pass_if: "m['rc'] == 0"
+""")
+    out.append(f"""- id: A40-v25-press-probe
+  lane: a40
+  kind: shell
+  after: [A40-v25-press-render]
+  requires_pass: [A40-v25-press-render]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: {g23.q(why + ": the 8 probe scenes from 42,900,000 (one per N1 in 1-8; never trained on)")}
+  command: {g23.q(S + " probe")}
+  pass_if: "m['rc'] == 0"
+""")
+    out.append(f"""- id: A40-v25-press-finish
+  lane: a40
+  kind: shell
+  after: [A40-v25-press-gen-w0, A40-v25-press-gen-w1, A40-v25-press-gen-w2, A40-v25-press-gen-w3, A40-v25-press-probe]
+  requires_pass: [A40-v25-press-gen-w0, A40-v25-press-gen-w1, A40-v25-press-gen-w2, A40-v25-press-gen-w3, A40-v25-press-probe]
+  need_mib: 30000
+  timeout_h: 48
+  hypothesis: {g23.q(why + ": merge, card 40's checks (cards mode, quota 28), events file, dense cache dense_press_button_g1260_v1, readiness part, cache relay and diag/press_button_fast_g1260")}
+  command: {g23.q(S + " finish")}
+  pass_if: "m['rc'] == 0"
+""")
+    return "\n".join(out) + "\n"
+
+
+BLOCKS = {"g53": g53,
+          "c51": lambda: press_card("press_dense", 51, "new H200, recent frames (4, 8, 12, 16, 32)"),
           "c52": lambda: press_card("press_evframes", 52, "old H200 GPU0, history arev")}
 
 

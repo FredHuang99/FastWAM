@@ -106,6 +106,8 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--quota", type=int, default=8)
     ap.add_argument("--no-images", action="store_true", help="tests only: skip check 5")
+    ap.add_argument("--identity", default="", help="12-12 (plan v25 card 53, A40): the official cache's IDENTITY.json "
+                    "fetched from the cache relay, on a machine without dense_press_button_v1 (default: that cache's)")
     ap.add_argument("--check-button", choices=("count", "cards"), default="count",
                     help="count (12-01 16:31 run): one writer press on the check button is required; cards: only the "
                          "two card numbers (tonight-doc 6.4's wording) are required, the check press is described")
@@ -181,7 +183,8 @@ def main():
     else:
         import build_dense as bd
         common, data_path = bd.setup()
-        cfg = json.loads((Path("/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1")
+        cfg = json.loads((Path(args.identity) if args.identity else
+                          Path("/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1")
                           / "IDENTITY.json").read_text())["config"]
 
         def bright(files):
