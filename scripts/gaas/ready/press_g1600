@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# 12-13 (Opus; plan v25 card 53): ready/press_g400's check over the three press caches with the three events files ->
+# outputs/fullft/READY_arprop_press_g1600.
+P=/workspace/FastWAM-memory2/outputs/memory_v2/press
+E=/workspace/FastWAM-memory2/outputs/fullft/events
+PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/ledger_ready.py --variant arprop --tasks press_button \
+  --roots $P/dense_press_button_v1 $P/dense_press_button_g360_v1 $P/dense_press_button_g1260_v1 \
+  --events $E/events_press_button_fast.json $E/events_press_button_fast_g360.json $E/events_press_button_fast_g1260.json \
+  --event-max 32 --marker READY_arprop_press_g1600 --skip-tests 2>&1 | grep -v '^\.\+$' | tail -n 8

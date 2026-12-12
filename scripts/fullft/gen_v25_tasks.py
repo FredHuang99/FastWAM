@@ -23,37 +23,43 @@ fetch, loop, shell, shards, ids = g23.fetch, g23.loop, g23.shell, g23.shards, g2
 YAML, EXP, PY, ANCHOR_DIAG = g23.YAML, g23.EXP, g23.PY, g23.ANCHOR_DIAG
 
 
-def press_card(run, card_no, where):
+def press_card(run, card_no, where, ep="e30", ref_note="press_fast e30 = 26", extra_ep=None):
     """One plan v25 press card: MAIN e30 against press_fast e30 (26) + the gated r2 extension."""
     card = f"plan v25 card {card_no} {run} ({where}; registered 12-12 above its line)"
     t = "press_button"
-    ck = f"{EXP}/{run}_e30/export_e30.pt"
+    ck = f"{EXP}/{run}_{ep}/export_{ep}.pt"
     V = f"A40-V25-C{card_no}"
     out = ["# " + "-" * 115,
            f"# 12-12 (Opus; plan v25 card {card_no}, user approved 14:38): {run} MAIN on the A40. press_button 1-100, seed-42 bank,",
            "# default noise, execute 8, closed_loop/v25. Verdict v25_verdict.py "
            f"c{card_no} (synthetic-tested before any episode); pre-set r2",
            f"# extension released by v25_verdict.py gate V25_C{card_no} UNCERTAIN (press_fast_e30's r2 episodes exist, card 40).", ""]
-    out.append(fetch(run, "e30", card))
-    out.append(loop(f"A40-v25-{run}-e30-smoke", [f"A40-fetch-{run}-e30", "A40-prep2-press_button"],
-                    f"smoke: {run}_e30, press_button scene 1, one episode finishes on the A40 (closed_loop/v25smoke)",
-                    ck, f"{run}_e30_smoke", t, ["--execute", "8", "--limit", "1"], "closed_loop/v25smoke",
+    out.append(fetch(run, ep, card))
+    out.append(loop(f"A40-v25-{run}-{ep}-smoke", [f"A40-fetch-{run}-{ep}", "A40-prep2-press_button"],
+                    f"smoke: {run}_{ep}, press_button scene 1, one episode finishes on the A40 (closed_loop/v25smoke)",
+                    ck, f"{run}_{ep}_smoke", t, ["--execute", "8", "--limit", "1"], "closed_loop/v25smoke",
                     timeout=3, smoke=True))
-    p_ = f"A40-v25-{run}-e30-press"
-    out += shards(p_, [f"A40-v25-{run}-e30-smoke"], f"{card} MAIN: {run}_e30 on {t} 1-100", ck, f"{run}_e30", t,
+    p_ = f"A40-v25-{run}-{ep}-press"
+    out += shards(p_, [f"A40-v25-{run}-{ep}-smoke"], f"{card} MAIN: {run}_{ep} on {t} 1-100", ck, f"{run}_{ep}", t,
                   "closed_loop/v25")
     out.append(shell(f"{V}-verdict", ids(p_),
-                     f"plan v25 card {card_no} verdict: v25_verdict.py c{card_no} (against press_fast e30 = 26: D >= +0.15 "
+                     f"plan v25 card {card_no} verdict: v25_verdict.py c{card_no} (against {ref_note}: D >= +0.15 "
                      "and CI lower > 0 -> HELPS PRESS; CI upper < +0.15 -> NO HELP; else UNCERTAIN)",
                      f"{PY} scripts/fullft/v25_verdict.py c{card_no}"))
     out.append(shell(f"{V}-gate-r2", [f"{V}-verdict"],
                      f"card {card_no} pre-set extension gate: exit 0 only if the verdict reads UNCERTAIN at 100 pairs",
                      f"{PY} scripts/fullft/v25_verdict.py gate V25_C{card_no} UNCERTAIN"))
-    r2 = f"A40-v25r2-{run}-e30-press"
-    out += shards(r2, [f"{V}-gate-r2"], f"card {card_no} pre-set extension: {run}_e30 with r2", ck, f"{run}_e30", t,
+    r2 = f"A40-v25r2-{run}-{ep}-press"
+    out += shards(r2, [f"{V}-gate-r2"], f"card {card_no} pre-set extension: {run}_{ep} with r2", ck, f"{run}_{ep}", t,
                   "closed_loop/r2", env={"MWAM_NOISE_SALT": "r2"})
     out.append(shell(f"{V}-ext-verdict", ids(r2), f"card {card_no} verdict after the pre-set extension (200 pairs)",
                      f"{PY} scripts/fullft/v25_verdict.py c{card_no}"))
+    if extra_ep:
+        ck2 = f"{EXP}/{run}_{extra_ep}/export_{extra_ep}.pt"
+        out.append(fetch(run, extra_ep, card))
+        d_ = f"A40-v25-{run}-{extra_ep}-press"
+        out += shards(d_, [f"A40-fetch-{run}-{extra_ep}", f"A40-v25-{run}-{ep}-smoke"], f"{card} described: {run}_{extra_ep} on {t} 1-100",
+                      ck2, f"{run}_{extra_ep}", t, "closed_loop/v25")
     return "\n".join(out) + "\n"
 
 
@@ -145,6 +151,7 @@ def d25():
 
 
 BLOCKS = {"g53": g53, "d25": d25,
+          "c53": lambda: press_card("press_g1600", 53, "new H200, 45 + 360 + 1260 scenes, 5 frame-epochs", ep="e5", ref_note="press_g400 e10 = 50", extra_ep="e3"),
           "c51": lambda: press_card("press_dense", 51, "new H200, recent frames (4, 8, 12, 16, 32)"),
           "c52": lambda: press_card("press_evframes", 52, "old H200 GPU0, history arev")}
 

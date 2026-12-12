@@ -1,0 +1,11 @@
+# 12-13 (Opus; plan v25 card 53, registered above press_g1600 in gaas_queue.txt): go/press_g400's test (the 360-scene
+# cache, its precheck and events, press_fast's rule / events) plus the 1260-scene cache on the cache relay, the A40's
+# precheck PRESS_G1260_PRECHECK.json passed (diag/press_button_fast_g1260) and its events file here.
+bash scripts/gaas/go/press_g400 || exit 1
+H="${HFPY:-$HOME/mwam/envs/hf-tools/bin/python}"; F=outputs/fullft; IN=$F/relay_in
+"$H" scripts/fullft/cache_relay.py ls 2>/dev/null | grep -qx dense_press_button_g1260_v1 || exit 1
+G=$IN/press_button_fast_g1260; mkdir -p $G $F/events
+test -s $G/PRESS_G1260_PRECHECK.json && test -s $G/events_press_button_fast_g1260.json || "$H" scripts/memory_v2/migrate/relay.py get --prefix diag/press_button_fast_g1260 --out $G > /dev/null 2>&1
+test -s $G/PRESS_G1260_PRECHECK.json && grep -q '"pass": true' $G/PRESS_G1260_PRECHECK.json || exit 1
+test -s $F/events/events_press_button_fast_g1260.json || cp $G/events_press_button_fast_g1260.json $F/events/events_press_button_fast_g1260.json
+test -s $F/events/events_press_button_fast_g1260.json

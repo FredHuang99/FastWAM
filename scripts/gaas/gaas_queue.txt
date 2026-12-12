@@ -1134,6 +1134,29 @@ press_g400_s18 | seed=18 data.roots=[/workspace/FastWAM-memory2/outputs/memory_v
 # Readiness: scripts/gaas/ready/press_dense (= ready/press_fast_long's check, marker READY_arprop_press_dense);
 # go/press_dense = go/press_fast_s18 (fetches press_fast's rule / events file). Slot lists: behind press_g400_s18.
 press_dense | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1] data.tasks=[press_button] history.variant=arprop history.event_max=32 history.lag=0 history.event_rule_from=/workspace/FastWAM-memory2/outputs/fullft/PRESS_FAST_RULE.json data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast.json] history.recent=[4,8,12,16,32] | test -f outputs/memory_v2/press/dense_press_button_v1/.verified && test -f outputs/fullft/READY_arprop_press_dense
+#
+# Card 53 press_g1600 (12-13 06:4x, Opus; plan v25 section 4 = claude/MemWAM_Plan_v25_20261212.md, user approved 12-12
+# 14:38). The main row (row 3, generated scenes marked with a dagger) has press at 50 (press_g400 e10). Same road as
+# find-same (800 -> 1600 scenes: 49 -> 89): about 1600 generated press scenes. The 1260 more scenes (A40,
+# press_gen_more_a40.sh, seeds 42.0 / 42.2 / 42.4 / 42.6M, quota 7 per count pair per worker) passed card 40's checks
+# 12-13 (PRESS_GEN_MORE_CHECK.json: 45 pairs x 28, probe 8, cards mode) -> dense_press_button_g1260_v1.
+# Started now with press_g400's recipe instead of waiting for cards 51 / 52 (plan v25 said "the recipe after 12-14"):
+# the new H200 card freed at 06:08 would otherwise wait idle; if card 51 or 52 reads HELPS, its history goes into a
+# separate card 53b. Line = press_g400's line (body record arprop, fast writer, lag 0, official 45 + 360 generated,
+# seed 17 = default, base_2task.yaml) + the 1260-scene cache and its events file, 5 frame-epochs (about 68,800 updates,
+# ~4 days at ~700 / h), exports at 3 (about 1.2 x press_g400 e10's updates) and 5.
+# Registered reading (before any press_g1600 episode; A40, press_button 1-100, default noise, 8 executed steps):
+#   MAIN: D = success(press_g1600 e5) - success(press_g400 e10 = 50/100, v23), paired by scene, paired bootstrap 95 %
+#   CI (10,000, seed 0): D >= +0.15 and CI lower > 0 -> MORE SCENES HELPS PRESS; CI upper < +0.15 -> NO HELP;
+#   otherwise UNCERTAIN (pre-set extension: both again with MWAM_NOISE_SALT=r2, 200 pairs, same rule; press_g400 e10's
+#   r2 episodes exist from card 40).
+#   Described: e3 beside; press_fast_long e90 (32); each button's over / right / under.
+#   Written before: success >= 65; button 2 over-press <= 15 (press_g400 e10: 24).
+#   Decision: HELPS -> the row 3 press cell (dagger) is this; otherwise it stays 50. Single training.
+# Verdict: scripts/fullft/v25_verdict.py c53 (synthetic data 12-13). Readiness: ready/press_g1600 (ledger_ready over the
+# three caches with the three events files -> READY_arprop_press_g1600); go/press_g1600 opens when the A40's precheck
+# (PRESS_G1260_PRECHECK.json on diag/press_button_fast_g1260) passed and the cache is on the cache relay.
+press_g1600 | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_g360_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_g1260_v1] data.tasks=[press_button] history.variant=arprop history.event_max=32 history.lag=0 history.event_rule_from=/workspace/FastWAM-memory2/outputs/fullft/PRESS_FAST_RULE.json data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast_g360.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast_g1260.json] schedule.frame_epochs=5 schedule.export_at_epochs=[3,5] | test -f outputs/memory_v2/press/dense_press_button_v1/.verified && test -f outputs/memory_v2/press/dense_press_button_g360_v1/.verified && test -f outputs/memory_v2/press/dense_press_button_g1260_v1/.verified && test -f outputs/fullft/READY_arprop_press_g1600
 
 #
 # 11-28 (Opus): plan v22 card 31 (approved by the user 11-28 15:52, decision A: a diagnostic, never a main-table entry),
