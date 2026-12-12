@@ -170,7 +170,17 @@ D24B = [("blocks_ranking_try", "rank_joint4_e20", "v23", "rank_joint4_e20_s0", 8
         ("swap_T", "swapT_g400_e10", "v24", "swapT_g400_e10_s0", 8),
         # 12-12 (Opus): joint9 e30 became the best single on swap_T (96) and ranking (100) on 12-11.
         ("swap_T", "joint9_e30", "v23", "joint9_e30_s0", 8),
-        ("blocks_ranking_try", "joint9_e30", "v23", "joint9_e30_s0", 8)]
+        ("blocks_ranking_try", "joint9_e30", "v23", "joint9_e30_s0", 8),
+        # 12-12 12:3x (Opus): the rest of joint9 e30's row (main-table row 2 / card 42) on the seed-0 bank, and its swap_T at
+        # 50 denoising steps (the swap_T cell's protocol; 97 on seed 42).
+        ("put_back_block", "joint9_e30", "v23", "joint9_e30_s0", 8),
+        ("swap_blocks", "joint9_e30", "v23", "joint9_e30_s0", 8),
+        ("battery_try", "joint9_e30", "v23", "joint9_e30_s0", 8),
+        ("cover_blocks", "joint9_e30", "v23", "joint9_e30_s0", 8),
+        ("rearrange_blocks", "joint9_e30", "v23", "joint9_e30_s0", 8),
+        ("observe_and_pickup", "joint9_e30", "v23", "joint9_e30_s0", 8),
+        ("press_button", "joint9_e30", "v23", "joint9_e30_s0", 8),
+        ("swap_T", "joint9_e30_s50", "d8", "joint9_e30_s50_s0", 8)]
 D19 = [("rearrange_blocks", "rearr_joint3_e30", "v22", 8), ("swap_T", "swapT_joint3_e30", "v20", 8),
        ("observe_and_pickup", "obs_s1600_e10", "v21", 8), ("observe_and_pickup", "obs_ar_e30", "e6", 8)]
 

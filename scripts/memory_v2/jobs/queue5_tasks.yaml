@@ -105065,3 +105065,1376 @@ tasks:
   hypothesis: "diagnostic 24 report again with joint9 e30 swap_T / ranking on the seed-0 bank (d24b_rows; described)"
   command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag_v24.py d24"
   pass_if: "m['rc'] == 0"
+
+# 12-12 12:3x (Opus; A40 7 GPUs idle, nothing runnable until ~20:00): joint9 e30 (card 42; main-table row 2) on the
+# evaluation-seed-0 bank for the seven tasks not yet done, plus swap_T at 50 denoising steps (the swap_T cell's protocol);
+# diagnostic 24's rule (only reported, never used to choose); execute 8; last in the file.
+- id: A40-d24b-joint9_e30-obs-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-check32, A40-prep2-observe_and_pickup]
+  requires_pass: [A40-check32, A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on observe_and_pickup, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-obs-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-check32, A40-prep2-observe_and_pickup]
+  requires_pass: [A40-check32, A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on observe_and_pickup, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-obs-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-check32, A40-prep2-observe_and_pickup]
+  requires_pass: [A40-check32, A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on observe_and_pickup, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-obs-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-check32, A40-prep2-observe_and_pickup]
+  requires_pass: [A40-check32, A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on observe_and_pickup, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-obs-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-check32, A40-prep2-observe_and_pickup]
+  requires_pass: [A40-check32, A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on observe_and_pickup, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-obs-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-check32, A40-prep2-observe_and_pickup]
+  requires_pass: [A40-check32, A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on observe_and_pickup, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-obs-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-check32, A40-prep2-observe_and_pickup]
+  requires_pass: [A40-check32, A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on observe_and_pickup, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-obs-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-check32, A40-prep2-observe_and_pickup]
+  requires_pass: [A40-check32, A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on observe_and_pickup, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-obs-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-check32, A40-prep2-observe_and_pickup]
+  requires_pass: [A40-check32, A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on observe_and_pickup, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-obs-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-check32, A40-prep2-observe_and_pickup]
+  requires_pass: [A40-check32, A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on observe_and_pickup, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-rearr-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-check32, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-check32, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on rearrange_blocks, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-rearr-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-check32, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-check32, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on rearrange_blocks, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-rearr-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-check32, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-check32, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on rearrange_blocks, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-rearr-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-check32, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-check32, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on rearrange_blocks, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-rearr-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-check32, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-check32, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on rearrange_blocks, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-rearr-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-check32, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-check32, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on rearrange_blocks, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-rearr-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-check32, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-check32, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on rearrange_blocks, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-rearr-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-check32, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-check32, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on rearrange_blocks, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-rearr-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-check32, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-check32, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on rearrange_blocks, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-rearr-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-check32, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-check32, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on rearrange_blocks, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-put-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43]
+  requires_pass: [A40-check43]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on put_back_block, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-put-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43]
+  requires_pass: [A40-check43]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on put_back_block, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-put-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43]
+  requires_pass: [A40-check43]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on put_back_block, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-put-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43]
+  requires_pass: [A40-check43]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on put_back_block, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-put-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43]
+  requires_pass: [A40-check43]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on put_back_block, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-put-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43]
+  requires_pass: [A40-check43]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on put_back_block, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-put-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43]
+  requires_pass: [A40-check43]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on put_back_block, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-put-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43]
+  requires_pass: [A40-check43]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on put_back_block, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-put-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43]
+  requires_pass: [A40-check43]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on put_back_block, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-put-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43]
+  requires_pass: [A40-check43]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on put_back_block, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-swap-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43]
+  requires_pass: [A40-check43]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on swap_blocks, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-swap-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43]
+  requires_pass: [A40-check43]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on swap_blocks, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-swap-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43]
+  requires_pass: [A40-check43]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on swap_blocks, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-swap-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43]
+  requires_pass: [A40-check43]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on swap_blocks, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-swap-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43]
+  requires_pass: [A40-check43]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on swap_blocks, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-swap-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43]
+  requires_pass: [A40-check43]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on swap_blocks, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-swap-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43]
+  requires_pass: [A40-check43]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on swap_blocks, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-swap-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43]
+  requires_pass: [A40-check43]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on swap_blocks, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-swap-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43]
+  requires_pass: [A40-check43]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on swap_blocks, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-swap-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43]
+  requires_pass: [A40-check43]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on swap_blocks, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-batt-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43, A40-prep2-battery_try]
+  requires_pass: [A40-check43, A40-prep2-battery_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on battery_try, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_battery_try]
+  tasks: [battery_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-batt-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43, A40-prep2-battery_try]
+  requires_pass: [A40-check43, A40-prep2-battery_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on battery_try, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_battery_try]
+  tasks: [battery_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-batt-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43, A40-prep2-battery_try]
+  requires_pass: [A40-check43, A40-prep2-battery_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on battery_try, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_battery_try]
+  tasks: [battery_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-batt-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43, A40-prep2-battery_try]
+  requires_pass: [A40-check43, A40-prep2-battery_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on battery_try, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_battery_try]
+  tasks: [battery_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-batt-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43, A40-prep2-battery_try]
+  requires_pass: [A40-check43, A40-prep2-battery_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on battery_try, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_battery_try]
+  tasks: [battery_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-batt-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43, A40-prep2-battery_try]
+  requires_pass: [A40-check43, A40-prep2-battery_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on battery_try, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_battery_try]
+  tasks: [battery_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-batt-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43, A40-prep2-battery_try]
+  requires_pass: [A40-check43, A40-prep2-battery_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on battery_try, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_battery_try]
+  tasks: [battery_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-batt-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43, A40-prep2-battery_try]
+  requires_pass: [A40-check43, A40-prep2-battery_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on battery_try, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_battery_try]
+  tasks: [battery_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-batt-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43, A40-prep2-battery_try]
+  requires_pass: [A40-check43, A40-prep2-battery_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on battery_try, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_battery_try]
+  tasks: [battery_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-batt-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43, A40-prep2-battery_try]
+  requires_pass: [A40-check43, A40-prep2-battery_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on battery_try, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_battery_try]
+  tasks: [battery_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-swapT50-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-check32, A40-prep2-swap_T]
+  requires_pass: [A40-check32, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on swap_T with 50 denoising steps, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s50_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-swapT50-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-check32, A40-prep2-swap_T]
+  requires_pass: [A40-check32, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on swap_T with 50 denoising steps, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s50_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-swapT50-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-check32, A40-prep2-swap_T]
+  requires_pass: [A40-check32, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on swap_T with 50 denoising steps, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s50_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-swapT50-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-check32, A40-prep2-swap_T]
+  requires_pass: [A40-check32, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on swap_T with 50 denoising steps, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s50_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-swapT50-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-check32, A40-prep2-swap_T]
+  requires_pass: [A40-check32, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on swap_T with 50 denoising steps, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s50_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-swapT50-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-check32, A40-prep2-swap_T]
+  requires_pass: [A40-check32, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on swap_T with 50 denoising steps, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s50_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-swapT50-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-check32, A40-prep2-swap_T]
+  requires_pass: [A40-check32, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on swap_T with 50 denoising steps, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s50_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-swapT50-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-check32, A40-prep2-swap_T]
+  requires_pass: [A40-check32, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on swap_T with 50 denoising steps, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s50_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-swapT50-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-check32, A40-prep2-swap_T]
+  requires_pass: [A40-check32, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on swap_T with 50 denoising steps, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s50_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-swapT50-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-check32, A40-prep2-swap_T]
+  requires_pass: [A40-check32, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on swap_T with 50 denoising steps, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s50_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-press-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43, A40-prep2-press_button]
+  requires_pass: [A40-check43, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on press_button, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-press-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43, A40-prep2-press_button]
+  requires_pass: [A40-check43, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on press_button, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-press-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43, A40-prep2-press_button]
+  requires_pass: [A40-check43, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on press_button, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-press-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43, A40-prep2-press_button]
+  requires_pass: [A40-check43, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on press_button, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-press-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43, A40-prep2-press_button]
+  requires_pass: [A40-check43, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on press_button, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-press-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43, A40-prep2-press_button]
+  requires_pass: [A40-check43, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on press_button, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-press-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43, A40-prep2-press_button]
+  requires_pass: [A40-check43, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on press_button, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-press-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43, A40-prep2-press_button]
+  requires_pass: [A40-check43, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on press_button, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-press-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43, A40-prep2-press_button]
+  requires_pass: [A40-check43, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on press_button, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-press-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43, A40-prep2-press_button]
+  requires_pass: [A40-check43, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on press_button, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-cover-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43, A40-prep2-cover_blocks]
+  requires_pass: [A40-check43, A40-prep2-cover_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on cover_blocks, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_cover_blocks]
+  tasks: [cover_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-cover-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43, A40-prep2-cover_blocks]
+  requires_pass: [A40-check43, A40-prep2-cover_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on cover_blocks, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_cover_blocks]
+  tasks: [cover_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-cover-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43, A40-prep2-cover_blocks]
+  requires_pass: [A40-check43, A40-prep2-cover_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on cover_blocks, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_cover_blocks]
+  tasks: [cover_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-cover-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43, A40-prep2-cover_blocks]
+  requires_pass: [A40-check43, A40-prep2-cover_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on cover_blocks, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_cover_blocks]
+  tasks: [cover_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-cover-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43, A40-prep2-cover_blocks]
+  requires_pass: [A40-check43, A40-prep2-cover_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on cover_blocks, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_cover_blocks]
+  tasks: [cover_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-cover-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43, A40-prep2-cover_blocks]
+  requires_pass: [A40-check43, A40-prep2-cover_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on cover_blocks, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_cover_blocks]
+  tasks: [cover_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-cover-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43, A40-prep2-cover_blocks]
+  requires_pass: [A40-check43, A40-prep2-cover_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on cover_blocks, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_cover_blocks]
+  tasks: [cover_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-cover-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43, A40-prep2-cover_blocks]
+  requires_pass: [A40-check43, A40-prep2-cover_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on cover_blocks, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_cover_blocks]
+  tasks: [cover_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-cover-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43, A40-prep2-cover_blocks]
+  requires_pass: [A40-check43, A40-prep2-cover_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on cover_blocks, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_cover_blocks]
+  tasks: [cover_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-joint9_e30-cover-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-check43, A40-prep2-cover_blocks]
+  requires_pass: [A40-check43, A40-prep2-cover_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "12-12 seed-0 column (diagnostic 24 rule, described): joint9 e30 (card 42, row 2) on cover_blocks, evaluation-seed-0 bank 1-100, execute 8; only reported, never used to choose; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_cover_blocks]
+  tasks: [cover_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/d24
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-d24b-report-j9row
+  lane: a40cpu
+  kind: shell
+  after: [A40-d24b-joint9_e30-obs-s0, A40-d24b-joint9_e30-obs-s1, A40-d24b-joint9_e30-obs-s2, A40-d24b-joint9_e30-obs-s3, A40-d24b-joint9_e30-obs-s4, A40-d24b-joint9_e30-obs-s5, A40-d24b-joint9_e30-obs-s6, A40-d24b-joint9_e30-obs-s7, A40-d24b-joint9_e30-obs-s8, A40-d24b-joint9_e30-obs-s9, A40-d24b-joint9_e30-rearr-s0, A40-d24b-joint9_e30-rearr-s1, A40-d24b-joint9_e30-rearr-s2, A40-d24b-joint9_e30-rearr-s3, A40-d24b-joint9_e30-rearr-s4, A40-d24b-joint9_e30-rearr-s5, A40-d24b-joint9_e30-rearr-s6, A40-d24b-joint9_e30-rearr-s7, A40-d24b-joint9_e30-rearr-s8, A40-d24b-joint9_e30-rearr-s9, A40-d24b-joint9_e30-put-s0, A40-d24b-joint9_e30-put-s1, A40-d24b-joint9_e30-put-s2, A40-d24b-joint9_e30-put-s3, A40-d24b-joint9_e30-put-s4, A40-d24b-joint9_e30-put-s5, A40-d24b-joint9_e30-put-s6, A40-d24b-joint9_e30-put-s7, A40-d24b-joint9_e30-put-s8, A40-d24b-joint9_e30-put-s9, A40-d24b-joint9_e30-swap-s0, A40-d24b-joint9_e30-swap-s1, A40-d24b-joint9_e30-swap-s2, A40-d24b-joint9_e30-swap-s3, A40-d24b-joint9_e30-swap-s4, A40-d24b-joint9_e30-swap-s5, A40-d24b-joint9_e30-swap-s6, A40-d24b-joint9_e30-swap-s7, A40-d24b-joint9_e30-swap-s8, A40-d24b-joint9_e30-swap-s9, A40-d24b-joint9_e30-batt-s0, A40-d24b-joint9_e30-batt-s1, A40-d24b-joint9_e30-batt-s2, A40-d24b-joint9_e30-batt-s3, A40-d24b-joint9_e30-batt-s4, A40-d24b-joint9_e30-batt-s5, A40-d24b-joint9_e30-batt-s6, A40-d24b-joint9_e30-batt-s7, A40-d24b-joint9_e30-batt-s8, A40-d24b-joint9_e30-batt-s9, A40-d24b-joint9_e30-swapT50-s0, A40-d24b-joint9_e30-swapT50-s1, A40-d24b-joint9_e30-swapT50-s2, A40-d24b-joint9_e30-swapT50-s3, A40-d24b-joint9_e30-swapT50-s4, A40-d24b-joint9_e30-swapT50-s5, A40-d24b-joint9_e30-swapT50-s6, A40-d24b-joint9_e30-swapT50-s7, A40-d24b-joint9_e30-swapT50-s8, A40-d24b-joint9_e30-swapT50-s9, A40-d24b-joint9_e30-press-s0, A40-d24b-joint9_e30-press-s1, A40-d24b-joint9_e30-press-s2, A40-d24b-joint9_e30-press-s3, A40-d24b-joint9_e30-press-s4, A40-d24b-joint9_e30-press-s5, A40-d24b-joint9_e30-press-s6, A40-d24b-joint9_e30-press-s7, A40-d24b-joint9_e30-press-s8, A40-d24b-joint9_e30-press-s9, A40-d24b-joint9_e30-cover-s0, A40-d24b-joint9_e30-cover-s1, A40-d24b-joint9_e30-cover-s2, A40-d24b-joint9_e30-cover-s3, A40-d24b-joint9_e30-cover-s4, A40-d24b-joint9_e30-cover-s5, A40-d24b-joint9_e30-cover-s6, A40-d24b-joint9_e30-cover-s7, A40-d24b-joint9_e30-cover-s8, A40-d24b-joint9_e30-cover-s9]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "diagnostic 24 report with joint9 e30's whole row on the seed-0 bank (d24b_rows; described; a difference >= 10 is switch-back condition 3)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag_v24.py d24"
+  pass_if: "m['rc'] == 0"
