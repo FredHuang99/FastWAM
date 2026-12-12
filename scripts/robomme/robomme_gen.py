@@ -11,7 +11,9 @@ Seeds (set here, before any generated episode): PickXtimes 9,000,000 + 100 i, Bi
 episodes, which RoboMME's helper makes for episodes 0-5). Difficulty: the train split's proportions (easy 50 %, medium
 25 %, hard 25 %), cycling easy, easy, medium, hard.
 Output under --out:
-  <Task>/work/hdf5_files/<Task>_ep<e>_seed<s>.h5   one per kept episode (failed attempts' files are removed)
+  <Task>/work/hdf5_files/<Task>_ep<e>_seed<s>.h5   one per kept episode (failed attempts' files are removed); a kept
+                                                    episode must hold >= 1 recorded step
+  <Task>/work/videos/*.mp4                          RoboMME's own videos (recording needs save_video=True), unused
   <Task>/gen_w<k>.jsonl                             one row per attempt: episode, seed, difficulty, ok, seconds, error
   data/record_dataset_<Task>.h5                     the kept episodes merged (groups episode_<e>), the layout
                                                     robomme_convert.py reads
@@ -89,7 +91,9 @@ def run_one_episode(env_id: str, episode: int, seed: int, difficulty: str, outpu
         env_kwargs["robomme_failure_recovery"] = True
         env_kwargs["robomme_failure_recovery_mode"] = "z" if episode <= 2 else "xy"
     env = gym.make(env_id, **env_kwargs)
-    env = RobommeRecordWrapper(env, dataset=str(output_dir), env_id=env_id, episode=episode, seed=seed, save_video=False)
+    # save_video=True as RoboMME's own tests: at 582ab30 the recorder buffers a step for the HDF5 only inside its video
+    # branch (RecordWrapper.step: `if self._video_should_record(...)`), so save_video=False records no step at all
+    env = RobommeRecordWrapper(env, dataset=str(output_dir), env_id=env_id, episode=episode, seed=seed, save_video=True)
     ok = False
     try:
         env.reset()
@@ -143,6 +147,16 @@ def run_one_episode(env_id: str, episode: int, seed: int, difficulty: str, outpu
     return ok
 
 
+def recorded_steps(h5: Path, episode: int) -> int:
+    import h5py
+    try:
+        with h5py.File(h5, "r") as f:
+            g = f.get(f"episode_{episode}")
+            return 0 if g is None else sum(1 for k in g.keys() if k.startswith("timestep_"))
+    except OSError:
+        return 0
+
+
 def plan(task: str, n: int):
     return [(i, EP_BASE + i, START[task] + 100 * i, CYCLE[i % len(CYCLE)]) for i in range(n)]
 
@@ -185,6 +199,10 @@ def worker(job):
             h5 = work / "hdf5_files" / f"{task}_ep{episode}_seed{seed}.h5"
             if ok and not h5.exists():
                 ok, err = False, "no hdf5 written"
+            if ok:
+                n_steps = recorded_steps(h5, episode)
+                if n_steps == 0:
+                    ok, err = False, "hdf5 has no recorded step"
             if not ok and h5.exists():
                 h5.unlink()
             row = {"task": task, "i": i, "episode": episode, "seed": seed, "attempt": attempt, "difficulty": difficulty,

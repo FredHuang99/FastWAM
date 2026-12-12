@@ -24,6 +24,7 @@ R=/workspace/FastWAM-memory2
 say() { echo "[robomme-gen-a40] $(date '+%F %T') $*"; }
 fail() { say "FAILED: $*"; exit 1; }
 command -v docker > /dev/null || fail "no docker on this host"
+if command -v flock > /dev/null; then exec 9> $HOME/.robomme_gen_a40.lock; flock -n 9 || fail "another robomme_gen_a40.sh is running (one at a time)"; fi
 docker image inspect $IMG > /dev/null 2>&1 || fail "no image $IMG"
 if [ -z "$G" ]; then     # default: the GPU the resident client mwam_robomme_a40 renders on
   G=$(docker inspect mwam_robomme_a40 --format '{{range .HostConfig.DeviceRequests}}{{range .DeviceIDs}}{{.}} {{end}}{{end}}' 2>/dev/null | awk '{print $1}' | tr -d '"')
@@ -36,8 +37,9 @@ case $MODE in
 esac
 SRC=$(docker inspect $C --format '{{range .Mounts}}{{if eq .Destination "/workspace/FastWAM-memory2"}}{{.Source}}{{end}}{{end}}')
 [ -n "$SRC" ] || fail "cannot find the host folder of $C:/workspace/FastWAM-memory2 (got '$SRC')"
-OUT=$SRC/outputs/robomme_gen/$MODE
-W_OUT=$R/outputs/robomme_gen/$MODE     # the same folder as mwam-a40 sees it (created there: the host user may not own $SRC)
+TAG=${TAG:-r2}     # 12-12 16:4x: a new folder per attempt (the first smoke recorded no step: save_video was off); nothing deleted
+OUT=$SRC/outputs/robomme_gen/${MODE}_$TAG
+W_OUT=$R/outputs/robomme_gen/${MODE}_$TAG     # the same folder as mwam-a40 sees it (created there: the host user may not own $SRC)
 docker exec $C mkdir -p $W_OUT/convert || fail "cannot create $W_OUT in $C"
 T=$HOME/robomme_gen_tools
 mkdir -p $T
@@ -60,4 +62,4 @@ docker run --rm -v $OUT/data:/data:ro -v $T:/tools:ro -v $OUT/convert:/out $IMG 
   --commit "$COMMIT" 2>&1 | tail -n 12 || fail "robomme_convert.py"
 docker exec $C test -s $W_OUT/convert/RECORDS.json || fail "no RECORDS.json from the conversion"
 say "converted: $(docker exec $C /opt/mwam/bin/python -c "import json;r=json.load(open('$W_OUT/convert/RECORDS.json'));print(len(r),'episodes')" 2>/dev/null) ($(docker exec $C du -sh $W_OUT/convert | cut -f1)) in $W_OUT/convert"
-say "DONE ($MODE): mwam-a40 sees it at $R/outputs/robomme_gen/$MODE"
+say "DONE ($MODE): mwam-a40 sees it at $W_OUT"
