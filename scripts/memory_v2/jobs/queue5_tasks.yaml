@@ -43170,6 +43170,192 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 
+# -------------------------------------------------------------------------------------------------------------------
+# 12-12 (Opus; plan v25 section 3, ablation 2, zero training): press_button with the record off at test time
+# (MWAM_LEDGER=off) on scenes 1-50 for joint9 e30 and press_fast e30 (closed_loop/v25off); report diag_v25.py d25
+# (single -> four -> nine tasks with the same v3c writer; cover single vs nine). Described only.
+
+- id: A40-v25off-joint9_e30-press-s0
+  lane: a40
+  kind: closed_loop
+  after: []
+  requires_pass: []
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v25 3, ablation 2 (described, zero training): does the nine-task model still read its record on press? joint9_e30 with the record off, press_button 1-50; shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "0/5"]
+  output: closed_loop/v25off
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "off"}
+
+- id: A40-v25off-joint9_e30-press-s1
+  lane: a40
+  kind: closed_loop
+  after: []
+  requires_pass: []
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v25 3, ablation 2 (described, zero training): does the nine-task model still read its record on press? joint9_e30 with the record off, press_button 1-50; shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "1/5"]
+  output: closed_loop/v25off
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "off"}
+
+- id: A40-v25off-joint9_e30-press-s2
+  lane: a40
+  kind: closed_loop
+  after: []
+  requires_pass: []
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v25 3, ablation 2 (described, zero training): does the nine-task model still read its record on press? joint9_e30 with the record off, press_button 1-50; shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "2/5"]
+  output: closed_loop/v25off
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "off"}
+
+- id: A40-v25off-joint9_e30-press-s3
+  lane: a40
+  kind: closed_loop
+  after: []
+  requires_pass: []
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v25 3, ablation 2 (described, zero training): does the nine-task model still read its record on press? joint9_e30 with the record off, press_button 1-50; shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "3/5"]
+  output: closed_loop/v25off
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "off"}
+
+- id: A40-v25off-joint9_e30-press-s4
+  lane: a40
+  kind: closed_loop
+  after: []
+  requires_pass: []
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v25 3, ablation 2 (described, zero training): does the nine-task model still read its record on press? joint9_e30 with the record off, press_button 1-50; shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "4/5"]
+  output: closed_loop/v25off
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "off"}
+
+- id: A40-v25off-press_fast_e30-press-s0
+  lane: a40
+  kind: closed_loop
+  after: []
+  requires_pass: []
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v25 3, ablation 2 (described, zero training): does the nine-task model still read its record on press? press_fast_e30 with the record off, press_button 1-50; shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_fast_e30/export_e30.pt
+  label: press_fast_e30_off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "0/5"]
+  output: closed_loop/v25off
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "off"}
+
+- id: A40-v25off-press_fast_e30-press-s1
+  lane: a40
+  kind: closed_loop
+  after: []
+  requires_pass: []
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v25 3, ablation 2 (described, zero training): does the nine-task model still read its record on press? press_fast_e30 with the record off, press_button 1-50; shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_fast_e30/export_e30.pt
+  label: press_fast_e30_off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "1/5"]
+  output: closed_loop/v25off
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "off"}
+
+- id: A40-v25off-press_fast_e30-press-s2
+  lane: a40
+  kind: closed_loop
+  after: []
+  requires_pass: []
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v25 3, ablation 2 (described, zero training): does the nine-task model still read its record on press? press_fast_e30 with the record off, press_button 1-50; shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_fast_e30/export_e30.pt
+  label: press_fast_e30_off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "2/5"]
+  output: closed_loop/v25off
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "off"}
+
+- id: A40-v25off-press_fast_e30-press-s3
+  lane: a40
+  kind: closed_loop
+  after: []
+  requires_pass: []
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v25 3, ablation 2 (described, zero training): does the nine-task model still read its record on press? press_fast_e30 with the record off, press_button 1-50; shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_fast_e30/export_e30.pt
+  label: press_fast_e30_off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "3/5"]
+  output: closed_loop/v25off
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "off"}
+
+- id: A40-v25off-press_fast_e30-press-s4
+  lane: a40
+  kind: closed_loop
+  after: []
+  requires_pass: []
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "plan v25 3, ablation 2 (described, zero training): does the nine-task model still read its record on press? press_fast_e30 with the record off, press_button 1-50; shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_fast_e30/export_e30.pt
+  label: press_fast_e30_off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed42_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "4/5"]
+  output: closed_loop/v25off
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_LEDGER: "off"}
+
+- id: A40-D25-report
+  lane: a40cpu
+  kind: shell
+  after: [A40-v25off-joint9_e30-press-s0, A40-v25off-joint9_e30-press-s1, A40-v25off-joint9_e30-press-s2, A40-v25off-joint9_e30-press-s3, A40-v25off-joint9_e30-press-s4, A40-v25off-press_fast_e30-press-s0, A40-v25off-press_fast_e30-press-s1, A40-v25off-press_fast_e30-press-s2, A40-v25off-press_fast_e30-press-s3, A40-v25off-press_fast_e30-press-s4]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "plan v25 3 ablation 2 report: diag_v25.py d25 (described)"
+  command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag_v25.py d25"
+  pass_if: "m['rc'] == 0"
+
+
 # 12-01 (Opus; plan v23 tonight-doc 6.5, diagnostics 16-18(a), described only; definitions and the expectations written
 # before are in diag_v23.py's docstring and Status 12.34; committed before any of their episodes). Order: after the new
 # runs' evaluations above (cards 28 / 33), d16 -> d17 -> d18(a).

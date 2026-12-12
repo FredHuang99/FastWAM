@@ -6,6 +6,7 @@ come first in the file = first in the A40 order). An id already in the file is n
   c52   card 52 press_evframes (old H200): the same with v25_verdict.py c52
   g53   card 53's data: about 1260 more generated press scenes (press_gen_more_a40.sh: official, render, four
         workers, probe, finish)
+  d25   ablation 2 zero-training analysis: record off on press for joint9 e30 / press_fast e30, diag_v25.py d25
   python3 scripts/fullft/gen_v25_tasks.py c51 c52
 """
 from __future__ import annotations
@@ -123,7 +124,27 @@ def g53():
     return "\n".join(out) + "\n"
 
 
-BLOCKS = {"g53": g53,
+def d25():
+    """Plan v25 section 3 (ablation 2, zero training): record off at test time on scenes 1-50 for joint9 e30 and
+    press_fast e30 (closed_loop/v25off), then diag_v25.py d25."""
+    t = "press_button"
+    why = "plan v25 3, ablation 2 (described, zero training): does the nine-task model still read its record on press?"
+    out = ["# " + "-" * 115,
+           "# 12-12 (Opus; plan v25 section 3, ablation 2, zero training): press_button with the record off at test time",
+           "# (MWAM_LEDGER=off) on scenes 1-50 for joint9 e30 and press_fast e30 (closed_loop/v25off); report diag_v25.py d25",
+           "# (single -> four -> nine tasks with the same v3c writer; cover single vs nine). Described only.", ""]
+    allids = []
+    for label in ("joint9_e30", "press_fast_e30"):
+        pre = f"A40-v25off-{label}-press"
+        out += shards(pre, [], f"{why} {label} with the record off, {t} 1-50", f"{EXP}/{label}/export_e30.pt",
+                      f"{label}_off", t, "closed_loop/v25off", env={"MWAM_LEDGER": "off"}, n=5, limit=50)
+        allids += ids(pre, 5)
+    out.append(shell("A40-D25-report", allids, "plan v25 3 ablation 2 report: diag_v25.py d25 (described)",
+                     f"{PY} scripts/fullft/diag_v25.py d25"))
+    return "\n".join(out) + "\n"
+
+
+BLOCKS = {"g53": g53, "d25": d25,
           "c51": lambda: press_card("press_dense", 51, "new H200, recent frames (4, 8, 12, 16, 32)"),
           "c52": lambda: press_card("press_evframes", 52, "old H200 GPU0, history arev")}
 
