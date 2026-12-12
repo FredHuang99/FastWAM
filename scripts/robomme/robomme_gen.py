@@ -79,7 +79,7 @@ def run_one_episode(env_id: str, episode: int, seed: int, difficulty: str, outpu
     import gymnasium as gym
     import torch
     from robomme.env_record_wrapper import RobommeRecordWrapper, FailsafeTimeout
-    from robomme.robomme_env import *  # noqa: F401,F403 (registers the environments)
+    import robomme.robomme_env  # noqa: F401 (importing the package registers the environments)
     from robomme.robomme_env.utils.SceneGenerationError import SceneGenerationError
     from robomme.robomme_env.utils.planner_fail_safe import (
         FailAwarePandaArmMotionPlanningSolver, FailAwarePandaStickMotionPlanningSolver, ScrewPlanFailure)
