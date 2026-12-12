@@ -35,9 +35,10 @@ case $MODE in
   *) fail "MODE=smoke or MODE=full" ;;
 esac
 SRC=$(docker inspect $C --format '{{range .Mounts}}{{if eq .Destination "/workspace/FastWAM-memory2"}}{{.Source}}{{end}}{{end}}')
-[ -n "$SRC" ] && [ -d "$SRC" ] || fail "cannot find the host folder of $C:/workspace/FastWAM-memory2 (got '$SRC')"
+[ -n "$SRC" ] || fail "cannot find the host folder of $C:/workspace/FastWAM-memory2 (got '$SRC')"
 OUT=$SRC/outputs/robomme_gen/$MODE
-mkdir -p $OUT || fail "cannot create $OUT"
+W_OUT=$R/outputs/robomme_gen/$MODE     # the same folder as mwam-a40 sees it (created there: the host user may not own $SRC)
+docker exec $C mkdir -p $W_OUT/convert || fail "cannot create $W_OUT in $C"
 T=$HOME/robomme_gen_tools
 mkdir -p $T
 docker exec $C bash -c "cd $R && git -c safe.directory='*' pull -q --ff-only origin memory2" > /dev/null 2>&1
@@ -45,19 +46,18 @@ COMMIT=$(docker exec $C git -c safe.directory='*' -C $R log --oneline -1 | cut -
 for f in scripts/robomme/robomme_gen.py scripts/robomme/robomme_convert.py scripts/robomme/h5_events.py src/fastwam/fullft/events.py; do
   docker exec $C cat $R/$f > $T/$(basename $f) || fail "copy $f out of $C"
 done
-say "start $MODE on $(hostname); code $COMMIT; $N episodes per task, $W process(es) per task, GPU $G ($(nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader -i $G 2>/dev/null)); out $OUT ($(df -h $OUT | tail -n 1 | awk '{print $4}') free)"
+say "start $MODE on $(hostname); code $COMMIT; $N episodes per task, $W process(es) per task, GPU $G ($(nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader -i $G 2>/dev/null)); out $OUT ($(docker exec $C df -h $W_OUT | tail -n 1 | awk '{print $4}') free)"
 say "===== 1 generation (robomme_gen.py, RoboMME's oracle, new seeds 9.0M / 9.5M+)"
 docker run --rm --ulimit nofile=$NOFILE --gpus "device=$G" -e NVIDIA_DRIVER_CAPABILITIES=compute,graphics,utility,video \
   -v $T:/tools:ro -v $OUT:/out $IMG uv run --no-sync python /tools/robomme_gen.py --out /out --n $N --workers $W \
   2>&1 | grep -E "^\[robomme-gen\]|Error|error|Traceback" | tail -n 400
 rc=${PIPESTATUS[0]}
-for t in PickXtimes BinFill; do [ -s $OUT/GEN_$t.json ] && say "GEN_$t: $(cat $OUT/GEN_$t.json | tr -d '\n' | cut -c1-400)"; done
-[ $rc = 0 ] || fail "robomme_gen.py exit $rc (rows in $OUT/<Task>/gen_w*.jsonl)"
+for t in PickXtimes BinFill; do say "GEN_$t: $(docker exec $C cat $W_OUT/GEN_$t.json 2>/dev/null | tr -d '\n' | cut -c1-400)"; done
+[ $rc = 0 ] || fail "robomme_gen.py exit $rc (rows in $W_OUT/<Task>/gen_w*.jsonl)"
 say "===== 2 conversion (robomme_convert.py, CPU)"
-mkdir -p $OUT/convert
 docker run --rm -v $OUT/data:/data:ro -v $T:/tools:ro -v $OUT/convert:/out $IMG uv run --no-sync python \
   /tools/robomme_convert.py --data /data --out /out --metadata /app/src/robomme/env_metadata --tasks PickXtimes BinFill \
   --commit "$COMMIT" 2>&1 | tail -n 12 || fail "robomme_convert.py"
-[ -s $OUT/convert/RECORDS.json ] || fail "no RECORDS.json from the conversion"
-say "converted: $(python3 -c "import json;r=json.load(open('$OUT/convert/RECORDS.json'));print(len(r),'episodes')" 2>/dev/null) ($(du -sh $OUT/convert | cut -f1)) in $OUT/convert"
+docker exec $C test -s $W_OUT/convert/RECORDS.json || fail "no RECORDS.json from the conversion"
+say "converted: $(docker exec $C /opt/mwam/bin/python -c "import json;r=json.load(open('$W_OUT/convert/RECORDS.json'));print(len(r),'episodes')" 2>/dev/null) ($(docker exec $C du -sh $W_OUT/convert | cut -f1)) in $W_OUT/convert"
 say "DONE ($MODE): mwam-a40 sees it at $R/outputs/robomme_gen/$MODE"
