@@ -1,0 +1,31 @@
+h100 queue state 2026-12-12 17:10:44 (container clock)
+present  /workspace/FastWAM-memory2/outputs/fullft/READY_rearr_v3c
+present  /workspace/FastWAM-memory2/outputs/fullft/events/events_rearrange_blocks_v3c.json
+present  /workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1/.verified
+present  /workspace/FastWAM-memory2/outputs/fullft/H100_MB
+missing  /workspace/FastWAM-memory2/outputs/fullft/QUEUE_STOP_H100
+/workspace/FastWAM-memory2/outputs/fullft/H100_CLAIM_0:
+total 24
+drwxr-xr-x  2 root root  4096 2026-12-06_18:05:55 .
+drwxr-xr-x 41 root root 20480 2026-12-12_16:40:43 ..
+
+/workspace/FastWAM-memory2/outputs/fullft/H100_CLAIM_1:
+total 24
+drwxr-xr-x  2 root root  4096 2026-12-07_03:30:55 .
+drwxr-xr-x 41 root root 20480 2026-12-12_16:40:43 ..
+
+/workspace/FastWAM-memory2/outputs/fullft/H100_CLAIM_2:
+total 24
+drwxr-xr-x  2 root root  4096 2026-12-06_22:37:03 .
+drwxr-xr-x 41 root root 20480 2026-12-12_16:40:43 ..
+dispatcher pid file: 1118 (alive: yes)
+-- unfinished lines of h100_queue.txt, in file order (condition exit code; 0 = runnable):
+  battery_count: condition exit 1
+-- REARR_V3C_READY.log (tail):
+[rv3c] 2026-11-23 15:14:21 attempt
+[relay] get hhyfred/memwam-diag-v1/diag/rearrange_blocks_v3c/events_rearrange_blocks_v3c.json -> /workspace/FastWAM-memory2/outputs/fullft/rearr_v3c_in/events_rearrange_blocks_v3c.json (52096 bytes)
+[ready] rearrange_blocks: 50 dense episodes (root /workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1); event lists: 50 by id, 50 after matching by episode number; e.g. dense ['rearrange_blocks/episode_0000000', 'rearrange_blocks/episode_0000001'] / events ['rearrange_blocks/episode_0000000', 'rearrange_blocks/episode_0000001']
+[ready] rearrange_blocks: (check3 subset, deviation 44) event closes on crossings, every missing one after a same-arm event: 100/100 episode-arms (need all); crossings dropped by the debounce 0/150; unexplained []; text positions not padding in 0 episodes []
+[ready] ALL CHECKS PASSED -> /workspace/FastWAM-memory2/outputs/fullft/READY_rearr_v3c
+[W1123 07:14:41.092192977 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[rv3c] READY
