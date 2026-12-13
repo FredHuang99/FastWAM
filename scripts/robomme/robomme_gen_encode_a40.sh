@@ -8,29 +8,37 @@
 # card 53; this machine has no official RMBench cache); the encoding starts only if latent[0] and clip 0 match.
 # Waits (a line every 10 min) up to 12 h for the user's conversion (RECORDS.json) and for that cache. Nothing deleted.
 # Summary: outputs/fullft/ROBOMME_GEN_ENCODE.json. Log: outputs/fullft/ROBOMME_GEN_ENCODE_<time>.txt
+# 12-13 12:4x: one task per RoboMME task, in parallel on two GPUs (encoding is one clip at a time; 400 episodes each),
+# each into its own root; the check uses whichever A40-built RMBench cache exists first (card 53's press cache was still
+# building at 12:30, card 47R's ranking cache was built here 12-08).
+#   bash scripts/robomme/robomme_gen_encode_a40.sh PickXtimes | BinFill
 set -u
+TASK=${1:?PickXtimes | BinFill}
+case $TASK in PickXtimes) SHORT=pick;; BinFill) SHORT=bin;; *) echo "unknown task $TASK"; exit 2;; esac
 R=/workspace/FastWAM-memory2; F=$R/outputs/fullft; P=$R/outputs/memory_v2/press
 IN=$R/outputs/robomme_gen/full_r2/convert
-NAME=dense_robomme_gen800_v1
+NAME=dense_robomme_gen400_${SHORT}_v1
 OUT=$R/outputs/robomme/$NAME
-CHECK=$P/dense_press_button_g1260_v1
-LOG=$F/ROBOMME_GEN_ENCODE_$(date +%Y%m%d_%H%M).txt
+CHECK=
+LOG=$F/ROBOMME_GEN_ENCODE_${SHORT}_$(date +%Y%m%d_%H%M).txt
 exec > >(tee -a "$LOG") 2>&1
 say() { echo "[robomme-gen-encode] $(date '+%F %T') $*"; }
 cd $R
 PY=/opt/mwam/bin/python; HFPY=/opt/hf-tools/bin/python; [ -x $HFPY ] || HFPY=$PY
-summary() { echo "{\"stage\": \"$1\", \"pass\": $2, \"name\": \"$NAME\", \"episodes\": $(ls $OUT/cache 2>/dev/null | wc -l), \"at\": \"$(date '+%F %T')\"}" > $F/ROBOMME_GEN_ENCODE.json; }
+summary() { echo "{\"stage\": \"$1\", \"pass\": $2, \"name\": \"$NAME\", \"check_root\": \"$CHECK\", \"episodes\": $(ls $OUT/cache 2>/dev/null | wc -l), \"at\": \"$(date '+%F %T')\"}" > $F/ROBOMME_GEN_ENCODE_${SHORT}.json; }
+pick_check() { for c in $P/dense_press_button_g1260_v1 $R/outputs/memory_v2/ranking/dense_blocks_ranking_try_g200_v1 $(ls -d $R/outputs/memory_v2/*/dense_blocks_ranking_try_g200_v1 2>/dev/null); do [ -f $c/CACHE.json ] && [ -f $c/RECORDS.json ] && { CHECK=$c; return 0; }; done; return 1; }
 n=0
-until [ -s $IN/RECORDS.json ] && [ -f $CHECK/CACHE.json ]; do
-  n=$((n + 1)); [ $n -gt 72 ] && { say "waited 12 h: RECORDS $( [ -s $IN/RECORDS.json ] && echo yes || echo no ), check cache $( [ -f $CHECK/CACHE.json ] && echo yes || echo no ): stop"; summary wait false; exit 1; }
-  say "waiting: conversion RECORDS.json $( [ -s $IN/RECORDS.json ] && echo yes || echo no ); $(basename $CHECK) $( [ -f $CHECK/CACHE.json ] && echo yes || echo no )"
+until [ -s $IN/RECORDS.json ] && pick_check; do
+  n=$((n + 1)); [ $n -gt 72 ] && { say "waited 12 h: RECORDS $( [ -s $IN/RECORDS.json ] && echo yes || echo no ), an A40-built check cache: none: stop"; summary wait false; exit 1; }
+  say "waiting: conversion RECORDS.json $( [ -s $IN/RECORDS.json ] && echo yes || echo no ); an A40-built check cache: not yet"
   sleep 600
 done
+say "check root: $CHECK"
 say "conversion: $($PY -c "import json;r=json.load(open('$IN/RECORDS.json'));import collections;print(len(r),'episodes',dict(collections.Counter(x['task'] for x in r)))")"
 if [ ! -s $OUT/RECORDS.json ]; then
   ( while sleep 600; do say "encoding: $(ls $OUT/cache 2>/dev/null | wc -l) episodes done"; done ) & hb=$!
   CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0} PYTHONPATH=src $PY scripts/robomme/robomme_encode.py --convert $IN --out $OUT \
-    --check-root $CHECK 2>&1 | grep -E "^\[check\]|^\[encode\] (pipeline|DONE)|Error|Traceback" | tail -n 30
+    --check-root $CHECK --tasks $TASK 2>&1 | grep -E "^\[check\]|^\[encode\] (pipeline|DONE)|Error|Traceback" | tail -n 30
   rc=${PIPESTATUS[0]}
   pkill -P $hb 2>/dev/null; kill $hb 2>/dev/null
   [ $rc = 0 ] && [ -s $OUT/RECORDS.json ] || { say "robomme_encode.py exit $rc: stop (report)"; summary encode false; exit 1; }

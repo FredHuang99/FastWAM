@@ -44018,14 +44018,32 @@ tasks:
 # 12-13 06:5x (Opus; plan v25 5.3, card 54's data): encode the generated RoboMME demos (robomme_gen_encode_a40.sh),
 # after card 53's cache is built here (the pipeline check's reference); waits for the user's conversion.
 
-- id: A40-v25-robomme-gen-encode
+- id: A40-v25-robomme-gen-encode-PickXtimes
   lane: a40
   kind: shell
-  after: [A40-v25-press-finish]
+  after: []
   need_mib: 30000
   timeout_h: 48
-  hypothesis: "plan v25 5.3 card 54 data: encode outputs/robomme_gen/full_r2/convert into dense_robomme_gen800_v1 (robomme_encode.py, pipeline check on dense_press_button_g1260_v1), then the cache relay"
-  command: "cd /workspace/FastWAM-memory2 && bash scripts/robomme/robomme_gen_encode_a40.sh"
+  hypothesis: "plan v25 5.3 card 54 data: encode the 400 generated PickXtimes demos (full_r2/convert) into their own dense root (robomme_encode.py, pipeline check on an A40-built RMBench cache), then the cache relay; 12-13 12:4x split per task, no longer after the press cache build"
+  command: "cd /workspace/FastWAM-memory2 && bash scripts/robomme/robomme_gen_encode_a40.sh PickXtimes"
+  pass_if: "m['rc'] == 0"
+- id: A40-v25-robomme-gen-encode-BinFill
+  lane: a40
+  kind: shell
+  after: []
+  need_mib: 30000
+  timeout_h: 48
+  hypothesis: "plan v25 5.3 card 54 data: encode the 400 generated BinFill demos (full_r2/convert) into their own dense root (robomme_encode.py, pipeline check on an A40-built RMBench cache), then the cache relay; 12-13 12:4x split per task, no longer after the press cache build"
+  command: "cd /workspace/FastWAM-memory2 && bash scripts/robomme/robomme_gen_encode_a40.sh BinFill"
+  pass_if: "m['rc'] == 0"
+- id: A40-v25-robomme-gen-encode
+  lane: a40cpu
+  kind: shell
+  after: []
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "12-13 12:4x: replaced by A40-v25-robomme-gen-encode-PickXtimes / -BinFill (one per task, in parallel); no-op"
+  command: "echo replaced by the per-task encoding tasks"
   pass_if: "m['rc'] == 0"
 
 # 12-01 (Opus; plan v23 tonight-doc 6.5, diagnostics 16-18(a), described only; definitions and the expectations written
