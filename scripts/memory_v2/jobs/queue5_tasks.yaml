@@ -44226,6 +44226,54 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 
+# -------------------------------------------------------------------------------------------------------------------
+# 12-14 (Opus; plan v25 card 54's data, again): the 12-13 encodings stopped at the upload (no CACHE.json; the
+# normalisation step robomme_norm.py was missing). Normalise with dense_robomme_v1's statistics (the A40's evaluation
+# de-normalises with them), upload, then the events (the first events tasks were skipped).
+
+- id: A40-v25-robomme-gen-norm-PickXtimes
+  lane: a40cpu
+  kind: shell
+  after: []
+  need_mib: 0
+  timeout_h: 24
+  hypothesis: "plan v25 card 54 data: normalise (dense_robomme_v1's statistics) and upload the generated RoboMME root: PickXtimes"
+  command: "cd /workspace/FastWAM-memory2 && bash scripts/robomme/robomme_gen_encode_a40.sh PickXtimes"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-v25-robomme-gen-events2-PickXtimes
+  lane: a40cpu
+  kind: shell
+  after: [A40-v25-robomme-gen-norm-PickXtimes]
+  requires_pass: [A40-v25-robomme-gen-norm-PickXtimes]
+  need_mib: 0
+  timeout_h: 6
+  hypothesis: "plan v25 card 54 data: PickXtimes's events file events_PickXtimes_gen400_v3c.json on the diag relay"
+  command: "cd /workspace/FastWAM-memory2 && bash scripts/robomme/robomme_gen_events_a40.sh PickXtimes"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-v25-robomme-gen-norm-BinFill
+  lane: a40cpu
+  kind: shell
+  after: []
+  need_mib: 0
+  timeout_h: 24
+  hypothesis: "plan v25 card 54 data: normalise (dense_robomme_v1's statistics) and upload the generated RoboMME root: BinFill"
+  command: "cd /workspace/FastWAM-memory2 && bash scripts/robomme/robomme_gen_encode_a40.sh BinFill"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-v25-robomme-gen-events2-BinFill
+  lane: a40cpu
+  kind: shell
+  after: [A40-v25-robomme-gen-norm-BinFill]
+  requires_pass: [A40-v25-robomme-gen-norm-BinFill]
+  need_mib: 0
+  timeout_h: 6
+  hypothesis: "plan v25 card 54 data: BinFill's events file events_BinFill_gen400_v3c.json on the diag relay"
+  command: "cd /workspace/FastWAM-memory2 && bash scripts/robomme/robomme_gen_events_a40.sh BinFill"
+  pass_if: "m['rc'] == 0"
+
+
 # 12-01 (Opus; plan v23 tonight-doc 6.5, diagnostics 16-18(a), described only; definitions and the expectations written
 # before are in diag_v23.py's docstring and Status 12.34; committed before any of their episodes). Order: after the new
 # runs' evaluations above (cards 28 / 33), d16 -> d17 -> d18(a).

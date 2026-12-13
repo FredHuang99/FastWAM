@@ -16,7 +16,13 @@ Writes <root>/NORM_STATS.json (stats, counts, wraps, sha256 of the stats) and, u
 two keys to each encodings.pt; when every episode is done, <root>/CACHE.json (the dense-cache build marker that
 cache_relay.py needs before it uploads a root) (written to a temporary file in the same folder, then renamed over the old one; every
 existing key is kept unchanged; an episode that already has both keys from the same stats is skipped).
-  PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_norm.py [--root DIR] [--stats-only]
+  PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_norm.py [--root DIR] [--stats-only] [--stats-from FILE]
+12-14 (Opus; plan v25 card 54): --stats-from <another root's NORM_STATS.json> normalises this root with THAT root's
+statistics (scale / offset unchanged, so the stats sha256 is the other root's) instead of its own: the generated RoboMME
+roots train beside dense_robomme_v1, and the A40's evaluation de-normalises with dense_robomme_v1's NORM_STATS.json, so
+one normaliser for every root. This root's own statistics are still computed and kept in NORM_STATS.json under
+"own_stats", with the share of its train frames that land outside [-1, 1] under the borrowed ones (a reading). The
+angle-wrap STOP is unchanged. Without --stats-from nothing changes.
 """
 from __future__ import annotations
 
@@ -71,6 +77,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", default=str(ROOT))
     ap.add_argument("--stats-only", action="store_true")
+    ap.add_argument("--stats-from", default="")
     a = ap.parse_args()
     root = Path(a.root)
     records = json.loads((root / "RECORDS.json").read_text())
@@ -106,10 +113,29 @@ def main():
                       "frames": int(x.shape[0]), "scale": scale.tolist(), "offset": offset.tolist()}
     body = {"mode": "min/max -> [-1, 1] (LIBERO base normaliser), clamp +-5; train split only; actions absolute",
             "stats": {"proprio": stats["proprio_raw"], "actions": stats["actions_raw"]}}
+    own = None
+    if a.stats_from:                    # 12-14: one normaliser for every root (see the docstring)
+        src = json.loads(Path(a.stats_from).read_text())
+        own = body["stats"]
+        body = {"mode": src["mode"], "stats": src["stats"]}
+        outside = {}
+        for k, key in (("proprio", "proprio_raw"), ("actions", "actions_raw")):
+            y = torch.cat(data[key]) * torch.tensor(body["stats"][k]["scale"]) + torch.tensor(body["stats"][k]["offset"])
+            outside[k] = {"frames": int(y.shape[0]), "share_outside_pm1": round(float(((y < -1) | (y > 1)).float().mean()), 5),
+                          "min_after": [round(float(v), 3) for v in y.min(0).values],
+                          "max_after": [round(float(v), 3) for v in y.max(0).values]}
     sha = hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
+    if a.stats_from:
+        if sha != src.get("sha256"):
+            print(f"[norm] STOP: the borrowed stats hash {sha[:16]} != {str(src.get('sha256'))[:16]} in {a.stats_from}")
+            return 1
+        print(f"[norm] borrowed statistics from {a.stats_from} (sha256 {sha[:16]}); this root's train frames outside "
+              f"[-1, 1]: {[(k, v['share_outside_pm1']) for k, v in outside.items()]}", flush=True)
     rep = {**body, "sha256": sha, "episodes": len(records), "train_episodes": len(train),
            "invalid_action_frames": invalid, "angle_wraps": wraps[:50], "angle_wrap_episodes": len(wraps),
            "gripper_sign_agreement_ee_vs_joint": [grip_agree, grip_n]}
+    if own is not None:
+        rep.update(borrowed_from=str(a.stats_from), own_stats=own, under_borrowed=outside)
     (root / "NORM_STATS.json").write_text(json.dumps(rep, indent=1) + "\n")
     for k in ("proprio", "actions"):
         s = body["stats"][k]

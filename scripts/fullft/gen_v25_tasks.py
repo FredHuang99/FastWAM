@@ -8,6 +8,7 @@ come first in the file = first in the A40 order). An id already in the file is n
         workers, probe, finish)
   d25   ablation 2 zero-training analysis: record off on press for joint9 e30 / press_fast e30, diag_v25.py d25
   e54   card 54's events: robomme_gen_events_a40.sh per task after its encoding (diag/<Task>_gen400_v3c)
+  n54   12-14 re-run: the normalisation (dense_robomme_v1's statistics) + upload per task, then its events again
   c54   card 54 robomme_g400_arprop (new H200): fetch e5 / e3, e5 on PickXtimes / BinFill x default / r2 (one
         resident client: a chain), verdict robomme_c54_verdict.py, the pre-set r3 extension when due, e3 described
   python3 scripts/fullft/gen_v25_tasks.py c51 c52
@@ -175,6 +176,41 @@ def e54():
     return "\n".join(out) + "\n"
 
 
+def n54():
+    """12-14 (Opus): the 12-13 encodings stopped at the upload (no CACHE.json: the normalisation step was missing from
+    robomme_gen_encode_a40.sh). The same script again per task (its encoding is done and skipped), now normalising with
+    dense_robomme_v1's statistics and uploading; then that task's events (the e54 tasks were skipped)."""
+    why = "plan v25 card 54 data: normalise (dense_robomme_v1's statistics) and upload the generated RoboMME root"
+    out = ["# " + "-" * 115,
+           "# 12-14 (Opus; plan v25 card 54's data, again): the 12-13 encodings stopped at the upload (no CACHE.json; the",
+           "# normalisation step robomme_norm.py was missing). Normalise with dense_robomme_v1's statistics (the A40's evaluation",
+           "# de-normalises with them), upload, then the events (the first events tasks were skipped).", ""]
+    for task in ("PickXtimes", "BinFill"):
+        nid, eid = f"A40-v25-robomme-gen-norm-{task}", f"A40-v25-robomme-gen-events2-{task}"
+        out.append(f"""- id: {nid}
+  lane: a40cpu
+  kind: shell
+  after: []
+  need_mib: 0
+  timeout_h: 24
+  hypothesis: {g23.q(why + f": {task}")}
+  command: {g23.q(f"cd /workspace/FastWAM-memory2 && bash scripts/robomme/robomme_gen_encode_a40.sh {task}")}
+  pass_if: "m['rc'] == 0"
+""")
+        out.append(f"""- id: {eid}
+  lane: a40cpu
+  kind: shell
+  after: [{nid}]
+  requires_pass: [{nid}]
+  need_mib: 0
+  timeout_h: 6
+  hypothesis: {g23.q(f"plan v25 card 54 data: {task}'s events file events_{task}_gen400_v3c.json on the diag relay")}
+  command: {g23.q(f"cd /workspace/FastWAM-memory2 && bash scripts/robomme/robomme_gen_events_a40.sh {task}")}
+  pass_if: "m['rc'] == 0"
+""")
+    return "\n".join(out) + "\n"
+
+
 def robomme_eval(tid, after, why, run, tag, task, salt="", cond=None, timeout=8):
     lab = f"{run}_{tag}_{task}" + (f"_{salt}" if salt else "")
     cmd = (f"GPU=$CUDA_VISIBLE_DEVICES RUN={run} TAG={tag} TASK={task} LABEL={lab}"
@@ -242,7 +278,7 @@ def c54():
     return "\n".join(out) + "\n"
 
 
-BLOCKS = {"g53": g53, "d25": d25, "e54": e54, "c54": c54,
+BLOCKS = {"g53": g53, "d25": d25, "e54": e54, "c54": c54, "n54": n54,
           "c53": lambda: press_card("press_g1600", 53, "new H200, 45 + 360 + 1260 scenes, 5 frame-epochs", ep="e5", ref_note="press_g400 e10 = 50", extra_ep="e3"),
           "c51": lambda: press_card("press_dense", 51, "new H200, recent frames (4, 8, 12, 16, 32)"),
           "c52": lambda: press_card("press_evframes", 52, "old H200 GPU0, history arev")}

@@ -44,6 +44,17 @@ if [ ! -s $OUT/RECORDS.json ]; then
   [ $rc = 0 ] && [ -s $OUT/RECORDS.json ] || { say "robomme_encode.py exit $rc: stop (report)"; summary encode false; exit 1; }
 fi
 say "$NAME: $($PY -c "import json;r=json.load(open('$OUT/RECORDS.json'));print(len(r),'episodes, val',sum(x['split']=='val' for x in r))") ($(du -sh $OUT | cut -f1))"
+# 12-14 (Opus): the normalised proprio / actions keys and CACHE.json (robomme_norm.py; the 12-13 runs stopped at the
+# upload because this step was missing), with dense_robomme_v1's statistics (the A40's evaluation de-normalises with them)
+OFF=$R/outputs/robomme/dense_robomme_v1/NORM_STATS.json
+if [ ! -s $OUT/CACHE.json ]; then
+  [ -s $OFF ] || { say "no $OFF (the official root's statistics): stop"; summary norm false; exit 1; }
+  ( while sleep 600; do say "normalising: $(ls $OUT/cache/*/NORM.json 2>/dev/null | wc -l) episodes done"; done ) & hb=$!
+  PYTHONPATH=src $PY scripts/robomme/robomme_norm.py --root $OUT --stats-from $OFF 2>&1 | grep -E "^\[norm\] (borrowed|STOP|DONE|ee vs|invalid)|Error|Traceback" | tail -n 12
+  rc=${PIPESTATUS[0]}
+  pkill -P $hb 2>/dev/null; kill $hb 2>/dev/null
+  [ $rc = 0 ] && [ -s $OUT/CACHE.json ] || { say "robomme_norm.py exit $rc: stop (report)"; summary norm false; exit 1; }
+fi
 if ! $HFPY scripts/fullft/cache_relay.py ls 2>/dev/null | grep -qx $NAME; then
   ( while sleep 600; do say "uploading $NAME"; done ) & hb=$!
   $HFPY scripts/fullft/cache_relay.py put $OUT 2>&1 | tail -n 2

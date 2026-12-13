@@ -67,3 +67,29 @@ def test_wrap_stops(tmp_path):
     assert json.loads((tmp_path / "NORM_STATS.json").read_text())["angle_wrap_episodes"] == 1
     e = torch.load(tmp_path / "cache/PickXtimes_episode_0/encodings.pt", weights_only=True)
     assert "proprio" not in e and not (tmp_path / "CACHE.json").exists()
+
+
+def test_stats_from_borrows(tmp_path):
+    """12-14 card 54: --stats-from normalises with another root's statistics (same sha), keeps its own beside."""
+    a, b = tmp_path / "official", tmp_path / "gen"
+    a.mkdir(); b.mkdir()
+    make_root(a)
+    assert run(a) == 0
+    sa = json.loads((a / "NORM_STATS.json").read_text())
+    make_root(b)
+    for k in range(3):                                   # shift the generated root's raw values
+        f = b / f"cache/PickXtimes_episode_{k}/encodings.pt"
+        e = torch.load(f, weights_only=True)
+        e["proprio_raw"] = e["proprio_raw"] * 2
+        torch.save(e, f)
+    assert run(b, "--stats-from", str(a / "NORM_STATS.json")) == 0
+    sb = json.loads((b / "NORM_STATS.json").read_text())
+    assert sb["sha256"] == sa["sha256"] and sb["stats"] == sa["stats"]
+    assert sb["own_stats"]["proprio"]["max"] != sa["stats"]["proprio"]["max"]
+    assert sb["under_borrowed"]["proprio"]["share_outside_pm1"] > 0
+    ea = torch.load(a / "cache/PickXtimes_episode_0/encodings.pt", weights_only=True)
+    eb = torch.load(b / "cache/PickXtimes_episode_0/encodings.pt", weights_only=True)
+    sc = torch.tensor(sa["stats"]["proprio"]["scale"]); of = torch.tensor(sa["stats"]["proprio"]["offset"])
+    assert torch.allclose(eb["proprio"], torch.clamp(eb["proprio_raw"] * sc + of, -5, 5))
+    assert torch.equal(ea["actions"], eb["actions"])     # same raw actions, same statistics -> same normalised actions
+    assert json.loads((b / "CACHE.json").read_text())["norm_sha256"] == sa["sha256"]
