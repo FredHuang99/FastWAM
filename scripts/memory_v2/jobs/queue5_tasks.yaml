@@ -44046,6 +44046,186 @@ tasks:
   command: "echo replaced by the per-task encoding tasks"
   pass_if: "m['rc'] == 0"
 
+# -------------------------------------------------------------------------------------------------------------------
+# 12-13 (Opus; plan v25 card 54's events): robomme_gen_events_a40.sh per task after its encoding -- the V3C events
+# of dense_robomme_gen400_<pick|bin>_v1 (robomme_events_v3c.py, check 30 a reading) -> diag/<Task>_gen400_v3c.
+
+- id: A40-v25-robomme-gen-events-PickXtimes
+  lane: a40cpu
+  kind: shell
+  after: [A40-v25-robomme-gen-encode-PickXtimes]
+  requires_pass: [A40-v25-robomme-gen-encode-PickXtimes]
+  need_mib: 0
+  timeout_h: 6
+  hypothesis: "plan v25 card 54 data (user approved 12-12 14:38): events of the generated RoboMME demonstrations: PickXtimes's events file events_PickXtimes_gen400_v3c.json and its check-30 reading, on the diag relay"
+  command: "cd /workspace/FastWAM-memory2 && bash scripts/robomme/robomme_gen_events_a40.sh PickXtimes"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-v25-robomme-gen-events-BinFill
+  lane: a40cpu
+  kind: shell
+  after: [A40-v25-robomme-gen-encode-BinFill]
+  requires_pass: [A40-v25-robomme-gen-encode-BinFill]
+  need_mib: 0
+  timeout_h: 6
+  hypothesis: "plan v25 card 54 data (user approved 12-12 14:38): events of the generated RoboMME demonstrations: BinFill's events file events_BinFill_gen400_v3c.json and its check-30 reading, on the diag relay"
+  command: "cd /workspace/FastWAM-memory2 && bash scripts/robomme/robomme_gen_events_a40.sh BinFill"
+  pass_if: "m['rc'] == 0"
+
+
+# -------------------------------------------------------------------------------------------------------------------
+# 12-13 (Opus; plan v25 card 54, user approved 12-12 14:38): robomme_g400_arprop on the A40 through the resident
+# RoboMME client (official test set, 50 episodes per task, execute 8, 1300 steps; one client = one chain). Verdict
+# robomme_c54_verdict.py against R2's body record e20 (synthetic-tested before any episode); pre-set r3 when due.
+
+- id: A40-fetch-robomme_g400_arprop-e5
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 240
+  hypothesis: "fetch robomme_g400_arprop_e5 from the relay (plan v25 card 54 robomme_g400_arprop (new H200; registered 12-13 above its line); sha256 checked; waits until it is there)"
+  command: "RUN=robomme_g400_arprop TAG=e5 bash /workspace/FastWAM-memory2/scripts/fullft/export_fetch.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-v25-robomme_g400_arprop-e5-PickXtimes
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme_g400_arprop-e5, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme_g400_arprop-e5, A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "plan v25 card 54 robomme_g400_arprop (new H200; registered 12-13 above its line) MAIN: e5 on PickXtimes, noise default"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_g400_arprop TAG=e5 TASK=PickXtimes LABEL=robomme_g400_arprop_e5_PickXtimes bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-v25-robomme_g400_arprop-e5-PickXtimes-r2
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme_g400_arprop-e5, A40-v25-robomme_g400_arprop-e5-PickXtimes, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme_g400_arprop-e5, A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "plan v25 card 54 robomme_g400_arprop (new H200; registered 12-13 above its line) MAIN: e5 on PickXtimes, noise r2"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_g400_arprop TAG=e5 TASK=PickXtimes LABEL=robomme_g400_arprop_e5_PickXtimes_r2 NOISE_SALT=r2 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-v25-robomme_g400_arprop-e5-BinFill
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme_g400_arprop-e5, A40-v25-robomme_g400_arprop-e5-PickXtimes-r2, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme_g400_arprop-e5, A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "plan v25 card 54 robomme_g400_arprop (new H200; registered 12-13 above its line) MAIN: e5 on BinFill, noise default"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_g400_arprop TAG=e5 TASK=BinFill LABEL=robomme_g400_arprop_e5_BinFill bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-v25-robomme_g400_arprop-e5-BinFill-r2
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme_g400_arprop-e5, A40-v25-robomme_g400_arprop-e5-BinFill, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme_g400_arprop-e5, A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "plan v25 card 54 robomme_g400_arprop (new H200; registered 12-13 above its line) MAIN: e5 on BinFill, noise r2"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_g400_arprop TAG=e5 TASK=BinFill LABEL=robomme_g400_arprop_e5_BinFill_r2 NOISE_SALT=r2 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-V25-C54-verdict
+  lane: a40cpu
+  kind: shell
+  after: [A40-v25-robomme_g400_arprop-e5-PickXtimes, A40-v25-robomme_g400_arprop-e5-PickXtimes-r2, A40-v25-robomme_g400_arprop-e5-BinFill, A40-v25-robomme_g400_arprop-e5-BinFill-r2]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "plan v25 card 54 verdict: robomme_c54_verdict.py (D >= +0.15 and CI lower > 0 -> COVERAGE HELPS; CI upper < +0.15 -> NO HELP; else UNCERTAIN; paper: PickXtimes HELPS and >= 0.45)"
+  command: "cd /workspace/FastWAM-memory2 && cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_c54_verdict.py"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-v25r3-robomme_g400_arprop-e5-PickXtimes
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme_g400_arprop-e5, A40-V25-C54-verdict, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme_g400_arprop-e5, A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "card 54 pre-set extension: e5 on PickXtimes with r3 (only when due)"
+  command: "cd /workspace/FastWAM-memory2 && if cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_c54_verdict.py --due r3 PickXtimes; then GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_g400_arprop TAG=e5 TASK=PickXtimes LABEL=robomme_g400_arprop_e5_PickXtimes_r3 NOISE_SALT=r3 bash scripts/robomme/robomme_eval_5090.sh; else echo not due; fi"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-v25r3-robomme_g400_arprop-e5-BinFill
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme_g400_arprop-e5, A40-v25r3-robomme_g400_arprop-e5-PickXtimes, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme_g400_arprop-e5, A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "card 54 pre-set extension: e5 on BinFill with r3 (only when due)"
+  command: "cd /workspace/FastWAM-memory2 && if cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_c54_verdict.py --due r3 BinFill; then GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_g400_arprop TAG=e5 TASK=BinFill LABEL=robomme_g400_arprop_e5_BinFill_r3 NOISE_SALT=r3 bash scripts/robomme/robomme_eval_5090.sh; else echo not due; fi"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-v25r3-robomme_r2_arprop-e20-BinFill
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme_g400_arprop-e5, A40-v25r3-robomme_g400_arprop-e5-BinFill, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme_g400_arprop-e5, A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "card 54 pre-set extension: R2's body record e20 on BinFill with r3 (only when due and not there)"
+  command: "cd /workspace/FastWAM-memory2 && if cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_c54_verdict.py --due ref-r3 BinFill; then GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=BinFill LABEL=robomme_r2_arprop_e20_BinFill_r3 NOISE_SALT=r3 bash scripts/robomme/robomme_eval_5090.sh; else echo not due; fi"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-V25-C54-ext-verdict
+  lane: a40cpu
+  kind: shell
+  after: [A40-v25r3-robomme_g400_arprop-e5-PickXtimes, A40-v25r3-robomme_g400_arprop-e5-BinFill, A40-v25r3-robomme_r2_arprop-e20-BinFill]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "card 54 verdict after the pre-set extension (150 pairs where due)"
+  command: "cd /workspace/FastWAM-memory2 && cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_c54_verdict.py"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-fetch-robomme_g400_arprop-e3
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 240
+  hypothesis: "fetch robomme_g400_arprop_e3 from the relay (plan v25 card 54 robomme_g400_arprop (new H200; registered 12-13 above its line); sha256 checked; waits until it is there)"
+  command: "RUN=robomme_g400_arprop TAG=e3 bash /workspace/FastWAM-memory2/scripts/fullft/export_fetch.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-v25-robomme_g400_arprop-e3-PickXtimes
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme_g400_arprop-e3, A40-v25r3-robomme_r2_arprop-e20-BinFill, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme_g400_arprop-e3, A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "plan v25 card 54 robomme_g400_arprop (new H200; registered 12-13 above its line) described: e3 on PickXtimes, default noise"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_g400_arprop TAG=e3 TASK=PickXtimes LABEL=robomme_g400_arprop_e3_PickXtimes bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-v25-robomme_g400_arprop-e3-BinFill
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme_g400_arprop-e3, A40-v25-robomme_g400_arprop-e3-PickXtimes, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme_g400_arprop-e3, A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "plan v25 card 54 robomme_g400_arprop (new H200; registered 12-13 above its line) described: e3 on BinFill, default noise"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_g400_arprop TAG=e3 TASK=BinFill LABEL=robomme_g400_arprop_e3_BinFill bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-V25-C54-report
+  lane: a40cpu
+  kind: shell
+  after: [A40-v25-robomme_g400_arprop-e3-BinFill, A40-V25-C54-ext-verdict]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "card 54 report with e3 described"
+  command: "cd /workspace/FastWAM-memory2 && cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_c54_verdict.py"
+  pass_if: "m['rc'] == 0"
+
+
 # 12-01 (Opus; plan v23 tonight-doc 6.5, diagnostics 16-18(a), described only; definitions and the expectations written
 # before are in diag_v23.py's docstring and Status 12.34; committed before any of their episodes). Order: after the new
 # runs' evaluations above (cards 28 / 33), d16 -> d17 -> d18(a).

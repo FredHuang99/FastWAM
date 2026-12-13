@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# 12-13 (Opus; plan v25 card 54): readiness of robomme_g400_arprop, CPU, inside the training job (as card 43's
+# ready/robomme_r2_arprop): robomme_r2_ready.py checks the LIBERO base, the three roots' PickXtimes / BinFill episodes,
+# the text padding, every episode's event list re-derived from this machine's copy of the roots (V3C) and 48 samples;
+# it writes outputs/fullft/READY_arprop_robomme_g400_arprop or READY_FAILED_robomme_g400_arprop (go then skips the run).
+cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_r2_ready.py robomme_g400_arprop
+test ! -f outputs/fullft/READY_FAILED_robomme_g400_arprop && test ! -f outputs/fullft/robomme_g400_arprop/GAAS_FAILED

@@ -31,6 +31,8 @@ sys.path.insert(0, str(R / "src"))
 F = R / "outputs/fullft"
 BASE_OK = Path("/workspace/FastWAM/resources/base/libero_optional_idm_2cam224.pt.ok")
 ARMS = {"robomme_r2_ar": "ar", "robomme_r2_arprop": "arprop", "robomme_r2_clock": "arclk"}
+# 12-13 (Opus; plan v25 card 54): the same checks for the body-record run on dense_robomme_v1 + the two generated roots
+ARMS["robomme_g400_arprop"] = "arprop"
 
 
 def queue_sets(run: str) -> list:

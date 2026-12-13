@@ -1278,3 +1278,32 @@ rank_joint4 | data.roots=[/workspace/FastWAM/outputs/s1_dense_joint_h100_v1,/wor
 robomme_r2_arprop | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_robomme_v1] data.tasks=[PickXtimes,BinFill] model.base=/workspace/FastWAM/resources/base/libero_optional_idm_2cam224.pt model.stats= schedule.frame_epochs=20 schedule.export_at_epochs=[20] history.variant=arprop history.event_max=32 history.lag=0 history.event_delta=0.012 history.event_min_path=0.015 history.event_provisional=0.002 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_PickXtimes_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_BinFill_v3c.json] | test -f outputs/fullft/READY_arprop_robomme_r2_arprop
 robomme_r2_ar | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_robomme_v1] data.tasks=[PickXtimes,BinFill] model.base=/workspace/FastWAM/resources/base/libero_optional_idm_2cam224.pt model.stats= schedule.frame_epochs=20 schedule.export_at_epochs=[20] | test -f outputs/fullft/READY_arprop_robomme_r2_ar
 robomme_r2_clock | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_robomme_v1] data.tasks=[PickXtimes,BinFill] model.base=/workspace/FastWAM/resources/base/libero_optional_idm_2cam224.pt model.stats= schedule.frame_epochs=20 schedule.export_at_epochs=[20] history.variant=arclk history.event_max=32 | test -f outputs/fullft/READY_arprop_robomme_r2_clock
+#
+# Card 54 robomme_g400_arprop (12-13 18:3x, Opus; plan v25 5.3 = claude/MemWAM_Plan_v25_20261212.md, user approved 12-12
+# 14:38 "按这个计划执行吧"; registered here before its training and before any of its episodes). Question: does coverage
+# (more generated demonstrations of the same tasks, the lever of RMBench's main row) carry over to the second benchmark?
+# Training: card 43 R2's body-record line (robomme_r2_arprop above: LIBERO base, PickXtimes + BinFill together, writer
+# V3C, event_max 32, seed as R2) on dense_robomme_v1 + dense_robomme_gen400_pick_v1 + dense_robomme_gen400_bin_v1 (400
+# new PickXtimes and 400 new BinFill demonstrations from RoboMME's own scripted expert in its own image on the A40,
+# robomme_gen.py: seeds 9.0M / 9.5M + 100 i, episodes 1000+, difficulty cycle easy-easy-medium-hard; converted and
+# encoded unchanged, robomme_encode.py with its pipeline check against an A40-built cache); events of the new roots from
+# robomme_gen_events_a40.sh (diag/<Task>_gen400_v3c). 5 frame-epochs over about 5x R2's demonstrations (about 1.25x R2's
+# updates, plan v25 5.3), exports e3 / e5; new H200 (R2 trained here: same class of machine).
+# Registered reading (before any card 54 episode; A40, the resident RoboMME client, RoboMME's official test set, 50
+# episodes per task, execute 8 of 32, 1300 steps, as R2's A40 re-run of 12-07):
+#   MAIN per task (e5): D = success(robomme_g400_arprop e5) - success(robomme_r2_arprop e20: PickXtimes 26 / 100,
+#   BinFill 20 / 100), paired by (test episode, noise), default noise + r2 = 100 pairs, paired bootstrap 95 % CI
+#   (10,000, seed 0); smallest effect of interest +0.15: D >= +0.15 and CI lower > 0 -> COVERAGE HELPS; CI upper < +0.15
+#   -> NO HELP; otherwise UNCERTAIN, then the pre-set extension (salt r3 for both; R2's PickXtimes r3 exists, R2's
+#   BinFill r3 is run only when due) at 150 pairs.
+#   Paper: PickXtimes COVERAGE HELPS and its success rate >= 0.45 (above pi0.5's self-reported 43) -> COVERAGE
+#   TRANSFERS (a RoboMME subsection, dagger, not set against 16-task averages); otherwise APPENDIX ONLY (R2 stays).
+#   Described: e3 (default noise); success by N; repetitions done x asked; the self-reported bars.
+#   Written before: PickXtimes >= 45 with a chance of four to five in ten; BinFill gains less than +0.15; e3 below e5 on
+#   PickXtimes; any gain sits at N >= 2.
+#   Single training: the verdict is about this checkpoint.
+# Verdict: scripts/robomme/robomme_c54_verdict.py (-> outputs/fullft/V25_C54.json; synthetic data 12-13). Readiness:
+# ready/robomme_g400_arprop (robomme_r2_ready.py, the same checks as R2: LIBERO base, three roots, padding, every event
+# list re-derived here, 48 samples). go/robomme_g400_arprop opens when both generated caches are on the cache relay and
+# both events files on the diag relay. Order in the slot lists: after press_g1600 (card 53 first when both are ready).
+robomme_g400_arprop | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_robomme_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_robomme_gen400_pick_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_robomme_gen400_bin_v1] data.tasks=[PickXtimes,BinFill] model.base=/workspace/FastWAM/resources/base/libero_optional_idm_2cam224.pt model.stats= schedule.frame_epochs=5 schedule.export_at_epochs=[3,5] history.variant=arprop history.event_max=32 history.lag=0 history.event_delta=0.012 history.event_min_path=0.015 history.event_provisional=0.002 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_PickXtimes_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_BinFill_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_PickXtimes_gen400_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_BinFill_gen400_v3c.json] | test -f outputs/memory_v2/press/dense_robomme_gen400_pick_v1/.verified && test -f outputs/memory_v2/press/dense_robomme_gen400_bin_v1/.verified && test -f outputs/fullft/READY_arprop_robomme_g400_arprop

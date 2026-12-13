@@ -1,0 +1,13 @@
+# 12-13 (Opus; plan v25 card 54, registered above robomme_g400_arprop in gaas_queue.txt): card 43's go test (no failed
+# readiness / job) plus both generated RoboMME caches on the cache relay (the A40's robomme_gen_encode_a40.sh) and their
+# events files on the diag relay (diag/<Task>_gen400_v3c, the A40's robomme_gen_events_a40.sh), fetched into relay_in
+# where gaas_run.pbs's prepare_data copies them from.
+test ! -f outputs/fullft/READY_FAILED_robomme_g400_arprop && test ! -f outputs/fullft/robomme_g400_arprop/GAAS_FAILED || exit 1
+H="${HFPY:-$HOME/mwam/envs/hf-tools/bin/python}"; IN=outputs/fullft/relay_in
+L=$("$H" scripts/fullft/cache_relay.py ls 2>/dev/null)
+for c in dense_robomme_gen400_pick_v1 dense_robomme_gen400_bin_v1; do echo "$L" | grep -qx $c || exit 1; done
+for t in PickXtimes BinFill; do
+  G=$IN/${t}_gen400_v3c; mkdir -p $G
+  test -s $G/events_${t}_gen400_v3c.json || "$H" scripts/memory_v2/migrate/relay.py get --prefix diag/${t}_gen400_v3c --out $G > /dev/null 2>&1
+  test -s $G/events_${t}_gen400_v3c.json || exit 1
+done

@@ -75,6 +75,10 @@ def check():
         m = re.search(r"/exports/([^/]+)_(e\d+|avg\d+|final)/", str(t.get("checkpoint", "")) + "/")
         if m:
             ck_runs.add(m.group(1))
+        # 12-13 (card 54): a RoboMME closed loop on the A40 is a shell task (robomme_eval_5090.sh RUN=<run> TAG=<tag>)
+        m = re.search(r"RUN=(\S+) TAG=\S+ .*robomme_eval_5090\.sh", str(t.get("command", "")))
+        if m:
+            ck_runs.add(m.group(1))
     for qname, run, ln, block in training_lines():
         if run.startswith("smoke_"):
             continue
