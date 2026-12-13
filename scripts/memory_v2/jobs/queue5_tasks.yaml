@@ -44274,6 +44274,20 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 
+# -------------------------------------------------------------------------------------------------------------------
+# 12-14 06:3x (Opus; plan v25 card 54's data): dense_robomme_v1 back on the cache relay from the A40's verified copy.
+
+- id: A40-v25-robomme-v1-reput
+  lane: a40cpu
+  kind: shell
+  after: []
+  need_mib: 0
+  timeout_h: 12
+  hypothesis: "plan v25 card 54 data: dense_robomme_v1 (R2's root, the A40's verified copy) back on the cache relay so the new H200 can fetch it"
+  command: "cd /workspace/FastWAM-memory2 && H=$( [ -x /opt/hf-tools/bin/python ] && echo /opt/hf-tools/bin/python || echo /opt/mwam/bin/python ) && if $H scripts/fullft/cache_relay.py ls 2>/dev/null | grep -qx dense_robomme_v1; then echo dense_robomme_v1 already on the relay; else $H scripts/fullft/cache_relay.py verify outputs/memory_v2/press/dense_robomme_v1 && ( (while sleep 600; do echo uploading; done) & hb=$!; $H scripts/fullft/cache_relay.py put outputs/memory_v2/press/dense_robomme_v1; rc=$?; kill $hb; exit $rc ); fi"
+  pass_if: "m['rc'] == 0"
+
+
 # 12-01 (Opus; plan v23 tonight-doc 6.5, diagnostics 16-18(a), described only; definitions and the expectations written
 # before are in diag_v23.py's docstring and Status 12.34; committed before any of their episodes). Order: after the new
 # runs' evaluations above (cards 28 / 33), d16 -> d17 -> d18(a).

@@ -9,6 +9,7 @@ come first in the file = first in the A40 order). An id already in the file is n
   d25   ablation 2 zero-training analysis: record off on press for joint9 e30 / press_fast e30, diag_v25.py d25
   e54   card 54's events: robomme_gen_events_a40.sh per task after its encoding (diag/<Task>_gen400_v3c)
   n54   12-14 re-run: the normalisation (dense_robomme_v1's statistics) + upload per task, then its events again
+  r54   12-14: dense_robomme_v1 is no longer on the cache relay (the new H200's copy went with R2): the A40's copy back up
   c54   card 54 robomme_g400_arprop (new H200): fetch e5 / e3, e5 on PickXtimes / BinFill x default / r2 (one
         resident client: a chain), verdict robomme_c54_verdict.py, the pre-set r3 extension when due, e3 described
   python3 scripts/fullft/gen_v25_tasks.py c51 c52
@@ -211,6 +212,31 @@ def n54():
     return "\n".join(out) + "\n"
 
 
+def r54():
+    """12-14 06:3x (Opus): card 54's slot jobs could not fetch dense_robomme_v1 (the cache relay no longer holds it, and
+    the new H200's own copy went at the end of R2). The A40's copy (fetched from the relay 12-07 for the evaluations,
+    the one R2 trained on) is checked against its own manifest and put back, unchanged."""
+    P = "outputs/memory_v2/press/dense_robomme_v1"
+    H = "$( [ -x /opt/hf-tools/bin/python ] && echo /opt/hf-tools/bin/python || echo /opt/mwam/bin/python )"
+    cmd = (f"cd /workspace/FastWAM-memory2 && H={H} && if $H scripts/fullft/cache_relay.py ls 2>/dev/null | grep -qx "
+           f"dense_robomme_v1; then echo dense_robomme_v1 already on the relay; else "
+           f"$H scripts/fullft/cache_relay.py verify {P} && ( (while sleep 600; do echo uploading; done) & hb=$!; "
+           f"$H scripts/fullft/cache_relay.py put {P}; rc=$?; kill $hb; exit $rc ); fi")
+    return "\n".join(["# " + "-" * 115,
+        "# 12-14 06:3x (Opus; plan v25 card 54's data): dense_robomme_v1 back on the cache relay from the A40's verified copy.",
+        "",
+        f"""- id: A40-v25-robomme-v1-reput
+  lane: a40cpu
+  kind: shell
+  after: []
+  need_mib: 0
+  timeout_h: 12
+  hypothesis: {g23.q("plan v25 card 54 data: dense_robomme_v1 (R2's root, the A40's verified copy) back on the cache relay so the new H200 can fetch it")}
+  command: {g23.q(cmd)}
+  pass_if: "m['rc'] == 0"
+"""]) + "\n"
+
+
 def robomme_eval(tid, after, why, run, tag, task, salt="", cond=None, timeout=8):
     lab = f"{run}_{tag}_{task}" + (f"_{salt}" if salt else "")
     cmd = (f"GPU=$CUDA_VISIBLE_DEVICES RUN={run} TAG={tag} TASK={task} LABEL={lab}"
@@ -278,7 +304,7 @@ def c54():
     return "\n".join(out) + "\n"
 
 
-BLOCKS = {"g53": g53, "d25": d25, "e54": e54, "c54": c54, "n54": n54,
+BLOCKS = {"g53": g53, "d25": d25, "e54": e54, "c54": c54, "n54": n54, "r54": r54,
           "c53": lambda: press_card("press_g1600", 53, "new H200, 45 + 360 + 1260 scenes, 5 frame-epochs", ep="e5", ref_note="press_g400 e10 = 50", extra_ep="e3"),
           "c51": lambda: press_card("press_dense", 51, "new H200, recent frames (4, 8, 12, 16, 32)"),
           "c52": lambda: press_card("press_evframes", 52, "old H200 GPU0, history arev")}
