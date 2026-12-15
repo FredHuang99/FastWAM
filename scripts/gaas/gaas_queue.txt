@@ -1307,3 +1307,10 @@ robomme_r2_clock | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/pres
 # list re-derived here, 48 samples). go/robomme_g400_arprop opens when both generated caches are on the cache relay and
 # both events files on the diag relay. Order in the slot lists: after press_g1600 (card 53 first when both are ready).
 robomme_g400_arprop | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_robomme_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_robomme_gen400_pick_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_robomme_gen400_bin_v1] data.tasks=[PickXtimes,BinFill] model.base=/workspace/FastWAM/resources/base/libero_optional_idm_2cam224.pt model.stats= schedule.frame_epochs=5 schedule.export_at_epochs=[3,5] history.variant=arprop history.event_max=32 history.lag=0 history.event_delta=0.012 history.event_min_path=0.015 history.event_provisional=0.002 data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_PickXtimes_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_BinFill_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_PickXtimes_gen400_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_BinFill_gen400_v3c.json] | test -f outputs/memory_v2/press/dense_robomme_gen400_pick_v1/.verified && test -f outputs/memory_v2/press/dense_robomme_gen400_bin_v1/.verified && test -f outputs/fullft/READY_arprop_robomme_g400_arprop
+#
+# 12-15 (Opus; paper prep E1, user approved the plan 15:01): attn_bench, a script run (scripts/gaas/script/attn_bench;
+# gaas_run.pbs runs it instead of a training): the gated history attention's inference cost, old path vs the exact
+# merge (src/fastwam/fullft/fastattn.py, tests/test_fastattn.py), 0 / 1 / 3 / 8 / 16 / 32 history frames, one
+# attention call and one whole decision (prefill + 10 denoising steps) on the released RoboTwin base. Descriptive only;
+# about 15-30 min on one H200. Output outputs/fullft/ATTN_BENCH_h200n.json.
+attn_bench | | true

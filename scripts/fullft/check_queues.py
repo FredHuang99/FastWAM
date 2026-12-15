@@ -52,6 +52,10 @@ def training_lines():
             if "|" not in ln:
                 continue
             run = ln.split("|")[0].strip()
+            # 12-15 (paper prep E1): a script run (scripts/gaas/script/<run>, gaas_run.pbs runs it instead of a
+            # training) has no export to evaluate and no reading to register: not a training line
+            if q.name == "gaas_queue.txt" and (R / "scripts/gaas/script" / run).exists():
+                continue
             yield q.name, run, ln, "\n".join(block)
             # a block of comments covers the lines that follow it directly (several lines may share one reading)
 

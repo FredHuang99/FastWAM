@@ -1,0 +1,6 @@
+# 12-15 (Opus; paper prep E1, user approved the paper-prep plan 15:01): inference cost of the gated history attention,
+# old path vs the exact merge (fastattn.py), 0-32 history frames, on this H200. Descriptive; writes ATTN_BENCH_h200n.json.
+set -o pipefail
+cd /workspace/FastWAM-memory2
+PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/attn_bench.py --out outputs/fullft/ATTN_BENCH_h200n.json \
+  --frames 0,1,3,8,16,32 --reps 30 2>&1 | tail -n 20

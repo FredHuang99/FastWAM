@@ -18,6 +18,7 @@ matching), computed on cached clip latents instead of re-encoding the video.
 from __future__ import annotations
 
 import math
+import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import List, Optional, Tuple
@@ -28,6 +29,7 @@ import torch.nn.functional as F
 
 from fastwam.models.wan22.schedulers.scheduler_continuous import WanContinuousFlowMatchScheduler
 from fastwam.models.wan22.wan_video_dit import sinusoidal_embedding_1d
+from fastwam.fullft.fastattn import merged_attend
 
 CLK_DIM = 256
 
@@ -125,6 +127,9 @@ class FullModel(nn.Module):
         self.num_layers = mot.num_layers
         self.num_heads = mot.num_heads
         self.hist_gate = nn.Parameter(torch.zeros(self.num_layers, self.num_heads))
+        # 12-15 (paper prep E1): exact merge of the gated history attention at inference (fastattn.py); off unless
+        # MWAM_ATTN_MERGE=1, so every evaluation so far keeps its path. Training never uses it.
+        self.attn_merge = os.environ.get("MWAM_ATTN_MERGE", "0") == "1"
         text_dim = proprio_encoder.out_features
         # 11-28 (RoboMME): every per-entry proprio block is the base's proprio width (14 RoboTwin = exactly as before;
         # 8 LIBERO); HistoryRule.ledger_features counts 14, so the ledger widths shift by pd - 14.
@@ -278,7 +283,7 @@ class FullModel(nn.Module):
         x, _, mod, ctx, ctx_mask, freqs, _, _, _, _ = expert.prepare(
             x=latent.to(dtype), timestep=torch.zeros(latent.shape[0], device=latent.device, dtype=dtype),
             context=context.to(dtype), context_mask=mask, fuse_vae_embedding_in_latents=True)
-        full = torch.ones((x.shape[1], x.shape[1]), dtype=torch.bool, device=x.device)
+        full = None if self.attn_merge else torch.ones((x.shape[1], x.shape[1]), dtype=torch.bool, device=x.device)
         keys, values = [], []
         for l, block in enumerate(expert.blocks):
             q, k, v, residual, gate, shift, scale, ffn_gate, _ = self.mot._build_expert_attention_io(
@@ -324,6 +329,19 @@ class FullModel(nn.Module):
             return x.reshape(b, x.shape[1], h, w // h).transpose(1, 2)
 
         qh = heads(q)
+        if self.attn_merge and not torch.is_grad_enabled():           # 12-15 E1 (fastattn.py; mask None = all)
+            if history is None:
+                base = F.scaled_dot_product_attention(qh, heads(k), heads(v), attn_mask=mask)
+            else:
+                if not hasattr(history, "valid_all"):                  # one host sync per History, not per layer
+                    history.valid_all = bool(history.valid.all())
+                    history.valid_any = history.valid_all or bool(history.valid.any())
+                base = merged_attend(qh, heads(k), heads(v), mask, heads(history.keys[layer].to(k.dtype)),
+                                     heads(history.values[layer].to(v.dtype)), history.valid, self.hist_gate[layer],
+                                     valid_all=history.valid_all, valid_any=history.valid_any)
+            return base.transpose(1, 2).reshape(b, s, w)
+        if mask is None:
+            mask = torch.ones((s, k.shape[1]), dtype=torch.bool, device=q.device)
         base = F.scaled_dot_product_attention(qh, heads(k), heads(v), attn_mask=mask)
         if history is not None:
             hk = history.keys[layer].to(k.dtype)
@@ -437,7 +455,7 @@ class FullModel(nn.Module):
         x, _, mod, ctx, ctx_mask, freqs, _, _, _, _ = expert.prepare(
             x=latent.to(dtype), timestep=torch.zeros(latent.shape[0], device=latent.device, dtype=dtype),
             context=context, context_mask=cmask, fuse_vae_embedding_in_latents=True)
-        full = torch.ones((x.shape[1], x.shape[1]), dtype=torch.bool, device=x.device)
+        full = None if self.attn_merge else torch.ones((x.shape[1], x.shape[1]), dtype=torch.bool, device=x.device)
         keys, values = [], []
         for l, block in enumerate(expert.blocks):
             q, k, v, residual, gate, shift, scale, ffn_gate, _ = self.mot._build_expert_attention_io(
@@ -458,7 +476,7 @@ class FullModel(nn.Module):
                                                      context_mask=cmask)
         keys, values = current_kv
         t = keys[0].shape[1]
-        mask = torch.ones((xa.shape[1], t + xa.shape[1]), dtype=torch.bool, device=xa.device)
+        mask = None if self.attn_merge else torch.ones((xa.shape[1], t + xa.shape[1]), dtype=torch.bool, device=xa.device)
         for layer, block in enumerate(self.action.blocks):
             q, k, v, residual, gate, shift, scale, ffn_gate, _ = self.mot._build_expert_attention_io(
                 expert=self.action, block=block, x=xa, freqs=fa, t_mod=ma)

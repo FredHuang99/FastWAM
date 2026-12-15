@@ -298,6 +298,18 @@ GOT=$(X /opt/mwam/bin/python -m pip freeze 2>/dev/null | sha256sum | cut -c1-64)
 X /opt/mwam/bin/python -c "import torch; p = torch.cuda.get_device_properties(0); print('[run]', torch.__version__, torch.cuda.get_device_name(0), 'SMs', p.multi_processor_count)"
 X /opt/mwam/bin/python -m pytest -q -p no:cacheprovider src/fastwam/fullft/tests 2>&1 | tail -n 2
 [ ${PIPESTATUS[0]} -eq 0 ] || fail "unit tests"
+# 12-15 (Opus; paper prep E1): a script run (scripts/gaas/script/<run> exists; its gaas_queue.txt line has no --set
+# values): no training. After the same image / freeze / unit-test checks it runs that script in the container; what it
+# writes to outputs/fullft/*.json goes out with the results push; SUMMARY.json marks it done (a slot passes it after).
+if [ -f scripts/gaas/script/$RUN ]; then
+  step "script run: scripts/gaas/script/$RUN ($(head -n 3 scripts/gaas/script/$RUN | tail -n 2 | tr '\n' ' ' | cut -c1-160))"
+  X bash scripts/gaas/script/$RUN
+  rc=$?
+  [ $rc -eq 0 ] || fail "script scripts/gaas/script/$RUN exit $rc"
+  echo "{\"script\": \"$RUN\", \"rc\": 0, \"job\": \"${PBS_JOBID:-none}\", \"finished\": \"$(date '+%F %T')\"}" > $F/$RUN/SUMMARY.json
+  step "script run $RUN done"
+  exit 0
+fi
 
 step "2 data checks"
 prepare_data $RUN || fail "data of $RUN could not be fetched (see [prep] above)"
