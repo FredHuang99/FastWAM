@@ -169,14 +169,30 @@ def run_job(conn, job: dict) -> dict:
     """12-01 (plan v23 automation item 7): the resident client (robomme_daemon.py) got a job from the policy server over
     an open connection; run it here and send each episode's row back ({"cmd": "result"}); the server writes
     episodes.jsonl / SUMMARY.json on its side (mwam5090). Then close."""
-    from robomme.env_record_wrapper import BenchmarkEnvBuilder
+    import sys
+    import traceback
     remote = Remote(conn)
     task, dataset, max_steps = job.get("task", "PickXtimes"), job.get("dataset", "test"), int(job.get("max_steps", 1300))
-    null = job.get("null_event") or None                                    # 12-15 E2 (see null_actions)
-    extra = len(null.get("at", [])) * int(null.get("steps", 100)) if null else 0
-    builder = BenchmarkEnvBuilder(env_id=task, dataset=dataset, action_space="ee_pose", max_steps=max_steps + extra)
-    episodes = job.get("episodes") or list(range(builder.get_episode_num()))
     n = ok = 0
+
+    def report(msg):
+        # 12-16 (E2 0-episode runs): anything that stops the job before or between episodes goes back as a row, so the
+        # server's episodes.jsonl / SUMMARY.json show it (the resident client's own log is on the host only)
+        remote.call({"cmd": "result", "row": {"task": task, "episode": -1, "goal": "", "success": False, "status": "error",
+                                              "steps": 0, "seconds": 0.0, "error": ("client: " + msg)[-1500:]}})
+    try:
+        from robomme.env_record_wrapper import BenchmarkEnvBuilder
+        null = job.get("null_event") or None                                # 12-15 E2 (see null_actions)
+        extra = len(null.get("at", [])) * int(null.get("steps", 100)) if null else 0
+        builder = BenchmarkEnvBuilder(env_id=task, dataset=dataset, action_space="ee_pose", max_steps=max_steps + extra)
+        episodes = job.get("episodes") or list(range(builder.get_episode_num()))
+        if not episodes:
+            report(f"no episodes: get_episode_num() = {builder.get_episode_num()} for {task} / {dataset}; python "
+                   f"{sys.version.split()[0]}")
+    except Exception:                                                       # noqa: BLE001
+        report("before the first episode: " + traceback.format_exc())
+        remote.call({"cmd": "close"})
+        return {"episodes": 0, "success": 0}
     try:
         for ep in episodes:
             env = builder.make_env_for_episode(int(ep))
@@ -194,7 +210,13 @@ def run_job(conn, job: dict) -> dict:
             n += 1
             ok += bool(row["success"])
             print(f"[robomme-client] {time.strftime('%F %T')} {task} episode {ep}: {row['status']} after {row['steps']} "
-                  f"steps ({row['seconds']} s){' ' + row['error'] if row['error'] else ''}", flush=True)
+                  f"steps ({row['seconds']} s){' ' + row['error'] if row.get('error') else ''}", flush=True)
+    except Exception:                                                       # noqa: BLE001 (12-16: reported, then closed)
+        try:
+            report(f"after {n} episodes: " + traceback.format_exc())
+        except Exception:                                                   # noqa: BLE001
+            pass
+        raise
     finally:
         remote.call({"cmd": "close"})
     return {"episodes": n, "success": ok}

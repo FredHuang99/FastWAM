@@ -467,7 +467,29 @@ def e2diag():
     return shell("A40-E2-diag", [], "check-in 12-15 22:3x: E2 evaluations returned 0 episodes; policy.log tails + relay listing",
                  "bash scripts/robomme/e2_diag.sh") + "\n"
 
-BLOCKS = {"h02": h02, "e2diag": e2diag, "o18": o18, "h11": h11, "h17": h17, "g53": g53, "d25": d25, "e54": e54, "c54": c54, "n54": n54, "r54": r54, "e2": e2,
+
+def e2fix():
+    """12-16 07:2x: E2's evaluations returned 0 episodes. Void them (rename), then two one-/two-episode smokes with the
+    client now reporting any failure as a row; collect."""
+    why = "E2 fix (12-16): the resident client closed before any episode"
+    out = ["# " + "-" * 115, "# 12-16 07:2x (Opus): E2 fix -- void the 0-episode folders, two smokes, collect.", ""]
+    out.append(shell("A40-E2fix-void", [], f"{why}: rename 0-episode closed_loop folders to *_void0", "bash scripts/robomme/e2_void.sh"))
+    base = ("cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=PickXtimes ")
+    for tid, extra in (("A40-E2fix-smoke-none", "LABEL=robomme_e2fix_arprop_none_ep0 EPISODES=0"),
+                       ("A40-E2fix-smoke-pause", "LABEL=robomme_e2fix_arprop_pauseV_ep01 EPISODES='0 1' "
+                        "NULL_EVENT='{\\\"kind\\\": \\\"pause\\\", \\\"at\\\": [48, 160], \\\"steps\\\": 100, \\\"visible\\\": true}'")):
+        out.append("\n".join([f"- id: {tid}", "  lane: a40", "  kind: shell",
+                              "  after: [A40-E2fix-void, A40-R2-presence, A40-robomme-eval-prep]",
+                              "  requires_pass: [A40-E2fix-void, A40-R2-presence, A40-robomme-eval-prep]",
+                              "  need_mib: 30000", "  timeout_h: 2",
+                              f"  hypothesis: \"{why}: smoke\"",
+                              f"  command: \"{base}{extra} bash scripts/robomme/robomme_eval_5090.sh\"",
+                              "  pass_if: \"m['rc'] == 0\"", ""]))
+    out.append(shell("A40-E2fix-collect", ["A40-E2fix-smoke-none", "A40-E2fix-smoke-pause"], f"{why}: collect",
+                     "bash scripts/robomme/e2_diag2.sh"))
+    return "\n".join(out) + "\n"
+
+BLOCKS = {"h02": h02, "e2fix": e2fix, "e2diag": e2diag, "o18": o18, "h11": h11, "h17": h17, "g53": g53, "d25": d25, "e54": e54, "c54": c54, "n54": n54, "r54": r54, "e2": e2,
           "c53": lambda: press_card("press_g1600", 53, "new H200, 45 + 360 + 1260 scenes, 5 frame-epochs", ep="e5", ref_note="press_g400 e10 = 50", extra_ep="e3"),
           "c51": lambda: press_card("press_dense", 51, "new H200, recent frames (4, 8, 12, 16, 32)"),
           "c52": lambda: press_card("press_evframes", 52, "old H200 GPU0, history arev")}
