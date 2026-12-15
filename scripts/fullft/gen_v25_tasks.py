@@ -342,9 +342,12 @@ def e2():
         for arm in ("clock", "arprop", "ar"):
             add(arm, "PickXtimes", kind, "V", "r3", cond=f"{VPY} --due {arm} {kind}",
                 why=f"{why0}: pre-set extension r3, {arm} {kind} visible (only when due)")
-        add("clock", "PickXtimes", "", "", "r3",
-            cond=f"{VPY} --due clock {kind} && [ ! -s outputs/robomme/closed_loop/robomme_r2_clock_e20_PickXtimes_r3/SUMMARY.json ]",
-            why=f"{why0}: pre-set extension, clock no event r3 (only when due and missing)")
+    # 12-15 18:3x fix: one task (the first version added it once per kind -> duplicate ids -> the A40 dispatcher could
+    # not read the task file from 15:5x to 18:4x)
+    add("clock", "PickXtimes", "", "", "r3",
+        cond=f"( {VPY} --due clock pause || {VPY} --due clock fidget ) && "
+             "[ ! -s outputs/robomme/closed_loop/robomme_r2_clock_e20_PickXtimes_r3/SUMMARY.json ]",
+        why=f"{why0}: pre-set extension, clock no event r3 (only when either clock cell is due and it is missing)")
     out.append(shell("A40-E2-ext-verdict", prev, f"{why0}: verdict after the extension",
                      f"cd /workspace/FastWAM-memory2 && {VPY}"))
     prev = ["A40-E2-ext-verdict"]
@@ -373,9 +376,15 @@ def main():
         dup = [x for x in new_ids if f"- id: {x}\n" in text]
         if dup:
             raise SystemExit(f"{name}: ids already in the file: {dup[:5]}")
+        inner = sorted({x for x in new_ids if new_ids.count(x) > 1})       # 12-15: the e2 slip (duplicate inside a block)
+        if inner:
+            raise SystemExit(f"{name}: duplicate ids inside the block: {inner[:5]}")
         text = text.replace(ANCHOR_DIAG, blk + "\n" + ANCHOR_DIAG, 1)
         print(f"{name}: {len(new_ids)} tasks")
     YAML.write_text(text)
+    sys.path.insert(0, str(YAML.parents[1]))                              # 12-15: load it as the A40 dispatcher does
+    import queue5
+    queue5.load_tasks(YAML)
 
 
 if __name__ == "__main__":

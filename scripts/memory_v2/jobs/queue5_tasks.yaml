@@ -44288,6 +44288,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 
+
 # -------------------------------------------------------------------------------------------------------------------
 # 12-15 (Opus; paper prep E2): null events (Zhang & An 2611.14488's protocol) on card 43's three RoboMME arms;
 # reading registered in scripts/robomme/robomme_e2_verdict.py before any of these episodes. One chain (one
@@ -44601,21 +44602,10 @@ tasks:
   command: "cd /workspace/FastWAM-memory2 && if cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_e2_verdict.py --due ar pause; then GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_ar TAG=e20 TASK=PickXtimes LABEL=robomme_r2_ar_e20_PickXtimes_pauseV_r3 NOISE_SALT=r3 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": true}' bash scripts/robomme/robomme_eval_5090.sh; else echo not due; fi"
   pass_if: "m['rc'] == 0"
 
-- id: A40-E2-clock-PickXtimes-none-r3
-  lane: a40
-  kind: shell
-  after: [A40-E2-ar-PickXtimes-pauseV-r3, A40-R2-presence, A40-robomme-eval-prep]
-  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
-  need_mib: 30000
-  timeout_h: 8
-  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: pre-set extension, clock no event r3 (only when due and missing)"
-  command: "cd /workspace/FastWAM-memory2 && if cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_e2_verdict.py --due clock pause && [ ! -s outputs/robomme/closed_loop/robomme_r2_clock_e20_PickXtimes_r3/SUMMARY.json ]; then GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_clock TAG=e20 TASK=PickXtimes LABEL=robomme_r2_clock_e20_PickXtimes_r3 NOISE_SALT=r3 bash scripts/robomme/robomme_eval_5090.sh; else echo not due; fi"
-  pass_if: "m['rc'] == 0"
-
 - id: A40-E2-clock-PickXtimes-fidgetV-r3
   lane: a40
   kind: shell
-  after: [A40-E2-clock-PickXtimes-none-r3, A40-R2-presence, A40-robomme-eval-prep]
+  after: [A40-E2-ar-PickXtimes-pauseV-r3, A40-R2-presence, A40-robomme-eval-prep]
   requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 8
@@ -44652,8 +44642,8 @@ tasks:
   requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 8
-  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: pre-set extension, clock no event r3 (only when due and missing)"
-  command: "cd /workspace/FastWAM-memory2 && if cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_e2_verdict.py --due clock fidget && [ ! -s outputs/robomme/closed_loop/robomme_r2_clock_e20_PickXtimes_r3/SUMMARY.json ]; then GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_clock TAG=e20 TASK=PickXtimes LABEL=robomme_r2_clock_e20_PickXtimes_r3 NOISE_SALT=r3 bash scripts/robomme/robomme_eval_5090.sh; else echo not due; fi"
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: pre-set extension, clock no event r3 (only when either clock cell is due and it is missing)"
+  command: "cd /workspace/FastWAM-memory2 && if ( cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_e2_verdict.py --due clock pause || cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_e2_verdict.py --due clock fidget ) && [ ! -s outputs/robomme/closed_loop/robomme_r2_clock_e20_PickXtimes_r3/SUMMARY.json ]; then GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_clock TAG=e20 TASK=PickXtimes LABEL=robomme_r2_clock_e20_PickXtimes_r3 NOISE_SALT=r3 bash scripts/robomme/robomme_eval_5090.sh; else echo not due; fi"
   pass_if: "m['rc'] == 0"
 
 - id: A40-E2-ext-verdict
