@@ -1314,3 +1314,10 @@ robomme_g400_arprop | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/p
 # attention call and one whole decision (prefill + 10 denoising steps) on the released RoboTwin base. Descriptive only;
 # about 15-30 min on one H200. Output outputs/fullft/ATTN_BENCH_h200n.json.
 attn_bench | | true
+#
+# 12-15 (Opus; paper skeleton v1.3 H-19, user 18:36): attn_bench2, a script run (scripts/gaas/script/attn_bench2): E1
+# again at the text length training and serving use (E1 used 512; configs and caches say 128 -- checked again in the
+# job on the first dense cache found), plus 5 denoising steps, the batched prefill of the new history frame, and a
+# breakdown of one decision with op / kernel counts. Reading registered in scripts/fullft/attn_bench2.py (described;
+# if the share memory adds differs from +16.5 % by more than 3 points, the paper takes these numbers). About 20-40 min.
+attn_bench2 | | true

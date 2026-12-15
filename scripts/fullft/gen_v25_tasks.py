@@ -10,6 +10,7 @@ come first in the file = first in the A40 order). An id already in the file is n
   e54   card 54's events: robomme_gen_events_a40.sh per task after its encoding (diag/<Task>_gen400_v3c)
   n54   12-14 re-run: the normalisation (dense_robomme_v1's statistics) + upload per task, then its events again
   r54   12-14: dense_robomme_v1 is no longer on the cache relay (the new H200's copy went with R2): the A40's copy back up
+  h02   paper skeleton H-02 (RoboMME by K) + H-13 (1) (RMBench task order), CPU
   e2    paper prep E2: null events (pause / fidget, visible / hidden) on card 43's three RoboMME arms, robomme_e2_verdict.py
   c54   card 54 robomme_g400_arprop (new H200): fetch e5 / e3, e5 on PickXtimes / BinFill x default / r2 (one
         resident client: a chain), verdict robomme_c54_verdict.py, the pre-set r3 extension when due, e3 described
@@ -360,7 +361,21 @@ def e2():
     return "\n".join(out) + "\n"
 
 
-BLOCKS = {"g53": g53, "d25": d25, "e54": e54, "c54": c54, "n54": n54, "r54": r54, "e2": e2,
+
+def h02():
+    """Paper skeleton v1.3 (12-15 18:36): H-02 RoboMME successes by K (robomme_k_strata.py, reading in its docstring)
+    and H-13 (1) the RMBench evaluation task order on this machine (rmbench_task_list.py). Both CPU, read-only."""
+    why = "paper skeleton v1.3 (user 12-15 18:36)"
+    out = ["# " + "-" * 115,
+           "# 12-15 (Opus; paper skeleton v1.3, user 18:36): H-02 RoboMME by the count K (reading registered in",
+           "# scripts/robomme/robomme_k_strata.py) and H-13 (1) the RMBench task order (scripts/fullft/rmbench_task_list.py).", ""]
+    out.append(shell("A40-H02-k-strata", [], f"{why} H-02: RoboMME successes by K, card 43's three arms (no null events)",
+                     f"{PY} scripts/robomme/robomme_k_strata.py"))
+    out.append(shell("A40-H13-rmbench-list", [], f"{why} H-13 (1): RMBench evaluation task order (RTP's R01-R09)",
+                     f"{PY} scripts/fullft/rmbench_task_list.py"))
+    return "\n".join(out) + "\n"
+
+BLOCKS = {"h02": h02, "g53": g53, "d25": d25, "e54": e54, "c54": c54, "n54": n54, "r54": r54, "e2": e2,
           "c53": lambda: press_card("press_g1600", 53, "new H200, 45 + 360 + 1260 scenes, 5 frame-epochs", ep="e5", ref_note="press_g400 e10 = 50", extra_ep="e3"),
           "c51": lambda: press_card("press_dense", 51, "new H200, recent frames (4, 8, 12, 16, 32)"),
           "c52": lambda: press_card("press_evframes", 52, "old H200 GPU0, history arev")}
