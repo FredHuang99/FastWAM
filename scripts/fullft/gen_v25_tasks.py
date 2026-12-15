@@ -323,7 +323,7 @@ def e2():
     def add(arm, task, kind, vis, salt="", cond=None, why=""):
         nonlocal prev
         lc = f"{kind}{vis}" if kind else ""
-        env = ("NULL_EVENT='" + ev[kind] % ("true" if vis == "V" else "false") + "'") if kind else ""
+        env = "LOW_PRIORITY=1" + ((" NULL_EVENT='" + ev[kind] % ("true" if vis == "V" else "false") + "'") if kind else "")
         tid = f"A40-E2-{arm}-{task}-{lc or 'none'}" + (f"-{salt}" if salt else "")
         out.append(robomme_eval(tid, prev, why or f"{why0}: {arm} {task} {lc or 'no event'} noise {salt or 'default'}",
                                 f"robomme_r2_{arm}", "e20", task, salt, cond=cond, label_cond=lc, env=env))

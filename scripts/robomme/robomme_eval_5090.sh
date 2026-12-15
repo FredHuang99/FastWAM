@@ -40,8 +40,22 @@ print(json.dumps(j))' "$TASK" "$MAXSTEPS" "$EPISODES" "$LABEL" "${NULL_EVENT:-}"
 say "job $JOB; export $CK"
 # 12-15 (paper prep E2): one resident client = one evaluation at a time across chains (card 54's and E2's); wait for
 # the port's lock with a line every 5 min (the queue stops tasks silent for 120 min)
+# 12-15 18:4x: registered verdicts first -- a LOW_PRIORITY=1 evaluation (paper prep E2) also waits while any other
+# evaluation has announced that it is waiting (a .want file), so card 54's chain is not starved by E2's long chain
 exec 9> /tmp/robomme_eval_$PORT.lock
-while ! flock -n 9; do say "waiting for the RoboMME client (another evaluation holds port $PORT)"; sleep 300; done
+WANT=/tmp/robomme_eval_$PORT.want.$$
+[ "${LOW_PRIORITY:-0}" = 1 ] || touch $WANT
+while :; do
+  if [ "${LOW_PRIORITY:-0}" = 1 ] && ls /tmp/robomme_eval_$PORT.want.* > /dev/null 2>&1; then
+    say "low priority: a registered evaluation is waiting for port $PORT"
+  elif flock -n 9; then
+    break
+  else
+    say "waiting for the RoboMME client (another evaluation holds port $PORT)"
+  fi
+  sleep 300
+done
+rm -f $WANT
 env ${NOISE_SALT:+MWAM_NOISE_SALT=$NOISE_SALT} MWAM_RPC_KEY=mwam-robomme-resident CUDA_VISIBLE_DEVICES=${GPU:-1} PYTHONPATH=src \
   PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True $PY -m fastwam.fullft.robomme_policy --checkpoint "$CK" \
   --socket 127.0.0.1:$PORT --execute $EXECUTE --log $IN --job "$JOB" --accept-timeout 1200 > $IN/policy.log 2>&1
