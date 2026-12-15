@@ -20,6 +20,7 @@ import json
 import struct
 import time
 from pathlib import Path
+from typing import Optional
 
 import numpy as np
 
@@ -69,18 +70,80 @@ class Remote:
         return self.call({"cmd": "decide", "frames": [f for f, _, _ in pending]}, payload)["actions"]
 
 
-def run_episode(env, remote: Remote, task: str, episode: int, max_steps: int) -> dict:
+# 12-15 (Opus; paper prep E2): null events (Zhang & An, arXiv 2611.14488, Sec. 3 / A): at the first action-chunk
+# boundary after policy steps `at` (48, 160) the robot pauses (holds its last absolute ee_pose target) or fidgets (the
+# held target rotated about the gripper's own z axis by amp * sin, two back-and-forth cycles) for `steps` environment
+# steps (100 = 5 s), the policy not queried. visible: those frames reach the policy like any other (frame index
+# advances); hidden: they are executed but never sent and the frame index does not advance. Policy steps alone count
+# against max_steps (the environment's own limit is raised by the injected steps). No null event -> exactly as before.
+def _rpy_to_matrix(r, p, y):
+    cr, sr, cp, sp, cy, sy = np.cos(r), np.sin(r), np.cos(p), np.sin(p), np.cos(y), np.sin(y)
+    return np.array([[cy * cp, cy * sp * sr - sy * cr, cy * sp * cr + sy * sr],
+                     [sy * cp, sy * sp * sr + cy * cr, sy * sp * cr - cy * sr],
+                     [-sp, cp * sr, cp * cr]])
+
+
+def _matrix_to_rpy(m):
+    p = np.arcsin(-np.clip(m[2, 0], -1.0, 1.0))
+    return np.array([np.arctan2(m[2, 1], m[2, 2]), p, np.arctan2(m[1, 0], m[0, 0])])
+
+
+def null_actions(kind: str, hold, steps: int, amp: float):
+    hold = np.asarray(hold, dtype=np.float64)
+    if kind == "pause":
+        return [hold.copy() for _ in range(steps)]
+    if kind == "fidget":
+        base = _rpy_to_matrix(*hold[3:6])
+        out = []
+        for i in range(steps):
+            th = amp * np.sin(4.0 * np.pi * i / max(1, steps - 1))
+            rz = np.array([[np.cos(th), -np.sin(th), 0.0], [np.sin(th), np.cos(th), 0.0], [0.0, 0.0, 1.0]])
+            a = hold.copy()
+            a[3:6] = _matrix_to_rpy(base @ rz)
+            out.append(a)
+        return out
+    raise ValueError(f"null event kind {kind!r}")
+
+
+def run_episode(env, remote: Remote, task: str, episode: int, max_steps: int, null: Optional[dict] = None) -> dict:
     t0 = time.monotonic()
     obs, info = env.reset()
     goal = info["task_goal"][0] if isinstance(info.get("task_goal"), (list, tuple)) else str(info.get("task_goal"))
     remote.call({"cmd": "reset", "task": task, "episode": int(episode), "goal": goal})
     pending, k, steps = [frame_of(obs, 0)], 0, 0
     status, error = "max_steps", ""
+    todo = sorted(int(x) for x in (null or {}).get("at", [])) if null else []
+    events, last_action = [], None
     while steps < max_steps:
+        done = False
+        if todo and steps >= todo[0] and last_action is not None:              # a chunk boundary after policy step at
+            todo.pop(0)
+            f0, _, _ = frame_of(obs, k)
+            ev = {"at_policy_step": steps, "kind": null["kind"], "visible": bool(null["visible"]), "eef_before": f0["eef"],
+                  "grip_before": f0["grip"]}
+            for a in null_actions(null["kind"], last_action, int(null.get("steps", 100)), float(null.get("amp", 0.3))):
+                obs, reward, terminated, truncated, info = env.step(np.asarray(a, dtype=np.float32))
+                if info is not None and info.get("status") == "error":
+                    status, error, done = "error", "during null event: " + str(info.get("error_message", ""))[:280], True
+                    break
+                if bool(terminated) or bool(truncated):
+                    status, done = str(info.get("status", "unknown")), True
+                    break
+                if null["visible"]:
+                    k += 1
+                    pending.append(frame_of(obs, k))
+            f1, _, _ = frame_of(obs, k)
+            if not null["visible"] and pending:          # hidden: the policy's current frame is the world after it
+                pending[-1] = frame_of(obs, k)
+            ev.update(eef_after=f1["eef"], grip_after=f1["grip"],
+                      moved_m=round(float(np.linalg.norm(np.asarray(f1["eef"][:3]) - np.asarray(f0["eef"][:3]))), 4))
+            events.append(ev)
+            if done:
+                break
         actions = remote.decide(pending)
         pending = []
-        done = False
         for a in actions:
+            last_action = np.asarray(a, dtype=np.float64)
             obs, reward, terminated, truncated, info = env.step(np.asarray(a, dtype=np.float32))
             steps += 1
             if info is not None and info.get("status") == "error":
@@ -95,8 +158,11 @@ def run_episode(env, remote: Remote, task: str, episode: int, max_steps: int) ->
                 break
         if done:
             break
-    return {"task": task, "episode": int(episode), "goal": goal, "success": status == "success", "status": status,
-            "steps": steps, "seconds": round(time.monotonic() - t0, 1), "error": error}
+    row = {"task": task, "episode": int(episode), "goal": goal, "success": status == "success", "status": status,
+           "steps": steps, "seconds": round(time.monotonic() - t0, 1), "error": error}
+    if null:
+        row["null_events"] = events
+    return row
 
 
 def run_job(conn, job: dict) -> dict:
@@ -106,7 +172,9 @@ def run_job(conn, job: dict) -> dict:
     from robomme.env_record_wrapper import BenchmarkEnvBuilder
     remote = Remote(conn)
     task, dataset, max_steps = job.get("task", "PickXtimes"), job.get("dataset", "test"), int(job.get("max_steps", 1300))
-    builder = BenchmarkEnvBuilder(env_id=task, dataset=dataset, action_space="ee_pose", max_steps=max_steps)
+    null = job.get("null_event") or None                                    # 12-15 E2 (see null_actions)
+    extra = len(null.get("at", [])) * int(null.get("steps", 100)) if null else 0
+    builder = BenchmarkEnvBuilder(env_id=task, dataset=dataset, action_space="ee_pose", max_steps=max_steps + extra)
     episodes = job.get("episodes") or list(range(builder.get_episode_num()))
     n = ok = 0
     try:
@@ -114,7 +182,7 @@ def run_job(conn, job: dict) -> dict:
             env = builder.make_env_for_episode(int(ep))
             try:
                 try:
-                    row = run_episode(env, remote, task, int(ep), max_steps)
+                    row = run_episode(env, remote, task, int(ep), max_steps, null)
                 except RuntimeError:
                     raise
                 except Exception as e:                                      # noqa: BLE001 (a simulator error ends this episode only)

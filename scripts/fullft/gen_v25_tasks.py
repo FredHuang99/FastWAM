@@ -10,6 +10,7 @@ come first in the file = first in the A40 order). An id already in the file is n
   e54   card 54's events: robomme_gen_events_a40.sh per task after its encoding (diag/<Task>_gen400_v3c)
   n54   12-14 re-run: the normalisation (dense_robomme_v1's statistics) + upload per task, then its events again
   r54   12-14: dense_robomme_v1 is no longer on the cache relay (the new H200's copy went with R2): the A40's copy back up
+  e2    paper prep E2: null events (pause / fidget, visible / hidden) on card 43's three RoboMME arms, robomme_e2_verdict.py
   c54   card 54 robomme_g400_arprop (new H200): fetch e5 / e3, e5 on PickXtimes / BinFill x default / r2 (one
         resident client: a chain), verdict robomme_c54_verdict.py, the pre-set r3 extension when due, e3 described
   python3 scripts/fullft/gen_v25_tasks.py c51 c52
@@ -237,10 +238,11 @@ def r54():
 """]) + "\n"
 
 
-def robomme_eval(tid, after, why, run, tag, task, salt="", cond=None, timeout=8):
-    lab = f"{run}_{tag}_{task}" + (f"_{salt}" if salt else "")
+def robomme_eval(tid, after, why, run, tag, task, salt="", cond=None, timeout=8, label_cond="", env=""):
+    lab = f"{run}_{tag}_{task}" + (f"_{label_cond}" if label_cond else "") + (f"_{salt}" if salt else "")
     cmd = (f"GPU=$CUDA_VISIBLE_DEVICES RUN={run} TAG={tag} TASK={task} LABEL={lab}"
-           + (f" NOISE_SALT={salt}" if salt else "") + " bash scripts/robomme/robomme_eval_5090.sh")
+           + (f" NOISE_SALT={salt}" if salt else "") + (f" {env}" if env else "")
+           + " bash scripts/robomme/robomme_eval_5090.sh")
     if cond:
         cmd = f"if {cond}; then {cmd}; else echo not due; fi"
     req = [x for x in after if x.startswith("A40-fetch-")] + ["A40-R2-presence", "A40-robomme-eval-prep"]
@@ -304,7 +306,58 @@ def c54():
     return "\n".join(out) + "\n"
 
 
-BLOCKS = {"g53": g53, "d25": d25, "e54": e54, "c54": c54, "n54": n54, "r54": r54,
+def e2():
+    """Paper prep E2 (12-15; registered in scripts/robomme/robomme_e2_verdict.py before any episode): null events on
+    card 43's three arms (one chain: one resident client; robomme_eval_5090.sh also takes a lock against card 54's)."""
+    VPY = f"{PY} scripts/robomme/robomme_e2_verdict.py"
+    ev = {"pause": '{"kind": "pause", "at": [48, 160], "steps": 100, "visible": %s}',
+          "fidget": '{"kind": "fidget", "at": [48, 160], "steps": 100, "amp": 0.3, "visible": %s}'}
+    why0 = "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py"
+    out = ["# " + "-" * 115,
+           "# 12-15 (Opus; paper prep E2): null events (Zhang & An 2611.14488's protocol) on card 43's three RoboMME arms;",
+           "# reading registered in scripts/robomme/robomme_e2_verdict.py before any of these episodes. One chain (one",
+           "# resident client); MAIN = PickXtimes x {pause, fidget} x {visible, hidden} x {default, r2}; then the verdict, the",
+           "# pre-set r3 extension where due, BinFill described (default noise).", ""]
+    prev, chain = [], []
+
+    def add(arm, task, kind, vis, salt="", cond=None, why=""):
+        nonlocal prev
+        lc = f"{kind}{vis}" if kind else ""
+        env = ("NULL_EVENT='" + ev[kind] % ("true" if vis == "V" else "false") + "'") if kind else ""
+        tid = f"A40-E2-{arm}-{task}-{lc or 'none'}" + (f"-{salt}" if salt else "")
+        out.append(robomme_eval(tid, prev, why or f"{why0}: {arm} {task} {lc or 'no event'} noise {salt or 'default'}",
+                                f"robomme_r2_{arm}", "e20", task, salt, cond=cond, label_cond=lc, env=env))
+        prev = [tid]
+        chain.append(tid)
+        return tid
+
+    for kind in ("pause", "fidget"):
+        for arm in ("clock", "arprop", "ar"):
+            for vis in ("V", "H"):
+                for salt in ("", "r2"):
+                    add(arm, "PickXtimes", kind, vis, salt)
+    out.append(shell("A40-E2-verdict", prev, f"{why0}: verdict at 100 pairs", f"cd /workspace/FastWAM-memory2 && {VPY}"))
+    prev = ["A40-E2-verdict"]
+    for kind in ("pause", "fidget"):
+        for arm in ("clock", "arprop", "ar"):
+            add(arm, "PickXtimes", kind, "V", "r3", cond=f"{VPY} --due {arm} {kind}",
+                why=f"{why0}: pre-set extension r3, {arm} {kind} visible (only when due)")
+        add("clock", "PickXtimes", "", "", "r3",
+            cond=f"{VPY} --due clock {kind} && [ ! -s outputs/robomme/closed_loop/robomme_r2_clock_e20_PickXtimes_r3/SUMMARY.json ]",
+            why=f"{why0}: pre-set extension, clock no event r3 (only when due and missing)")
+    out.append(shell("A40-E2-ext-verdict", prev, f"{why0}: verdict after the extension",
+                     f"cd /workspace/FastWAM-memory2 && {VPY}"))
+    prev = ["A40-E2-ext-verdict"]
+    for kind, vises in (("pause", ("V", "H")), ("fidget", ("V",))):
+        for arm in ("clock", "arprop", "ar"):
+            for vis in vises:
+                add(arm, "BinFill", kind, vis, why=f"{why0}: BinFill described, {arm} {kind}{vis}")
+    out.append(shell("A40-E2-report", prev, f"{why0}: report with BinFill described",
+                     f"cd /workspace/FastWAM-memory2 && {VPY}"))
+    return "\n".join(out) + "\n"
+
+
+BLOCKS = {"g53": g53, "d25": d25, "e54": e54, "c54": c54, "n54": n54, "r54": r54, "e2": e2,
           "c53": lambda: press_card("press_g1600", 53, "new H200, 45 + 360 + 1260 scenes, 5 frame-epochs", ep="e5", ref_note="press_g400 e10 = 50", extra_ep="e3"),
           "c51": lambda: press_card("press_dense", 51, "new H200, recent frames (4, 8, 12, 16, 32)"),
           "c52": lambda: press_card("press_evframes", 52, "old H200 GPU0, history arev")}
