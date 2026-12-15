@@ -11,6 +11,7 @@ come first in the file = first in the A40 order). An id already in the file is n
   n54   12-14 re-run: the normalisation (dense_robomme_v1's statistics) + upload per task, then its events again
   r54   12-14: dense_robomme_v1 is no longer on the cache relay (the new H200's copy went with R2): the A40's copy back up
   h02   paper skeleton H-02 (RoboMME by K) + H-13 (1) (RMBench task order), CPU
+  h17   paper skeleton H-17 (press: no new decision during a press) + H-03 (a) seed-0 default
   e2    paper prep E2: null events (pause / fidget, visible / hidden) on card 43's three RoboMME arms, robomme_e2_verdict.py
   c54   card 54 robomme_g400_arprop (new H200): fetch e5 / e3, e5 on PickXtimes / BinFill x default / r2 (one
         resident client: a chain), verdict robomme_c54_verdict.py, the pre-set r3 extension when due, e3 described
@@ -375,7 +376,70 @@ def h02():
                      f"{PY} scripts/fullft/rmbench_task_list.py"))
     return "\n".join(out) + "\n"
 
-BLOCKS = {"h02": h02, "g53": g53, "d25": d25, "e54": e54, "c54": c54, "n54": n54, "r54": r54, "e2": e2,
+
+def h17():
+    """Paper skeleton v1.3 H-17 (12-15; registered in scripts/fullft/h17_verdict.py before any episode): press_g400_s18
+    e10 with ReplanDriver mode 'hold' (src/fastwam/memory_v2/online.py), A40, closed_loop/h17; + H-03 (a) the default
+    on the seed-0 bank; + the described x16 r2 run."""
+    run, ep, t = "press_g400_s18", "e10", "press_button"
+    ck = f"{EXP}/{run}_{ep}/export_{ep}.pt"
+    lab = f"{run}_{ep}_hold"
+    why = "paper skeleton H-17 (user 12-15 18:36; registered in h17_verdict.py)"
+    VPY = f"{PY} scripts/fullft/h17_verdict.py"
+    base = [f"A40-fetch-{run}-{ep}", "A40-prep2-press_button"]
+    hold = ["--execute", "8", "--replan", "hold"]
+    s0 = lambda x: x.replace("scenes_seed42_n100_press_button", "scenes_seed0_n100_press_button")   # noqa: E731
+    out = ["# " + "-" * 115,
+           "# 12-15 (Opus; paper skeleton v1.3 H-17, user 18:36): no new decision during a press (zero training). Reading",
+           "# registered in scripts/fullft/h17_verdict.py; driver mode 'hold' (tests test_replan_hold.py). Dev batch 1-50",
+           "# first; held-out 51-100 / the seed-0 bank only after gate dev; the no-harm check only after gate rule.", ""]
+    out.append(loop("A40-H17-smoke", base, f"{why}: smoke, scene 1 under 'hold' (closed_loop/h17smoke)", ck,
+                    lab + "_smoke", t, hold + ["--limit", "1"], "closed_loop/h17smoke", timeout=4, smoke=True))
+    out.append(loop("A40-H17-off-1-10", ["A40-H17-smoke"], f"{why}: described check, the driver in 'off' mode on "
+                    "scenes 1-10 reproduces the default rows", ck, f"{run}_{ep}_off", t,
+                    ["--execute", "8", "--replan", "off", "--limit", "10"], "closed_loop/h17"))
+    dev = [f"A40-H17-dev-s{k}" for k in range(5)]
+    for k in range(5):
+        out.append(loop(dev[k], ["A40-H17-smoke"], f"{why}: development batch scenes 1-50 under 'hold'; shard {k} of 5",
+                        ck, lab, t, hold + ["--limit", "50", "--shard", f"{k}/5"], "closed_loop/h17"))
+    out.append(shell("A40-H17-verdict-dev", dev, f"{why}: development verdict (net >= 8 passes)",
+                     f"{VPY}"))
+    out.append(shell("A40-H17-gate-dev", ["A40-H17-verdict-dev"], f"{why}: gate, exit 0 only if the development batch passed",
+                     f"{VPY} gate dev"))
+    held = [f"A40-H17-held-s{k}" for k in range(5)]
+    for k in range(5):
+        out.append(loop(held[k], ["A40-H17-gate-dev"], f"{why}: held-out scenes 51-100 under 'hold'; shard {k} of 5",
+                        ck, lab, t, hold + ["--from-scene", "51", "--limit", "50", "--shard", f"{k}/5"], "closed_loop/h17"))
+    for k in range(10):
+        out.append(s0(loop(f"A40-H17-seed0-s{k}", ["A40-H17-gate-dev"], f"{why}: the seed-0 bank under 'hold' "
+                           f"(described); shard {k} of 10", ck, lab + "_s0", t, hold + ["--limit", "100", "--shard", f"{k}/10"],
+                           "closed_loop/h17")))
+        out.append(s0(loop(f"A40-H03a-{run}-{ep}-seed0-s{k}", base, "paper skeleton H-03 (a): the main row's press "
+                           f"training on the seed-0 bank, default execution (described); shard {k} of 10", ck, f"{run}_{ep}_s0",
+                           t, ["--execute", "8", "--limit", "100", "--shard", f"{k}/10"], "closed_loop/d24")))
+    out.append(shell("A40-H17-verdict-held", held, f"{why}: verdict with 1-100 (net >= 10 -> execution rule)", f"{VPY}"))
+    out.append(shell("A40-H17-gate-rule", ["A40-H17-verdict-held"], f"{why}: gate, exit 0 only if 1-100 net >= 10",
+                     f"{VPY} gate rule"))
+    harm = []
+    for task, short in (("put_back_block", "put"), ("swap_blocks", "swap")):
+        for k in range(2):
+            tid = f"A40-H17-harm-{short}-s{k}"
+            harm.append(tid)
+            out.append(loop(tid, ["A40-H17-gate-rule", "A40-fetch-joint4-e30"], f"{why}: no-harm check, joint4 e30 under "
+                            f"'hold' on {task} 1-50; shard {k} of 2", f"{EXP}/joint4_e30/export_e30.pt", "joint4_e30_hold",
+                            task, hold + ["--limit", "50", "--shard", f"{k}/2"], "closed_loop/h17"))
+    out.append(shell("A40-H17-verdict-final", harm, f"{why}: final verdict with the no-harm check", f"{VPY}"))
+    for k in range(5):
+        out.append(loop(f"A40-H17-x16r2-s{k}", ["A40-fetch-press_g400-e10", "A40-prep2-press_button"],
+                        f"{why}: described, press_g400 e10 executing 16, noise r2, scenes 1-50; shard {k} of 5",
+                        f"{EXP}/press_g400_e10/export_e10.pt", "press_g400_e10_x16_r2", t,
+                        ["--execute", "16", "--limit", "50", "--shard", f"{k}/5"], "closed_loop/h17",
+                        env={"MWAM_NOISE_SALT": "r2"}))
+    out.append(shell("A40-H17-report", [f"A40-H17-x16r2-s{k}" for k in range(5)] + ["A40-H17-off-1-10"],
+                     f"{why}: report with the described runs", f"{VPY}"))
+    return "\n".join(out) + "\n"
+
+BLOCKS = {"h02": h02, "h17": h17, "g53": g53, "d25": d25, "e54": e54, "c54": c54, "n54": n54, "r54": r54, "e2": e2,
           "c53": lambda: press_card("press_g1600", 53, "new H200, 45 + 360 + 1260 scenes, 5 frame-epochs", ep="e5", ref_note="press_g400 e10 = 50", extra_ep="e3"),
           "c51": lambda: press_card("press_dense", 51, "new H200, recent frames (4, 8, 12, 16, 32)"),
           "c52": lambda: press_card("press_evframes", 52, "old H200 GPU0, history arev")}

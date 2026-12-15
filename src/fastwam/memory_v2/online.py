@@ -90,7 +90,12 @@ def execution_count(frame: int, limit: int, execute: int = EXECUTE) -> int:
     return min(int(execute), limit - frame)
 
 
-REPLAN_MODES = ("off", "replan", "blind")
+REPLAN_MODES = ("off", "replan", "blind", "hold")
+# 12-15 paper skeleton v1.3 H-17 (registered before any episode; scripts/fullft/h17_verdict.py): mode 'hold' -- at a
+# regular decision point, an arm in a downward stroke whose bottom is not in the record yet keeps executing the chunk
+# already predicted until that bottom is in the record, at most HOLD_CAP targets of the chunk in all, then decides.
+HOLD_CAP = 24            # targets of one chunk at most (of 32)
+HOLD_FRESH = 50          # the stroke went down at most this many frames ago (demos: top -> bottom confirmed <= 49)
 
 
 class ReplanDriver:
@@ -121,10 +126,34 @@ class ReplanDriver:
         self.used = 0
         self.last = None
         self.counts = None
+        self.down_since = [None, None]                 # H-17: frame each arm's current downward stroke was first seen
+        self.hold = None                               # H-17: the hold under way {"frame", "used", "arms"}
 
     def reset(self):
         self.session.reset()
         self.chunk, self.used, self.last, self.counts = None, 0, None, None
+        self.down_since, self.hold = [None, None], None
+
+    def _strokes(self, frame: int) -> None:
+        """H-17: track when each arm's detector went into a downward stroke (direction < 0: going down since a top it
+        confirmed, or resting at the bottom before the bottom is confirmed)."""
+        for side, arm in enumerate(self.session.detector.arms[:2]):
+            if arm.direction < 0:
+                if self.down_since[side] is None:
+                    self.down_since[side] = frame
+            else:
+                self.down_since[side] = None
+
+    def press_open(self, frame: int) -> list:
+        """H-17 (registered): the arms with a press not in the record yet = going down (or at the bottom, unconfirmed),
+        the stroke seen at most HOLD_FRESH frames ago, and no provisional entry for it (rule.provisional > 0 shows a
+        turning point in the record as soon as the height is back by that much: then it is in the record)."""
+        out = []
+        for side, arm in enumerate(self.session.detector.arms[:2]):
+            if arm.direction < 0 and arm.prov_frame is None and self.down_since[side] is not None \
+                    and frame - self.down_since[side] <= HOLD_FRESH:
+                out.append(side)
+        return out
 
     def _oracle_fresh(self, request: dict) -> list:
         """Z1: presses of button 1 / 2 that the simulator's counters show first in this request's observations
@@ -148,7 +177,26 @@ class ReplanDriver:
         new = self.session.observe(request)
         fresh = (self._oracle_fresh(request) if self.trigger == "oracle"
                  else [e for e in new if e.get("kind") == "bottom"])
-        trigger = (self.mode != "off" and self.chunk is not None and self.used < self.period and bool(fresh))
+        trigger = (self.mode in ("replan", "blind") and self.chunk is not None and self.used < self.period
+                   and bool(fresh))
+        if self.mode == "hold":
+            self._strokes(frame)
+            if self.chunk is not None and self.used >= self.period:
+                arms = self.press_open(frame)
+                if arms and self.used < min(HOLD_CAP, len(self.chunk)):
+                    if self.hold is None:
+                        self.hold = {"frame": frame, "used": self.used, "arms": arms}
+                    out = self.chunk[self.used:]
+                    if len(out) < HORIZON:
+                        out = np.concatenate([out, np.repeat(out[-1:], HORIZON - len(out), axis=0)], axis=0)
+                    self.used += 1
+                    return out
+                if self.hold is not None:
+                    append(self.directory / "replan.jsonl", {
+                        "frame": frame, "kind": "hold", "started": self.hold["frame"], "arms": self.hold["arms"],
+                        "used_at_start": self.hold["used"], "used_at_end": self.used,
+                        "ended": "cap" if arms else "confirmed", "previous_decision": self.last})
+                    self.hold = None
         if self.chunk is None or self.used >= self.period or trigger:
             old = None if self.chunk is None or self.used >= len(self.chunk) else np.asarray(self.chunk[self.used])
             self.session.hide_after = self.last if (trigger and self.mode == "blind") else None
