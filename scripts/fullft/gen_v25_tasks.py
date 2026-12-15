@@ -461,7 +461,13 @@ def o18():
                      f"{PY} scripts/fullft/describe_pair.py obs_s1600_s18_e10 {t} v25:{run}_{ep} v21:obs_s1600_e10"))
     return "\n".join(out) + "\n"
 
-BLOCKS = {"h02": h02, "o18": o18, "h11": h11, "h17": h17, "g53": g53, "d25": d25, "e54": e54, "c54": c54, "n54": n54, "r54": r54, "e2": e2,
+
+def e2diag():
+    """12-15 22:3x: E2 runs wrote 0 episodes; collect logs + relay listing (CPU, read-only)."""
+    return shell("A40-E2-diag", [], "check-in 12-15 22:3x: E2 evaluations returned 0 episodes; policy.log tails + relay listing",
+                 "bash scripts/robomme/e2_diag.sh") + "\n"
+
+BLOCKS = {"h02": h02, "e2diag": e2diag, "o18": o18, "h11": h11, "h17": h17, "g53": g53, "d25": d25, "e54": e54, "c54": c54, "n54": n54, "r54": r54, "e2": e2,
           "c53": lambda: press_card("press_g1600", 53, "new H200, 45 + 360 + 1260 scenes, 5 frame-epochs", ep="e5", ref_note="press_g400 e10 = 50", extra_ep="e3"),
           "c51": lambda: press_card("press_dense", 51, "new H200, recent frames (4, 8, 12, 16, 32)"),
           "c52": lambda: press_card("press_evframes", 52, "old H200 GPU0, history arev")}
