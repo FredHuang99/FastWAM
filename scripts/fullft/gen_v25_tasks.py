@@ -445,7 +445,23 @@ def h11():
     return shell("A40-H11-cache-frames", [], "paper skeleton H-11: episodes / frames per dense cache, task and split",
                  f"{PY} scripts/fullft/cache_frames.py") + "\n"
 
-BLOCKS = {"h02": h02, "h11": h11, "h17": h17, "g53": g53, "d25": d25, "e54": e54, "c54": c54, "n54": n54, "r54": r54, "e2": e2,
+
+def o18():
+    """12-15 (user 20:28 / 20:37): obs_s1600_s18 (old H200 GPU0) e10 on the A40, observe_and_pickup 1-100, described."""
+    run, ep, t = "obs_s1600_s18", "e10", "observe_and_pickup"
+    why = "find-same second training (old H200, seed 18; described, mean and best for the user)"
+    ck = f"{EXP}/{run}_{ep}/export_{ep}.pt"
+    out = ["# " + "-" * 115, "# 12-15 20:4x (Opus): obs_s1600_s18 e10 described on the A40 (closed_loop/v25).", ""]
+    out.append(fetch(run, ep, why))
+    sh = [f"A40-o18-{run}-{ep}-s{k}" for k in range(10)]
+    for k in range(10):
+        out.append(loop(sh[k], [f"A40-fetch-{run}-{ep}", "A40-prep2-observe_and_pickup"], f"{why}; shard {k} of 10", ck,
+                        f"{run}_{ep}", t, ["--execute", "8", "--limit", "100", "--shard", f"{k}/10"], "closed_loop/v25"))
+    out.append(shell("A40-o18-describe", sh, f"{why}: paired with obs_s1600 e10 (89)",
+                     f"{PY} scripts/fullft/describe_pair.py obs_s1600_s18_e10 {t} v25:{run}_{ep} v21:obs_s1600_e10"))
+    return "\n".join(out) + "\n"
+
+BLOCKS = {"h02": h02, "o18": o18, "h11": h11, "h17": h17, "g53": g53, "d25": d25, "e54": e54, "c54": c54, "n54": n54, "r54": r54, "e2": e2,
           "c53": lambda: press_card("press_g1600", 53, "new H200, 45 + 360 + 1260 scenes, 5 frame-epochs", ep="e5", ref_note="press_g400 e10 = 50", extra_ep="e3"),
           "c51": lambda: press_card("press_dense", 51, "new H200, recent frames (4, 8, 12, 16, 32)"),
           "c52": lambda: press_card("press_evframes", 52, "old H200 GPU0, history arev")}

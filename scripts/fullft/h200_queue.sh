@@ -23,7 +23,7 @@ LOG=$OUT/H200_QUEUE_$(date +%Y%m%d_%H%M)$([ "${DRY:-0}" = 1 ] && echo _dry).txt
 exec > >(tee -a "$LOG") 2>&1
 trap 'rc=$?; echo "[queue] $(date "+%F %T") finished, exit code $rc; log $LOG"' EXIT
 cd $R
-export PYTHONPATH=$R/src CUDA_VISIBLE_DEVICES=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True OMP_NUM_THREADS=8
+export PYTHONPATH=$R/src CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True OMP_NUM_THREADS=8
 PY=/opt/mwam/bin/python
 echo "[queue] $(date '+%F %T') start; checkout $(git -c safe.directory='*' log --oneline -1 | cut -c1-60); queue file $QF"
 
