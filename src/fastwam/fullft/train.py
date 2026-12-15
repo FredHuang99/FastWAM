@@ -100,6 +100,18 @@ def build(cfg: RunConfig, device: str, log, limit_episodes: int = 0):
                                    cfg.model.video_shift, cfg.model.action_shift, rule.ledger_features,
                                    next_event=cfg.next_event_head, next_pose=cfg.next_pose is not None)
     model.set_trainable(cfg.model.train_video, cfg.model.lora_rank)
+    if cfg.model.init_from:                       # 12-16 paper skeleton H-12: weights of another run's export
+        st = torch.load(cfg.model.init_from, map_location="cpu", weights_only=False, mmap=True)
+        from .config import RunConfig as _RC, _build as _b
+        srule = _b(_RC, st["config"]).rule
+        for k in ("variant", "event_slots", "ledger_features"):
+            if getattr(srule, k) != getattr(rule, k):
+                raise ValueError(f"model.init_from {cfg.model.init_from}: rule.{k} {getattr(srule, k)!r} != this run's "
+                                 f"{getattr(rule, k)!r}")
+        model.load_state_dict(st["weights"], strict=True)
+        log(f"weights from {cfg.model.init_from} (strict; a fresh optimizer and schedule; a resume.pt, if any, "
+            f"still takes precedence)")
+        del st
     model.checkpoint_layers = cfg.model.checkpoint_layers
     model.compute_dtype = torch.bfloat16
     model.to(device=device, dtype=torch.float32)

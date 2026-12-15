@@ -489,7 +489,38 @@ def e2fix():
                      "bash scripts/robomme/e2_diag2.sh"))
     return "\n".join(out) + "\n"
 
-BLOCKS = {"h02": h02, "e2fix": e2fix, "e2diag": e2diag, "o18": o18, "h11": h11, "h17": h17, "g53": g53, "d25": d25, "e54": e54, "c54": c54, "n54": n54, "r54": r54, "e2": e2,
+
+def h12():
+    """Paper skeleton H-12 (12-16): joint9g_s17 e5 on the A40: nine tasks, official 1-100 (T block at 50 denoising steps
+    as the joint9 cell), record-off on press / T (50 scenes, described), pairs for press / find-same (describe_pair)."""
+    run, ep = "joint9g_s17", "e5"
+    ck = f"{EXP}/{run}_{ep}/export_{ep}.pt"
+    why = "paper skeleton H-12 (registered in gaas_queue.txt above joint9g_s17)"
+    out = ["# " + "-" * 115, "# 12-16 (Opus; paper skeleton H-12): joint9g_s17 e5 on the A40 (closed_loop/h12).", ""]
+    out.append(fetch(run, ep, why))
+    tasks = ["put_back_block", "swap_blocks", "rearrange_blocks", "press_button", "blocks_ranking_try", "cover_blocks",
+             "battery_try", "swap_T", "observe_and_pickup"]
+    allids = []
+    for t in tasks:
+        pre = [f"A40-fetch-{run}-{ep}"] + ([f"A40-prep2-{t}"] if t not in ("put_back_block", "swap_blocks") else [])
+        steps = ["--steps", "50"] if t == "swap_T" else []
+        for k in range(5):
+            tid = f"A40-H12-{t}-s{k}"
+            allids.append(tid)
+            out.append(loop(tid, pre, f"{why}: {t} 1-100; shard {k} of 5", ck, f"{run}_{ep}", t,
+                            ["--execute", "8"] + steps + ["--limit", "100", "--shard", f"{k}/5"], "closed_loop/h12"))
+    for t in ("press_button", "swap_T"):
+        pre = [f"A40-fetch-{run}-{ep}", f"A40-prep2-{t}"]
+        steps = ["--steps", "50"] if t == "swap_T" else []
+        out.append(loop(f"A40-H12-recordoff-{t}", pre, f"{why}: record off (MWAM_LEDGER=off), {t} 1-50, described", ck,
+                        f"{run}_{ep}_ledgeroff", t, ["--execute", "8"] + steps + ["--limit", "50"], "closed_loop/h12",
+                        env={"MWAM_LEDGER": "off"}))
+    out.append(shell("A40-H12-describe", allids, f"{why}: press / find-same against their dagger runs",
+                     f"{PY} scripts/fullft/describe_pair.py h12_press press_button h12:{run}_{ep} v24:press_g400_s18_e10 && "
+                     f"{PY} scripts/fullft/describe_pair.py h12_find observe_and_pickup h12:{run}_{ep} v21:obs_s1600_e10"))
+    return "\n".join(out) + "\n"
+
+BLOCKS = {"h02": h02, "h12": h12, "e2fix": e2fix, "e2diag": e2diag, "o18": o18, "h11": h11, "h17": h17, "g53": g53, "d25": d25, "e54": e54, "c54": c54, "n54": n54, "r54": r54, "e2": e2,
           "c53": lambda: press_card("press_g1600", 53, "new H200, 45 + 360 + 1260 scenes, 5 frame-epochs", ep="e5", ref_note="press_g400 e10 = 50", extra_ep="e3"),
           "c51": lambda: press_card("press_dense", 51, "new H200, recent frames (4, 8, 12, 16, 32)"),
           "c52": lambda: press_card("press_evframes", 52, "old H200 GPU0, history arev")}

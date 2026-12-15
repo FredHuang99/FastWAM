@@ -72,6 +72,9 @@ class ModelConfig:
     video_shift: float = 5.0
     action_shift: float = 1.0
     sample_steps: int = 10
+    # 12-16 paper skeleton H-12: start from another run's export (bf16 weights, strict load) instead of the release
+    # checkpoint alone; "" = off (every earlier run unchanged)
+    init_from: str = ""
     # 11-22 plan v19 3.2 (Deed Memory training parts). Defaults = off: every earlier run and export is exactly as
     # before (no new sample field, no new parameter, the same loss expression).
     # (1) decision-point weighting: the video and action losses of a training sample are multiplied by decision_weight

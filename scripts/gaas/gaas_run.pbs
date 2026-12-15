@@ -98,6 +98,18 @@ prepare_data() {
     [ -s $IN/$stem.json ] || { echo "[prep] $run: $stem.json is not on the relay"; return 1; }
     cp $IN/$stem.json $E && echo "[prep] $run: $stem.json fetched ($(stat -c %s $E) bytes, sha256 $(sha256sum $E | cut -c1-16))"
   done
+  # 12-16 (Opus; paper skeleton H-12): model.init_from=<...>/outputs/fullft/exports/<RUN>_<TAG>/export_<TAG>.pt -> that
+  # export from the relay (exports/<RUN>_<TAG>, sha256 checked) into the repo the container mounts; not there -> not ready
+  ini=$(echo " $sets " | grep -o ' model.init_from=[^ ]*' | sed 's/ model.init_from=//')
+  if [ -n "$ini" ]; then
+    X=$R/${ini#/workspace/FastWAM-memory2/}; XD=$(dirname $X); xt=$(basename $X .pt); xt=${xt#export_}; xr=$(basename $XD)
+    if [ ! -s $X ] || ! (cd $XD && sha256sum -c $(basename $X).sha256 > /dev/null 2>&1); then
+      mkdir -p $XD
+      (cd $R && HF_HUB_DOWNLOAD_TIMEOUT=60 $HFPY scripts/memory_v2/migrate/relay.py get --prefix exports/$xr --repo hhyfred/memwam-fullft --out $XD 2>&1 | grep "\[relay\]" | tail -n 2)
+      (cd $XD && sha256sum -c $(basename $X).sha256 > /dev/null 2>&1) || { echo "[prep] $run: init export $xr not fetched / sha256"; return 1; }
+      echo "[prep] $run: init export $xr fetched ($(stat -c %s $X) bytes)"
+    fi
+  fi
   # 12-04 (Opus; card 43, RoboMME R2 on the new H200): Fast-WAM's LIBERO base (public yuanty/fastwam; the same two files
   # the 5090 fetched on 11-23 with the user's approval and the old H200's robomme_smoke_ready.sh fetched for R1) into the
   # payload's resources/base (= /workspace/FastWAM/resources/base in the container); size and sha256 prefix checked as

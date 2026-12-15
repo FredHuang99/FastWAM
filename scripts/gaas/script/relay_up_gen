@@ -1,0 +1,15 @@
+# 12-16 (Opus; TaskPlan 10, user 12-15 20:28 "旧 H200 也计划起来"): put the generated caches that exist only on this
+# machine on the cache relay (sha256 manifest, uploaded last), so the old H200 can train obs_s1600_s18 (and later the
+# nine-task + generated second seed): find-same gen155 / gen600 / gen800b, swap_T g400, press_button g360. Skips a cache
+# the relay already lists; a missing local folder is reported, not an error.
+set -o pipefail
+cd /workspace/FastWAM-memory2
+P=outputs/memory_v2/press
+for c in dense_observe_and_pickup_gen155_v1 dense_observe_and_pickup_gen600_v1 dense_observe_and_pickup_gen800b_v1 dense_swap_T_g400_v1 dense_press_button_g360_v1; do
+  if [ ! -d $P/$c ]; then echo "[relay-up] $c: no local folder"; continue; fi
+  if /opt/mwam/bin/python scripts/fullft/cache_relay.py ls --name $c 2>/dev/null | grep -q RELAY_MANIFEST; then
+    echo "[relay-up] $c: already on the relay"; continue; fi
+  echo "[relay-up] $(date '+%F %T') $c: put ($(du -sh $P/$c | cut -f1))"
+  /opt/mwam/bin/python scripts/fullft/cache_relay.py put $P/$c 2>&1 | tail -n 2 || echo "[relay-up] $c: put FAILED"
+done
+echo "[relay-up] done"

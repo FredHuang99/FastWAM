@@ -1,0 +1,8 @@
+# 12-16 (Opus; paper skeleton H-12): opens once joint9's e30 export and the five generated v3c event files are on the relay
+# (the 5090: gen_events.py --writer v3c --tag <batch>_v3c -> diag/<task>_<batch>_v3c); prepare_data fetches them (events:
+# *_v3c -> diag/<task>; the export: model.init_from -> exports/joint9_e30) and checks them before the line's condition.
+P="${HFPY:-$HOME/mwam/envs/hf-tools/bin/python}"
+"$P" scripts/memory_v2/migrate/relay.py ls --prefix exports/joint9_e30 --repo hhyfred/memwam-fullft 2>/dev/null | grep -q '^export_e30.pt.sha256 ' || exit 1
+for tg in observe_and_pickup_gen155 observe_and_pickup_gen600 observe_and_pickup_gen800b swap_T_g400 press_button_g360; do
+  test -s outputs/fullft/events/events_${tg}_v3c.json || "$P" scripts/memory_v2/migrate/relay.py ls --prefix diag/${tg}_v3c 2>/dev/null | grep -q "^events_${tg}_v3c.json " || exit 1
+done
