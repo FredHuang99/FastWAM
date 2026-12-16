@@ -1,0 +1,38 @@
+# H-39 RMBench evaluation alignment -- REGISTERED DECISION TABLE
+# Source: Fable's "RoboMME 决定 v2" (MemWAM_RoboMME_Decision_v2_20261217.md, v2.2), part one, item 16, copied verbatim
+# below; user 12-17 00:26 ("看看目前rmbench上的测评，我们的场景和官方或其他work的场景（seed）是不是对齐的；如果是对齐的则不管了；
+# 如果不是，则需要对齐（官方setup优先），补测试（不需要重训，只测）"). Committed by Opus 12-17 ~01:0x BJ, BEFORE step one's
+# checks (the official scene seed; the instruction type of each of our table cells; what the core comparisons disclose).
+# Nothing below is changed after this commit; the check's results go to a separate file (H39_STEP1_RESULT.md).
+#
+# 判定（规则在核对之前就登记）：
+# | 核到什么 | 怎么办 |
+# | 种子：官方用 42 | 已对齐，不动 |
+# | 种子：官方用 0 | 和别人比的那几行改用种子 0 那一组的数（已有三行，缺的格子补评）；种子 42 那一组挪到附录 |
+# | 种子：官方用别的值 | 建那个种子的场景库，和别人比的那几行补评；原来两组进附录 |
+# | 种子：官方查不出 | 按披露了种子的核心对比来。现在是 EM-WAM、MaP-WAM，都是 0，所以同"官方用 0"那一行。若第 3 项核出来各家不一致，就不动，论文里两组都给 |
+# | 指令类型：我们和官方一样 | 不动 |
+# | 指令类型：我们是 seen，官方是 unseen | 改成官方的，和别人比的那几行补评；旧数留档，不进主表 |
+# 两项都要改时，合成一遍补评（目标种子加官方的指令类型）。
+#
+# 补评怎么做：
+# - 不重训，只评测，用原来那些检查点。"取最好一次"的那次训练不重新挑，执行步数、去噪步数也不重新挑（它们是在种子 42 的场景上定的）。
+# - 范围先只做"和别人比的那几行"：主表（③）、不加生成场景那行（①，和 ③ 只差三格）、九任务一个模型（②）。内部的消融表留在原设置，表注写明；卡有空再补。
+# - A40 和 A100 一起排（它们是同一组评测机器）；同一张表的各行在同一组机器上评。
+# - 评完把新旧两组数并排报给用户一次，再回填骨架里的数（E-01、E-02、E-03 的比较句跟着改）。01-08 冻结前做完。
+# - 之后新出的模型（九任务加生成场景那次、按按钮 1,620 场景那次）直接按对齐后的设置评。
+#
+# 什么情况记进 FableQueue：补评后主表平均变了 3 分以上；或者任何一格对"别人最好"的关系翻了（领先、持平、落后之间换了位置）。
+#
+# Step one checks (zero compute), as v2 item 16 lists them:
+#   1. the official scene seed: the official Mem-0 checkpoint card's per-task evaluation logs (eval_log.txt, _result.txt),
+#      the repository's Mem-0 deploy_policy.yml and eval.sh defaults; the RMBench paper
+#   2. the instruction type each cell of our main and ablation tables was evaluated with: evaluation configs and logs
+#   3. whether MemE-WAM, WorldMemory, MemoryWAM, EM-WAM, M2-WAM, RTP, DiM-WAM state their evaluation seed and instruction
+#      type; not stated = "not disclosed"
+# Opus's notes on how the table is applied (written now, before the checks):
+#   - "官方用 X" is read from the official artifacts in check 1 only (logs, defaults, paper), not from third parties.
+#   - Several official artifacts disagreeing = "官方查不出" unless the evaluation logs of the released checkpoint give
+#     one value for all tasks; the logs outrank defaults, defaults outrank the README.
+#   - Instruction type: "我们" is taken per cell from the configuration and logs of the evaluation that produced the
+#     number in the table; cells evaluated with different types are listed separately.
