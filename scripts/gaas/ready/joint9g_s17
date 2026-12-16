@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# 12-16 21:5x (Opus; paper skeleton H-12, C2): readiness of joint9g_s17 on this machine's data, run by gaas_run.pbs in the
+# container (repository root) instead of the automatic arprop checks. Why: the automatic loop takes the task from the
+# events file name (events_<task>_v3c.json), which for a generated batch gives "observe_and_pickup_gen155" -- no such
+# task (job 128048 stopped there, 15:42). Here every events file of the line is checked against ITS cache: an official
+# file against its task's default cache, a generated batch's file (events_<task>_<batch>_v3c.json) against
+# dense_<task>_<batch>_v1 only; record size per task from history.entries_by_task (ranking 69, cover 42, battery 40,
+# else event_max 32), deviation 44's --check3 subset for cover / rearrange (as rank_joint4) ->
+# READY_joint9g_s17_<stem>_n<size>; all fourteen -> outputs/fullft/READY_arprop_joint9g_s17.
+R=/workspace/FastWAM-memory2
+F=$R/outputs/fullft
+P=$R/outputs/memory_v2/press
+LINE=$(grep "^joint9g_s17 |" scripts/gaas/gaas_queue.txt | head -n 1)
+SETS=$(echo "$LINE" | cut -d'|' -f2)
+EVS=$(echo "$SETS" | grep -o 'data.events=\[[^]]*\]' | sed 's/data.events=\[//; s/\]//' | tr ',' ' ')
+EMX=$(echo " $SETS " | grep -o ' history.event_max=[0-9]*' | cut -d= -f2); EMX=${EMX:-32}
+BYT=$(echo " $SETS " | grep -o ' history.entries_by_task=\[[^]]*\]' | sed 's/.*=\[//; s/\]//' | tr ',' ' ')
+TASKS="put_back_block swap_blocks rearrange_blocks press_button blocks_ranking_try cover_blocks battery_try swap_T observe_and_pickup"
+capof() { local t=$1 c=$EMX x; for x in $BYT; do [ "${x%:*}" = "$t" ] && c=${x##*:}; done; echo $c; }
+ok=0; bad=0
+for ev in $EVS; do
+  E=$R/${ev#/workspace/FastWAM-memory2/}; STEM=$(basename $E .json); N=${STEM#events_}; N=${N%_v3c}
+  T=""; B=""
+  for t in $TASKS; do
+    if [ "$N" = "$t" ]; then T=$t; B=""; break; fi
+    case "$N" in "${t}"_*) T=$t; B=${N#${t}_};; esac
+  done
+  [ -n "$T" ] || { echo "[ready] $STEM: no task of the line matches"; bad=1; continue; }
+  roots=""; [ -n "$B" ] && roots="--roots $P/dense_${T}_${B}_v1"
+  cap=$(capof $T); M=READY_joint9g_s17_${STEM}_n$cap
+  if [ -f $F/$M ]; then ok=$((ok + 1)); continue; fi
+  [ -s $E ] || { echo "[ready] $STEM: no events file"; bad=1; continue; }
+  c3=""; case "$T" in cover_blocks|rearrange_blocks) c3="--check3 subset";; esac
+  echo "[ready] $STEM: ledger_ready.py --tasks $T $roots --event-max $cap $c3"
+  PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/ledger_ready.py --variant arprop --tasks $T $roots \
+    --events $E --event-max $cap $c3 --marker $M --skip-tests 2>&1 | grep -v '^\.\+$' | tail -n 6
+  if [ -f $F/$M ]; then ok=$((ok + 1)); else echo "[ready] $STEM: NOT READY"; bad=1; fi
+done
+n=$(echo $EVS | wc -w)
+echo "[ready] $ok / $n events files checked"
+[ $bad = 0 ] && [ $ok = $n ] && echo "$n events files checked ($(TZ=Asia/Shanghai date '+%F %T'))" > $F/READY_arprop_joint9g_s17
+[ $bad = 0 ] && [ $ok = $n ]
