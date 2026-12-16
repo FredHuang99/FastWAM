@@ -98,8 +98,11 @@ say "LIBERO assets: $(ls $A | tr '\n' ' ') ($(du -sh $A | cut -f1))"
 if [ ! -f $MB/.done_data ]; then
   # 12-16 21:5x (C2): the first try failed in the Xet transfer ("CAS Client Error ... error sending request" to the
   # HF CDN, 13:57) -> plain HTTP download (HF_HUB_DISABLE_XET=1, resumes a partial file), up to 5 tries, 2 min apart
+  # 12-16 23:xx: plain HTTP refuses this file ("too large to be downloaded using the regular download method", 22:40)
+  # -> back to Xet (hf_xet installed into the tools venv if missing), still 5 tries, 2 min apart
+  $MB/tools/bin/python -c "import hf_xet" 2> /dev/null || $MB/tools/bin/python -m pip install -q hf_xet || fail "pip hf_xet"
   for k in 1 2 3 4 5; do
-    HF_HUB_DISABLE_XET=1 $MB/tools/bin/python -c "
+    $MB/tools/bin/python -c "
 from huggingface_hub import hf_hub_download
 print('[mb1] MEMOBench.zip ->', hf_hub_download('SunSeaLucky/MEMOBench', 'MEMOBench.zip', repo_type='dataset', local_dir='$MB/hf'))" 2>&1 | grep -v "FutureWarning\|warnings.warn" | tail -n 3
     [ -s $MB/hf/MEMOBench.zip ] && break
