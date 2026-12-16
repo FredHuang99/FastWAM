@@ -20,6 +20,8 @@
 #              there inside mwam-h100n (tar, else Python's tarfile); archives stay
 #   inventory  scripts/robomme/robomme_inventory16.py over the 16 files (CPU, one process per task):
 #              V/INVENTORY16.json and V/INVENTORY16_episodes.jsonl (descriptive; nothing registered reads it)
+#   audit      (not part of all) H-21 A1 / A3 + H-22 B1-B4: scripts/robomme/robomme_audit16.py over the 16 files (CPU):
+#              V/audit/AUDIT16.json, V/audit/audit_strips/*.png; readings registered in H21_H22_AUDIT_REGISTERED.md
 #   status     what is done; image; free space in V
 # G (unless set): the GPU among 0-3 with the least memory in use.
 #   docker exec mwam-h100n bash -c 'cd /workspace/FastWAM-memory2 && git -c safe.directory="*" pull -q --ff-only origin memory2' && docker exec mwam-h100n cat /workspace/FastWAM-memory2/scripts/robomme/robomme_setup_h100.sh > ~/robomme_setup_h100.sh && nohup bash ~/robomme_setup_h100.sh all > ~/robomme_setup_h100.log 2>&1 &
@@ -132,6 +134,15 @@ do_inventory() {
   grep "^\[inv16\]" $H/INVENTORY16.log
 }
 
+do_audit() {  # H-21 A1 / A3 and H-22 B1-B4 (registered 3c48cbc before any RoboMME data was read)
+  X "cd $R && git -c safe.directory='*' pull -q --ff-only origin memory2" > /dev/null 2>&1
+  X "cp $R/scripts/robomme/robomme_audit16.py $R/src/fastwam/fullft/robomme_events_v4.py $V/tools/" || fail "copy the audit's code inside $C"
+  say "audit: code $(X "git -c safe.directory='*' -C $R log --oneline -1" | cut -c1-60); 16 tasks, one process each (CPU)"
+  docker run --rm $VF $IMG uv run --no-sync python $V/tools/robomme_audit16.py --data $V/data --out $V/audit \
+    > $H/AUDIT16.log 2>&1 || { tail -n 25 $H/AUDIT16.log; fail "audit (log $H/AUDIT16.log)"; }
+  grep "^\[audit16\]" $H/AUDIT16.log
+}
+
 step() {  # name, function: run unless its marker exists
   if [ -f $H/.done_$1 ]; then say "$1: done before ($(cat $H/.done_$1))"; return; fi
   say "===== $1"; $2; date '+%F %T' > $H/.done_$1
@@ -151,6 +162,7 @@ smoke) do_smoke;;
 volume) do_volume;;
 data) do_data;;
 inventory) do_inventory;;
+audit) [ -f $H/.done_data ] || fail "data not downloaded yet (all)"; do_audit;;
 status)
   for s in build smoke volume data inventory; do echo "$s: $(cat $H/.done_$s 2>/dev/null || echo not done)"; done
   docker image inspect $IMG --format '{{.Id}} {{.Size}}' 2>/dev/null || echo "no image $IMG"
