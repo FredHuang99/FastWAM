@@ -49217,6 +49217,17 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 
+- id: A40-RMB-version
+  lane: a40cpu
+  kind: shell
+  after: []
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "W-02 (4) / W-06: which RMBench code the A40 runs (sha256 of the task files against 06-xx / 7d1cdfc / 11-30 / HEAD), read-only"
+  command: "cd /workspace/FastWAM-memory2 && /opt/mwam/bin/python scripts/fullft/rmbench_version_check.py"
+  pass_if: "m['rc'] == 0"
+
+
 # 12-01 (Opus; plan v23 tonight-doc 6.5, diagnostics 16-18(a), described only; definitions and the expectations written
 # before are in diag_v23.py's docstring and Status 12.34; committed before any of their episodes). Order: after the new
 # runs' evaluations above (cards 28 / 33), d16 -> d17 -> d18(a).
