@@ -64,7 +64,7 @@ if [ ! -f $MB/.done_assets ]; then
   [ -d $MB/LIBERO/.git ] || git clone -q --depth 1 https://github.com/Lifelong-Robot-Learning/LIBERO.git $MB/LIBERO || fail "clone LIBERO"
   say "LIBERO (assets) at $(git -C $MB/LIBERO log --oneline -1 | cut -c1-60)"
   mkdir -p $A && cp -rn $MB/LIBERO/libero/libero/assets/. $A/ || fail "copy LIBERO assets"
-  HF_HUB_ENABLE_HF_TRANSFER=1 $MB/tools/bin/python -c "
+  HF_HUB_DISABLE_XET=1 $MB/tools/bin/python -c "
 from huggingface_hub import hf_hub_download
 print('[mb1] assets.zip ->', hf_hub_download('SunSeaLucky/MEMOBench', 'assets.zip', repo_type='dataset', local_dir='$MB/hf'))" || fail "download assets.zip"
   rm -rf $MB/assets_x && mkdir -p $MB/assets_x
@@ -76,13 +76,35 @@ print('[mb1] assets.zip ->', hf_hub_download('SunSeaLucky/MEMOBench', 'assets.zi
   cp -r $S/. $A/ || fail "overlay MEMOBench assets"
   done_ assets
 fi
+# 3b (12-16 21:5x, C2): assets.zip keeps its authors' absolute path (inspire/hdd/project/.../LIBERO-plus-0/assets/...),
+# so step 3 copied the "hdd" tree into the LIBERO assets instead of the asset groups. The asset root is the shortest
+# folder named "assets" inside the extracted zip; its groups go on top of LIBERO's; the misplaced "hdd" copy is moved
+# out to $MB/misplaced_hdd_<time> (not deleted).
+if [ ! -f $MB/.done_assets2 ]; then
+  [ -d $A/hdd ] && { mv $A/hdd $MB/misplaced_hdd_$(date +%s) && say "moved the misplaced hdd copy out of the LIBERO assets"; }
+  if [ -z "$(find $MB/assets_x -maxdepth 12 -type d -name assets 2>/dev/null | head -n 1)" ]; then
+    rm -rf $MB/assets_x && mkdir -p $MB/assets_x
+    $MB/tools/bin/python -c "import zipfile; zipfile.ZipFile('$MB/hf/assets.zip').extractall('$MB/assets_x')" || fail "extract assets.zip"
+  fi
+  S=$(find $MB/assets_x -maxdepth 12 -type d -name assets | awk '{print length($0), $0}' | sort -n | head -n 1 | cut -d' ' -f2-)
+  [ -n "$S" ] || fail "no assets folder inside assets.zip"
+  say "assets.zip asset root $S: $(ls $S | tr '\n' ' ')"
+  cp -r $S/. $A/ || fail "overlay MEMOBench assets"
+  done_ assets2
+fi
 say "LIBERO assets: $(ls $A | tr '\n' ' ') ($(du -sh $A | cut -f1))"
 
 # 4 data
 if [ ! -f $MB/.done_data ]; then
-  HF_HUB_ENABLE_HF_TRANSFER=1 $MB/tools/bin/python -c "
+  # 12-16 21:5x (C2): the first try failed in the Xet transfer ("CAS Client Error ... error sending request" to the
+  # HF CDN, 13:57) -> plain HTTP download (HF_HUB_DISABLE_XET=1, resumes a partial file), up to 5 tries, 2 min apart
+  for k in 1 2 3 4 5; do
+    HF_HUB_DISABLE_XET=1 $MB/tools/bin/python -c "
 from huggingface_hub import hf_hub_download
-print('[mb1] MEMOBench.zip ->', hf_hub_download('SunSeaLucky/MEMOBench', 'MEMOBench.zip', repo_type='dataset', local_dir='$MB/hf'))" || fail "download MEMOBench.zip"
+print('[mb1] MEMOBench.zip ->', hf_hub_download('SunSeaLucky/MEMOBench', 'MEMOBench.zip', repo_type='dataset', local_dir='$MB/hf'))" 2>&1 | grep -v "FutureWarning\|warnings.warn" | tail -n 3
+    [ -s $MB/hf/MEMOBench.zip ] && break
+    say "download try $k failed"; [ $k = 5 ] && fail "download MEMOBench.zip"; sleep 120
+  done
   say "MEMOBench.zip $(du -sh $MB/hf/MEMOBench.zip | cut -f1); extracting"
   mkdir -p $MB/data && (cd $MB/data && $MB/tools/bin/python -c "import zipfile; z = zipfile.ZipFile('$MB/hf/MEMOBench.zip'); n = z.namelist(); print('[mb1] MEMOBench.zip:', len(n), 'entries; first', n[:8]); z.extractall('.')") || fail "extract"
   done_ data
