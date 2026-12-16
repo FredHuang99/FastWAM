@@ -1,0 +1,34 @@
+# W-05: how a NEW candidate enters the main-table rows (3 / 1 / 2), the component ladder or a new row compared with
+# others -- REGISTERED. Written and committed by Opus 12-17 ~03:0x BJ, before any seed-0 episode of the models below.
+# Source: the writing conversation's request W-05 (MemWAM_WriterRequests_v1_20261217.md v1.1), approved by the user
+# 12-17 02:42 ("新模型在种子 42 上挑、报种子 0"); it replaces writing-guide section 8's "evaluate new models directly on
+# seed 0, the user decides" (and H-39's registered line "之后新出的模型……直接按对齐后的设置评").
+#
+# Rule
+#   1. Two banks, 100 episodes each: the seed-42 bank (closed_loop/scenes_seed42_n100_<task>) and the seed-0 bank.
+#      Seed-0 bank = the official Mem-0 scene list where one exists (put_back_block, rearrange_blocks: our seed-0 bank is
+#      identical; swap_blocks, swap_T, observe_and_pickup: closed_loop/scenes_seed0_official_<task>, built by
+#      h39_step2.py officialbank from our bank's shared seeds + the H-39 step-two extras); otherwise our seed-0 bank
+#      under the official rule (battery_try, cover_blocks, blocks_ranking_try, press_button).
+#   2. Choose on seed 42 only: the candidate's seed-42 success count against the cell's current model's seed-42 count
+#      (row-wide models: the nine-task average). Evaluation settings (executed steps, denoising steps, which export
+#      epoch) are also chosen on seed 42 only, by E-38's rule (scenes 1-50; switch only with >= 8 more successes);
+#      settings already fixed for a cell stay (swap_T at 50 denoising steps for the joint9 family).
+#   3. Report: the chosen model's SEED-0 number goes to the main rows; its seed-42 number to appendix table 1b.
+#   4. Tie on seed 42: keep the current model.
+#   5. The seed-0 number is never used to choose. Both groups are reported to the user side by side once.
+#   6. Seed-0 evaluations are queued for the checkpoint each card already evaluates as its MAIN on seed 42 (they run
+#      in parallel, blind to the choice). Another export of the same run (e.g. e3 beside e5) gets its seed-0 evaluation
+#      only if it beats the MAIN export on seed 42 (it could not be chosen otherwise). This saves A40 hours and changes
+#      nothing in what is chosen.
+#   7. A registered verdict of a card (HELPS / NO HELP / UNCERTAIN against its own reference) keeps its own reading on
+#      seed 42; rule 2 only decides what enters the table.
+#
+# Applies now to
+#   - card 53 press_g1600 (MAIN e5; e3 described): press_button, current cell press_g400_s18 e10 = 51 (seed 42), 51 (seed 0).
+#   - obs_s1600_s18 e10 (described, old H200): observe_and_pickup, current cell obs_s1600 e10 = 89 (seed 42).
+#   - H-12 joint9g_s17 (e5; e3 exported): a NEW row (nine tasks, one model, generated scenes); compared with row 2
+#     (joint9 e30: 76.7 on seed 42, 78.0 on seed 0) and the others' lines 85.22 / 86.67 (W-07); e3 vs e5 chosen on
+#     seed 42. No second H-12 seed is trained (the new H200's four cards go to RoboMME's main model from 12-22).
+#   - every later model that is a candidate for those rows or the ladder.
+# Queue: gen_v25_tasks.py block w05 (closed_loop/w05s0, labels <run>_<ep>_s0); report w05_report.py.
