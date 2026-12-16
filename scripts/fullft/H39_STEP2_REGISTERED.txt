@@ -1,0 +1,45 @@
+# H-39 step two: re-score the seed-0 cells of three tasks on exactly the official Mem-0 scene list -- REGISTERED
+# Written and committed by Opus 12-17 ~02:2x BJ, BEFORE any of its episodes. Nothing below changes after this commit;
+# the result goes to outputs/fullft/H39_STEP2.json (A40) and scripts/fullft/H39_STEP2_RESULT.md.
+#
+# Why (user's words): 12-17 00:26 "如果不是，则需要对齐（官方setup优先），补测试（不需要重训，只测）"; 12-17 02:09
+# "可以补平" (after Opus reported the A40 check H39_SEEDS.json, 01:12: our seed-0 banks hold the same 100 seeds as the
+# official Mem-0 evaluation logs for put_back_block and rearrange_blocks, but only 97 for swap_blocks, 92 for swap_T,
+# 94 for observe_and_pickup; the other four tasks have no official log). The step-one table (2588754) did not foresee
+# a seed-LIST difference under the same rule and the same seed; this file is the rule for it.
+#
+# What
+#   Tasks: swap_blocks, swap_T, observe_and_pickup. Official list: scripts/fullft/h39_official_mem0_seeds.json.
+#   Cells (the rows compared with others; every model, setting and label exactly as in its original seed-0 run):
+#     swap_blocks         joint9_e30 (rows 3, 1, 2)            closed_loop/d24  label joint9_e30_s0       execute 8, 10 steps
+#     swap_T              swapT_g400_e10 (row 3, dagger)       closed_loop/d24  label swapT_g400_e10_s0   execute 8, 10 steps
+#     swap_T              joint9_e30, 50 denoising steps       closed_loop/d24  label joint9_e30_s50_s0   execute 8, 50 steps
+#                         (rows 1 and 2)
+#     observe_and_pickup  obs_s1600_e10 (row 3, dagger)        closed_loop/d19  label obs_s1600_e10_s0    execute 8, 10 steps
+#     observe_and_pickup  obs_arprop_e30 (row 1)               closed_loop/d24  label obs_arprop_e30_s0   execute 8, 10 steps
+#     observe_and_pickup  joint9_e30 (row 2)                   closed_loop/d24  label joint9_e30_s0       execute 8, 10 steps
+#   New episodes: only the official seeds that our bank lacks (3 + 8 + 6 seeds; 37 episodes over the six cells).
+#     Scene of a missing seed: task, seed, ordinal = its 0-based position in the official list (setup_demo's
+#     now_ep_num only names files: RMBench 7d1cdfc envs/_base_task.py), instruction = our bank's single instruction
+#     string for that task (checked to be one string). No expert check: the official list already passed it.
+#     Bank: closed_loop/scenes_seed0_offextra_<task>/<task>.json (h39_step2.py bank). Runs: closed_loop/h39b, label
+#     <original label>off. A40 (the machine type of the original seed-0 runs), default noise, MWAM_TEXT_SOURCE cache.
+#   Score of a cell on the official list = existing per-scene results (closed_loop/<folder>/<label>/on/<task>/seed_*)
+#     for the official seeds our bank shares + the new episodes for the official seeds it lacks. Our seeds that are not
+#     on the official list are dropped from the count.
+#
+# How the result is used (written now)
+#   1. The re-scored numbers replace the old seed-0 numbers of these cells in rows 3, 1 and 2 (main table, the
+#      no-generated-scenes row, the nine-task row); the averages and the 3 - 1 split are recomputed. The table note then
+#      says: put_back_block, swap_blocks, rearrange_blocks, swap_T, observe_and_pickup are scored on exactly the scenes
+#      of the official Mem-0 evaluation logs; the other four tasks on our bank under the official rule (no official log).
+#   2. Old and new numbers are reported to the user side by side once, then written back into the skeleton, the tables
+#      and the writing guide.
+#   3. FableQueue (from the step-one table): the main-table average moves by 3 points or more, or any cell's relation
+#      to "others' best" flips (ahead / tie / within one / behind).
+#   4. A scene that cannot be set up in our RMBench version (the episode ends in ERROR.json, no result.json): not
+#      counted as success or failure; the cell is reported over the scenes that ran, with that count, and the user is
+#      told. Not re-run, not replaced by another seed.
+#   5. A cell whose shared seeds lack a per-scene result (a missing result.json in the original folder): the same as 4,
+#      reported, never re-run silently.
+#   Untouched: the seed-42 group (appendix), the ablation ladder (seed 42), every other task's seed-0 number.
