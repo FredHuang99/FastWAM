@@ -60,6 +60,7 @@ if not (HERE / "events.py").exists():          # the launcher copies events.py, 
     raise SystemExit(f"no events.py next to {Path(__file__).name} (copy src/fastwam/fullft/events.py here)")
 events_mod = _module("events", "events.py")
 h5_events = _module("h5_events", "h5_events.py")
+v4 = _module("robomme_events_v4", "robomme_events_v4.py") if (HERE / "robomme_events_v4.py").exists() else None
 
 
 def step_key(k: str):
@@ -129,15 +130,21 @@ def sha256(path: Path, block=1 << 24) -> str:
             h.update(b)
 
 
-def convert_episode(task: str, ep, size: int):
+def convert_episode(task: str, ep, size: int, keep_video: bool = False):
+    """keep_video (12-17, Fable's RoboMME decision v2 P-a / P-b): the conditioning-demonstration rows are KEPT, marked
+    is_video_demo, and get action_valid False (never a training target: at test time the environment, not the policy,
+    acts there; action_recorded keeps whether the recorder wrote an action); the events are rule v4
+    (robomme_events_v4.detect_v4: finger width, height and horizontal turns, each tagged shown / done) over all rows.
+    Without it: the 11-23 behaviour, unchanged (demonstration rows skipped, rule-A command events)."""
     keys = sorted((k for k in ep.keys() if k.startswith("timestep_")), key=step_key)
     cols = {k: [] for k in ("front_rgb", "wrist_rgb", "joint_state", "gripper_state", "is_gripper_close", "eef_state",
                             "joint_action", "eef_action", "action_valid", "is_subgoal_boundary", "is_completed",
-                            "source_step")}
+                            "source_step", "is_video_demo", "action_recorded")}
     simple, grounded, skipped = [], [], 0
     for k in keys:
         ts = ep[k]
-        if flag(ts, "is_video_demo"):
+        demo = flag(ts, "is_video_demo")
+        if demo and not keep_video:
             skipped += 1
             continue
         obs, act = ts["obs"], ts["action"]
@@ -152,7 +159,9 @@ def convert_episode(task: str, ep, size: int):
         ok = ja is not None and ea is not None
         cols["joint_action"].append(ja if ja is not None else np.full(8, np.nan, np.float32))
         cols["eef_action"].append(ea if ea is not None else np.full(7, np.nan, np.float32))
-        cols["action_valid"].append(ok)
+        cols["action_valid"].append(ok and not demo)
+        cols["action_recorded"].append(ok)
+        cols["is_video_demo"].append(demo)
         cols["is_subgoal_boundary"].append(flag(ts, "is_subgoal_boundary"))
         cols["is_completed"].append(flag(ts, "is_completed"))
         cols["source_step"].append(step_key(k)[0])
@@ -166,14 +175,23 @@ def convert_episode(task: str, ep, size: int):
               for k, v in cols.items()}
     if size:
         arrays["front_rgb"], arrays["wrist_rgb"] = resize(arrays["front_rgb"], size), resize(arrays["wrist_rgb"], size)
-    # events: h5_events.py's reading (gripper command of the action; invalid action rows hold the last command)
+    if keep_video:
+        if v4 is None:
+            raise SystemExit("--keep-video needs robomme_events_v4.py next to this script")
+        width = v4.width_of(arrays["gripper_state"])
+        ev = v4.detect_v4(width, arrays["eef_state"][:, :3].astype(np.float64), arrays["is_video_demo"])
+        demo_rows = int(arrays["is_video_demo"].sum())
+        first_exec = int(np.argmax(~arrays["is_video_demo"])) if (~arrays["is_video_demo"]).any() else None
+    # events (without --keep-video): h5_events.py's reading (gripper command of the action; invalid rows hold the last)
     cmd, last = [], 1.0
     for ok, a in zip(arrays["action_valid"], arrays["joint_action"]):
         last = (float(a[7]) + 1.0) / 2.0 if ok else last
         cmd.append([last, 1.0])
     z = arrays["eef_state"][:, :3].astype(np.float64)
     pos = np.stack([z, np.zeros_like(z)], axis=1)
-    ev = events_mod.detect(np.asarray(cmd), pos, events_mod.EventRule())
+    if not keep_video:
+        ev = events_mod.detect(np.asarray(cmd), pos, events_mod.EventRule())
+        demo_rows, first_exec = 0, 0
     setup = ep["setup"]
     goals = [as_str(g) for g in np.reshape(np.asarray(setup["task_goal"][()], dtype=object), -1)] \
         if "task_goal" in setup else [""]
@@ -181,6 +199,7 @@ def convert_episode(task: str, ep, size: int):
             "seed": int(np.reshape(np.asarray(setup["seed"][()]), -1)[0]) if "seed" in setup else None,
             "difficulty": as_str(setup["difficulty"][()]) if "difficulty" in setup else "",
             "length": int(len(arrays["front_rgb"])), "skipped_video_demo_steps": skipped,
+            "kept_video_demo_rows": demo_rows, "first_exec_row": first_exec, "events_rule": "v4" if keep_video else "A",
             "invalid_action_rows": int((~arrays["action_valid"]).sum()),
             "simple_subgoal_runs": runs(simple), "grounded_subgoal_runs": runs(grounded)}
     return arrays, ev, meta
@@ -196,12 +215,15 @@ def main(argv=None):
     ap.add_argument("--size", type=int, default=0, help="0 = keep the recorded size; 224 = resize here")
     ap.add_argument("--commit", default="", help="the repository commit the script came from (logged)")
     ap.add_argument("--min-free-gb", type=float, default=20.0)
+    ap.add_argument("--keep-video", action="store_true",
+                    help="keep the conditioning-demonstration rows (is_video_demo, action_valid False) and write rule-v4 events")
     args = ap.parse_args(argv)
     data, out, metadata = Path(args.data), Path(args.out), Path(args.metadata)
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     identity = {"script_sha256": sha256(Path(__file__)), "commit": args.commit, "tasks": args.tasks, "size": args.size,
-                "limit": args.limit, "rule": str(events_mod.EventRule()), "sources": []}
+                "limit": args.limit, "keep_video": bool(args.keep_video),
+                "rule": str(v4.V4) if args.keep_video else str(events_mod.EventRule()), "sources": []}
     records = []
     for task in args.tasks:
         f = data / f"record_dataset_{task}.h5"
@@ -229,7 +251,7 @@ def main(argv=None):
                     meta = json.loads(js.read_text())
                     done += 1
                 else:
-                    arrays, ev, meta = convert_episode(task, h[k], args.size)
+                    arrays, ev, meta = convert_episode(task, h[k], args.size, args.keep_video)
                     meta["robomme_split"] = splits.get(meta["seed"], "unknown")
                     meta["events"] = ev
                     tmp = stem.with_suffix(".tmp.npz")
@@ -252,8 +274,9 @@ def main(argv=None):
                 if (i + 1) % 10 == 0 or i + 1 == len(eps):
                     print(f"[convert] {task}: {i + 1}/{len(eps)} episodes ({written} written, {done} already done); "
                           f"{time.time() - t0:.0f} s", flush=True)
-        (out / f"events_{task}.json").write_text(json.dumps({"rule": str(events_mod.EventRule()),
-                                                             "episodes": events}) + "\n")
+        rule_text = str(v4.V4) if args.keep_video else str(events_mod.EventRule())
+        (out / (f"events_v4_{task}.json" if args.keep_video else f"events_{task}.json")).write_text(
+            json.dumps({"rule": rule_text, "episodes": events}) + "\n")
         rows = [r for r in records if r["task"] == task]
         lengths = [r["length"] for r in rows]
         ns = {}
