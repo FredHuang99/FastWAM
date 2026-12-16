@@ -84,7 +84,9 @@ do_volume() {
   [ "${free:-0}" -ge 300 ] || fail "only ${free} GB free in $V (need >= 300)"
   local tag="probe_$(date +%s)_$$"
   X "echo $tag > $V/.probe" || fail "write the marker"
-  local got; got=$(docker run --rm $VF $IMG cat $V/.probe 2>&1)
+  # the image's entrypoint prints NVIDIA's CUDA banner first (12-17 00:12: the marker came back right after it), so
+  # only the last line counts
+  local got; got=$(docker run --rm $VF $IMG cat $V/.probe 2>&1 | tail -n 1)
   [ "$got" = "$tag" ] || fail "RoboMME's container does not see $V the way $C does (--volumes-from read: '$got')"
   say "RoboMME's container sees $V through --volumes-from $C"
 }
