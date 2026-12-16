@@ -528,11 +528,41 @@ def h12():
                      f"{PY} scripts/fullft/describe_pair.py h12_find observe_and_pickup h12:{run}_{ep} v21:obs_s1600_e10"))
     return "\n".join(out) + "\n"
 
+
+def h39b():
+    """H-39 step two (registered scripts/fullft/H39_STEP2_REGISTERED.txt, ed8957c; user 12-17 02:09 '可以补平'): the official
+    Mem-0 seeds our seed-0 bank lacks (3 + 8 + 6) for the six cells of rows 3 / 1 / 2, same checkpoints and settings as
+    their original seed-0 runs, A40, closed_loop/h39b, label <original label>off; report h39_step2.py report."""
+    why = "H-39 step two (registered ed8957c)"
+    cells = [("swap_blocks", "joint9_e30", "e30", "joint9_e30_s0", []),
+             ("swap_T", "swapT_g400_e10", "e10", "swapT_g400_e10_s0", []),
+             ("swap_T", "joint9_e30", "e30", "joint9_e30_s50_s0", ["--steps", "50"]),
+             ("observe_and_pickup", "obs_s1600_e10", "e10", "obs_s1600_e10_s0", []),
+             ("observe_and_pickup", "obs_arprop_e30", "e30", "obs_arprop_e30_s0", []),
+             ("observe_and_pickup", "joint9_e30", "e30", "joint9_e30_s0", [])]
+    out = ["# " + "-" * 115,
+           "# 12-17 (Opus; H-39 step two, registered ed8957c): the official Mem-0 scene list for swap_blocks / swap_T /",
+           "# observe_and_pickup; only the missing official seeds are run, the shared ones reuse closed_loop/d24 and d19.", ""]
+    out.append(shell("A40-H39b-bank", [], f"{why}: bank of the official seeds our seed-0 bank lacks (h39_step2.py bank)",
+                     "cd /workspace/FastWAM-memory2 && " + PY + " scripts/fullft/h39_step2.py bank"))
+    runs = []
+    for task, model, ep, label, extra in cells:
+        tid = f"A40-H39b-{label}-{task}"
+        runs.append(tid)
+        txt = loop(tid, ["A40-H39b-bank"], f"{why}: {model} on {task}, official seeds missing from our seed-0 bank, "
+                   f"execute 8{' and 50 denoising steps' if extra else ''} (as its original seed-0 run {label})",
+                   f"{EXP}/{model}/export_{ep}.pt", label + "off", task, ["--execute", "8"] + extra + ["--limit", "100"],
+                   "closed_loop/h39b", timeout=6)
+        out.append(txt.replace(f"closed_loop/scenes_seed42_n100_{task}", f"closed_loop/scenes_seed0_offextra_{task}"))
+    out.append(shell("A40-H39b-report", runs, f"{why}: report (rows 3 / 1 / 2 on the official list; FableQueue rule)",
+                     "cd /workspace/FastWAM-memory2 && " + PY + " scripts/fullft/h39_step2.py report"))
+    return "\n".join(out) + "\n"
+
 BLOCKS = {"h02": h02, "h12": h12, "e2b": lambda: e2("A40-E2b"),
           "c54b": lambda: c54("A40-v25b", "A40-V25b-C54", with_fetch=False, extra=shell("A40-C2-k-strata-c54b", ["A40-V25b-C54-report"], "paper skeleton H-02 table re-run with card 54's run (robomme_g400_arprop e3 / e5, described beside the three R2 arms)", "cd /workspace/FastWAM-memory2 && " + PY + " scripts/robomme/robomme_k_strata.py")),
           "e2c": lambda: e2("A40-E2c", first_after=["A40-E2b-report"]),
           "hfloop5": lambda: shell("A40-HF-autoprune-loop5", [], "hourly until 01-22 23:59: hf_usage.py then hf_prune_auto.py --finals (user 12-03 08:25; re-armed with the user's 12-17 01:13 OK to make room for RoboMME's caches); log outputs/fullft/HF_PRUNE_AUTO.log", "PRUNE_FINALS=1 PRUNE_END='2027-01-22 23:59' bash /workspace/FastWAM-memory2/scripts/fullft/hf_prune_auto_loop.sh", timeout=900) + "\n",
-          "h39s": lambda: shell("A40-H39-seedcheck", [], "H-39 step one: our evaluation-seed-0 banks vs the official Mem-0 evaluation's scene seeds (registered 2588754)", "cd /workspace/FastWAM-memory2 && " + PY + " scripts/fullft/h39_seedcheck.py") + "\n",
+          "h39b": h39b, "h39s": lambda: shell("A40-H39-seedcheck", [], "H-39 step one: our evaluation-seed-0 banks vs the official Mem-0 evaluation's scene seeds (registered 2588754)", "cd /workspace/FastWAM-memory2 && " + PY + " scripts/fullft/h39_seedcheck.py") + "\n",
           "c2k": lambda: shell("A40-C2-k-strata-now", [], "paper skeleton H-02 table re-run now (card 54 e5 PickXtimes in)", "cd /workspace/FastWAM-memory2 && " + PY + " scripts/robomme/robomme_k_strata.py") + "\n", "e2fix": e2fix, "e2diag": e2diag, "o18": o18, "h11": h11, "h17": h17, "g53": g53, "d25": d25, "e54": e54, "c54": c54, "n54": n54, "r54": r54, "e2": e2,
           "c53": lambda: press_card("press_g1600", 53, "new H200, 45 + 360 + 1260 scenes, 5 frame-epochs", ep="e5", ref_note="press_g400 e10 = 50", extra_ep="e3"),
           "c51": lambda: press_card("press_dense", 51, "new H200, recent frames (4, 8, 12, 16, 32)"),

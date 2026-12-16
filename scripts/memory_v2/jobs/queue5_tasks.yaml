@@ -47771,6 +47771,133 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 
+# -------------------------------------------------------------------------------------------------------------------
+# 12-17 (Opus; H-39 step two, registered ed8957c): the official Mem-0 scene list for swap_blocks / swap_T /
+# observe_and_pickup; only the missing official seeds are run, the shared ones reuse closed_loop/d24 and d19.
+
+- id: A40-H39b-bank
+  lane: a40cpu
+  kind: shell
+  after: []
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "H-39 step two (registered ed8957c): bank of the official seeds our seed-0 bank lacks (h39_step2.py bank)"
+  command: "cd /workspace/FastWAM-memory2 && cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/h39_step2.py bank"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H39b-joint9_e30_s0-swap_blocks
+  lane: a40
+  kind: closed_loop
+  after: [A40-H39b-bank]
+  requires_pass: [A40-H39b-bank]
+  need_mib: 30000
+  timeout_h: 6
+  hypothesis: "H-39 step two (registered ed8957c): joint9_e30 on swap_blocks, official seeds missing from our seed-0 bank, execute 8 (as its original seed-0 run joint9_e30_s0)"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_offextra_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100"]
+  output: closed_loop/h39b
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-H39b-swapT_g400_e10_s0-swap_T
+  lane: a40
+  kind: closed_loop
+  after: [A40-H39b-bank]
+  requires_pass: [A40-H39b-bank]
+  need_mib: 30000
+  timeout_h: 6
+  hypothesis: "H-39 step two (registered ed8957c): swapT_g400_e10 on swap_T, official seeds missing from our seed-0 bank, execute 8 (as its original seed-0 run swapT_g400_e10_s0)"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/swapT_g400_e10/export_e10.pt
+  label: swapT_g400_e10_s0off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_offextra_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--limit", "100"]
+  output: closed_loop/h39b
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-H39b-joint9_e30_s50_s0-swap_T
+  lane: a40
+  kind: closed_loop
+  after: [A40-H39b-bank]
+  requires_pass: [A40-H39b-bank]
+  need_mib: 30000
+  timeout_h: 6
+  hypothesis: "H-39 step two (registered ed8957c): joint9_e30 on swap_T, official seeds missing from our seed-0 bank, execute 8 and 50 denoising steps (as its original seed-0 run joint9_e30_s50_s0)"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s50_s0off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_offextra_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100"]
+  output: closed_loop/h39b
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-H39b-obs_s1600_e10_s0-observe_and_pickup
+  lane: a40
+  kind: closed_loop
+  after: [A40-H39b-bank]
+  requires_pass: [A40-H39b-bank]
+  need_mib: 30000
+  timeout_h: 6
+  hypothesis: "H-39 step two (registered ed8957c): obs_s1600_e10 on observe_and_pickup, official seeds missing from our seed-0 bank, execute 8 (as its original seed-0 run obs_s1600_e10_s0)"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
+  label: obs_s1600_e10_s0off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_offextra_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100"]
+  output: closed_loop/h39b
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-H39b-obs_arprop_e30_s0-observe_and_pickup
+  lane: a40
+  kind: closed_loop
+  after: [A40-H39b-bank]
+  requires_pass: [A40-H39b-bank]
+  need_mib: 30000
+  timeout_h: 6
+  hypothesis: "H-39 step two (registered ed8957c): obs_arprop_e30 on observe_and_pickup, official seeds missing from our seed-0 bank, execute 8 (as its original seed-0 run obs_arprop_e30_s0)"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_arprop_e30/export_e30.pt
+  label: obs_arprop_e30_s0off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_offextra_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100"]
+  output: closed_loop/h39b
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-H39b-joint9_e30_s0-observe_and_pickup
+  lane: a40
+  kind: closed_loop
+  after: [A40-H39b-bank]
+  requires_pass: [A40-H39b-bank]
+  need_mib: 30000
+  timeout_h: 6
+  hypothesis: "H-39 step two (registered ed8957c): joint9_e30 on observe_and_pickup, official seeds missing from our seed-0 bank, execute 8 (as its original seed-0 run joint9_e30_s0)"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt
+  label: joint9_e30_s0off
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_offextra_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100"]
+  output: closed_loop/h39b
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-H39b-report
+  lane: a40cpu
+  kind: shell
+  after: [A40-H39b-joint9_e30_s0-swap_blocks, A40-H39b-swapT_g400_e10_s0-swap_T, A40-H39b-joint9_e30_s50_s0-swap_T, A40-H39b-obs_s1600_e10_s0-observe_and_pickup, A40-H39b-obs_arprop_e30_s0-observe_and_pickup, A40-H39b-joint9_e30_s0-observe_and_pickup]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "H-39 step two (registered ed8957c): report (rows 3 / 1 / 2 on the official list; FableQueue rule)"
+  command: "cd /workspace/FastWAM-memory2 && cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/h39_step2.py report"
+  pass_if: "m['rc'] == 0"
+
+
 # 12-01 (Opus; plan v23 tonight-doc 6.5, diagnostics 16-18(a), described only; definitions and the expectations written
 # before are in diag_v23.py's docstring and Status 12.34; committed before any of their episodes). Order: after the new
 # runs' evaluations above (cards 28 / 33), d16 -> d17 -> d18(a).
