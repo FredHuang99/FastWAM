@@ -47760,6 +47760,17 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 
+- id: A40-HF-autoprune-loop5
+  lane: a40cpu
+  kind: shell
+  after: []
+  need_mib: 0
+  timeout_h: 900
+  hypothesis: "hourly until 01-22 23:59: hf_usage.py then hf_prune_auto.py --finals (user 12-03 08:25; re-armed with the user's 12-17 01:13 OK to make room for RoboMME's caches); log outputs/fullft/HF_PRUNE_AUTO.log"
+  command: "PRUNE_FINALS=1 PRUNE_END='2027-01-22 23:59' bash /workspace/FastWAM-memory2/scripts/fullft/hf_prune_auto_loop.sh"
+  pass_if: "m['rc'] == 0"
+
+
 # 12-01 (Opus; plan v23 tonight-doc 6.5, diagnostics 16-18(a), described only; definitions and the expectations written
 # before are in diag_v23.py's docstring and Status 12.34; committed before any of their episodes). Order: after the new
 # runs' evaluations above (cards 28 / 33), d16 -> d17 -> d18(a).
