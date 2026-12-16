@@ -1322,6 +1322,13 @@ attn_bench | | true
 # if the share memory adds differs from +16.5 % by more than 3 points, the paper takes these numbers). About 20-40 min.
 attn_bench2 | | true
 #
+# 12-17 (Opus; writer request W-04, user 03:06 "可以"): attn_bench3, a script run (scripts/gaas/script/attn_bench3): the
+# decision cost END TO END through online.decide_encoded in the steady state, with the separate history prefill (what
+# every evaluation ran) and with the batched one (FullModel.sample_prefetch; MWAM_PREFETCH); 0 / 1 / 3 / 8 / 16 / 32
+# frames, 10 and 5 steps, the record (arprop, 32 entries) at 3 frames. Reading in scripts/fullft/attn_bench3.py.
+# About 20-30 min on one H200. Submitted by hand: qsub -l walltime=02:00:00 -v RUN=attn_bench3,WALL_H=2 ...
+attn_bench3 | | true
+#
 # 12-16 (Opus; TaskPlan 10): relay_up_gen, a script run: put the generated caches only this machine holds (find-same
 # gen155 / gen600 / gen800b, swap_T g400, press_button g360) on the cache relay for the old H200 (obs_s1600_s18, and the
 # nine-task + generated second seed). Submitted as a plain run (RUN=relay_up_gen), walltime 6 h.

@@ -1,0 +1,5 @@
+# 12-17 (Opus; writer request W-04, user 03:06): one decision end to end through online.decide_encoded, steady state,
+# separate vs batched (prefetch) history prefill, on this H200. Descriptive; reading in scripts/fullft/attn_bench3.py.
+set -o pipefail
+cd /workspace/FastWAM-memory2
+PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/attn_bench3.py --out outputs/fullft/ATTN_BENCH3_h200n.json 2>&1 | tail -n 40

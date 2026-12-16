@@ -355,7 +355,11 @@ class FullModel(nn.Module):
             mixed = F.scaled_dot_product_attention(qh, heads(torch.cat((hk, k), 1)), heads(torch.cat((hv, v), 1)),
                                                    attn_mask=bias)
             g = self.hist_gate[layer].to(base.dtype).view(1, h, 1, 1)
-            base = base + g * (mixed - base)
+            rows = getattr(history, "rows", None)        # 12-17 W-04: rows of a batched prefill that see no history
+            if rows is None:
+                base = base + g * (mixed - base)
+            else:
+                base = base + (g * (mixed - base)) * rows.to(base.dtype).view(b, 1, 1, 1)
         return base.transpose(1, 2).reshape(b, s, w)
 
     def _joint_layer(self, layer, xv, xa, fv, fa, mv, ma, cv, cmv, ca, cma, mask, history):
@@ -493,9 +497,52 @@ class FullModel(nn.Module):
         if history == "auto":
             history = self.history(batch)
         keys, values, shared = self.prefill_current(batch, history)
+        return self._denoise(keys, values, shared, noise, steps, history)
+
+    def _denoise(self, keys, values, shared, noise, steps, history):
         actions = noise.to(shared[0].dtype).clone()
         timesteps, deltas = self.action_scheduler.build_inference_schedule(steps, noise.device, actions.dtype)
         for timestep, delta in zip(timesteps, deltas):
             v = self.velocity(actions, timestep.expand(len(actions)), (keys, values), shared, history)
             actions = self.action_scheduler.step(v.to(actions.dtype), delta, actions)
         return actions.float()
+
+    # ------------------------------------------------------------------ 12-17 W-04: batched prefill (serving only)
+    @torch.no_grad()
+    def prefill_current_and_frames(self, batch: dict, history: Optional[History], latent_f: torch.Tensor,
+                                   text_f: torch.Tensor, proprio_f: torch.Tensor):
+        """The current frame (row 0: its context with ledger / extra, its history) and m frames for the history cache
+        (rows 1..m: each alone, exactly what prefill_frames computes: text + proprio context, no history) in ONE pass
+        of the video expert. Rows 1..m are batched with row 0 only; their history term is multiplied by 0 (rows), so
+        they see no history. Batch size 1 only (online serving). Returns (keys, values, shared) of the current frame
+        as prefill_current, and per-layer frame keys / values [m, T, W] as prefill_frames."""
+        if self.attn_merge:
+            raise ValueError("prefill_current_and_frames: the exact-merge path (MWAM_ATTN_MERGE) is not supported")
+        if batch["latent"].shape[0] != 1:
+            raise ValueError("prefill_current_and_frames: one current frame (batch size 1)")
+        dtype = self._dtype()
+        c0, m0 = self.context(batch["text"].to(dtype), batch["proprio"], self.extra_feature(batch),
+                              self.ledger_input(batch), batch.get("ledger_slots"))
+        cf, mf = self.context(text_f.to(dtype), proprio_f)
+        m = int(latent_f.shape[0])
+        context = torch.cat((c0, cf.to(c0.dtype)), 0)
+        cmask = torch.cat((m0, mf), 0)
+        latent = torch.cat((batch["latent"].to(latent_f.device, latent_f.dtype), latent_f), 0)
+        hist = None
+        if history is not None:
+            def pad(x):
+                return torch.cat((x, x.new_zeros((m,) + tuple(x.shape[1:]))), 0)
+            hist = History([pad(k) for k in history.keys], [pad(v) for v in history.values], pad(history.valid))
+            hist.rows = torch.zeros(1 + m, dtype=torch.bool, device=latent.device)
+            hist.rows[0] = True
+        keys, values = self._prefill_with_context(latent, context, cmask, hist)
+        return ([k[:1] for k in keys], [v[:1] for v in values], (c0, m0),
+                [k[1:] for k in keys], [v[1:] for v in values])
+
+    @torch.no_grad()
+    def sample_prefetch(self, batch: dict, noise: torch.Tensor, steps: int, history: Optional[History],
+                        latent_f: torch.Tensor, text_f: torch.Tensor, proprio_f: torch.Tensor):
+        """sample() whose current-frame prefill also prefills m history frames for later decisions (one batched
+        pass); returns (actions, frame_keys, frame_values)."""
+        keys, values, shared, fk, fv = self.prefill_current_and_frames(batch, history, latent_f, text_f, proprio_f)
+        return self._denoise(keys, values, shared, noise, steps, history), fk, fv

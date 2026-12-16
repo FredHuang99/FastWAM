@@ -192,9 +192,13 @@ def mask_history(ids: List[int], current: int, mode: str) -> List[int]:
 @torch.no_grad()
 def decide_encoded(model: FullModel, rule: HistoryRule, cache: FrameCache, encoded: Dict[int, tuple], current: int,
                    text: torch.Tensor, noise: torch.Tensor, steps: int = 10, events: List[int] = (),
-                   ledger: Optional[tuple] = None) -> dict:
+                   ledger: Optional[tuple] = None, prefetch_next: Optional[int] = None) -> dict:
     """One decision from per-frame encodings: encoded[i] = (latent [48, 1, 24, 20], normalised proprio [14]).
-    events: the KNOWN event frames (lag applied); ledger (arprop): (features [S, F], valid [S]) of data.ledger_tensor."""
+    events: the KNOWN event frames (lag applied); ledger (arprop): (features [S, F], valid [S]) of data.ledger_tensor.
+    12-17 W-04 prefetch_next (None = exactly as before): the frame of the NEXT decision; the history frames it will
+    need that are already observed and not cached are prefilled in the same pass as this decision's current frame
+    (FullModel.sample_prefetch), so a steady-state decision runs no separate history prefill. A wrong guess only
+    leaves an unused cache entry; the next decision prefills anything still missing as before."""
     ids, positions = select(rule, current, events)
     hmask = os.environ.get("MWAM_HIST_MASK", "").strip().lower()    # 11-24 plan v20 2.4c: test-time frame masks
     if hmask:
@@ -220,9 +224,24 @@ def decide_encoded(model: FullModel, rule: HistoryRule, cache: FrameCache, encod
         batch.update(ledger=ledger[0][None].to(device), ledger_valid=ledger[1][None].to(device))
         if len(ledger) > 2 and ledger[2] is not None:                 # 12-01 card 42: per-task record size
             batch["ledger_slots"] = ledger[2][None].to(device)
-    actions = model.sample(batch, noise.to(device), steps, history)
+    ahead = []
+    if prefetch_next is not None and not hmask and not rule.zoom and not getattr(model, "attn_merge", False):
+        nids, _ = select(rule, int(prefetch_next), events)
+        ahead = [i for i in dict.fromkeys(nids) if i not in cache.kv and i in encoded and i <= current]
+    if ahead:
+        lat = torch.stack([encoded[i][0] for i in ahead]).to(device)
+        pro = torch.stack([encoded[i][1] for i in ahead]).to(device)
+        actions, fk, fv = model.sample_prefetch(batch, noise.to(device), steps, history, lat,
+                                                text.expand(len(ahead), -1, -1), pro)
+        for n, i in enumerate(ahead):
+            cache.kv[i] = ([k[n] for k in fk], [v[n] for v in fv])
+    else:
+        actions = model.sample(batch, noise.to(device), steps, history)
     cache.evict(keep_set(rule, current, events))
-    return {"normalised": actions[0], "ids": ids, "positions": positions}
+    out = {"normalised": actions[0], "ids": ids, "positions": positions}
+    if prefetch_next is not None:
+        out["prefetched"] = ahead
+    return out
 
 
 class FullPolicy:
@@ -387,6 +406,15 @@ def event_frames_off() -> bool:
     return raw == "off"
 
 
+def prefetch_on() -> bool:
+    """12-17 W-04 (serving speed, not a model change): MWAM_PREFETCH=1 batches the next decision's new history frame
+    into this decision's current-frame prefill; unset / 0 = exactly as before."""
+    raw = os.environ.get("MWAM_PREFETCH", "").strip()
+    if raw not in ("", "0", "1"):
+        raise ValueError(f"MWAM_PREFETCH must be unset, 0 or 1, got {raw!r}")
+    return raw == "1"
+
+
 def token_budget() -> int:
     """11-19 plan v15 E22b (test time): MWAM_BUDGET=K keeps only K memory tokens (ledger: the last K entries; clock:
     K samples spread uniformly over the elapsed time); unset / 0 = as trained."""
@@ -420,6 +448,7 @@ class FullSession:
         self.cache = FrameCache()
         self.text = self.instruction = self.seed = self.task = None
         self.decisions = 0
+        self.last_current: Optional[int] = None       # 12-17 W-04: the stride of MWAM_PREFETCH=1
         self.started = time.monotonic()
         self.hide_after: Optional[int] = None         # plan v17 T2b blind arm: set (and cleared) by ReplanDriver only
 
@@ -614,8 +643,12 @@ class FullSession:
             seed = seed_for(p.dense_cfg["seed"], self.seed, noise_frame, "closed-loop-noise" + (f"-{salt}" if salt else ""))
             noise = diagnostic_action_noise(seed).to(torch.bfloat16).float()      # [1, 32, 14] (11-11: was [None]-ed
                                                                                    # to [1, 1, 32, 14] and crashed)
+            nxt = None                                   # 12-17 W-04: MWAM_PREFETCH=1 (serving speed); unset = as before
+            if prefetch_on() and self.last_current is not None and current > self.last_current:
+                nxt = current + (current - self.last_current)
+            self.last_current = current
             out = decide_encoded(p.model, p.rule, self.cache, self.encoded, current, self.text, noise, self.steps,
-                                 known, ledger)
+                                 known, ledger, prefetch_next=nxt)
             raw = p.normaliser.denormalize(out["normalised"].float().cpu())
             actions = raw.clone()
             actions[:, [6, 13]] = actions[:, [6, 13]].clamp(0, 1)
@@ -629,6 +662,7 @@ class FullSession:
             "history_positions": out["positions"], "noise_seed": seed, "seconds": seconds,
             "normalized_actions": out["normalised"].float().cpu().tolist(), "actions_after_gripper_clip": actions.tolist(),
             "cached_frames": len(self.cache.kv), "events_known": known,
+            **({"prefetched": out["prefetched"]} if "prefetched" in out else {}),
             "ledger": [[int(e["frame"]), int(e["arm"]), e["kind"], int(e["confirmed"])] + ([int(e["ordinal"])] if "ordinal" in e else [])
                        for e in entries],
             "event_rule": [float(self.rule.event_delta), float(self.rule.event_min_path), int(self.rule.lag),

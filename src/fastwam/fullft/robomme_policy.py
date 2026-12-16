@@ -223,7 +223,7 @@ class RoboMMEPolicy:
     def decide(self, frames) -> List[List[float]]:
         import numpy as np
         from .history import select
-        from .online import decide_encoded, keep_set
+        from .online import decide_encoded, keep_set, prefetch_on
         if self.text is None:
             raise ValueError("decide before reset")
         got = [int(f["frame"]) for f, _, _ in frames]
@@ -242,7 +242,9 @@ class RoboMMEPolicy:
         self._encode(sorted(set(ids) | {current}))
         noise = noise_for(self.episode, current, self.action_dim, self.salt).to(torch.bfloat16).float()
         out = decide_encoded(self.model, self.rule, self.cache, self.encoded, current, self.text, noise, self.steps,
-                             known, ledger)
+                             known, ledger, prefetch_next=(current + int(self.execute)) if prefetch_on() else None)
+                                                       # 12-17 W-04: MWAM_PREFETCH=1 batches the next decision's new
+                                                       # history frame into this prefill; unset = exactly as before
         actions = self.norm.actions(out["normalised"])
         if not bool(torch.isfinite(actions).all()):
             raise ValueError("Non-finite action")
