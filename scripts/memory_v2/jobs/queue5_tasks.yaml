@@ -47749,6 +47749,17 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 
+- id: A40-H39-seedcheck
+  lane: a40cpu
+  kind: shell
+  after: []
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "H-39 step one: our evaluation-seed-0 banks vs the official Mem-0 evaluation's scene seeds (registered 2588754)"
+  command: "cd /workspace/FastWAM-memory2 && cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/h39_seedcheck.py"
+  pass_if: "m['rc'] == 0"
+
+
 # 12-01 (Opus; plan v23 tonight-doc 6.5, diagnostics 16-18(a), described only; definitions and the expectations written
 # before are in diag_v23.py's docstring and Status 12.34; committed before any of their episodes). Order: after the new
 # runs' evaluations above (cards 28 / 33), d16 -> d17 -> d18(a).

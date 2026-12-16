@@ -531,6 +531,7 @@ def h12():
 BLOCKS = {"h02": h02, "h12": h12, "e2b": lambda: e2("A40-E2b"),
           "c54b": lambda: c54("A40-v25b", "A40-V25b-C54", with_fetch=False, extra=shell("A40-C2-k-strata-c54b", ["A40-V25b-C54-report"], "paper skeleton H-02 table re-run with card 54's run (robomme_g400_arprop e3 / e5, described beside the three R2 arms)", "cd /workspace/FastWAM-memory2 && " + PY + " scripts/robomme/robomme_k_strata.py")),
           "e2c": lambda: e2("A40-E2c", first_after=["A40-E2b-report"]),
+          "h39s": lambda: shell("A40-H39-seedcheck", [], "H-39 step one: our evaluation-seed-0 banks vs the official Mem-0 evaluation's scene seeds (registered 2588754)", "cd /workspace/FastWAM-memory2 && " + PY + " scripts/fullft/h39_seedcheck.py") + "\n",
           "c2k": lambda: shell("A40-C2-k-strata-now", [], "paper skeleton H-02 table re-run now (card 54 e5 PickXtimes in)", "cd /workspace/FastWAM-memory2 && " + PY + " scripts/robomme/robomme_k_strata.py") + "\n", "e2fix": e2fix, "e2diag": e2diag, "o18": o18, "h11": h11, "h17": h17, "g53": g53, "d25": d25, "e54": e54, "c54": c54, "n54": n54, "r54": r54, "e2": e2,
           "c53": lambda: press_card("press_g1600", 53, "new H200, 45 + 360 + 1260 scenes, 5 frame-epochs", ep="e5", ref_note="press_g400 e10 = 50", extra_ep="e3"),
           "c51": lambda: press_card("press_dense", 51, "new H200, recent frames (4, 8, 12, 16, 32)"),
