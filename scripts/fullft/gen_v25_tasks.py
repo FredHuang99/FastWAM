@@ -261,21 +261,24 @@ def robomme_eval(tid, after, why, run, tag, task, salt="", cond=None, timeout=8,
 """
 
 
-def c54():
+def c54(P="A40-v25", V="A40-V25-C54", with_fetch=True, extra=""):
     """Card 54 (plan v25 5.3): robomme_g400_arprop e5 MAIN against R2's body record e20 on the A40 (one resident client:
-    every evaluation in one chain), the verdict, the pre-set r3 extension when due, e3 described."""
+    every evaluation in one chain), the verdict, the pre-set r3 extension when due, e3 described.
+    12-16 21:4x (C2): P / V = id prefixes, with_fetch=False reuses the fetched exports -> "c54b" re-runs the chain with
+    new ids: labels that already have a valid SUMMARY.json are skipped at once by robomme_eval_5090.sh; the three lost
+    to the presence check (e5 BinFill default / r2, e3 PickXtimes) run; reading unchanged (robomme_c54_verdict.py)."""
     run, card = "robomme_g400_arprop", "plan v25 card 54 robomme_g400_arprop (new H200; registered 12-13 above its line)"
-    V = "A40-V25-C54"
     VPY = f"{PY} scripts/robomme/robomme_c54_verdict.py"
     out = ["# " + "-" * 115,
            "# 12-13 (Opus; plan v25 card 54, user approved 12-12 14:38): robomme_g400_arprop on the A40 through the resident",
            "# RoboMME client (official test set, 50 episodes per task, execute 8, 1300 steps; one client = one chain). Verdict",
            "# robomme_c54_verdict.py against R2's body record e20 (synthetic-tested before any episode); pre-set r3 when due.", ""]
-    out.append(fetch(run, "e5", card))
+    if with_fetch:
+        out.append(fetch(run, "e5", card))
     chain, prev = [], [f"A40-fetch-{run}-e5"]
     for task in ("PickXtimes", "BinFill"):
         for salt in ("", "r2"):
-            tid = f"A40-v25-{run}-e5-{task}" + (f"-{salt}" if salt else "")
+            tid = f"{P}-{run}-e5-{task}" + (f"-{salt}" if salt else "")
             out.append(robomme_eval(tid, prev, f"{card} MAIN: e5 on {task}, noise {salt or 'default'}", run, "e5", task, salt))
             chain.append(tid)
             prev = [f"A40-fetch-{run}-e5", tid]
@@ -285,30 +288,33 @@ def c54():
     prev = [f"A40-fetch-{run}-e5", f"{V}-verdict"]
     ext = []
     for task in ("PickXtimes", "BinFill"):
-        tid = f"A40-v25r3-{run}-e5-{task}"
+        tid = f"{P}r3-{run}-e5-{task}"
         out.append(robomme_eval(tid, prev, f"card 54 pre-set extension: e5 on {task} with r3 (only when due)", run, "e5",
                                 task, "r3", cond=f"{VPY} --due r3 {task}"))
         ext.append(tid)
         prev = [f"A40-fetch-{run}-e5", tid]
-    tid = "A40-v25r3-robomme_r2_arprop-e20-BinFill"
+    tid = f"{P}r3-robomme_r2_arprop-e20-BinFill"
     out.append(robomme_eval(tid, prev, "card 54 pre-set extension: R2's body record e20 on BinFill with r3 (only when due "
                             "and not there)", "robomme_r2_arprop", "e20", "BinFill", "r3",
                             cond=f"{VPY} --due ref-r3 BinFill"))
     ext.append(tid)
     out.append(shell(f"{V}-ext-verdict", ext, "card 54 verdict after the pre-set extension (150 pairs where due)",
                      f"cd /workspace/FastWAM-memory2 && {VPY}"))
-    out.append(fetch(run, "e3", card))
+    if with_fetch:
+        out.append(fetch(run, "e3", card))
     prev = [f"A40-fetch-{run}-e3", tid]
     for task in ("PickXtimes", "BinFill"):
-        d = f"A40-v25-{run}-e3-{task}"
+        d = f"{P}-{run}-e3-{task}"
         out.append(robomme_eval(d, prev, f"{card} described: e3 on {task}, default noise", run, "e3", task))
         prev = [f"A40-fetch-{run}-e3", d]
     out.append(shell(f"{V}-report", [prev[1], f"{V}-ext-verdict"], "card 54 report with e3 described",
                      f"cd /workspace/FastWAM-memory2 && {VPY}"))
+    if extra:
+        out.append(extra)
     return "\n".join(out) + "\n"
 
 
-def e2(P="A40-E2"):
+def e2(P="A40-E2", first_after=()):
     """Paper prep E2 (12-15; registered in scripts/robomme/robomme_e2_verdict.py before any episode): null events on
     card 43's three arms (one chain: one resident client; robomme_eval_5090.sh also takes a lock against card 54's).
     12-16 (E2 fix step 2): P = the id prefix; "A40-E2b" regenerates the whole chain with new ids, the same labels (the
@@ -322,7 +328,7 @@ def e2(P="A40-E2"):
            "# reading registered in scripts/robomme/robomme_e2_verdict.py before any of these episodes. One chain (one",
            "# resident client); MAIN = PickXtimes x {pause, fidget} x {visible, hidden} x {default, r2}; then the verdict, the",
            "# pre-set r3 extension where due, BinFill described (default noise).", ""]
-    prev, chain = [], []
+    prev, chain = list(first_after), []   # 12-16 21:4x: E2c starts after E2b's report
 
     def add(arm, task, kind, vis, salt="", cond=None, why=""):
         nonlocal prev
@@ -522,7 +528,10 @@ def h12():
                      f"{PY} scripts/fullft/describe_pair.py h12_find observe_and_pickup h12:{run}_{ep} v21:obs_s1600_e10"))
     return "\n".join(out) + "\n"
 
-BLOCKS = {"h02": h02, "h12": h12, "e2b": lambda: e2("A40-E2b"), "e2fix": e2fix, "e2diag": e2diag, "o18": o18, "h11": h11, "h17": h17, "g53": g53, "d25": d25, "e54": e54, "c54": c54, "n54": n54, "r54": r54, "e2": e2,
+BLOCKS = {"h02": h02, "h12": h12, "e2b": lambda: e2("A40-E2b"),
+          "c54b": lambda: c54("A40-v25b", "A40-V25b-C54", with_fetch=False, extra=shell("A40-C2-k-strata-c54b", ["A40-V25b-C54-report"], "paper skeleton H-02 table re-run with card 54's run (robomme_g400_arprop e3 / e5, described beside the three R2 arms)", "cd /workspace/FastWAM-memory2 && " + PY + " scripts/robomme/robomme_k_strata.py")),
+          "e2c": lambda: e2("A40-E2c", first_after=["A40-E2b-report"]),
+          "c2k": lambda: shell("A40-C2-k-strata-now", [], "paper skeleton H-02 table re-run now (card 54 e5 PickXtimes in)", "cd /workspace/FastWAM-memory2 && " + PY + " scripts/robomme/robomme_k_strata.py") + "\n", "e2fix": e2fix, "e2diag": e2diag, "o18": o18, "h11": h11, "h17": h17, "g53": g53, "d25": d25, "e54": e54, "c54": c54, "n54": n54, "r54": r54, "e2": e2,
           "c53": lambda: press_card("press_g1600", 53, "new H200, 45 + 360 + 1260 scenes, 5 frame-epochs", ep="e5", ref_note="press_g400 e10 = 50", extra_ep="e3"),
           "c51": lambda: press_card("press_dense", 51, "new H200, recent frames (4, 8, 12, 16, 32)"),
           "c52": lambda: press_card("press_evframes", 52, "old H200 GPU0, history arev")}

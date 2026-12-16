@@ -3,7 +3,8 @@
 # (robomme_daemon.py in RoboMME's own image, started once by the user; it shares mwam5090's network namespace). A 5090
 # queue task (gpu1): no host step. The closed loop itself is robomme_closed_loop_5090.sh's (the same policy server and
 # the same client code, robomme_client.py, which the server hands to the resident stub); only the launch differs.
-#   1 the resident client is up (robomme_presence.py: its ping on port PORT+1 within 30 s), else stop
+#   1 the resident client is up (robomme_presence.py: its ping on port PORT+1 within 60 s, checked while holding the
+#     port's lock; 12-16), else wait and retry
 #   2 the export: CK, or RUN + TAG fetched from the relay (export_fetch.sh, sha256)
 #   3 the policy server with the job (task, dataset test, episodes, max_steps, label); the client connects, runs the
 #     episodes and sends each row back; the server writes outputs/robomme/closed_loop/<LABEL>/episodes.jsonl,
@@ -18,9 +19,9 @@ PY=/opt/mwam/bin/python
 TASK=${TASK:-PickXtimes}; EPISODES=${EPISODES:-}; MAXSTEPS=${MAXSTEPS:-1300}; EXECUTE=${EXECUTE:-8}; PORT=${PORT:-47613}
 say() { echo "[robomme-eval] $(TZ=Asia/Shanghai date '+%F %T') $*"; }
 say "checkout $(git -c safe.directory='*' log --oneline -1 | cut -c1-60); GPU ${GPU:-?}"
-$PY scripts/robomme/robomme_presence.py --port $((PORT + 1)) --wait 30 \
-  || { say "the resident RoboMME client is not up (no ping on port $((PORT + 1)) in 30 s): the user starts it on the host (Status 13.7)"; exit 1; }
-say "resident client is up"
+# 12-16 21:4x (C2): the presence check moved inside the port's lock (below). Before, a second evaluation checked while
+# the client was busy with the first one (a busy client sends no ping), got no ping and stopped: 7 evaluations lost
+# their 3 attempts on 12-16 this way (card 54's BinFill e5 among them).
 if [ -z "${CK:-}" ]; then
   RUN=${RUN:?CK or RUN + TAG}; TAG=${TAG:?TAG}
   RUN=$RUN TAG=$TAG POLL=60 bash scripts/fullft/export_fetch.sh || { say "export $RUN $TAG not fetched"; exit 1; }
@@ -82,6 +83,16 @@ while :; do
     sleep 300
   done
   rm -f $WANT
+  # the client is idle now (no other evaluation holds the port): it pings every 10 s; none within 60 s = it is down ->
+  # release the port, wait 15 min, retry (within WAIT_CLIENT_H), as for a client-level failure
+  if ! $PY scripts/robomme/robomme_presence.py --port $((PORT + 1)) --wait 60; then
+    flock -u 9
+    say "the resident RoboMME client is not up (no ping on port $((PORT + 1)) in 60 s while the port is free; on the A40 host: docker restart mwam_robomme_a40)"
+    [ $(( $(date +%s) - T0 )) -ge $(( WAIT_CLIENT_H * 3600 )) ] && { say "no client after $WAIT_CLIENT_H h: stop"; exit 1; }
+    for k in 1 2 3; do sleep 300; say "waiting 15 min for the resident client (try $try)"; done
+    try=$((try + 1)); continue
+  fi
+  say "resident client is up"
   env ${NOISE_SALT:+MWAM_NOISE_SALT=$NOISE_SALT} MWAM_RPC_KEY=mwam-robomme-resident CUDA_VISIBLE_DEVICES=${GPU:-1} PYTHONPATH=src \
     PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True $PY -m fastwam.fullft.robomme_policy --checkpoint "$CK" \
     --socket 127.0.0.1:$PORT --execute $EXECUTE --log $IN --job "$JOB" --accept-timeout 1200 > $IN/policy.log 2>&1
