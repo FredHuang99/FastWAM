@@ -32,6 +32,14 @@ import traceback
 from pathlib import Path
 
 START = {"PickXtimes": 9_000_000, "BinFill": 9_500_000}
+# 12-17 (Opus; Fable's RoboMME decision v2 item 10 / H-32: all 16 tasks, 400 kept each): the other 14 tasks start at
+# 7,000,000 + 100,000 k (k = position below), 100 seeds per episode slot (+ attempts 0..29) -> 7.0M-8.44M: above
+# RoboMME's train (1,000-25,900), val (1,010,000-1,164,901) and test (510,000-664,900) seeds, below card 54's 9.0M /
+# 9.5M ranges and the OOD-test seeds (34,104,114 and up; env_metadata at 582ab30). H-27 re-checks zero overlap.
+for _k, _t in enumerate(["SwingXtimes", "StopCube", "VideoUnmask", "VideoUnmaskSwap", "ButtonUnmask", "ButtonUnmaskSwap",
+                         "PickHighlight", "VideoRepick", "VideoPlaceButton", "VideoPlaceOrder", "MoveCube", "InsertPeg",
+                         "PatternLock", "RouteStick"]):
+    START[_t] = 7_000_000 + 100_000 * _k
 EP_BASE = 1000
 CYCLE = ("easy", "easy", "medium", "hard")
 MAX_SEED_ATTEMPTS = 30
