@@ -46639,6 +46639,483 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 
+# -------------------------------------------------------------------------------------------------------------------
+# 12-15 (Opus; paper prep E2): null events (Zhang & An 2611.14488's protocol) on card 43's three RoboMME arms;
+# reading registered in scripts/robomme/robomme_e2_verdict.py before any of these episodes. One chain (one
+# resident client); MAIN = PickXtimes x {pause, fidget} x {visible, hidden} x {default, r2}; then the verdict, the
+# pre-set r3 extension where due, BinFill described (default noise).
+
+- id: A40-E2b-clock-PickXtimes-pauseV
+  lane: a40
+  kind: shell
+  after: [A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: clock PickXtimes pauseV noise default"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_clock TAG=e20 TASK=PickXtimes LABEL=robomme_r2_clock_e20_PickXtimes_pauseV LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": true}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-clock-PickXtimes-pauseV-r2
+  lane: a40
+  kind: shell
+  after: [A40-E2b-clock-PickXtimes-pauseV, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: clock PickXtimes pauseV noise r2"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_clock TAG=e20 TASK=PickXtimes LABEL=robomme_r2_clock_e20_PickXtimes_pauseV_r2 NOISE_SALT=r2 LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": true}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-clock-PickXtimes-pauseH
+  lane: a40
+  kind: shell
+  after: [A40-E2b-clock-PickXtimes-pauseV-r2, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: clock PickXtimes pauseH noise default"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_clock TAG=e20 TASK=PickXtimes LABEL=robomme_r2_clock_e20_PickXtimes_pauseH LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": false}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-clock-PickXtimes-pauseH-r2
+  lane: a40
+  kind: shell
+  after: [A40-E2b-clock-PickXtimes-pauseH, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: clock PickXtimes pauseH noise r2"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_clock TAG=e20 TASK=PickXtimes LABEL=robomme_r2_clock_e20_PickXtimes_pauseH_r2 NOISE_SALT=r2 LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": false}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-arprop-PickXtimes-pauseV
+  lane: a40
+  kind: shell
+  after: [A40-E2b-clock-PickXtimes-pauseH-r2, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: arprop PickXtimes pauseV noise default"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=PickXtimes LABEL=robomme_r2_arprop_e20_PickXtimes_pauseV LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": true}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-arprop-PickXtimes-pauseV-r2
+  lane: a40
+  kind: shell
+  after: [A40-E2b-arprop-PickXtimes-pauseV, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: arprop PickXtimes pauseV noise r2"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=PickXtimes LABEL=robomme_r2_arprop_e20_PickXtimes_pauseV_r2 NOISE_SALT=r2 LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": true}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-arprop-PickXtimes-pauseH
+  lane: a40
+  kind: shell
+  after: [A40-E2b-arprop-PickXtimes-pauseV-r2, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: arprop PickXtimes pauseH noise default"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=PickXtimes LABEL=robomme_r2_arprop_e20_PickXtimes_pauseH LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": false}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-arprop-PickXtimes-pauseH-r2
+  lane: a40
+  kind: shell
+  after: [A40-E2b-arprop-PickXtimes-pauseH, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: arprop PickXtimes pauseH noise r2"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=PickXtimes LABEL=robomme_r2_arprop_e20_PickXtimes_pauseH_r2 NOISE_SALT=r2 LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": false}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-ar-PickXtimes-pauseV
+  lane: a40
+  kind: shell
+  after: [A40-E2b-arprop-PickXtimes-pauseH-r2, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: ar PickXtimes pauseV noise default"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_ar TAG=e20 TASK=PickXtimes LABEL=robomme_r2_ar_e20_PickXtimes_pauseV LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": true}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-ar-PickXtimes-pauseV-r2
+  lane: a40
+  kind: shell
+  after: [A40-E2b-ar-PickXtimes-pauseV, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: ar PickXtimes pauseV noise r2"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_ar TAG=e20 TASK=PickXtimes LABEL=robomme_r2_ar_e20_PickXtimes_pauseV_r2 NOISE_SALT=r2 LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": true}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-ar-PickXtimes-pauseH
+  lane: a40
+  kind: shell
+  after: [A40-E2b-ar-PickXtimes-pauseV-r2, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: ar PickXtimes pauseH noise default"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_ar TAG=e20 TASK=PickXtimes LABEL=robomme_r2_ar_e20_PickXtimes_pauseH LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": false}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-ar-PickXtimes-pauseH-r2
+  lane: a40
+  kind: shell
+  after: [A40-E2b-ar-PickXtimes-pauseH, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: ar PickXtimes pauseH noise r2"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_ar TAG=e20 TASK=PickXtimes LABEL=robomme_r2_ar_e20_PickXtimes_pauseH_r2 NOISE_SALT=r2 LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": false}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-clock-PickXtimes-fidgetV
+  lane: a40
+  kind: shell
+  after: [A40-E2b-ar-PickXtimes-pauseH-r2, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: clock PickXtimes fidgetV noise default"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_clock TAG=e20 TASK=PickXtimes LABEL=robomme_r2_clock_e20_PickXtimes_fidgetV LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"fidget\", \"at\": [48, 160], \"steps\": 100, \"amp\": 0.3, \"visible\": true}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-clock-PickXtimes-fidgetV-r2
+  lane: a40
+  kind: shell
+  after: [A40-E2b-clock-PickXtimes-fidgetV, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: clock PickXtimes fidgetV noise r2"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_clock TAG=e20 TASK=PickXtimes LABEL=robomme_r2_clock_e20_PickXtimes_fidgetV_r2 NOISE_SALT=r2 LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"fidget\", \"at\": [48, 160], \"steps\": 100, \"amp\": 0.3, \"visible\": true}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-clock-PickXtimes-fidgetH
+  lane: a40
+  kind: shell
+  after: [A40-E2b-clock-PickXtimes-fidgetV-r2, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: clock PickXtimes fidgetH noise default"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_clock TAG=e20 TASK=PickXtimes LABEL=robomme_r2_clock_e20_PickXtimes_fidgetH LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"fidget\", \"at\": [48, 160], \"steps\": 100, \"amp\": 0.3, \"visible\": false}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-clock-PickXtimes-fidgetH-r2
+  lane: a40
+  kind: shell
+  after: [A40-E2b-clock-PickXtimes-fidgetH, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: clock PickXtimes fidgetH noise r2"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_clock TAG=e20 TASK=PickXtimes LABEL=robomme_r2_clock_e20_PickXtimes_fidgetH_r2 NOISE_SALT=r2 LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"fidget\", \"at\": [48, 160], \"steps\": 100, \"amp\": 0.3, \"visible\": false}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-arprop-PickXtimes-fidgetV
+  lane: a40
+  kind: shell
+  after: [A40-E2b-clock-PickXtimes-fidgetH-r2, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: arprop PickXtimes fidgetV noise default"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=PickXtimes LABEL=robomme_r2_arprop_e20_PickXtimes_fidgetV LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"fidget\", \"at\": [48, 160], \"steps\": 100, \"amp\": 0.3, \"visible\": true}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-arprop-PickXtimes-fidgetV-r2
+  lane: a40
+  kind: shell
+  after: [A40-E2b-arprop-PickXtimes-fidgetV, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: arprop PickXtimes fidgetV noise r2"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=PickXtimes LABEL=robomme_r2_arprop_e20_PickXtimes_fidgetV_r2 NOISE_SALT=r2 LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"fidget\", \"at\": [48, 160], \"steps\": 100, \"amp\": 0.3, \"visible\": true}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-arprop-PickXtimes-fidgetH
+  lane: a40
+  kind: shell
+  after: [A40-E2b-arprop-PickXtimes-fidgetV-r2, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: arprop PickXtimes fidgetH noise default"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=PickXtimes LABEL=robomme_r2_arprop_e20_PickXtimes_fidgetH LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"fidget\", \"at\": [48, 160], \"steps\": 100, \"amp\": 0.3, \"visible\": false}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-arprop-PickXtimes-fidgetH-r2
+  lane: a40
+  kind: shell
+  after: [A40-E2b-arprop-PickXtimes-fidgetH, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: arprop PickXtimes fidgetH noise r2"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=PickXtimes LABEL=robomme_r2_arprop_e20_PickXtimes_fidgetH_r2 NOISE_SALT=r2 LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"fidget\", \"at\": [48, 160], \"steps\": 100, \"amp\": 0.3, \"visible\": false}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-ar-PickXtimes-fidgetV
+  lane: a40
+  kind: shell
+  after: [A40-E2b-arprop-PickXtimes-fidgetH-r2, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: ar PickXtimes fidgetV noise default"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_ar TAG=e20 TASK=PickXtimes LABEL=robomme_r2_ar_e20_PickXtimes_fidgetV LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"fidget\", \"at\": [48, 160], \"steps\": 100, \"amp\": 0.3, \"visible\": true}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-ar-PickXtimes-fidgetV-r2
+  lane: a40
+  kind: shell
+  after: [A40-E2b-ar-PickXtimes-fidgetV, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: ar PickXtimes fidgetV noise r2"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_ar TAG=e20 TASK=PickXtimes LABEL=robomme_r2_ar_e20_PickXtimes_fidgetV_r2 NOISE_SALT=r2 LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"fidget\", \"at\": [48, 160], \"steps\": 100, \"amp\": 0.3, \"visible\": true}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-ar-PickXtimes-fidgetH
+  lane: a40
+  kind: shell
+  after: [A40-E2b-ar-PickXtimes-fidgetV-r2, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: ar PickXtimes fidgetH noise default"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_ar TAG=e20 TASK=PickXtimes LABEL=robomme_r2_ar_e20_PickXtimes_fidgetH LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"fidget\", \"at\": [48, 160], \"steps\": 100, \"amp\": 0.3, \"visible\": false}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-ar-PickXtimes-fidgetH-r2
+  lane: a40
+  kind: shell
+  after: [A40-E2b-ar-PickXtimes-fidgetH, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: ar PickXtimes fidgetH noise r2"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_ar TAG=e20 TASK=PickXtimes LABEL=robomme_r2_ar_e20_PickXtimes_fidgetH_r2 NOISE_SALT=r2 LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"fidget\", \"at\": [48, 160], \"steps\": 100, \"amp\": 0.3, \"visible\": false}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-verdict
+  lane: a40cpu
+  kind: shell
+  after: [A40-E2b-ar-PickXtimes-fidgetH-r2]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: verdict at 100 pairs"
+  command: "cd /workspace/FastWAM-memory2 && cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_e2_verdict.py"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-clock-PickXtimes-pauseV-r3
+  lane: a40
+  kind: shell
+  after: [A40-E2b-verdict, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: pre-set extension r3, clock pause visible (only when due)"
+  command: "cd /workspace/FastWAM-memory2 && if cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_e2_verdict.py --due clock pause; then GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_clock TAG=e20 TASK=PickXtimes LABEL=robomme_r2_clock_e20_PickXtimes_pauseV_r3 NOISE_SALT=r3 LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": true}' bash scripts/robomme/robomme_eval_5090.sh; else echo not due; fi"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-arprop-PickXtimes-pauseV-r3
+  lane: a40
+  kind: shell
+  after: [A40-E2b-clock-PickXtimes-pauseV-r3, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: pre-set extension r3, arprop pause visible (only when due)"
+  command: "cd /workspace/FastWAM-memory2 && if cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_e2_verdict.py --due arprop pause; then GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=PickXtimes LABEL=robomme_r2_arprop_e20_PickXtimes_pauseV_r3 NOISE_SALT=r3 LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": true}' bash scripts/robomme/robomme_eval_5090.sh; else echo not due; fi"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-ar-PickXtimes-pauseV-r3
+  lane: a40
+  kind: shell
+  after: [A40-E2b-arprop-PickXtimes-pauseV-r3, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: pre-set extension r3, ar pause visible (only when due)"
+  command: "cd /workspace/FastWAM-memory2 && if cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_e2_verdict.py --due ar pause; then GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_ar TAG=e20 TASK=PickXtimes LABEL=robomme_r2_ar_e20_PickXtimes_pauseV_r3 NOISE_SALT=r3 LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": true}' bash scripts/robomme/robomme_eval_5090.sh; else echo not due; fi"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-clock-PickXtimes-fidgetV-r3
+  lane: a40
+  kind: shell
+  after: [A40-E2b-ar-PickXtimes-pauseV-r3, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: pre-set extension r3, clock fidget visible (only when due)"
+  command: "cd /workspace/FastWAM-memory2 && if cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_e2_verdict.py --due clock fidget; then GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_clock TAG=e20 TASK=PickXtimes LABEL=robomme_r2_clock_e20_PickXtimes_fidgetV_r3 NOISE_SALT=r3 LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"fidget\", \"at\": [48, 160], \"steps\": 100, \"amp\": 0.3, \"visible\": true}' bash scripts/robomme/robomme_eval_5090.sh; else echo not due; fi"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-arprop-PickXtimes-fidgetV-r3
+  lane: a40
+  kind: shell
+  after: [A40-E2b-clock-PickXtimes-fidgetV-r3, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: pre-set extension r3, arprop fidget visible (only when due)"
+  command: "cd /workspace/FastWAM-memory2 && if cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_e2_verdict.py --due arprop fidget; then GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=PickXtimes LABEL=robomme_r2_arprop_e20_PickXtimes_fidgetV_r3 NOISE_SALT=r3 LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"fidget\", \"at\": [48, 160], \"steps\": 100, \"amp\": 0.3, \"visible\": true}' bash scripts/robomme/robomme_eval_5090.sh; else echo not due; fi"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-ar-PickXtimes-fidgetV-r3
+  lane: a40
+  kind: shell
+  after: [A40-E2b-arprop-PickXtimes-fidgetV-r3, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: pre-set extension r3, ar fidget visible (only when due)"
+  command: "cd /workspace/FastWAM-memory2 && if cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_e2_verdict.py --due ar fidget; then GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_ar TAG=e20 TASK=PickXtimes LABEL=robomme_r2_ar_e20_PickXtimes_fidgetV_r3 NOISE_SALT=r3 LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"fidget\", \"at\": [48, 160], \"steps\": 100, \"amp\": 0.3, \"visible\": true}' bash scripts/robomme/robomme_eval_5090.sh; else echo not due; fi"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-clock-PickXtimes-none-r3
+  lane: a40
+  kind: shell
+  after: [A40-E2b-ar-PickXtimes-fidgetV-r3, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: pre-set extension, clock no event r3 (only when either clock cell is due and it is missing)"
+  command: "cd /workspace/FastWAM-memory2 && if ( cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_e2_verdict.py --due clock pause || cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_e2_verdict.py --due clock fidget ) && [ ! -s outputs/robomme/closed_loop/robomme_r2_clock_e20_PickXtimes_r3/SUMMARY.json ]; then GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_clock TAG=e20 TASK=PickXtimes LABEL=robomme_r2_clock_e20_PickXtimes_r3 NOISE_SALT=r3 LOW_PRIORITY=1 bash scripts/robomme/robomme_eval_5090.sh; else echo not due; fi"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-ext-verdict
+  lane: a40cpu
+  kind: shell
+  after: [A40-E2b-clock-PickXtimes-none-r3]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: verdict after the extension"
+  command: "cd /workspace/FastWAM-memory2 && cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_e2_verdict.py"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-clock-BinFill-pauseV
+  lane: a40
+  kind: shell
+  after: [A40-E2b-ext-verdict, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: BinFill described, clock pauseV"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_clock TAG=e20 TASK=BinFill LABEL=robomme_r2_clock_e20_BinFill_pauseV LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": true}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-clock-BinFill-pauseH
+  lane: a40
+  kind: shell
+  after: [A40-E2b-clock-BinFill-pauseV, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: BinFill described, clock pauseH"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_clock TAG=e20 TASK=BinFill LABEL=robomme_r2_clock_e20_BinFill_pauseH LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": false}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-arprop-BinFill-pauseV
+  lane: a40
+  kind: shell
+  after: [A40-E2b-clock-BinFill-pauseH, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: BinFill described, arprop pauseV"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=BinFill LABEL=robomme_r2_arprop_e20_BinFill_pauseV LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": true}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-arprop-BinFill-pauseH
+  lane: a40
+  kind: shell
+  after: [A40-E2b-arprop-BinFill-pauseV, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: BinFill described, arprop pauseH"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=BinFill LABEL=robomme_r2_arprop_e20_BinFill_pauseH LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": false}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-ar-BinFill-pauseV
+  lane: a40
+  kind: shell
+  after: [A40-E2b-arprop-BinFill-pauseH, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: BinFill described, ar pauseV"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_ar TAG=e20 TASK=BinFill LABEL=robomme_r2_ar_e20_BinFill_pauseV LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": true}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-ar-BinFill-pauseH
+  lane: a40
+  kind: shell
+  after: [A40-E2b-ar-BinFill-pauseV, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: BinFill described, ar pauseH"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_ar TAG=e20 TASK=BinFill LABEL=robomme_r2_ar_e20_BinFill_pauseH LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": false}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-clock-BinFill-fidgetV
+  lane: a40
+  kind: shell
+  after: [A40-E2b-ar-BinFill-pauseH, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: BinFill described, clock fidgetV"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_clock TAG=e20 TASK=BinFill LABEL=robomme_r2_clock_e20_BinFill_fidgetV LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"fidget\", \"at\": [48, 160], \"steps\": 100, \"amp\": 0.3, \"visible\": true}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-arprop-BinFill-fidgetV
+  lane: a40
+  kind: shell
+  after: [A40-E2b-clock-BinFill-fidgetV, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: BinFill described, arprop fidgetV"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=BinFill LABEL=robomme_r2_arprop_e20_BinFill_fidgetV LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"fidget\", \"at\": [48, 160], \"steps\": 100, \"amp\": 0.3, \"visible\": true}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-ar-BinFill-fidgetV
+  lane: a40
+  kind: shell
+  after: [A40-E2b-arprop-BinFill-fidgetV, A40-R2-presence, A40-robomme-eval-prep]
+  requires_pass: [A40-R2-presence, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 8
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: BinFill described, ar fidgetV"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_ar TAG=e20 TASK=BinFill LABEL=robomme_r2_ar_e20_BinFill_fidgetV LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"fidget\", \"at\": [48, 160], \"steps\": 100, \"amp\": 0.3, \"visible\": true}' bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-E2b-report
+  lane: a40cpu
+  kind: shell
+  after: [A40-E2b-ar-BinFill-fidgetV]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "paper prep E2 (user approved the plan 12-15 15:01), registered in robomme_e2_verdict.py: report with BinFill described"
+  command: "cd /workspace/FastWAM-memory2 && cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_e2_verdict.py"
+  pass_if: "m['rc'] == 0"
+
+
 # 12-01 (Opus; plan v23 tonight-doc 6.5, diagnostics 16-18(a), described only; definitions and the expectations written
 # before are in diag_v23.py's docstring and Status 12.34; committed before any of their episodes). Order: after the new
 # runs' evaluations above (cards 28 / 33), d16 -> d17 -> d18(a).

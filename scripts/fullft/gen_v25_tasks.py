@@ -308,9 +308,11 @@ def c54():
     return "\n".join(out) + "\n"
 
 
-def e2():
+def e2(P="A40-E2"):
     """Paper prep E2 (12-15; registered in scripts/robomme/robomme_e2_verdict.py before any episode): null events on
-    card 43's three arms (one chain: one resident client; robomme_eval_5090.sh also takes a lock against card 54's)."""
+    card 43's three arms (one chain: one resident client; robomme_eval_5090.sh also takes a lock against card 54's).
+    12-16 (E2 fix step 2): P = the id prefix; "A40-E2b" regenerates the whole chain with new ids, the same labels (the
+    first chain's 0-episode folders were moved to *_void0; the resident client had lost its renderer)."""
     VPY = f"{PY} scripts/robomme/robomme_e2_verdict.py"
     ev = {"pause": '{"kind": "pause", "at": [48, 160], "steps": 100, "visible": %s}',
           "fidget": '{"kind": "fidget", "at": [48, 160], "steps": 100, "amp": 0.3, "visible": %s}'}
@@ -326,7 +328,7 @@ def e2():
         nonlocal prev
         lc = f"{kind}{vis}" if kind else ""
         env = "LOW_PRIORITY=1" + ((" NULL_EVENT='" + ev[kind] % ("true" if vis == "V" else "false") + "'") if kind else "")
-        tid = f"A40-E2-{arm}-{task}-{lc or 'none'}" + (f"-{salt}" if salt else "")
+        tid = f"{P}-{arm}-{task}-{lc or 'none'}" + (f"-{salt}" if salt else "")
         out.append(robomme_eval(tid, prev, why or f"{why0}: {arm} {task} {lc or 'no event'} noise {salt or 'default'}",
                                 f"robomme_r2_{arm}", "e20", task, salt, cond=cond, label_cond=lc, env=env))
         prev = [tid]
@@ -338,8 +340,8 @@ def e2():
             for vis in ("V", "H"):
                 for salt in ("", "r2"):
                     add(arm, "PickXtimes", kind, vis, salt)
-    out.append(shell("A40-E2-verdict", prev, f"{why0}: verdict at 100 pairs", f"cd /workspace/FastWAM-memory2 && {VPY}"))
-    prev = ["A40-E2-verdict"]
+    out.append(shell(f"{P}-verdict", prev, f"{why0}: verdict at 100 pairs", f"cd /workspace/FastWAM-memory2 && {VPY}"))
+    prev = [f"{P}-verdict"]
     for kind in ("pause", "fidget"):
         for arm in ("clock", "arprop", "ar"):
             add(arm, "PickXtimes", kind, "V", "r3", cond=f"{VPY} --due {arm} {kind}",
@@ -350,14 +352,14 @@ def e2():
         cond=f"( {VPY} --due clock pause || {VPY} --due clock fidget ) && "
              "[ ! -s outputs/robomme/closed_loop/robomme_r2_clock_e20_PickXtimes_r3/SUMMARY.json ]",
         why=f"{why0}: pre-set extension, clock no event r3 (only when either clock cell is due and it is missing)")
-    out.append(shell("A40-E2-ext-verdict", prev, f"{why0}: verdict after the extension",
+    out.append(shell(f"{P}-ext-verdict", prev, f"{why0}: verdict after the extension",
                      f"cd /workspace/FastWAM-memory2 && {VPY}"))
-    prev = ["A40-E2-ext-verdict"]
+    prev = [f"{P}-ext-verdict"]
     for kind, vises in (("pause", ("V", "H")), ("fidget", ("V",))):
         for arm in ("clock", "arprop", "ar"):
             for vis in vises:
                 add(arm, "BinFill", kind, vis, why=f"{why0}: BinFill described, {arm} {kind}{vis}")
-    out.append(shell("A40-E2-report", prev, f"{why0}: report with BinFill described",
+    out.append(shell(f"{P}-report", prev, f"{why0}: report with BinFill described",
                      f"cd /workspace/FastWAM-memory2 && {VPY}"))
     return "\n".join(out) + "\n"
 
@@ -520,7 +522,7 @@ def h12():
                      f"{PY} scripts/fullft/describe_pair.py h12_find observe_and_pickup h12:{run}_{ep} v21:obs_s1600_e10"))
     return "\n".join(out) + "\n"
 
-BLOCKS = {"h02": h02, "h12": h12, "e2fix": e2fix, "e2diag": e2diag, "o18": o18, "h11": h11, "h17": h17, "g53": g53, "d25": d25, "e54": e54, "c54": c54, "n54": n54, "r54": r54, "e2": e2,
+BLOCKS = {"h02": h02, "h12": h12, "e2b": lambda: e2("A40-E2b"), "e2fix": e2fix, "e2diag": e2diag, "o18": o18, "h11": h11, "h17": h17, "g53": g53, "d25": d25, "e54": e54, "c54": c54, "n54": n54, "r54": r54, "e2": e2,
           "c53": lambda: press_card("press_g1600", 53, "new H200, 45 + 360 + 1260 scenes, 5 frame-epochs", ep="e5", ref_note="press_g400 e10 = 50", extra_ep="e3"),
           "c51": lambda: press_card("press_dense", 51, "new H200, recent frames (4, 8, 12, 16, 32)"),
           "c52": lambda: press_card("press_evframes", 52, "old H200 GPU0, history arev")}

@@ -30,7 +30,31 @@ fi
 LABEL=${LABEL:-$(basename "$(dirname "$CK")")_${TASK}}
 IN=$R/outputs/robomme/closed_loop/$LABEL
 mkdir -p $IN
-[ -s $IN/SUMMARY.json ] && { say "$LABEL already has SUMMARY.json: $(tr -d '\n ' < $IN/SUMMARY.json)"; exit 0; }
+# 12-16 (Opus; E2 fix step 2): a run in which no episode ran or the client reported a client-level error (a row with
+# episode -1: the environment could not be built, e.g. "vk::createInstanceUnique: ErrorIncompatibleDriver" when the
+# resident client's container has lost its renderer) is NOT a result: its folder is moved to <label>_void<time> (never
+# deleted) and the evaluation is retried every 15 min, for at most WAIT_CLIENT_H hours (default 6), so a chain does not
+# burn its attempts while the user restarts the client. An existing folder of that kind is moved the same way.
+WAIT_CLIENT_H=${WAIT_CLIENT_H:-6}
+client_failed() {   # exit 0 = the run in folder $1 is a client-level failure
+  $PY - "$1" <<'EOF'
+import json, sys
+from pathlib import Path
+d = Path(sys.argv[1])
+s = json.loads((d / "SUMMARY.json").read_text())
+rows = [json.loads(x) for x in open(d / "episodes.jsonl") if x.strip()] if (d / "episodes.jsonl").exists() else []
+sys.exit(0 if int(s.get("episodes") or 0) == 0 or any(r.get("episode") == -1 for r in rows) else 1)
+EOF
+}
+void_run() {
+  local v=${IN}_void$(date +%s)
+  mv $IN $v && mkdir -p $IN
+  say "CLIENT FAILURE in $LABEL ($(grep -h -o 'RuntimeError[^\\]*' $v/episodes.jsonl 2>/dev/null | head -n 1 | cut -c1-120)): moved to $v"
+}
+if [ -s $IN/SUMMARY.json ]; then
+  if client_failed $IN; then void_run
+  else say "$LABEL already has SUMMARY.json: $(tr -d '\n ' < $IN/SUMMARY.json)"; exit 0; fi
+fi
 rm -f $IN/episodes.jsonl
 # 12-15 (paper prep E2): NULL_EVENT (optional JSON, robomme_client.null_actions) goes into the job; unset = as before
 JOB=$($PY -c 'import json, sys; e = sys.argv[3].split(); j = {"task": sys.argv[1], "dataset": "test",
@@ -44,23 +68,32 @@ say "job $JOB; export $CK"
 # evaluation has announced that it is waiting (a .want file), so card 54's chain is not starved by E2's long chain
 exec 9> /tmp/robomme_eval_$PORT.lock
 WANT=/tmp/robomme_eval_$PORT.want.$$
-[ "${LOW_PRIORITY:-0}" = 1 ] || touch $WANT
+T0=$(date +%s); try=1
 while :; do
-  if [ "${LOW_PRIORITY:-0}" = 1 ] && ls /tmp/robomme_eval_$PORT.want.* > /dev/null 2>&1; then
-    say "low priority: a registered evaluation is waiting for port $PORT"
-  elif flock -n 9; then
-    break
-  else
-    say "waiting for the RoboMME client (another evaluation holds port $PORT)"
-  fi
-  sleep 300
+  [ "${LOW_PRIORITY:-0}" = 1 ] || touch $WANT
+  while :; do
+    if [ "${LOW_PRIORITY:-0}" = 1 ] && ls /tmp/robomme_eval_$PORT.want.* > /dev/null 2>&1; then
+      say "low priority: a registered evaluation is waiting for port $PORT"
+    elif flock -n 9; then
+      break
+    else
+      say "waiting for the RoboMME client (another evaluation holds port $PORT)"
+    fi
+    sleep 300
+  done
+  rm -f $WANT
+  env ${NOISE_SALT:+MWAM_NOISE_SALT=$NOISE_SALT} MWAM_RPC_KEY=mwam-robomme-resident CUDA_VISIBLE_DEVICES=${GPU:-1} PYTHONPATH=src \
+    PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True $PY -m fastwam.fullft.robomme_policy --checkpoint "$CK" \
+    --socket 127.0.0.1:$PORT --execute $EXECUTE --log $IN --job "$JOB" --accept-timeout 1200 > $IN/policy.log 2>&1
+  rc=$?
+  flock -u 9
+  grep "\[robomme-policy\]" $IN/policy.log | tail -n 8
+  [ $rc -eq 0 ] && [ -s $IN/SUMMARY.json ] || { say "FAILED (server exit $rc; $IN/policy.log)"; tail -n 20 $IN/policy.log; exit 1; }
+  client_failed $IN || break
+  void_run
+  [ $(( $(date +%s) - T0 )) -ge $(( WAIT_CLIENT_H * 3600 )) ] && { say "the resident client still fails after $WAIT_CLIENT_H h (try $try): stop"; exit 1; }
+  for k in 1 2 3; do sleep 300; say "waiting 15 min for the resident client to be fixed (try $try failed; on the A40 host: docker restart mwam_robomme_a40)"; done
+  try=$((try + 1))
 done
-rm -f $WANT
-env ${NOISE_SALT:+MWAM_NOISE_SALT=$NOISE_SALT} MWAM_RPC_KEY=mwam-robomme-resident CUDA_VISIBLE_DEVICES=${GPU:-1} PYTHONPATH=src \
-  PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True $PY -m fastwam.fullft.robomme_policy --checkpoint "$CK" \
-  --socket 127.0.0.1:$PORT --execute $EXECUTE --log $IN --job "$JOB" --accept-timeout 1200 > $IN/policy.log 2>&1
-rc=$?
-grep "\[robomme-policy\]" $IN/policy.log | tail -n 8
-[ $rc -eq 0 ] && [ -s $IN/SUMMARY.json ] || { say "FAILED (server exit $rc; $IN/policy.log)"; tail -n 20 $IN/policy.log; exit 1; }
 cp $IN/SUMMARY.json $F/ROBOMME_${LABEL}.json      # the results snapshot carries outputs/fullft/*.json
 say "SUMMARY $(tr -d '\n ' < $IN/SUMMARY.json)"
