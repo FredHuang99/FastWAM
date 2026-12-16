@@ -117,7 +117,7 @@ def main():
     nd = model.action.action_encoder.in_features if hasattr(model.action, "action_encoder") else 14
     noises = [torch.randn(1, 32, nd, generator=g).to(dev) for _ in range(a.warm + a.reps)]
 
-    def row(name, rule, steps, prefetch, mdl=model, ledger=None):
+    def row(name, rule, steps, prefetch, mdl, ledger=None):
         torch.cuda.empty_cache()
         torch.cuda.reset_peak_memory_stats()
         times, acts = episode(mdl, rule, encoded, text, noises, start, a.warm, a.reps, prefetch, steps, ledger)
@@ -130,12 +130,12 @@ def main():
 
     with torch.no_grad():
         for steps in (10, 5):
-            row(f"none_steps{steps}", rule_for(0), steps, False)
+            row(f"none_steps{steps}", rule_for(0), steps, False, model)
             for n in (frames if steps == 10 else [3]):
                 if not n:
                     continue
-                sep = row(f"separate_f{n}_steps{steps}", rule_for(n), steps, False)
-                pre = row(f"prefetch_f{n}_steps{steps}", rule_for(n), steps, True)
+                sep = row(f"separate_f{n}_steps{steps}", rule_for(n), steps, False, model)
+                pre = row(f"prefetch_f{n}_steps{steps}", rule_for(n), steps, True, model)
                 diff = max(float((x - y).abs().max()) for x, y in zip(sep, pre))
                 res["rows"][f"prefetch_f{n}_steps{steps}"]["max_abs_action_diff_vs_separate"] = round(diff, 5)
         base10 = res["rows"]["none_steps10"]["median_ms"]
@@ -143,7 +143,7 @@ def main():
         res["share"] = {k: round(100 * (v["median_ms"] / (base5 if k.endswith("steps5") else base10) - 1), 2)
                         for k, v in res["rows"].items() if not k.startswith("none")}
         # the full method's record: arprop, 32 entries, at 3 frames (prefetch and separate)
-        del model
+        del model, sep, pre
         torch.cuda.empty_cache()
         mp = load(a.arch, a.base, dev, "arprop")
         rule = rule_for(3, "arprop", 32)
@@ -151,7 +151,7 @@ def main():
         f = ledger_dim(32)
         ledger = (torch.randn(32, f, generator=g).to(dev), torch.ones(32, dtype=torch.bool, device=dev))
         for pf, name in ((False, "separate_f3_record32_steps10"), (True, "prefetch_f3_record32_steps10")):
-            row(name, rule, 10, pf, mdl=mp, ledger=ledger)
+            row(name, rule, 10, pf, mp, ledger=ledger)
             res["share"][name] = round(100 * (res["rows"][name]["median_ms"] / base10 - 1), 2)
     res["seconds"] = round(time.time() - t0)
     Path(a.out).write_text(json.dumps(res, indent=1) + "\n")
