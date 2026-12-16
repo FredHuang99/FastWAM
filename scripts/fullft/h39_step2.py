@@ -6,6 +6,9 @@ project imports, CPU.
   h39_step2.py bank     official seeds our seed-0 bank lacks -> closed_loop/scenes_seed0_offextra_<task>/<task>.json
                         (task, seed, ordinal = 0-based position in the official list, our bank's single instruction);
                         also writes outputs/fullft/H39_STEP2_BANK.json (missing / dropped seeds per task)
+  h39_step2.py officialbank   (W-05, registered 9f967c9) the official list as one bank per task:
+                        closed_loop/scenes_seed0_official_<task>/<task>.json = our bank's shared scenes + the extras,
+                        ordinal = 0-based position in the official list (100 scenes, checked)
   h39_step2.py report   per cell: score on our bank (old) and on the official list (new) = shared seeds' existing
                         results + the new episodes (closed_loop/h39b, label <label>off); rows 3 / 1 / 2 recomputed
                         -> outputs/fullft/H39_STEP2.json
@@ -102,6 +105,30 @@ def cmd_bank():
     (F / "H39_STEP2_BANK.json").write_text(json.dumps(summary, indent=1))
 
 
+def cmd_officialbank():
+    for task in TASKS:
+        off = official_seeds(task)
+        ours = {int(r["seed"]): r for r in bank_rows(task)}
+        extra_path = O / f"scenes_seed0_offextra_{task}" / f"{task}.json"
+        extra = {int(r["seed"]): r for r in json.loads(extra_path.read_text())["scenes"]}
+        rows = []
+        for i, seed in enumerate(off):
+            src = ours.get(seed) or extra.get(seed)
+            if src is None:
+                raise SystemExit(f"{task}: official seed {seed} is neither in our bank nor in the extras")
+            row = {k: src[k] for k in ("task", "seed", "instruction", "episode_info", "environment") if k in src}
+            row["ordinal"] = i
+            rows.append(row)
+        if len(rows) != 100 or len({r["seed"] for r in rows}) != 100:
+            raise SystemExit(f"{task}: official bank has {len(rows)} scenes")
+        out = O / f"scenes_seed0_official_{task}"
+        out.mkdir(parents=True, exist_ok=True)
+        (out / f"{task}.json").write_text(json.dumps({"scenes": rows, "complete": True,
+                                                       "source": "official Mem-0 evaluation log seeds (W-05)"}, indent=1))
+        print(f"[w05] {task:20s} official bank: 100 scenes, {sum(1 for r in rows if r['seed'] in ours)} from our bank, "
+              f"{sum(1 for r in rows if r['seed'] not in ours)} extras -> {out}", flush=True)
+
+
 def cmd_report():
     out = {"run": "H-39 step two (registered ed8957c): seed-0 cells re-scored on the official Mem-0 scene list",
            "cells": [], "rows": {}, "notes": []}
@@ -163,4 +190,4 @@ def cmd_report():
 
 
 if __name__ == "__main__":
-    {"bank": cmd_bank, "report": cmd_report}[sys.argv[1]]()
+    {"bank": cmd_bank, "officialbank": cmd_officialbank, "report": cmd_report}[sys.argv[1]]()

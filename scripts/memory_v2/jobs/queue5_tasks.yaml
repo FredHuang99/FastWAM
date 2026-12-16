@@ -47898,6 +47898,1325 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 
+# -------------------------------------------------------------------------------------------------------------------
+# 12-17 (Opus; W-05, registered 9f967c9): new candidates on the seed-0 bank (official list where one exists).
+
+- id: A40-W05-officialbank
+  lane: a40cpu
+  kind: shell
+  after: [A40-H39b-bank]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: official seed-0 banks (h39_step2.py officialbank)"
+  command: "cd /workspace/FastWAM-memory2 && cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/h39_step2.py officialbank"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-W05-press_g1600-e5-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-press_g1600-e5, A40-prep2-press_button]
+  requires_pass: [A40-fetch-press_g1600-e5, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: press_g1600_e5 on press_button, seed-0 bank 1-100; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g1600_e5/export_e5.pt
+  label: press_g1600_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-press_g1600-e5-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-press_g1600-e5, A40-prep2-press_button]
+  requires_pass: [A40-fetch-press_g1600-e5, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: press_g1600_e5 on press_button, seed-0 bank 1-100; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g1600_e5/export_e5.pt
+  label: press_g1600_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-press_g1600-e5-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-press_g1600-e5, A40-prep2-press_button]
+  requires_pass: [A40-fetch-press_g1600-e5, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: press_g1600_e5 on press_button, seed-0 bank 1-100; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g1600_e5/export_e5.pt
+  label: press_g1600_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-press_g1600-e5-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-press_g1600-e5, A40-prep2-press_button]
+  requires_pass: [A40-fetch-press_g1600-e5, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: press_g1600_e5 on press_button, seed-0 bank 1-100; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g1600_e5/export_e5.pt
+  label: press_g1600_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-press_g1600-e5-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-press_g1600-e5, A40-prep2-press_button]
+  requires_pass: [A40-fetch-press_g1600-e5, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: press_g1600_e5 on press_button, seed-0 bank 1-100; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g1600_e5/export_e5.pt
+  label: press_g1600_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-press_g1600-e5-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-press_g1600-e5, A40-prep2-press_button]
+  requires_pass: [A40-fetch-press_g1600-e5, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: press_g1600_e5 on press_button, seed-0 bank 1-100; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g1600_e5/export_e5.pt
+  label: press_g1600_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-press_g1600-e5-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-press_g1600-e5, A40-prep2-press_button]
+  requires_pass: [A40-fetch-press_g1600-e5, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: press_g1600_e5 on press_button, seed-0 bank 1-100; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g1600_e5/export_e5.pt
+  label: press_g1600_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-press_g1600-e5-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-press_g1600-e5, A40-prep2-press_button]
+  requires_pass: [A40-fetch-press_g1600-e5, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: press_g1600_e5 on press_button, seed-0 bank 1-100; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g1600_e5/export_e5.pt
+  label: press_g1600_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-press_g1600-e5-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-press_g1600-e5, A40-prep2-press_button]
+  requires_pass: [A40-fetch-press_g1600-e5, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: press_g1600_e5 on press_button, seed-0 bank 1-100; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g1600_e5/export_e5.pt
+  label: press_g1600_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-press_g1600-e5-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-press_g1600-e5, A40-prep2-press_button]
+  requires_pass: [A40-fetch-press_g1600-e5, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: press_g1600_e5 on press_button, seed-0 bank 1-100; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g1600_e5/export_e5.pt
+  label: press_g1600_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-obs_s1600_s18-e10-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-obs_s1600_s18-e10, A40-prep2-observe_and_pickup, A40-W05-officialbank]
+  requires_pass: [A40-fetch-obs_s1600_s18-e10, A40-prep2-observe_and_pickup, A40-W05-officialbank]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: obs_s1600_s18_e10 on observe_and_pickup, seed-0 bank 1-100; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_s18_e10/export_e10.pt
+  label: obs_s1600_s18_e10_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_official_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-obs_s1600_s18-e10-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-obs_s1600_s18-e10, A40-prep2-observe_and_pickup, A40-W05-officialbank]
+  requires_pass: [A40-fetch-obs_s1600_s18-e10, A40-prep2-observe_and_pickup, A40-W05-officialbank]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: obs_s1600_s18_e10 on observe_and_pickup, seed-0 bank 1-100; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_s18_e10/export_e10.pt
+  label: obs_s1600_s18_e10_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_official_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-obs_s1600_s18-e10-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-obs_s1600_s18-e10, A40-prep2-observe_and_pickup, A40-W05-officialbank]
+  requires_pass: [A40-fetch-obs_s1600_s18-e10, A40-prep2-observe_and_pickup, A40-W05-officialbank]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: obs_s1600_s18_e10 on observe_and_pickup, seed-0 bank 1-100; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_s18_e10/export_e10.pt
+  label: obs_s1600_s18_e10_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_official_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-obs_s1600_s18-e10-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-obs_s1600_s18-e10, A40-prep2-observe_and_pickup, A40-W05-officialbank]
+  requires_pass: [A40-fetch-obs_s1600_s18-e10, A40-prep2-observe_and_pickup, A40-W05-officialbank]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: obs_s1600_s18_e10 on observe_and_pickup, seed-0 bank 1-100; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_s18_e10/export_e10.pt
+  label: obs_s1600_s18_e10_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_official_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-obs_s1600_s18-e10-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-obs_s1600_s18-e10, A40-prep2-observe_and_pickup, A40-W05-officialbank]
+  requires_pass: [A40-fetch-obs_s1600_s18-e10, A40-prep2-observe_and_pickup, A40-W05-officialbank]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: obs_s1600_s18_e10 on observe_and_pickup, seed-0 bank 1-100; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_s18_e10/export_e10.pt
+  label: obs_s1600_s18_e10_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_official_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-obs_s1600_s18-e10-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-obs_s1600_s18-e10, A40-prep2-observe_and_pickup, A40-W05-officialbank]
+  requires_pass: [A40-fetch-obs_s1600_s18-e10, A40-prep2-observe_and_pickup, A40-W05-officialbank]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: obs_s1600_s18_e10 on observe_and_pickup, seed-0 bank 1-100; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_s18_e10/export_e10.pt
+  label: obs_s1600_s18_e10_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_official_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-obs_s1600_s18-e10-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-obs_s1600_s18-e10, A40-prep2-observe_and_pickup, A40-W05-officialbank]
+  requires_pass: [A40-fetch-obs_s1600_s18-e10, A40-prep2-observe_and_pickup, A40-W05-officialbank]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: obs_s1600_s18_e10 on observe_and_pickup, seed-0 bank 1-100; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_s18_e10/export_e10.pt
+  label: obs_s1600_s18_e10_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_official_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-obs_s1600_s18-e10-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-obs_s1600_s18-e10, A40-prep2-observe_and_pickup, A40-W05-officialbank]
+  requires_pass: [A40-fetch-obs_s1600_s18-e10, A40-prep2-observe_and_pickup, A40-W05-officialbank]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: obs_s1600_s18_e10 on observe_and_pickup, seed-0 bank 1-100; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_s18_e10/export_e10.pt
+  label: obs_s1600_s18_e10_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_official_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-obs_s1600_s18-e10-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-obs_s1600_s18-e10, A40-prep2-observe_and_pickup, A40-W05-officialbank]
+  requires_pass: [A40-fetch-obs_s1600_s18-e10, A40-prep2-observe_and_pickup, A40-W05-officialbank]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: obs_s1600_s18_e10 on observe_and_pickup, seed-0 bank 1-100; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_s18_e10/export_e10.pt
+  label: obs_s1600_s18_e10_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_official_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-obs_s1600_s18-e10-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-obs_s1600_s18-e10, A40-prep2-observe_and_pickup, A40-W05-officialbank]
+  requires_pass: [A40-fetch-obs_s1600_s18-e10, A40-prep2-observe_and_pickup, A40-W05-officialbank]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: obs_s1600_s18_e10 on observe_and_pickup, seed-0 bank 1-100; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_s18_e10/export_e10.pt
+  label: obs_s1600_s18_e10_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_official_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-put_back_block-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on put_back_block, seed-0 bank 1-100; shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-put_back_block-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on put_back_block, seed-0 bank 1-100; shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-put_back_block-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on put_back_block, seed-0 bank 1-100; shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-put_back_block-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on put_back_block, seed-0 bank 1-100; shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-put_back_block-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on put_back_block, seed-0 bank 1-100; shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_put_back_block]
+  tasks: [put_back_block]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-swap_blocks-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on swap_blocks, seed-0 bank 1-100; shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_official_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-swap_blocks-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on swap_blocks, seed-0 bank 1-100; shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_official_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-swap_blocks-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on swap_blocks, seed-0 bank 1-100; shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_official_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-swap_blocks-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on swap_blocks, seed-0 bank 1-100; shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_official_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-swap_blocks-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on swap_blocks, seed-0 bank 1-100; shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_official_swap_blocks]
+  tasks: [swap_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-rearrange_blocks-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on rearrange_blocks, seed-0 bank 1-100; shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-rearrange_blocks-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on rearrange_blocks, seed-0 bank 1-100; shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-rearrange_blocks-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on rearrange_blocks, seed-0 bank 1-100; shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-rearrange_blocks-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on rearrange_blocks, seed-0 bank 1-100; shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-rearrange_blocks-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-rearrange_blocks]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-rearrange_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on rearrange_blocks, seed-0 bank 1-100; shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_rearrange_blocks]
+  tasks: [rearrange_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-press_button-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-press_button]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on press_button, seed-0 bank 1-100; shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-press_button-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-press_button]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on press_button, seed-0 bank 1-100; shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-press_button-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-press_button]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on press_button, seed-0 bank 1-100; shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-press_button-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-press_button]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on press_button, seed-0 bank 1-100; shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-press_button-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-press_button]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-press_button]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on press_button, seed-0 bank 1-100; shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-blocks_ranking_try-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on blocks_ranking_try, seed-0 bank 1-100; shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-blocks_ranking_try-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on blocks_ranking_try, seed-0 bank 1-100; shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-blocks_ranking_try-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on blocks_ranking_try, seed-0 bank 1-100; shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-blocks_ranking_try-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on blocks_ranking_try, seed-0 bank 1-100; shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-blocks_ranking_try-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-blocks_ranking_try]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-blocks_ranking_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on blocks_ranking_try, seed-0 bank 1-100; shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_blocks_ranking_try]
+  tasks: [blocks_ranking_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-cover_blocks-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-cover_blocks]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-cover_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on cover_blocks, seed-0 bank 1-100; shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_cover_blocks]
+  tasks: [cover_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-cover_blocks-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-cover_blocks]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-cover_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on cover_blocks, seed-0 bank 1-100; shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_cover_blocks]
+  tasks: [cover_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-cover_blocks-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-cover_blocks]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-cover_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on cover_blocks, seed-0 bank 1-100; shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_cover_blocks]
+  tasks: [cover_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-cover_blocks-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-cover_blocks]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-cover_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on cover_blocks, seed-0 bank 1-100; shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_cover_blocks]
+  tasks: [cover_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-cover_blocks-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-cover_blocks]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-cover_blocks]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on cover_blocks, seed-0 bank 1-100; shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_cover_blocks]
+  tasks: [cover_blocks]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-battery_try-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-battery_try]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-battery_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on battery_try, seed-0 bank 1-100; shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_battery_try]
+  tasks: [battery_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-battery_try-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-battery_try]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-battery_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on battery_try, seed-0 bank 1-100; shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_battery_try]
+  tasks: [battery_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-battery_try-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-battery_try]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-battery_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on battery_try, seed-0 bank 1-100; shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_battery_try]
+  tasks: [battery_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-battery_try-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-battery_try]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-battery_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on battery_try, seed-0 bank 1-100; shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_battery_try]
+  tasks: [battery_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-battery_try-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-battery_try]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-battery_try]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on battery_try, seed-0 bank 1-100; shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_battery_try]
+  tasks: [battery_try]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-swap_T-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-swap_T]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on swap_T, seed-0 bank 1-100; shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_official_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "0/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-swap_T-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-swap_T]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on swap_T, seed-0 bank 1-100; shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_official_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "1/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-swap_T-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-swap_T]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on swap_T, seed-0 bank 1-100; shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_official_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "2/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-swap_T-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-swap_T]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on swap_T, seed-0 bank 1-100; shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_official_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "3/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-swap_T-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-swap_T]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-swap_T]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on swap_T, seed-0 bank 1-100; shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_official_swap_T]
+  tasks: [swap_T]
+  online_args: ["--execute", "8", "--steps", "50", "--limit", "100", "--shard", "4/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-observe_and_pickup-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-observe_and_pickup]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on observe_and_pickup, seed-0 bank 1-100; shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_official_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-observe_and_pickup-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-observe_and_pickup]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on observe_and_pickup, seed-0 bank 1-100; shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_official_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-observe_and_pickup-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-observe_and_pickup]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on observe_and_pickup, seed-0 bank 1-100; shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_official_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-observe_and_pickup-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-observe_and_pickup]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on observe_and_pickup, seed-0 bank 1-100; shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_official_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-joint9g_s17-e5-observe_and_pickup-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-observe_and_pickup]
+  requires_pass: [A40-fetch-joint9g_s17-e5, A40-W05-officialbank, A40-prep2-observe_and_pickup]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: joint9g_s17_e5 on observe_and_pickup, seed-0 bank 1-100; shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/joint9g_s17_e5/export_e5.pt
+  label: joint9g_s17_e5_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_official_observe_and_pickup]
+  tasks: [observe_and_pickup]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/5"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-report
+  lane: a40cpu
+  kind: shell
+  after: [A40-W05-press_g1600-e5-s0, A40-W05-press_g1600-e5-s1, A40-W05-press_g1600-e5-s2, A40-W05-press_g1600-e5-s3, A40-W05-press_g1600-e5-s4, A40-W05-press_g1600-e5-s5, A40-W05-press_g1600-e5-s6, A40-W05-press_g1600-e5-s7, A40-W05-press_g1600-e5-s8, A40-W05-press_g1600-e5-s9, A40-W05-obs_s1600_s18-e10-s0, A40-W05-obs_s1600_s18-e10-s1, A40-W05-obs_s1600_s18-e10-s2, A40-W05-obs_s1600_s18-e10-s3, A40-W05-obs_s1600_s18-e10-s4, A40-W05-obs_s1600_s18-e10-s5, A40-W05-obs_s1600_s18-e10-s6, A40-W05-obs_s1600_s18-e10-s7, A40-W05-obs_s1600_s18-e10-s8, A40-W05-obs_s1600_s18-e10-s9, A40-W05-joint9g_s17-e5-put_back_block-s0, A40-W05-joint9g_s17-e5-put_back_block-s1, A40-W05-joint9g_s17-e5-put_back_block-s2, A40-W05-joint9g_s17-e5-put_back_block-s3, A40-W05-joint9g_s17-e5-put_back_block-s4, A40-W05-joint9g_s17-e5-swap_blocks-s0, A40-W05-joint9g_s17-e5-swap_blocks-s1, A40-W05-joint9g_s17-e5-swap_blocks-s2, A40-W05-joint9g_s17-e5-swap_blocks-s3, A40-W05-joint9g_s17-e5-swap_blocks-s4, A40-W05-joint9g_s17-e5-rearrange_blocks-s0, A40-W05-joint9g_s17-e5-rearrange_blocks-s1, A40-W05-joint9g_s17-e5-rearrange_blocks-s2, A40-W05-joint9g_s17-e5-rearrange_blocks-s3, A40-W05-joint9g_s17-e5-rearrange_blocks-s4, A40-W05-joint9g_s17-e5-press_button-s0, A40-W05-joint9g_s17-e5-press_button-s1, A40-W05-joint9g_s17-e5-press_button-s2, A40-W05-joint9g_s17-e5-press_button-s3, A40-W05-joint9g_s17-e5-press_button-s4, A40-W05-joint9g_s17-e5-blocks_ranking_try-s0, A40-W05-joint9g_s17-e5-blocks_ranking_try-s1, A40-W05-joint9g_s17-e5-blocks_ranking_try-s2, A40-W05-joint9g_s17-e5-blocks_ranking_try-s3, A40-W05-joint9g_s17-e5-blocks_ranking_try-s4, A40-W05-joint9g_s17-e5-cover_blocks-s0, A40-W05-joint9g_s17-e5-cover_blocks-s1, A40-W05-joint9g_s17-e5-cover_blocks-s2, A40-W05-joint9g_s17-e5-cover_blocks-s3, A40-W05-joint9g_s17-e5-cover_blocks-s4, A40-W05-joint9g_s17-e5-battery_try-s0, A40-W05-joint9g_s17-e5-battery_try-s1, A40-W05-joint9g_s17-e5-battery_try-s2, A40-W05-joint9g_s17-e5-battery_try-s3, A40-W05-joint9g_s17-e5-battery_try-s4, A40-W05-joint9g_s17-e5-swap_T-s0, A40-W05-joint9g_s17-e5-swap_T-s1, A40-W05-joint9g_s17-e5-swap_T-s2, A40-W05-joint9g_s17-e5-swap_T-s3, A40-W05-joint9g_s17-e5-swap_T-s4, A40-W05-joint9g_s17-e5-observe_and_pickup-s0, A40-W05-joint9g_s17-e5-observe_and_pickup-s1, A40-W05-joint9g_s17-e5-observe_and_pickup-s2, A40-W05-joint9g_s17-e5-observe_and_pickup-s3, A40-W05-joint9g_s17-e5-observe_and_pickup-s4]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: report (w05_report.py report)"
+  command: "cd /workspace/FastWAM-memory2 && cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/w05_report.py report"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-W05-gate-press_g1600-e3
+  lane: a40cpu
+  kind: shell
+  after: [A40-v25-press_g1600-e3-press-s0, A40-v25-press_g1600-e3-press-s1, A40-v25-press_g1600-e3-press-s2, A40-v25-press_g1600-e3-press-s3, A40-v25-press_g1600-e3-press-s4, A40-v25-press_g1600-e3-press-s5, A40-v25-press_g1600-e3-press-s6, A40-v25-press_g1600-e3-press-s7, A40-v25-press_g1600-e3-press-s8, A40-v25-press_g1600-e3-press-s9, A40-v25-press_g1600-e5-press-s0, A40-v25-press_g1600-e5-press-s1, A40-v25-press_g1600-e5-press-s2, A40-v25-press_g1600-e5-press-s3, A40-v25-press_g1600-e5-press-s4, A40-v25-press_g1600-e5-press-s5, A40-v25-press_g1600-e5-press-s6, A40-v25-press_g1600-e5-press-s7, A40-v25-press_g1600-e5-press-s8, A40-v25-press_g1600-e5-press-s9]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: rule 6, exit 0 only if press_g1600 e3 beats e5 on seed 42"
+  command: "cd /workspace/FastWAM-memory2 && cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/w05_report.py gate-e3 press_g1600"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-W05-press_g1600-e3-s0
+  lane: a40
+  kind: closed_loop
+  after: [A40-W05-gate-press_g1600-e3, A40-fetch-press_g1600-e3]
+  requires_pass: [A40-W05-gate-press_g1600-e3, A40-fetch-press_g1600-e3]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: press_g1600_e3 on press_button, seed-0 bank 1-100; shard 0 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g1600_e3/export_e3.pt
+  label: press_g1600_e3_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "0/10"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-press_g1600-e3-s1
+  lane: a40
+  kind: closed_loop
+  after: [A40-W05-gate-press_g1600-e3, A40-fetch-press_g1600-e3]
+  requires_pass: [A40-W05-gate-press_g1600-e3, A40-fetch-press_g1600-e3]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: press_g1600_e3 on press_button, seed-0 bank 1-100; shard 1 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g1600_e3/export_e3.pt
+  label: press_g1600_e3_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "1/10"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-press_g1600-e3-s2
+  lane: a40
+  kind: closed_loop
+  after: [A40-W05-gate-press_g1600-e3, A40-fetch-press_g1600-e3]
+  requires_pass: [A40-W05-gate-press_g1600-e3, A40-fetch-press_g1600-e3]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: press_g1600_e3 on press_button, seed-0 bank 1-100; shard 2 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g1600_e3/export_e3.pt
+  label: press_g1600_e3_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "2/10"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-press_g1600-e3-s3
+  lane: a40
+  kind: closed_loop
+  after: [A40-W05-gate-press_g1600-e3, A40-fetch-press_g1600-e3]
+  requires_pass: [A40-W05-gate-press_g1600-e3, A40-fetch-press_g1600-e3]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: press_g1600_e3 on press_button, seed-0 bank 1-100; shard 3 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g1600_e3/export_e3.pt
+  label: press_g1600_e3_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "3/10"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-press_g1600-e3-s4
+  lane: a40
+  kind: closed_loop
+  after: [A40-W05-gate-press_g1600-e3, A40-fetch-press_g1600-e3]
+  requires_pass: [A40-W05-gate-press_g1600-e3, A40-fetch-press_g1600-e3]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: press_g1600_e3 on press_button, seed-0 bank 1-100; shard 4 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g1600_e3/export_e3.pt
+  label: press_g1600_e3_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "4/10"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-press_g1600-e3-s5
+  lane: a40
+  kind: closed_loop
+  after: [A40-W05-gate-press_g1600-e3, A40-fetch-press_g1600-e3]
+  requires_pass: [A40-W05-gate-press_g1600-e3, A40-fetch-press_g1600-e3]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: press_g1600_e3 on press_button, seed-0 bank 1-100; shard 5 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g1600_e3/export_e3.pt
+  label: press_g1600_e3_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "5/10"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-press_g1600-e3-s6
+  lane: a40
+  kind: closed_loop
+  after: [A40-W05-gate-press_g1600-e3, A40-fetch-press_g1600-e3]
+  requires_pass: [A40-W05-gate-press_g1600-e3, A40-fetch-press_g1600-e3]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: press_g1600_e3 on press_button, seed-0 bank 1-100; shard 6 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g1600_e3/export_e3.pt
+  label: press_g1600_e3_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "6/10"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-press_g1600-e3-s7
+  lane: a40
+  kind: closed_loop
+  after: [A40-W05-gate-press_g1600-e3, A40-fetch-press_g1600-e3]
+  requires_pass: [A40-W05-gate-press_g1600-e3, A40-fetch-press_g1600-e3]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: press_g1600_e3 on press_button, seed-0 bank 1-100; shard 7 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g1600_e3/export_e3.pt
+  label: press_g1600_e3_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "7/10"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-press_g1600-e3-s8
+  lane: a40
+  kind: closed_loop
+  after: [A40-W05-gate-press_g1600-e3, A40-fetch-press_g1600-e3]
+  requires_pass: [A40-W05-gate-press_g1600-e3, A40-fetch-press_g1600-e3]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: press_g1600_e3 on press_button, seed-0 bank 1-100; shard 8 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g1600_e3/export_e3.pt
+  label: press_g1600_e3_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "8/10"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-press_g1600-e3-s9
+  lane: a40
+  kind: closed_loop
+  after: [A40-W05-gate-press_g1600-e3, A40-fetch-press_g1600-e3]
+  requires_pass: [A40-W05-gate-press_g1600-e3, A40-fetch-press_g1600-e3]
+  need_mib: 30000
+  timeout_h: 12
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: press_g1600_e3 on press_button, seed-0 bank 1-100; shard 9 of 10"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/press_g1600_e3/export_e3.pt
+  label: press_g1600_e3_s0
+  modes: ["on"]
+  scenes: [closed_loop/scenes_seed0_n100_press_button]
+  tasks: [press_button]
+  online_args: ["--execute", "8", "--limit", "100", "--shard", "9/10"]
+  output: closed_loop/w05s0
+  env: {MWAM_TEXT_SOURCE: "cache"}
+
+- id: A40-W05-report-e3
+  lane: a40cpu
+  kind: shell
+  after: [A40-W05-press_g1600-e3-s0, A40-W05-press_g1600-e3-s1, A40-W05-press_g1600-e3-s2, A40-W05-press_g1600-e3-s3, A40-W05-press_g1600-e3-s4, A40-W05-press_g1600-e3-s5, A40-W05-press_g1600-e3-s6, A40-W05-press_g1600-e3-s7, A40-W05-press_g1600-e3-s8, A40-W05-press_g1600-e3-s9]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose: report with card 53 e3"
+  command: "cd /workspace/FastWAM-memory2 && cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/w05_report.py report"
+  pass_if: "m['rc'] == 0"
+
+
 # 12-01 (Opus; plan v23 tonight-doc 6.5, diagnostics 16-18(a), described only; definitions and the expectations written
 # before are in diag_v23.py's docstring and Status 12.34; committed before any of their episodes). Order: after the new
 # runs' evaluations above (cards 28 / 33), d16 -> d17 -> d18(a).

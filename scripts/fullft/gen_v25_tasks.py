@@ -558,11 +558,56 @@ def h39b():
                      "cd /workspace/FastWAM-memory2 && " + PY + " scripts/fullft/h39_step2.py report"))
     return "\n".join(out) + "\n"
 
+
+def w05():
+    """W-05 (registered scripts/fullft/W05_SELECTION_RULE_REGISTERED.txt, 9f967c9; user 12-17 02:42): seed-0 evaluations
+    of the new candidates (closed_loop/w05s0, labels <run>_<ep>_s0), blind to the choice, which is made on seed 42 only
+    (w05_report.py). The official seed-0 bank for swap_blocks / swap_T / observe_and_pickup first (h39_step2.py
+    officialbank); card 53's e3 only if it beats e5 on seed 42 (rule 6)."""
+    why = "W-05 (registered 9f967c9): seed-0 evaluation, never used to choose"
+    official = {"swap_blocks", "swap_T", "observe_and_pickup"}
+    bank = lambda t: (f"closed_loop/scenes_seed0_official_{t}" if t in official else f"closed_loop/scenes_seed0_n100_{t}")  # noqa: E731
+    out = ["# " + "-" * 115,
+           "# 12-17 (Opus; W-05, registered 9f967c9): new candidates on the seed-0 bank (official list where one exists).", ""]
+    out.append(shell("A40-W05-officialbank", ["A40-H39b-bank"], f"{why}: official seed-0 banks (h39_step2.py officialbank)",
+                     "cd /workspace/FastWAM-memory2 && " + PY + " scripts/fullft/h39_step2.py officialbank"))
+
+    def runs(prefix, after, run, ep, task, extra, n):
+        ck = f"{EXP}/{run}_{ep}/export_{ep}.pt"
+        tids = []
+        for k in range(n):
+            tid = f"{prefix}-s{k}"
+            tids.append(tid)
+            txt = loop(tid, after, f"{why}: {run}_{ep} on {task}, seed-0 bank 1-100; shard {k} of {n}", ck, f"{run}_{ep}_s0",
+                       task, ["--execute", "8"] + extra + ["--limit", "100", "--shard", f"{k}/{n}"], "closed_loop/w05s0")
+            out.append(txt.replace(f"closed_loop/scenes_seed42_n100_{task}", bank(task)))
+        return tids
+
+    allids = []
+    allids += runs("A40-W05-press_g1600-e5", ["A40-fetch-press_g1600-e5", "A40-prep2-press_button"], "press_g1600", "e5",
+                   "press_button", [], 10)
+    allids += runs("A40-W05-obs_s1600_s18-e10", ["A40-fetch-obs_s1600_s18-e10", "A40-prep2-observe_and_pickup",
+                   "A40-W05-officialbank"], "obs_s1600_s18", "e10", "observe_and_pickup", [], 10)
+    for t in ["put_back_block", "swap_blocks", "rearrange_blocks", "press_button", "blocks_ranking_try", "cover_blocks",
+              "battery_try", "swap_T", "observe_and_pickup"]:
+        pre = ["A40-fetch-joint9g_s17-e5", "A40-W05-officialbank"] + ([f"A40-prep2-{t}"] if t not in ("put_back_block", "swap_blocks") else [])
+        allids += runs(f"A40-W05-joint9g_s17-e5-{t}", pre, "joint9g_s17", "e5", t, ["--steps", "50"] if t == "swap_T" else [], 5)
+    out.append(shell("A40-W05-report", allids, f"{why}: report (w05_report.py report)",
+                     "cd /workspace/FastWAM-memory2 && " + PY + " scripts/fullft/w05_report.py report"))
+    e3_42 = [f"A40-v25-press_g1600-e3-press-s{k}" for k in range(10)] + [f"A40-v25-press_g1600-e5-press-s{k}" for k in range(10)]
+    out.append(shell("A40-W05-gate-press_g1600-e3", e3_42, f"{why}: rule 6, exit 0 only if press_g1600 e3 beats e5 on seed 42",
+                     "cd /workspace/FastWAM-memory2 && " + PY + " scripts/fullft/w05_report.py gate-e3 press_g1600"))
+    e3 = runs("A40-W05-press_g1600-e3", ["A40-W05-gate-press_g1600-e3", "A40-fetch-press_g1600-e3"], "press_g1600", "e3",
+              "press_button", [], 10)
+    out.append(shell("A40-W05-report-e3", e3, f"{why}: report with card 53 e3", "cd /workspace/FastWAM-memory2 && " + PY +
+                     " scripts/fullft/w05_report.py report"))
+    return "\n".join(out) + "\n"
+
 BLOCKS = {"h02": h02, "h12": h12, "e2b": lambda: e2("A40-E2b"),
           "c54b": lambda: c54("A40-v25b", "A40-V25b-C54", with_fetch=False, extra=shell("A40-C2-k-strata-c54b", ["A40-V25b-C54-report"], "paper skeleton H-02 table re-run with card 54's run (robomme_g400_arprop e3 / e5, described beside the three R2 arms)", "cd /workspace/FastWAM-memory2 && " + PY + " scripts/robomme/robomme_k_strata.py")),
           "e2c": lambda: e2("A40-E2c", first_after=["A40-E2b-report"]),
           "hfloop5": lambda: shell("A40-HF-autoprune-loop5", [], "hourly until 01-22 23:59: hf_usage.py then hf_prune_auto.py --finals (user 12-03 08:25; re-armed with the user's 12-17 01:13 OK to make room for RoboMME's caches); log outputs/fullft/HF_PRUNE_AUTO.log", "PRUNE_FINALS=1 PRUNE_END='2027-01-22 23:59' bash /workspace/FastWAM-memory2/scripts/fullft/hf_prune_auto_loop.sh", timeout=900) + "\n",
-          "h39b": h39b, "h39s": lambda: shell("A40-H39-seedcheck", [], "H-39 step one: our evaluation-seed-0 banks vs the official Mem-0 evaluation's scene seeds (registered 2588754)", "cd /workspace/FastWAM-memory2 && " + PY + " scripts/fullft/h39_seedcheck.py") + "\n",
+          "h39b": h39b, "w05": w05, "h39s": lambda: shell("A40-H39-seedcheck", [], "H-39 step one: our evaluation-seed-0 banks vs the official Mem-0 evaluation's scene seeds (registered 2588754)", "cd /workspace/FastWAM-memory2 && " + PY + " scripts/fullft/h39_seedcheck.py") + "\n",
           "c2k": lambda: shell("A40-C2-k-strata-now", [], "paper skeleton H-02 table re-run now (card 54 e5 PickXtimes in)", "cd /workspace/FastWAM-memory2 && " + PY + " scripts/robomme/robomme_k_strata.py") + "\n", "e2fix": e2fix, "e2diag": e2diag, "o18": o18, "h11": h11, "h17": h17, "g53": g53, "d25": d25, "e54": e54, "c54": c54, "n54": n54, "r54": r54, "e2": e2,
           "c53": lambda: press_card("press_g1600", 53, "new H200, 45 + 360 + 1260 scenes, 5 frame-epochs", ep="e5", ref_note="press_g400 e10 = 50", extra_ep="e3"),
           "c51": lambda: press_card("press_dense", 51, "new H200, recent frames (4, 8, 12, 16, 32)"),
