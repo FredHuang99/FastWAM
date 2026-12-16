@@ -7,7 +7,8 @@
 #     into a scratch folder if the links folder is gone), keys observe_and_pickup/gen_<seed> = the dense cache ids;
 #   swap_T g400: outputs/fullft/gen_swap_T/links/data (gen_<seed>.hdf5), as events_swap_T_g400.json (writer A) was;
 #   press_button g360: outputs/fullft/gen_press/links_dense_press_button_g360_v1/data (gen_pb_<seed>.hdf5).
-# Writes outputs/fullft/GEN_V3C_5090.json {tag: exit code}; exit 0 only when all five passed and are on the relay.
+# Also (12-16 13:2x) puts the three find-same generated caches on the cache relay (see below).
+# Writes outputs/fullft/GEN_V3C_5090.json {tag: exit code}; exit 0 only when all eight steps passed.
 set -u
 R=/workspace/FastWAM-memory2
 F=$R/outputs/fullft
@@ -27,6 +28,21 @@ links() {   # name, batch -> folder of gen_<seed>.hdf5 for a find-same batch
   echo $L/data
 }
 declare -A RC
+# 12-16 13:2x (user 13:17 "5090可以跑"): the new H200 no longer holds the find-same generated caches (its relay_up_gen
+# found no local folder; the relay copies were pruned 12-08) -> put them on the cache relay from here, where they were
+# built (gen_obs_5090.sh: $R/outputs/memory_v2/press/<name>); joint9g_s17 (new H200) and obs_s1600_s18 (old H200) fetch
+# them from the relay. A cache already on the relay is skipped; a missing local one is reported (exit code 1 at the end).
+HFPY=/opt/hf-tools/bin/python
+P=$R/outputs/memory_v2/press
+ON=$($HFPY scripts/fullft/cache_relay.py ls 2>/dev/null)
+for c in dense_observe_and_pickup_gen155_v1 dense_observe_and_pickup_gen600_v1 dense_observe_and_pickup_gen800b_v1; do
+  if echo "$ON" | grep -qx $c; then say "$c: already on the cache relay"; RC[put_$c]=0; continue; fi
+  if [ ! -f $P/$c/CACHE.json ]; then say "$c: no local cache ($P/$c)"; RC[put_$c]=1; continue; fi
+  say "$c: put ($(du -sh $P/$c | cut -f1))"
+  $HFPY scripts/fullft/cache_relay.py put $P/$c 2>&1 | tail -n 2
+  $HFPY scripts/fullft/cache_relay.py ls 2>/dev/null | grep -qx $c && { say "$c on the cache relay"; RC[put_$c]=0; } \
+    || { say "$c: UPLOAD FAILED"; RC[put_$c]=1; }
+done
 run() {     # task, tag, data folder
   local d=$3
   say "$1 $2: $(ls $d 2>/dev/null | wc -l) demos in $d"
