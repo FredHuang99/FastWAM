@@ -6,7 +6,9 @@ queue tasks gen_v25_tasks.py e2). Descriptive of trained models; nothing is retr
 
 Models: card 43's three R2 arms, one architecture, one recipe, the same data (PickXtimes + BinFill, LIBERO base, e20,
 new H200): ar (three frames: 0, t-16, t-32), arprop (three frames + the body record: gripper close / open and height
-events as text, no time stamp), clock (three frames + the elapsed step count). A40, the resident RoboMME client,
+events as text, no time stamp), clock (three frames + clock tokens: the joint readings of frames sampled uniformly
+over the elapsed time, each with a sinusoidal time stamp; history.py arclk -- 12-16 wording fix asked by the paper
+skeleton H-16, the earlier "elapsed step count" was wrong; nothing below changes). A40, the resident RoboMME client,
 RoboMME's 50 test episodes, execute 8, 1300 policy steps, noise default and MWAM_NOISE_SALT=r2 (100 pairs).
 Null events (robomme_client.null_actions; their protocol, Sec. 3 / A): at the first chunk boundary after policy steps
 48 and 160, 100 environment steps (5 s) of pause (hold the last ee_pose target) or fidget (the held target rotated
