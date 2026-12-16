@@ -55,8 +55,14 @@ do_build() {
   say "checked out $(git -C $H/robomme_benchmark log --oneline -1 | cut -c1-70)"
   if docker image inspect $IMG > /dev/null 2>&1; then say "$IMG exists"
   else
-    say "docker build $IMG (about 10-30 min)"
-    (cd $H/robomme_benchmark && docker build --ulimit nofile=$NOFILE -t $IMG . > $H/BUILD.log 2>&1) || { tail -n 25 $H/BUILD.log; fail "docker build (log $H/BUILD.log)"; }
+    # 12-16 23:25: the first build stopped at RoboMME's `apt-get update && apt-get install` (exit code 100) after ~5
+    # min of retries -- the build's own bridge network could not reach the package mirrors (most likely its DNS: Docker
+    # swaps a local resolver for public ones this network may block) while the host itself reaches GitHub. The build
+    # now uses the host's network; on a failure the apt error lines are printed first.
+    say "docker build $IMG with the host's network (about 10-30 min)"
+    (cd $H/robomme_benchmark && docker build --network host --ulimit nofile=$NOFILE -t $IMG . > $H/BUILD.log 2>&1) || {
+      grep -E "Err:|E: |W: |Temporary failure|Could not resolve|Failed to fetch|Unable to locate|Hash Sum" $H/BUILD.log | tail -n 12
+      tail -n 8 $H/BUILD.log; fail "docker build (log $H/BUILD.log)"; }
     say "built: $(docker image inspect $IMG --format '{{.Size}}' | awk '{printf "%.1f GB", $1/1e9}')"
   fi
 }
@@ -85,7 +91,7 @@ do_volume() {
 
 do_data() {
   say "listing the dataset's files"
-  docker run --rm $IMG uv run --no-sync python -c "from huggingface_hub import list_repo_files; print('\n'.join(list_repo_files('Yinpei/robomme_data_h5', repo_type='dataset')))" \
+  docker run --rm --network host $IMG uv run --no-sync python -c "from huggingface_hub import list_repo_files; print('\n'.join(list_repo_files('Yinpei/robomme_data_h5', repo_type='dataset')))" \
     > $H/REPO_FILES.txt 2> $H/REPO_FILES.err || { tail -n 5 $H/REPO_FILES.err; fail "cannot list Yinpei/robomme_data_h5"; }
   files=""; missing=""
   for t in $TASKS; do
@@ -95,7 +101,7 @@ do_data() {
   [ -z "$missing" ] || { cat $H/REPO_FILES.txt; fail "no archive for:$missing (file list above)"; }
   say "downloading 16 archives into $V/data ($(vfree) GB free)"
   for k in 1 2 3 4 5; do
-    docker run --rm $VF $IMG uv run --no-sync hf download Yinpei/robomme_data_h5 $files --repo-type dataset \
+    docker run --rm --network host $VF $IMG uv run --no-sync hf download Yinpei/robomme_data_h5 $files --repo-type dataset \
       --local-dir $V/data > $H/DOWNLOAD.log 2>&1 && break
     tail -n 3 $H/DOWNLOAD.log; say "download try $k failed"; [ $k = 5 ] && fail "download (log $H/DOWNLOAD.log)"; sleep 120
   done
