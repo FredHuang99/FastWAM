@@ -358,9 +358,19 @@ fi
 # then the old one is replaced): wait until the home has >= 160 GB free (up to 6 h). Nothing is deleted here.
 # 11-26: + 72 GB for every OTHER run of ours that is training now (metrics.jsonl written in the last 20 min): each of them
 # writes a 72 GB resume.pt.partial at its next save; four runs at once filled the home on 11-25 ~20:54 with 59 GB free.
+# 12-17 12:5x: a run that stops before its first resume checkpoint (schedule.stop_after below resume_every, 1000 in
+# base_2task.yaml: smoke_ddp2) writes no resume.pt, so it needs no room of its own (smoke_ddp2 128506 waited here with
+# 238 GB free against 256) and gets no walltime STOP below (STOP would make it save one and resubmit itself).
+SA=$(echo "$SETS" | grep -o 'schedule.stop_after=[0-9]*' | cut -d= -f2)
+RE=$(echo "$SETS" | grep -o 'schedule.resume_every=[0-9]*' | cut -d= -f2)
+NOSAVE=0; [ -n "$SA" ] && [ "$SA" -gt 0 ] && [ "$SA" -lt "${RE:-1000}" ] && NOSAVE=1
 for i in $(seq 1 36); do
   busy=$(find $F -mindepth 2 -maxdepth 2 -name metrics.jsonl -mmin -20 2>/dev/null | grep -v "/$RUN/metrics.jsonl" | wc -l)
-  need=$((72 * (busy + 1) + 40)); [ $need -lt 160 ] && need=160     # 11-26 18:05: 72 GB per run that may save at once + 40
+  if [ $NOSAVE = 1 ]; then
+    need=$((72 * busy + 40))                                         # only the other runs' next saves
+  else
+    need=$((72 * (busy + 1) + 40)); [ $need -lt 160 ] && need=160   # 11-26 18:05: 72 GB per run that may save at once + 40
+  fi
   free=$(df -BG --output=avail $HOME | tail -n 1 | tr -dc '0-9')
   [ "${free:-0}" -ge $need ] && break
   [ $i = 36 ] && fail "home has ${free} GB free after 6 h (< $need GB needed: a resume checkpoint + $busy other runs training)"
@@ -457,8 +467,12 @@ fi
 step "3 condition and training"
 [ "${AUTO_CLEAN:-0}" = 1 ] && touch $F/$RUN/.auto_clean   # 11-22: lets the relay backlog clean up after a later upload
 bash -c "$COND" || fail "condition not met: $COND"
-( sleep $(( WALL_H * 3600 - 2700 )); touch $F/$RUN/STOP; echo "[run] $(date '+%F %T') walltime near: STOP written" ) &
-TIMER=$!
+if [ $NOSAVE = 1 ]; then
+  TIMER=""; step "stops at update $SA, before any resume checkpoint: no walltime STOP, no resubmission"
+else
+  ( sleep $(( WALL_H * 3600 - 2700 )); touch $F/$RUN/STOP; echo "[run] $(date '+%F %T') walltime near: STOP written" ) &
+  TIMER=$!
+fi
 X bash -c "RUN=$RUN AUTO_CLEAN=${AUTO_CLEAN:-0} bash scripts/fullft/export_watch.sh" > /dev/null 2>&1 &
 WATCH=$!
 if [ -s scripts/gaas/relay_backlog.txt ] || [ -s $F/RELAY_PENDING.txt ]; then   # 11-21 / 11-22: exports not yet on the relay
@@ -493,7 +507,7 @@ for attempt in 1 2; do
   [ -f $F/$RUN/STOP ] && break
   [ $attempt = 1 ] && { step "no SUMMARY.json: one resumed retry in 120 s"; sleep 120; }
 done
-kill $TIMER 2>/dev/null
+[ -n "$TIMER" ] && kill $TIMER 2>/dev/null
 if [ -f $F/$RUN/STOP ] && [ ! -f $F/$RUN/SUMMARY.json ]; then
   rm -f $F/$RUN/STOP
   step "stopped before the walltime; $(grep -a 'resume checkpoint saved' $F/QUEUE_$RUN.log | tail -n 1 | cut -c1-120)"
