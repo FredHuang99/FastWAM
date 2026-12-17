@@ -162,3 +162,33 @@ def test_libero_image_pipeline(mod):
     x = mod.libero_image(f, w)
     assert x.shape == (3, 3, 224, 448)
     assert torch.allclose(x[..., :224], torch.ones(1)) and torch.allclose(x[..., 224:], -torch.ones(1))
+
+
+def test_robomme_reference_check(mod, tmp_path, monkeypatch):
+    """12-17 23:1x: --check-robomme / --check-convert (the H100, no RoboTwin raw data): a cache made by this script
+    from the same conversion passes; a cache whose latent differs stops the run before anything is encoded."""
+    conv, root = _convert(tmp_path, n_eps=3)
+    monkeypatch.setattr(mod, "Encoders", FakeEncoders)
+    monkeypatch.setattr(mod, "libero_image", _image)
+    monkeypatch.setattr(mod, "image_selftest", lambda: True)
+    monkeypatch.setattr(mod, "pipeline_check",
+                        lambda enc, r, report: report.update(last_clip={"repeat": [True, 0.0]}) or True)
+    monkeypatch.setattr(mod, "numerical", lambda: {"vae_atol": 1e-5, "vae_rtol": 1e-5})
+    ref = tmp_path / "ref"
+    assert mod.main(["--convert", str(conv), "--out", str(ref), "--check-root", str(root)]) == 0
+    monkeypatch.setattr(mod, "pipeline_check", lambda *a: (_ for _ in ()).throw(AssertionError("RoboTwin check used")))
+    out = tmp_path / "out"
+    args = ["--convert", str(conv), "--out", str(out), "--check-root", str(root),
+            "--check-robomme", str(ref), "--check-convert", str(conv)]
+    assert mod.main(args) == 0
+    ident = json.loads((out / "IDENTITY.json").read_text())
+    rc = ident["check"]["robomme_check"]
+    assert len(rc["episodes"]) == 2 and all(e["latent0"][0] and e["clip0"][0] and e["clip_last"][0] for e in rc["episodes"])
+    first = sorted((ref / "cache").iterdir())[0] / "encodings.pt"
+    e = torch.load(first, weights_only=True)
+    e["latent"] = e["latent"] + 1.0
+    torch.save(e, first)
+    out2 = tmp_path / "out2"
+    assert mod.main(["--convert", str(conv), "--out", str(out2), "--check-root", str(root),
+                     "--check-robomme", str(ref), "--check-convert", str(conv)]) == 1
+    assert not (out2 / "cache").exists() or not any((out2 / "cache").iterdir())

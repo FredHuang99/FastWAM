@@ -175,6 +175,51 @@ def pipeline_check(enc: Encoders, root: Path, report: dict) -> bool:
     return bool(ok0 and okc)                 # batches are not used (--batch 1), so they need not match
 
 
+def numerical() -> dict:
+    """The delivery's VAE tolerance (recipe.json "numerical": vae_atol, vae_rtol)."""
+    if str(CODE) not in sys.path:
+        sys.path.insert(0, str(CODE))
+    import common      # noqa: E402
+    return common.read(CODE / "recipe.json")["numerical"]
+
+
+def robomme_check(enc, ref: Path, convert: Path, num: dict, report: dict, k: int = 2) -> bool:
+    """12-17 23:1x: the pipeline check for a machine without the RoboTwin raw data behind its RMBench caches (the
+    H100: dense_press_button_v1's raw episode lives on another machine). `ref` is a RoboMME dense cache made on another
+    machine by this script (the 5090's generated ButtonUnmask, 53 episodes), `convert` the conversion it was made from
+    (the same files, copied here). Re-encode the first k complete episodes of `ref` from `convert` and match latent[0],
+    the clip of anchor 0 and the clip of the last anchor (padding: repeat) against the cached latents."""
+    recs = {r["episode_id"].replace("/", "_"): r for r in json.loads((convert / "RECORDS.json").read_text())}
+    done = sorted(p.parent.name for p in (ref / "cache").glob("*/COMPLETE.json"))
+    pick = [d for d in done if d in recs][:k]
+    if not pick:
+        print(f"[check] robomme reference {ref}: no complete episode that {convert} also holds", flush=True)
+        report["robomme_check"] = {"ref": str(ref), "episodes": []}
+        return False
+    rows, ok_all, last_ok, last_d = [], True, True, 0.0
+    for d in pick:
+        cached = torch.load(ref / "cache" / d / "encodings.pt", map_location="cpu", weights_only=True, mmap=True)
+        z = np.load(convert / recs[d]["file"])
+        images = libero_image(z["front_rgb"], z["wrist_rgb"])
+        n = int(images.shape[0])
+
+        def clip(a):
+            idx, _ = clip_indices(a, n, "repeat")
+            return torch.stack([images[f] for f in idx], dim=1)
+        ok0, d0 = close(enc.frames(images[:1])[0], cached["latent"][0], num)
+        okc, dc = close(enc.clips(clip(0)[None])[0], cached["video_latent"][0], num)
+        okl, dl = close(enc.clips(clip(n - 1)[None])[0], cached["video_latent"][n - 1], num)
+        rows.append({"episode": d, "length": n, "latent0": [ok0, d0], "clip0": [okc, dc], "clip_last": [okl, dl]})
+        ok_all = ok_all and ok0 and okc and okl
+        last_ok, last_d = last_ok and okl, max(last_d, dl)
+        print(f"[check] robomme reference {d} ({n} frames): latent[0] {'OK' if ok0 else 'DIFFERENT'} ({d0:.3g}); clip of "
+              f"anchor 0 {'OK' if okc else 'DIFFERENT'} ({dc:.3g}); clip of the last anchor {'OK' if okl else 'DIFFERENT'} "
+              f"({dl:.3g}) (tolerance atol {num['vae_atol']}, rtol {num['vae_rtol']})", flush=True)
+    report["robomme_check"] = {"ref": str(ref), "convert": str(convert), "episodes": rows, "tolerance": num}
+    report["last_clip"] = {"repeat": [last_ok, last_d]}
+    return ok_all
+
+
 def encode_episode(enc, convert: Path, rec: dict, rule: str, batch: int, text_cache: dict) -> dict:
     z = np.load(convert / rec["file"])
     meta = json.loads((convert / rec["file"]).with_suffix(".json").read_text())
@@ -221,6 +266,9 @@ def main(argv=None):
     ap.add_argument("--batch", type=int, default=1, help="1 = one clip / frame at a time, as the delivery (19:51: a "
                                                        "batch of 2 clips did not reproduce single clips)")
     ap.add_argument("--val-every", type=int, default=10)
+    ap.add_argument("--check-robomme", default="", help="instead of the RoboTwin check: a RoboMME dense cache made "
+                    "elsewhere by this script (needs --check-convert); --check-root then only gives the VAE / T5 config")
+    ap.add_argument("--check-convert", default="", help="the conversion --check-robomme was made from")
     args = ap.parse_args(argv)
     convert, out, root = Path(args.convert), Path(args.out), Path(args.check_root)
     out.mkdir(parents=True, exist_ok=True)
@@ -229,7 +277,10 @@ def main(argv=None):
     device = torch.device("cuda:0")
     enc = Encoders(cfg, device)
     report = {}
-    passed = pipeline_check(enc, root, report)
+    if args.check_robomme:
+        passed = robomme_check(enc, Path(args.check_robomme), Path(args.check_convert), numerical(), report)
+    else:
+        passed = pipeline_check(enc, root, report)
     rule = "repeat"
     img_ok = image_selftest()
     report["image_pipeline_selftest"] = img_ok

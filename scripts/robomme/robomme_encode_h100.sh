@@ -26,6 +26,13 @@ CHECK=${CHECK:-}      # an RMBench dense cache here (its RoboTwin raw data too) 
 # records --base's path / sha in IDENTITY.json, it loads the VAE / T5 from the check root's IDENTITY config, so the
 # base is not needed -- and no dense_observe_and_pickup_v1, but six other RMBench caches; the first of these present
 # is the check root (the check: re-encode its episode 0 and match the cached latents).
+# 12-17 23:1x: that check also reads the RMBench cache's RoboTwin raw episode, which is not on the H100 (FileNotFound
+# /migration/raid_runtime_v1/.../press_button/.../episode_0000000.hdf5). CHECK_MODE=robomme (default here) checks
+# instead against a RoboMME cache made on the 5090 by the same script (robomme_encode.py --check-robomme): the 5090's
+# generated ButtonUnmask (53 episodes) / ButtonUnmaskSwap (7), copied to V/ref, re-encoded here from the same
+# conversion once that task's copy has .transferred. CHECK then only gives the VAE / T5 config. Jobs wait for it.
+CHECK_MODE=${CHECK_MODE:-robomme}
+REFS="ButtonUnmask ButtonUnmaskSwap"
 CHECKS="dense_observe_and_pickup_v1 dense_press_button_v1 dense_swap_T_v1 dense_cover_blocks_v1 dense_rearrange_blocks_v1 dense_battery_try_v1 dense_blocks_ranking_try_v1"
 OFF=${OFF:-"BinFill PickXtimes SwingXtimes StopCube VideoUnmask VideoUnmaskSwap ButtonUnmask ButtonUnmaskSwap PickHighlight VideoRepick VideoPlaceButton VideoPlaceOrder MoveCube InsertPeg PatternLock RouteStick"}
 GEN=${GEN:-"ButtonUnmask PatternLock StopCube VideoPlaceButton VideoPlaceOrder VideoRepick VideoUnmask ButtonUnmaskSwap InsertPeg MoveCube PickHighlight RouteStick SwingXtimes VideoUnmaskSwap"}
@@ -37,6 +44,20 @@ X() { docker exec $C bash -c "$1"; }
 
 src() { [ $1 = off ] && echo $V/convert_v4/$2 || echo $V/gen16/convert_v4/$2; }
 dst() { [ $1 = off ] && echo $V/dense/dense_robomme_off_$2_v1 || echo $V/dense/dense_robomme_g16_$2_v1; }
+REFARGS=""
+refpick() {   # sets REFARGS once a reference and its conversion are both here
+  [ $CHECK_MODE = robomme ] || { REFARGS=" "; return 0; }
+  [ -n "$REFARGS" ] && return 0
+  local t
+  for t in $REFS; do
+    if [ "$(X "find $V/ref/dense_robomme_g16_${t}_v1/cache -name COMPLETE.json 2>/dev/null | wc -l")" -ge 2 ] && X "test -e $V/gen16/convert_v4/$t/.transferred"; then
+      REFARGS="--check-robomme $V/ref/dense_robomme_g16_${t}_v1 --check-convert $V/gen16/convert_v4/$t"
+      say "pipeline check: against the 5090's $t cache (V/ref), re-encoded here from the copied conversion"
+      return 0
+    fi
+  done
+  return 1
+}
 ready() {      # kind task: conversion complete and here
   local s; s=$(src $1 $2)
   X "test -s $s/RECORDS.json" || return 1
@@ -72,7 +93,7 @@ if [ -z "$GPUS" ]; then
 fi
 [ -n "$(echo $GPUS)" ] || fail "no idle GPU among 0-3"
 X "mkdir -p $V/dense $V/logs $V/gen16/convert_v4"
-say "start on $(hostname); code $COMMIT; check root $(basename $CHECK); GPUs: $GPUS; $(X "df -h $V | tail -n 1 | awk '{print \$4}'") free in $V; official first, then generated"
+say "start on $(hostname); code $COMMIT; check $CHECK_MODE (config from $(basename $CHECK)); GPUs: $GPUS; $(X "df -h $V | tail -n 1 | awk '{print \$4}'") free in $V; official first, then generated"
 
 # ---- the job list: kind:task, official first; skip what is already complete
 JOBS=""
@@ -105,7 +126,7 @@ while :; do
     busy=0; for G in $GPUS; do [ "${RUNNING[$G]:-}" = "$j" ] && busy=1; done
     [ $busy = 1 ] && continue
     k=${j%%:*}; t=${j#*:}
-    ready $k $t && READY="$READY $j"
+    refpick && ready $k $t && READY="$READY $j"
   done
   [ -z "$LEFT" ] && break
   # start ready jobs on free GPUs
@@ -116,7 +137,7 @@ while :; do
     [ "$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits -i $G | tr -dc 0-9)" -lt 2000 ] || { say "GPU $G is in use by something else; not starting $j there"; continue; }
     k=${j%%:*}; t=${j#*:}
     X "rm -f $V/logs/encode_${k}_$t.rc"
-    docker exec -d -e CUDA_VISIBLE_DEVICES=$G $C bash -c "cd $R && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_encode.py --convert $(src $k $t) --out $(dst $k $t) --check-root $CHECK --tasks $t >> $V/logs/encode_${k}_$t.log 2>&1; echo \$? > $V/logs/encode_${k}_$t.rc" \
+    docker exec -d -e CUDA_VISIBLE_DEVICES=$G $C bash -c "cd $R && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_encode.py --convert $(src $k $t) --out $(dst $k $t) --check-root $CHECK $REFARGS --tasks $t >> $V/logs/encode_${k}_$t.log 2>&1; echo \$? > $V/logs/encode_${k}_$t.rc" \
       || fail "docker exec encode $k $t"
     RUNNING[$G]=$j
     say "encode $k $t on GPU $G: start ($(ndone $k $t) of $(ntotal $k $t) done before)"
