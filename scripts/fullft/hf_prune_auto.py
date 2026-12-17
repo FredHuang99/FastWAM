@@ -1,7 +1,7 @@
 """Automatic pruning of INTERMEDIATE exports on the HF relay (11-27 13:30, Opus). User 11-27 13:19 agreed, verbatim to
 the question "能否允许巡检在超过 85% 时，自动删掉'评测机已评完、而且评测机上有核对过副本的中间存档'（10 轮、20 轮这类，
 最终的 30 轮不删）？" -> "同意". Runs on the A40 (its huggingface_hub login; the token is never printed). Nothing happens
-unless HF storage is above 85 % of the quota (HF_USAGE.json, refreshed by hf_usage.py just before). An export
+unless HF storage is above START (85 %; 60 % since 12-18, see START) of the quota (HF_USAGE.json, refreshed by hf_usage.py just before). An export
 exports/<run>_<tag>/ of hhyfred/memwam-fullft is deleted only when ALL hold:
   1 intermediate: <tag> is not e30 and is below the run's last export (schedule.export_at_epochs of its queue line in
     gaas_queue.txt / h100_queue.txt / h200_queue.txt; default 10, 20, 30); a run found in no queue file is never touched
@@ -12,7 +12,7 @@ exports/<run>_<tag>/ of hhyfred/memwam-fullft is deleted only when ALL hold:
     by the A40 copy's mtime (11-28: a history squash resets the relay's commit dates)
   5 (12-02, stricter only) not named in any line of scripts/fullft/q5090.txt: the 5090 was down from 12-01 23:14 to at
     least 12-03, so its early looks / probes on new exports had not run; an export a 5090 line names is kept
-Oldest first, until the projected usage is at most 80 %. One commit, then super_squash_history (the quota reflects it
+Oldest first, until the projected usage is at most STOP (80 %; 50 % since 12-18). One commit, then super_squash_history (the quota reflects it
 within 36 h; an export deleted once is never counted again). Writes outputs/fullft/HF_PRUNE_AUTO.json.
 --finals (12-03, OFF by default; only with the user's explicit approval -- the 11-27 rule excludes final exports): also
   final exports (the run's last export, e.g. e30 / e60) under guards 2-5 unchanged; the A40 keeps its sha256-checked
@@ -37,7 +37,11 @@ R = Path(__file__).resolve().parents[2]
 REPO = "hhyfred/memwam-fullft"
 OUT = R / "outputs/fullft"
 QUEUES = ["scripts/gaas/gaas_queue.txt", "scripts/fullft/h100_queue.txt", "scripts/fullft/h200_queue.txt"]
-START, STOP = 0.85, 0.80
+START, STOP = 0.60, 0.50
+# 12-18 00:38 user, verbatim "这两件事情都批准", to (00:36): "把 A40 中转站自动清理改成'超过 60% 就删、删到 50% 停'，删哪些
+#不变" (was 0.85 / 0.80). Why: the relay (790 / 1000 GB) cannot also carry the RoboMME 16-task caches (official ~152 GB,
+# generated 200 per task ~266 GB) from the H100 to the new H200; the caches on it are the only other copies of what the
+# new H200 deleted, so the exports (A40 holds sha256-checked copies) make the room. Guards 1-5 and --finals unchanged.
 
 
 def sha(p: Path) -> str:
@@ -97,15 +101,15 @@ def main():
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--out", default="HF_PRUNE_AUTO.json")
     args = ap.parse_args()
-    out = {"time": time.strftime("%F %T"), "rule": "user 11-27 13:19 (see the docstring)" + (" + finals" if args.finals else ""),
+    out = {"time": time.strftime("%F %T"), "rule": f"user 11-27 13:19 (see the docstring); lines {START:.0%} / {STOP:.0%} (user 12-18 00:38)" + (" + finals" if args.finals else ""),
            "deleted": [], "skipped": {}}
     use = json.loads((OUT / "HF_USAGE.json").read_text())
     frac, quota = float(use["used_fraction"]), float(use["quota_gb"]) * 1e9
     out["used_fraction"] = frac
     if frac <= START:
-        out["action"] = f"none: {frac:.1%} <= 85 %"
+        out["action"] = f"none: {frac:.1%} <= {START:.0%}"
         (OUT / args.out).write_text(json.dumps(out, indent=1) + "\n")
-        print(f"HF PRUNE AUTO: {frac:.1%} <= 85 %, nothing to do")
+        print(f"HF PRUNE AUTO: {frac:.1%} <= {START:.0%}, nothing to do")
         return 0
     from huggingface_hub import CommitOperationDelete, HfApi, hf_hub_download
     api = HfApi()
