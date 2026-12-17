@@ -1,4 +1,5 @@
-"""Full fine-tuning trainer (single GPU; plan v10 A.3 / nodes N5, N7, N9, N11).
+"""Full fine-tuning trainer (single GPU; plan v10 A.3 / nodes N5, N7, N9, N11; 12-17: optional data parallel on one
+node under torchrun, see dist.py -- without torchrun nothing changes).
 
     PYTHONPATH=src python -m fastwam.fullft.train train  --config configs/fullft/ar_2task.yaml [--set k=v ...]
     PYTHONPATH=src python -m fastwam.fullft.train smoke  --config ... [--updates 200]     (N5: 2 episodes, overfit)
@@ -11,6 +12,9 @@ one "frame-epoch" = every anchor once. Writes its own log: <run>/logs/train_<tim
 <run>/metrics.jsonl, the single resume checkpoint <run>/resume.pt (overwritten), bf16 exports
 <run>/export_e<epoch>.pt (what the closed loop loads) and <run>/SUMMARY.json at the end (queue verdicts read it).
 <run>/STOP: save the resume checkpoint and exit at the next update.
+
+    torchrun --standalone --nproc_per_node=4 -m fastwam.fullft.train train --config ...   (12-17, dist.py: same global
+    batch, updates, schedule and exports as one GPU; accumulation must be a multiple of the GPU count)
 """
 from __future__ import annotations
 
@@ -28,6 +32,7 @@ from typing import Dict, List, Optional
 import numpy as np
 import torch
 
+from . import dist as ddp
 from .config import RunConfig, load
 from .data import (DenseEpisodes, Samples, collate, decision_weight, load_events, next_pose_target, train_items,
                    val_items, video_polarity)
@@ -38,14 +43,16 @@ ARM = [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12]
 
 
 class Logger:
-    def __init__(self, run_dir: Path, tag: str):
+    def __init__(self, run_dir: Path, tag: str, echo: bool = True):
         (run_dir / "logs").mkdir(parents=True, exist_ok=True)
         self.path = run_dir / "logs" / f"{tag}_{datetime.now(BJ):%Y%m%d_%H%M}.txt"
         self.file = self.path.open("a", encoding="utf-8")
+        self.echo = echo                               # 12-17: data-parallel ranks > 0 write their file only
 
     def __call__(self, *parts):
         line = f"[fullft] {datetime.now(BJ):%m-%d %H:%M:%S} " + " ".join(str(p) for p in parts)
-        print(line, flush=True)
+        if self.echo:
+            print(line, flush=True)
         self.file.write(line + "\n")
         self.file.flush()
 
@@ -258,19 +265,34 @@ def objective(cfg: RunConfig, v: torch.Tensor, a: torch.Tensor, batch: dict, aux
 
 
 def train(cfg: RunConfig, args, smoke: bool = False) -> dict:
+    world, rank, local_rank = ddp.env()               # 12-17: (1, 0, 0) without torchrun -> the single-GPU path
+    if world > 1 and smoke:
+        raise ValueError("smoke runs on one GPU (start it without torchrun)")
+    ddp.init(world, local_rank)
+    summary = _train(cfg, args, smoke, world, rank)
+    ddp.finish(world)
+    return summary
+
+
+def _train(cfg: RunConfig, args, smoke: bool, world: int, rank: int) -> dict:
     device = "cuda"
+    lead = rank == 0                                   # 12-17: rank 0 alone logs, evaluates, exports and saves
     run = cfg.run_dir
     run.mkdir(parents=True, exist_ok=True)
-    log = Logger(run, "smoke" if smoke else "train")
+    log = Logger(run, ("smoke" if smoke else "train") + ("" if lead else f"_rank{rank}"), echo=lead)
     log(f"run {run}; config: {json.dumps(cfg.to_dict())}")
+    if world > 1:
+        log(f"data parallel: rank {rank} of {world} GPUs (dist.py)")
     torch.manual_seed(cfg.seed)
     random.seed(cfg.seed)
     torch.backends.cuda.matmul.allow_tf32 = True
     model, train_set, val_set = build(cfg, device, log, limit_episodes=1 if smoke else 0)
-    write_json(run / "run_config.json", cfg.to_dict())
+    if lead:
+        write_json(run / "run_config.json", cfg.to_dict())
     opt = optimizer_for(model, cfg)
     s = cfg.schedule
-    per_update = s.micro_batch * s.accumulation
+    per_update = s.micro_batch * s.accumulation       # global samples per update (all ranks together)
+    accum = ddp.rank_accumulation(s.accumulation, world)   # micro-batches per rank per update
     total = s.max_updates or math.ceil(s.frame_epochs * len(train_set) / per_update)
     if smoke:
         total = args.updates
@@ -279,12 +301,15 @@ def train(cfg: RunConfig, args, smoke: bool = False) -> dict:
     resume = run / "resume.pt"
     source = resume_source(run, s.resume_from, smoke)
     if source is not None:
-        ck = torch.load(source, map_location="cpu", weights_only=False)
-        model.load_state_dict(ck["model"], strict=True)
-        opt.load_state_dict(ck["optimizer"])
-        state = ck["state"]
+        for r in range(world):                         # 12-17: one rank at a time (each copy is ~72 GB in host memory)
+            if r == rank:
+                ck = torch.load(source, map_location="cpu", weights_only=False)
+                model.load_state_dict(ck["model"], strict=True)
+                opt.load_state_dict(ck["optimizer"])
+                state = ck["state"]
+                del ck
+            ddp.barrier(world)
         log(f"resumed from {source}: update {state['update']}, epoch {state['epoch']}, position {state['position']}")
-        del ck
         if source != resume:
             if state["update"] >= total:
                 raise ValueError(f"seed {source} is at update {state['update']} >= this run's {total} updates: "
@@ -292,6 +317,10 @@ def train(cfg: RunConfig, args, smoke: bool = False) -> dict:
             log(f"seeded from {source} (plan v13 E7): weights, optimizer, data position and done exports "
                 f"{state.get('exports', [])} of that run; LR from this run's schedule: {lr_at(state['update'], total, cfg):.2e} "
                 f"at update {state['update']} of {total}")
+    if world > 1:                                      # 12-17: identical weights everywhere, then per-rank noise
+        ddp.broadcast_params(model, world)
+        torch.manual_seed(cfg.seed + 7919 * rank)
+        random.seed(cfg.seed + 7919 * rank)
     normaliser = normaliser_for(cfg)
     exports = sorted(float(e) for e in s.export_at_epochs)
     done_exports = {float(x) for x in state.get("exports", [])}
@@ -301,10 +330,11 @@ def train(cfg: RunConfig, args, smoke: bool = False) -> dict:
         base = evaluate(model, val_set, device, s.micro_batch, 16, cfg.model.sample_steps, normaliser)
         log("smoke step-0 fixed-noise losses:", json.dumps(base))
     log(f"updates: {total} (micro {s.micro_batch} x accumulation {s.accumulation} = {per_update} samples / update; "
-        f"{len(train_set)} anchors per frame-epoch)")
+        f"{len(train_set)} anchors per frame-epoch)" + (f"; {world} GPUs, {accum} micro-batches each per update"
+                                                       if world > 1 else ""))
     if s.noise_seed and not smoke and state["update"] == 0:
-        torch.manual_seed(s.noise_seed)
-        torch.cuda.manual_seed_all(s.noise_seed)
+        torch.manual_seed(s.noise_seed + 7919 * rank)
+        torch.cuda.manual_seed_all(s.noise_seed + 7919 * rank)
         log(f"noise_seed {s.noise_seed}: training random draws reseeded (data order, augmentation, init unchanged)")
     model.train()
     torch.cuda.reset_peak_memory_stats()
@@ -318,8 +348,9 @@ def train(cfg: RunConfig, args, smoke: bool = False) -> dict:
     while state["update"] < total:
         train_set.epoch = state["epoch"]
         perm = np.random.default_rng(cfg.seed * 1000 + state["epoch"]).permutation(len(train_set))[state["position"]:]
+        order = ddp.shard(perm.tolist(), s.micro_batch, world, rank)   # 12-17: the whole remaining order on one GPU
         loader = torch.utils.data.DataLoader(
-            torch.utils.data.Subset(train_set, perm.tolist()), batch_size=s.micro_batch, shuffle=False,
+            torch.utils.data.Subset(train_set, order), batch_size=s.micro_batch, shuffle=False,
             num_workers=cfg.data.num_workers, collate_fn=collate, pin_memory=True, drop_last=True,
             persistent_workers=False, prefetch_factor=4 if cfg.data.num_workers else None)
         micro = 0
@@ -337,10 +368,11 @@ def train(cfg: RunConfig, args, smoke: bool = False) -> dict:
                 running_pose.append((float(aux["next_pose"].detach().sum()), float(aux["next_pose_zero"].sum()),
                                      float(aux["next_pose_valid"].sum())))
             micro += 1
-            state["position"] += s.micro_batch
-            seen += s.micro_batch
-            if micro % s.accumulation:
+            state["position"] += s.micro_batch * world       # global samples (the resume position)
+            seen += s.micro_batch * world
+            if micro % accum:
                 continue
+            ddp.sync_grads(model.parameters(), world)        # 12-17: summed over the ranks (no-op on one GPU)
             lr = lr_at(state["update"], total, cfg)
             for g in opt.param_groups:
                 g["lr"] = lr * g["lr_scale"]
@@ -358,14 +390,17 @@ def train(cfg: RunConfig, args, smoke: bool = False) -> dict:
                 if bad_steps >= 5:
                     opt.zero_grad(set_to_none=True)
                     log("5 consecutive non-finite gradients: stopping (run the gradcheck command)")
-                    write_json(run / ("SMOKE.json" if smoke else "SUMMARY.json"),
-                               {"status": "nonfinite_gradients", "update": state["update"], "pass": False})
+                    if lead:
+                        write_json(run / ("SMOKE.json" if smoke else "SUMMARY.json"),
+                                   {"status": "nonfinite_gradients", "update": state["update"], "pass": False})
                     return {"status": "nonfinite_gradients", "pass": False}
             opt.zero_grad(set_to_none=True)
             state["update"] += 1
             u = state["update"]
             epoch_float = state["epoch"] + state["position"] / len(train_set)
-            if u % s.log_every == 0 or u == 1:
+            if not lead and (u % s.log_every == 0 or u == 1):    # 12-17: ranks > 0 keep no running means
+                running, running_aux, running_pose = [], [], []
+            if lead and (u % s.log_every == 0 or u == 1):
                 el = time.monotonic() - t0
                 vm, am = np.mean([r[0] for r in running]), np.mean([r[1] for r in running])
                 row = {"update": u, "epoch": round(epoch_float, 4), "lr": lr, "loss_video": vm, "loss_action": am,
@@ -391,7 +426,7 @@ def train(cfg: RunConfig, args, smoke: bool = False) -> dict:
                     f"{seen / el:.1f} samples/s peak {row['peak_gib']:.1f} GiB gate {row['gate_abs_mean']:.4f} "
                     f"ETA {eta:.1f} h{extra}")
                 running = []
-            if (u % s.eval_every == 0 and not smoke) or u == total:
+            if lead and ((u % s.eval_every == 0 and not smoke) or u == total):
                 ev = evaluate(model, val_set, device, s.micro_batch, 32, cfg.model.sample_steps, normaliser)
                 ev.update(update=u, epoch=round(epoch_float, 4))
                 with metrics_path.open("a") as f:
@@ -399,11 +434,12 @@ def train(cfg: RunConfig, args, smoke: bool = False) -> dict:
                 log("eval", json.dumps(ev))
             for e in exports:
                 if e not in done_exports and epoch_float >= e and not smoke:
-                    export(model, run / f"export_e{int(e) if e == int(e) else e}.pt", cfg, state, log)
+                    if lead:
+                        export(model, run / f"export_e{int(e) if e == int(e) else e}.pt", cfg, state, log)
                     done_exports.add(e)
                     state["exports"] = sorted(done_exports)
-            stop = (run / "STOP").exists()
-            if not smoke and (u % s.resume_every == 0 or stop or u == total):
+            stop = ddp.flag_from_rank0(lead and (run / "STOP").exists(), world, device)   # same update everywhere
+            if lead and not smoke and (u % s.resume_every == 0 or stop or u == total):
                 atomic_save({"model": model.state_dict(), "optimizer": opt.state_dict(), "state": dict(state)}, resume)
                 log(f"resume checkpoint saved at update {u}")
             if stop:
@@ -413,7 +449,8 @@ def train(cfg: RunConfig, args, smoke: bool = False) -> dict:
                 summary = {"status": "stopped_after", "updates": u, "epochs": epoch_float,
                            "samples_per_s": seen / (time.monotonic() - t0),
                            "peak_gib": torch.cuda.max_memory_allocated() / 2 ** 30, "skipped_steps": skipped}
-                write_json(run / "SUMMARY.json", summary)
+                if lead:
+                    write_json(run / "SUMMARY.json", summary)
                 log("stop_after reached:", json.dumps(summary))
                 return summary
             if u >= total:
@@ -421,6 +458,8 @@ def train(cfg: RunConfig, args, smoke: bool = False) -> dict:
         if state["update"] < total:
             state["epoch"] += 1
             state["position"] = 0
+    if not lead:                                       # 12-17: rank 0 evaluates, exports and writes SUMMARY.json
+        return {"status": "complete", "rank": rank, "updates": state["update"]}
     summary = {"status": "complete", "updates": state["update"], "epochs": state["epoch"] + state["position"] / len(train_set),
                "samples_per_s": seen / (time.monotonic() - t0), "peak_gib": torch.cuda.max_memory_allocated() / 2 ** 30,
                "final_eval": evaluate(model, val_set, device, s.micro_batch, 32 if not smoke else 16,

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# 12-17 (Opus; TaskPlan 17, RoboMME decision v2 "multi-GPU training"): smoke_ddp2 reuses card 54's data and its
+# readiness (READY_arprop_robomme_g400_arprop, made when card 54 trained here); nothing is re-derived.
+cd /workspace/FastWAM-memory2 && test -f outputs/fullft/READY_arprop_robomme_g400_arprop \
+  && cp outputs/fullft/READY_arprop_robomme_g400_arprop outputs/fullft/READY_arprop_smoke_ddp2 \
+  && echo "smoke_ddp2: card 54's READY_arprop_robomme_g400_arprop reused"

@@ -473,10 +473,20 @@ if [ -s scripts/gaas/relay_backlog.txt ] || [ -s $F/RELAY_PENDING.txt ]; then   
     step "relay backlog started in this job (scripts/gaas/relay_backlog.txt)"
   fi
 fi
+# 12-17 (Opus; TaskPlan 17): more than one GPU in the job (qsub -l select=1:ncpus=..:ngpus=N:..) -> torchrun, one
+# process per GPU (src/fastwam/fullft/dist.py: same global batch, updates, schedule and exports as one GPU). One GPU (or
+# none listed) -> exactly the command before.
+NG=$(echo "${CUDA_VISIBLE_DEVICES:-}" | tr ',' '\n' | grep -c .)
+if [ "$NG" -gt 1 ]; then
+  TR=(/opt/mwam/bin/python -m torch.distributed.run --standalone --nproc_per_node=$NG -m fastwam.fullft.train)
+  step "data parallel: $NG GPUs, torchrun (dist.py)"
+else
+  TR=(/opt/mwam/bin/python -m fastwam.fullft.train)
+fi
 rc=1
 for attempt in 1 2; do
   step "$RUN attempt $attempt"
-  X /opt/mwam/bin/python -m fastwam.fullft.train train --config configs/fullft/base_2task.yaml "${A[@]}" >> $F/QUEUE_$RUN.log 2>&1
+  X "${TR[@]}" train --config configs/fullft/base_2task.yaml "${A[@]}" >> $F/QUEUE_$RUN.log 2>&1
   rc=$?
   step "trainer exit code $rc; $(grep -a 'u [0-9]*/' $F/QUEUE_$RUN.log | tail -n 1 | cut -c1-160)"
   [ -f $F/$RUN/SUMMARY.json ] && break

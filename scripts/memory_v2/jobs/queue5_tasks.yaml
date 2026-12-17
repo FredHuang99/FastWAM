@@ -49272,6 +49272,17 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 
+- id: A40-DDP-tests-check
+  lane: a40cpu
+  kind: shell
+  after: []
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "12-17: data-parallel training helpers (dist.py, train.py under torchrun): the full fullft unit tests on CPU, incl. test_dist.py's two gloo ranks (the new-H200 jobs run the same tests before training)"
+  command: "set -o pipefail; cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python -m pytest -q -p no:cacheprovider src/fastwam/fullft/tests 2>&1 | tail -n 25"
+  pass_if: "m['rc'] == 0"
+
+
 # 12-01 (Opus; plan v23 tonight-doc 6.5, diagnostics 16-18(a), described only; definitions and the expectations written
 # before are in diag_v23.py's docstring and Status 12.34; committed before any of their episodes). Order: after the new
 # runs' evaluations above (cards 28 / 33), d16 -> d17 -> d18(a).
