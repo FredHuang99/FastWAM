@@ -13,7 +13,8 @@
 #       mwam5090's image (--volumes-from mwam5090 -v GD:GD), after checking that the code, the LIBERO base, the check
 #       cache and Python are all visible there. Resumable (finished episodes are kept).
 #   docker exec mwam5090 bash -c 'cd /workspace/FastWAM-memory2 && git -c safe.directory="*" pull -q --ff-only origin memory2' && docker exec mwam5090 cat /workspace/FastWAM-memory2/scripts/robomme/robomme_gen16_post.sh > ~/robomme_gen16_post.sh && GD=$HOME/robomme16_gen nohup bash ~/robomme_gen16_post.sh > ~/robomme_gen16_post.log 2>&1 &
-# Log: ~/robomme_gen16_post.log (a progress line every 30 min; the last line says DONE or FAILED).
+# Log: ~/robomme_gen16_post.log (a progress line every 30 min; the last line says DONE or FAILED). It may be started
+# while the generation still runs: it waits (a line every 30 min) until both robomme_gen16_full_* containers have ended.
 # STEP=convert | encode | all (default all). Disk: GD's disk must hold the conversion and the caches (checked first).
 set -u
 STEP=${STEP:-all}
@@ -35,6 +36,21 @@ docker image inspect $IMG > /dev/null 2>&1 || fail "no image $IMG"
 COMMIT=$(docker exec $C git -c safe.directory='*' -C $R log --oneline -1 | cut -c1-12)
 free_gb() { df -BG --output=avail "$1" | tail -n 1 | tr -dc 0-9; }
 
+# ---- wait for the generation (both robomme_gen16_full_* containers ended; up to WAIT_H hours, default 8), so this
+# can be started while it still runs; then every task folder must have its GEN_<Task>.json (else: incomplete)
+n=0
+while :; do
+  busy=""
+  for r in a b; do [ "$(docker inspect -f '{{.State.Running}}' robomme_gen16_full_$r 2>/dev/null)" = true ] && busy="$busy full_$r"; done
+  [ -z "$busy" ] && break
+  n=$((n + 1)); [ $n -gt $(( ${WAIT_H:-8} * 6 )) ] && fail "generation still running after ${WAIT_H:-8} h:$busy"
+  [ $((n % 3)) = 1 ] && say "waiting for the generation:$busy ($(cat $GD/full_*/*/gen_w*.jsonl 2>/dev/null | grep -c '"ok": true') kept so far)"
+  sleep 600
+done
+for d in $GD/full_a/* $GD/full_b/*; do
+  [ -d "$d" ] && ls $d/gen_w*.jsonl > /dev/null 2>&1 || continue
+  [ -e "$(dirname $d)/GEN_$(basename $d).json" ] || fail "generation incomplete: no GEN_$(basename $d).json in $(dirname $d) (see ~/robomme_gen16_full_*.log; restart it, it resumes)"
+done
 # ---- the generated tasks, by run (lane): every GEN_<Task>.json under GD/full_*
 LANE_A=""; LANE_B=""; ALL=""; KEPT=0
 for run in full_a full_b; do
@@ -49,9 +65,6 @@ for run in full_a full_b; do
   done
 done
 [ -n "$ALL" ] || fail "no GEN_<Task>.json under $GD/full_a or $GD/full_b (generation not finished?)"
-for n in a b; do
-  [ "$(docker inspect -f '{{.State.Running}}' robomme_gen16_full_$n 2>/dev/null)" = true ] && fail "robomme_gen16_full_$n is still running"
-done
 mkdir -p $CV $DN $LG && chmod a+rwx $CV $DN $LG || fail "cannot create folders in $GD"
 say "start $STEP on $(hostname); code $COMMIT; $(echo $ALL | wc -w) tasks, $KEPT episodes; $(free_gb $GD) GB free on $(df --output=source,target $GD | tail -n 1 | tr -s ' ')"
 say "lanes: GPU 0:$LANE_A | GPU 1:$LANE_B"
