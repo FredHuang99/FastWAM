@@ -41,6 +41,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 import time
 from pathlib import Path
@@ -119,6 +120,40 @@ class Encoders:
 def close(a, b, num) -> tuple:
     a, b = a.float(), b.float()
     return bool(torch.allclose(a, b, atol=num["vae_atol"], rtol=num["vae_rtol"])), float((a - b).abs().max())
+
+
+# 12-18 00:3x: a cache made on ANOTHER GPU (the 5090's RTX 5090, NGC 25.11) re-encoded on the H100 differed by 1-3
+# steps of bf16 (latent[0] 0.0156 / 0.0234, clips 0.0312 / 0.0469 at values of 2-8, where one bf16 step is 0.0156 /
+# 0.0312): the VAE runs in bf16 and another GPU / cuDNN sums in another order. The recipe's atol / rtol 0.002 is below
+# one bf16 step there, so it holds only on the same machine (11-23 19:51 on the 5090: max |diff| 0). The reference check
+# across machines therefore asks: max |diff| <= 4 bf16 steps at the cached tensor's scale AND relative L2 <= 1 %.
+# A wrong image pipeline (resize, crop, camera order, colour) moves every value, far past both; the test checks that.
+CROSS = {"bf16_steps": 4, "rel_l2": 0.01}
+
+
+def bf16_step(scale: float) -> float:
+    """Spacing of bf16 numbers at |x| = scale (8 significant bits: 2^(floor(log2 scale) - 7))."""
+    return 2.0 ** (math.floor(math.log2(scale)) - 7) if scale > 0 else 2.0 ** -133
+
+
+def compare(a, b, num) -> dict:
+    """a (re-encoded here) against b (the cache): the recipe's same-machine test and the cross-machine one."""
+    a, b = a.float(), b.float()
+    d = (a - b).abs()
+    scale = float(b.abs().max())
+    out = {"max": float(d.max()), "mean": float(d.mean()), "scale": scale,
+           "steps": float(d.max()) / bf16_step(scale),
+           "rel_l2": float((a - b).norm() / b.norm().clamp_min(1e-12)),
+           "frac_diff": float((d > 0).float().mean()),
+           "recipe": bool(torch.allclose(a, b, atol=num["vae_atol"], rtol=num["vae_rtol"]))}
+    out["ok"] = bool(out["recipe"] or (out["steps"] <= CROSS["bf16_steps"] and out["rel_l2"] <= CROSS["rel_l2"]))
+    return out
+
+
+def fmt(c: dict) -> str:
+    return (f"{'OK' if c['ok'] else 'DIFFERENT'} (max |diff| {c['max']:.3g} = {c['steps']:.1f} bf16 steps at scale "
+            f"{c['scale']:.3g}; rel L2 {100 * c['rel_l2']:.2f}%; mean {c['mean']:.2g}; {100 * c['frac_diff']:.0f}% of "
+            f"values differ; recipe atol/rtol {'met' if c['recipe'] else 'not met'})")
 
 
 def pipeline_check(enc: Encoders, root: Path, report: dict) -> bool:
@@ -206,16 +241,20 @@ def robomme_check(enc, ref: Path, convert: Path, num: dict, report: dict, k: int
         def clip(a):
             idx, _ = clip_indices(a, n, "repeat")
             return torch.stack([images[f] for f in idx], dim=1)
-        ok0, d0 = close(enc.frames(images[:1])[0], cached["latent"][0], num)
-        okc, dc = close(enc.clips(clip(0)[None])[0], cached["video_latent"][0], num)
-        okl, dl = close(enc.clips(clip(n - 1)[None])[0], cached["video_latent"][n - 1], num)
-        rows.append({"episode": d, "length": n, "latent0": [ok0, d0], "clip0": [okc, dc], "clip_last": [okl, dl]})
-        ok_all = ok_all and ok0 and okc and okl
-        last_ok, last_d = last_ok and okl, max(last_d, dl)
-        print(f"[check] robomme reference {d} ({n} frames): latent[0] {'OK' if ok0 else 'DIFFERENT'} ({d0:.3g}); clip of "
-              f"anchor 0 {'OK' if okc else 'DIFFERENT'} ({dc:.3g}); clip of the last anchor {'OK' if okl else 'DIFFERENT'} "
-              f"({dl:.3g}) (tolerance atol {num['vae_atol']}, rtol {num['vae_rtol']})", flush=True)
-    report["robomme_check"] = {"ref": str(ref), "convert": str(convert), "episodes": rows, "tolerance": num}
+        c0 = compare(enc.frames(images[:1])[0], cached["latent"][0], num)
+        cc = compare(enc.clips(clip(0)[None])[0], cached["video_latent"][0], num)
+        cl = compare(enc.clips(clip(n - 1)[None])[0], cached["video_latent"][n - 1], num)
+        rows.append({"episode": d, "length": n, "latent0": [c0["ok"], c0["max"], c0], "clip0": [cc["ok"], cc["max"], cc],
+                     "clip_last": [cl["ok"], cl["max"], cl]})
+        ok_all = ok_all and c0["ok"] and cc["ok"] and cl["ok"]
+        last_ok, last_d = last_ok and cl["ok"], max(last_d, cl["max"])
+        print(f"[check] robomme reference {d} ({n} frames): latent[0] {fmt(c0)}; clip of anchor 0 {fmt(cc)}; clip of the "
+              f"last anchor {fmt(cl)}", flush=True)
+    print(f"[check] robomme reference: {'passed' if ok_all else 'NOT passed'} (a cache made on another GPU: max |diff| "
+          f"<= {CROSS['bf16_steps']} bf16 steps and rel L2 <= {100 * CROSS['rel_l2']:.0f}%; or the recipe's atol "
+          f"{num['vae_atol']} / rtol {num['vae_rtol']}, which only the same machine meets)", flush=True)
+    report["robomme_check"] = {"ref": str(ref), "convert": str(convert), "episodes": rows, "tolerance": num,
+                               "cross_machine": CROSS}
     report["last_clip"] = {"repeat": [last_ok, last_d]}
     return ok_all
 

@@ -185,10 +185,50 @@ def test_robomme_reference_check(mod, tmp_path, monkeypatch):
     rc = ident["check"]["robomme_check"]
     assert len(rc["episodes"]) == 2 and all(e["latent0"][0] and e["clip0"][0] and e["clip_last"][0] for e in rc["episodes"])
     first = sorted((ref / "cache").iterdir())[0] / "encodings.pt"
-    e = torch.load(first, weights_only=True)
-    e["latent"] = e["latent"] + 1.0
-    torch.save(e, first)
+    clean = torch.load(first, weights_only=True)
+
+    def run(change, name):
+        e = {k: v.clone() for k, v in clean.items()}
+        change(e)
+        torch.save(e, first)
+        return mod.main(["--convert", str(conv), "--out", str(tmp_path / name), "--check-root", str(root),
+                         "--check-robomme", str(ref), "--check-convert", str(conv)])
+
+    def step(x):
+        return mod.bf16_step(float(x.abs().max()))
+    # 12-18: another GPU's cache differs by a few bf16 steps (the H100 against the 5090: 1-3) -> passes
+    assert run(lambda e: e.__setitem__("latent", e["latent"] + step(e["latent"][0])), "out_step") == 0
+    def some(e, k=3):                       # a tenth of each clip's values k steps off, as noise from another GPU looks
+        v = e["video_latent"].clone()
+        for a in range(v.shape[0]):
+            flat = v[a].view(-1)
+            flat[::10] -= k * step(v[a])
+        e["video_latent"] = v
+    assert run(some, "out_3") == 0
+    # the same 3 steps on EVERY value is a shift, not noise: rel L2 above 1 % -> stops
+    assert run(lambda e: e.__setitem__("video_latent", e["video_latent"] - 3 * step(e["video_latent"][0])), "out_3all") == 1
+    # a different image pipeline moves every value: 5 % off everywhere, or 1.0 added -> stops before encoding
+    assert run(lambda e: e.__setitem__("video_latent", e["video_latent"] * 1.05), "out_scale") == 1
+    assert run(lambda e: e.__setitem__("latent", e["latent"] + 1.0), "out2") == 1
     out2 = tmp_path / "out2"
-    assert mod.main(["--convert", str(conv), "--out", str(out2), "--check-root", str(root),
-                     "--check-robomme", str(ref), "--check-convert", str(conv)]) == 1
     assert not (out2 / "cache").exists() or not any((out2 / "cache").iterdir())
+    ident = json.loads((out2 / "IDENTITY.json").read_text())
+    assert ident["check"]["robomme_check"]["cross_machine"] == {"bf16_steps": 4, "rel_l2": 0.01}
+    torch.save(clean, first)
+
+
+def test_cross_machine_compare(mod):
+    """12-18: the H100's numbers against the 5090's (1-3 bf16 steps at values 2-8) pass; one wrong resize does not."""
+    num = {"vae_atol": 0.002, "vae_rtol": 0.002}
+    g = torch.Generator().manual_seed(0)
+    b = (torch.randn(48, 3, 28, 56, generator=g) * 1.5).to(torch.bfloat16).float()
+    assert mod.bf16_step(3.0) == 2 ** -6 and mod.bf16_step(5.0) == 2 ** -5
+    a = b.clone()
+    flip = torch.rand(b.shape, generator=g) < 0.3                     # 30 % of values one bf16 step off
+    a[flip] += torch.tensor([mod.bf16_step(abs(v)) if v != 0 else 0.0 for v in b[flip].tolist()])
+    c = mod.compare(a, b, num)
+    assert c["ok"] and not c["recipe"] and c["steps"] <= 1.01 and c["rel_l2"] < 0.004
+    assert mod.compare(b, b, num)["recipe"] and mod.compare(b, b, num)["steps"] == 0
+    shifted = torch.roll(b, 1, dims=-1)                                # one latent column over (~8 image pixels)
+    assert not mod.compare(shifted, b, num)["ok"]
+    assert not mod.compare(b * 1.02, b, num)["ok"]                     # 2 % everywhere: rel L2 above 1 %
