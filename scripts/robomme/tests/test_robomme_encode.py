@@ -232,3 +232,55 @@ def test_cross_machine_compare(mod):
     shifted = torch.roll(b, 1, dims=-1)                                # one latent column over (~8 image pixels)
     assert not mod.compare(shifted, b, num)["ok"]
     assert not mod.compare(b * 1.02, b, num)["ok"]                     # 2 % everywhere: rel L2 above 1 %
+
+
+def test_two_encoders_share_a_task(mod, tmp_path, monkeypatch):
+    """12-18: a claim held by a live process is waited for (its episode is not encoded twice); a claim whose process
+    is gone is taken over; --limit takes the first N rows in RECORDS order (the 5090's first-200 copy sends the same)."""
+    import os
+    import socket
+    import subprocess
+    import threading
+    conv, root = _convert(tmp_path, n_eps=5)
+    monkeypatch.setattr(mod, "Encoders", FakeEncoders)
+    monkeypatch.setattr(mod, "libero_image", _image)
+    monkeypatch.setattr(mod, "image_selftest", lambda: True)
+    monkeypatch.setattr(mod, "pipeline_check",
+                        lambda enc, r, report: report.update(last_clip={"repeat": [True, 0.0]}) or True)
+    monkeypatch.setattr(mod, "WAIT_S", 0.1)
+    ref = tmp_path / "ref"
+    assert mod.main(["--convert", str(conv), "--out", str(ref), "--check-root", str(root), "--limit", "3"]) == 0
+    recs = json.loads((ref / "RECORDS.json").read_text())
+    assert [r["episode_id"] for r in recs] == [f"PickXtimes/episode_{k:07d}" for k in range(3)]
+    out = tmp_path / "out"
+    c = out / "cache"
+    for k in (1, 2):
+        (c / f"PickXtimes_episode_{k:07d}").mkdir(parents=True)
+    dead = subprocess.Popen(["true"])
+    dead.wait()
+    (c / "PickXtimes_episode_0000001/.claim").write_text(f"{socket.gethostname()} {dead.pid}")   # gone: taken over
+    live = subprocess.Popen(["sleep", "30"])
+    (c / "PickXtimes_episode_0000002/.claim").write_text(f"{socket.gethostname()} {live.pid}")   # alive: waited for
+    marker = torch.zeros(1)
+
+    def other():                                    # the other encoder finishes episode 2 a moment later
+        import time
+        time.sleep(0.5)
+        e = torch.load(ref / "cache/PickXtimes_episode_0000002/encodings.pt", weights_only=True)
+        e["marker"] = marker
+        torch.save(e, c / "PickXtimes_episode_0000002/encodings.pt")
+        (c / "PickXtimes_episode_0000002/COMPLETE.json").write_text("{}\n")
+        (c / "PickXtimes_episode_0000002/.claim").unlink()
+    th = threading.Thread(target=other)
+    th.start()
+    try:
+        assert mod.main(["--convert", str(conv), "--out", str(out), "--check-root", str(root)]) == 0
+    finally:
+        th.join()
+        live.kill()
+    assert len(list(c.glob("*/COMPLETE.json"))) == 5 and not list(c.glob("*/.claim")) and not list(c.glob("*/*.tmp"))
+    assert "marker" in torch.load(c / "PickXtimes_episode_0000002/encodings.pt", weights_only=True)   # not redone
+    assert "marker" not in torch.load(c / "PickXtimes_episode_0000001/encodings.pt", weights_only=True)
+    assert len(json.loads((out / "RECORDS.json").read_text())) == 5
+    assert mod.claim(c / "PickXtimes_episode_0000000") and (c / "PickXtimes_episode_0000000/.claim").read_text() == \
+        f"{socket.gethostname()} {os.getpid()}"

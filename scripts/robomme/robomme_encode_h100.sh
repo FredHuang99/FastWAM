@@ -16,11 +16,18 @@
 # Status every 30 min also goes to mwam-h100n:/workspace/FastWAM-memory2/outputs/fullft/ROBOMME16_ENCODE_H100.txt, so the
 # machine's results snapshot carries it. Ends with DONE when all 30 tasks are encoded, or FAILED; waits for missing
 # inputs up to WAIT_H hours (default 48).
+# 12-18 00:5x: the 5090's copy (robomme_gen16_send.sh) now sends each generated task's first LIMIT (200) episodes, in
+# RECORDS order, before the rest, and marks them .transferred_200; a g200 job encodes those (--limit 200) as soon as
+# they are here, the gen job the rest once .transferred is there (it waits for its g200 job). Official first, then the
+# g200 jobs, then the gen jobs. A restart takes over the encoders its previous run left going (encode_running.py) and
+# never starts a second job on the same output; two encoders on one output would still be safe (robomme_encode.py
+# claims each episode).
 set -u
 GPUS=${GPUS:-}
 C=mwam-h100n
 R=/workspace/FastWAM-memory2
 V=${V:-/mnt/hf/robomme16}
+LIMIT=${LIMIT:-200}
 CHECK=${CHECK:-}      # an RMBench dense cache here (its RoboTwin raw data too) for robomme_encode.py's pipeline check
 # 12-17 22:59 (the first start stopped at the self-check): mwam-h100n has no LIBERO base -- robomme_encode.py only
 # records --base's path / sha in IDENTITY.json, it loads the VAE / T5 from the check root's IDENTITY config, so the
@@ -66,11 +73,18 @@ refpick() {   # sets REFARGS once a reference and its conversion are both here
 ready() {      # kind task: conversion complete and here
   local s; s=$(src $1 $2)
   X "test -s $s/RECORDS.json" || return 1
-  if [ $1 = off ]; then [ "$(docker inspect -f '{{.State.Running}}' robomme_conv_$2 2>/dev/null)" != true ]
-  else X "test -e $s/.transferred"; fi
+  case $1 in
+    off)  [ "$(docker inspect -f '{{.State.Running}}' robomme_conv_$2 2>/dev/null)" != true ];;
+    g200) X "test -e $s/.transferred_$LIMIT || test -e $s/.transferred";;
+    gen)  [ -n "${COMPLETE[g200:$2]:-}" ] && X "test -e $s/.transferred";;
+  esac
 }
 ndone() { X "find $(dst $1 $2) -name COMPLETE.json 2>/dev/null | wc -l"; }
-ntotal() { X "python3 -c \"import json,sys; print(len(json.load(open(sys.argv[1]))))\" $(src $1 $2)/RECORDS.json 2>/dev/null || echo 0"; }
+ntotal() {     # episodes the job covers: all of RECORDS.json; g200: the first LIMIT of them
+  local n; n=$(X "python3 -c \"import json,sys; print(len(json.load(open(sys.argv[1]))))\" $(src $1 $2)/RECORDS.json 2>/dev/null || echo 0")
+  [ $1 = g200 ] && [ "$n" -gt $LIMIT ] && n=$LIMIT
+  echo $n
+}
 report() {
   { echo "== robomme_encode_h100 $(date '+%F %T') on $(hostname); GPUs:$GPUS"
     tail -n 12 $HOME/robomme_encode_h100.log 2>/dev/null
@@ -92,9 +106,9 @@ X "test -s $R/scripts/robomme/robomme_encode.py && test -s $CHECK/IDENTITY.json 
   || fail "inside $C: need $R/scripts/robomme/robomme_encode.py, $CHECK/IDENTITY.json and /opt/mwam/bin/python"
 X "cd $R && git -c safe.directory='*' pull -q --ff-only origin memory2" > /dev/null 2>&1
 COMMIT=$(X "git -c safe.directory='*' -C $R log --oneline -1" | cut -c1-60)
-if [ -z "$GPUS" ]; then
-  GPUS=$(nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits | awk -F', ' '$1 <= 3 && $2 < 2000 {printf " %s", $1}')
-  GPUS=$(echo $GPUS | tr ' ' '\n' | head -n ${MAXG:-3} | tr '\n' ' ')
+ADOPT=$(X "cd $R && /opt/mwam/bin/python scripts/robomme/encode_running.py" 2>/dev/null | awk 'NF == 3 && $1 ~ /^[0-9]$/')
+if [ -z "$GPUS" ]; then   # the cards our running encoders use, then idle ones (< 2000 MiB) among 0-3; at most MAXG
+  GPUS=$( { echo "$ADOPT" | awk 'NF == 3 {print $1}'; nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits | awk -F', ' '$1 <= 3 && $2 < 2000 {print $1}'; } | awk 'NF && !s[$0]++' | head -n ${MAXG:-3} | tr '\n' ' ')
 fi
 [ -n "$(echo $GPUS)" ] || fail "no idle GPU among 0-3"
 X "mkdir -p $V/dense $V/logs $V/gen16/convert_v4"
@@ -103,10 +117,22 @@ say "start on $(hostname); code $COMMIT; check $CHECK_MODE (config from $(basena
 # ---- the job list: kind:task, official first; skip what is already complete
 JOBS=""
 for t in $OFF; do JOBS="$JOBS off:$t"; done
+for t in $GEN; do JOBS="$JOBS g200:$t"; done
 for t in $GEN; do JOBS="$JOBS gen:$t"; done
 declare -A RUNNING    # GPU -> kind:task
 declare -A COMPLETE   # kind:task -> 1 once encoded in full
 T0=$(date +%s); TP=0; WAITED=0
+while read -r G k t; do   # encoders a previous run of this script left going: wait for them as for our own
+  [ -n "$G" ] || continue
+  case " $GPUS " in *" $G "*) RUNNING[$G]=$k:$t; say "running before this start: $k $t on GPU $G (taken over)";;
+    *) say "running before this start: $k $t on GPU $G (not one of GPUs $GPUS; left alone)";; esac
+done <<< "$ADOPT"
+samedst() {   # job -> 0 if a running job writes the same output
+  local G j2 k=${1%%:*} t=${1#*:}
+  for G in $GPUS; do j2=${RUNNING[$G]:-}; [ -n "$j2" ] || continue
+    [ "$(dst ${j2%%:*} ${j2#*:})" = "$(dst $k $t)" ] && return 0; done
+  return 1
+}
 for j in $JOBS; do      # complete before this start (a restart)
   k=${j%%:*}; t=${j#*:}; n=$(ntotal $k $t)
   [ "$n" -gt 0 ] && ready $k $t && [ "$(ndone $k $t)" -ge "$n" ] && { COMPLETE[$j]=1; say "$k $t: complete before ($n episodes)"; }
@@ -121,6 +147,7 @@ while :; do
       if [ "$rc" != 0 ]; then X "tail -n 25 $V/logs/encode_${k}_$t.log"; fail "encode $k $t on GPU $G: exit $rc (log $V/logs/encode_${k}_$t.log inside $C)"; fi
       say "encoded $k $t on GPU $G: $(ndone $k $t) episodes, $(X "du -sh $(dst $k $t) | cut -f1")"
       COMPLETE[$j]=1; unset RUNNING[$G]
+      [ $k = gen ] && COMPLETE[g200:$t]=1
     fi
   done
   # what is left, and what of it can start
@@ -128,8 +155,7 @@ while :; do
   for j in $JOBS; do
     [ -n "${COMPLETE[$j]:-}" ] && continue
     LEFT="$LEFT $j"
-    busy=0; for G in $GPUS; do [ "${RUNNING[$G]:-}" = "$j" ] && busy=1; done
-    [ $busy = 1 ] && continue
+    samedst $j && continue
     k=${j%%:*}; t=${j#*:}
     refpick && ready $k $t && READY="$READY $j"
   done
@@ -142,7 +168,7 @@ while :; do
     [ "$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits -i $G | tr -dc 0-9)" -lt 2000 ] || { say "GPU $G is in use by something else; not starting $j there"; continue; }
     k=${j%%:*}; t=${j#*:}
     X "rm -f $V/logs/encode_${k}_$t.rc"
-    docker exec -d -e CUDA_VISIBLE_DEVICES=$G $C bash -c "cd $R && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_encode.py --convert $(src $k $t) --out $(dst $k $t) --check-root $CHECK $REFARGS --tasks $t >> $V/logs/encode_${k}_$t.log 2>&1; echo \$? > $V/logs/encode_${k}_$t.rc" \
+    docker exec -d -e CUDA_VISIBLE_DEVICES=$G $C bash -c "cd $R && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_encode.py --convert $(src $k $t) --out $(dst $k $t) --check-root $CHECK $REFARGS --tasks $t $([ $k = g200 ] && echo --limit $LIMIT) >> $V/logs/encode_${k}_$t.log 2>&1; echo \$? > $V/logs/encode_${k}_$t.rc" \
       || fail "docker exec encode $k $t"
     RUNNING[$G]=$j
     say "encode $k $t on GPU $G: start ($(ndone $k $t) of $(ntotal $k $t) done before)"

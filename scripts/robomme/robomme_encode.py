@@ -42,6 +42,8 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
+import socket
 import sys
 import time
 from pathlib import Path
@@ -259,6 +261,43 @@ def robomme_check(enc, ref: Path, convert: Path, num: dict, report: dict, k: int
     return ok_all
 
 
+WAIT_S = 30        # an episode another live encoder has claimed: look again after this many seconds
+
+
+def alive(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
+def claim(folder: Path) -> bool:
+    """12-18: one encoder per episode. <folder>/.claim holds '<host> <pid>'; a claim whose process is gone (same host,
+    i.e. the same container) is taken over. Two encoders on one task -- a scheduler restarted while its jobs still run
+    -- then share the episodes; before this both would write the same encodings.tmp."""
+    lock, me = folder / ".claim", f"{socket.gethostname()} {os.getpid()}"
+    for _ in range(5):
+        try:
+            fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            try:
+                host, pid = lock.read_text().split()
+            except (OSError, ValueError):            # being written this instant, or gone
+                time.sleep(0.2)
+                continue
+            if host == socket.gethostname() and int(pid) != os.getpid() and not alive(int(pid)):
+                lock.unlink(missing_ok=True)
+                continue
+            return host == socket.gethostname() and int(pid) == os.getpid()
+        os.write(fd, me.encode())
+        os.close(fd)
+        return True
+    return False
+
+
 def encode_episode(enc, convert: Path, rec: dict, rule: str, batch: int, text_cache: dict) -> dict:
     z = np.load(convert / rec["file"])
     meta = json.loads((convert / rec["file"]).with_suffix(".json").read_text())
@@ -350,7 +389,7 @@ def main(argv=None):
             src = convert / name
             if src.exists():
                 (out / "events" / src.name).write_text(src.read_text())
-    records, text_cache, t0, frames = [], {}, time.time(), 0
+    records, text_cache, t0, frames, pending = [], {}, time.time(), 0, []
     for i, r in enumerate(rows):
         folder = out / "cache" / r["episode_id"].replace("/", "_")
         k = int(r["episode_id"].rsplit("_", 1)[1])
@@ -360,17 +399,35 @@ def main(argv=None):
         if (folder / "COMPLETE.json").exists():
             continue
         folder.mkdir(parents=True, exist_ok=True)
-        e = encode_episode(enc, convert, r, rule, args.batch, text_cache)
-        if int(e["latent"].shape[0]) != int(r["length"]):
-            raise SystemExit(f"{r['episode_id']}: {e['latent'].shape[0]} frames, RECORDS says {r['length']}")
-        tmp = folder / "encodings.tmp"
-        torch.save(e, tmp)
-        tmp.rename(folder / "encodings.pt")
-        (folder / "COMPLETE.json").write_text(json.dumps({"frames": int(r["length"]), "padding": rule}) + "\n")
-        frames += int(r["length"])
-        el = time.time() - t0
-        print(f"[encode] {r['episode_id']}: {r['length']} frames; {i + 1}/{len(rows)} episodes; "
-              f"{frames / max(el, 1e-9):.1f} frames/s; {el / 60:.1f} min", flush=True)
+        pending.append((i, r, folder))
+    while pending:          # 12-18: claim each episode first; one another live encoder holds is waited for
+        later = []
+        for i, r, folder in pending:
+            if (folder / "COMPLETE.json").exists():
+                continue
+            if not claim(folder):
+                later.append((i, r, folder))
+                continue
+            if (folder / "COMPLETE.json").exists():       # finished by the other encoder just before the claim
+                (folder / ".claim").unlink(missing_ok=True)
+                continue
+            e = encode_episode(enc, convert, r, rule, args.batch, text_cache)
+            if int(e["latent"].shape[0]) != int(r["length"]):
+                raise SystemExit(f"{r['episode_id']}: {e['latent'].shape[0]} frames, RECORDS says {r['length']}")
+            tmp = folder / f"encodings.{os.getpid()}.tmp"
+            torch.save(e, tmp)
+            tmp.rename(folder / "encodings.pt")
+            (folder / "COMPLETE.json").write_text(json.dumps({"frames": int(r["length"]), "padding": rule}) + "\n")
+            (folder / ".claim").unlink(missing_ok=True)
+            frames += int(r["length"])
+            el = time.time() - t0
+            print(f"[encode] {r['episode_id']}: {r['length']} frames; {i + 1}/{len(rows)} episodes; "
+                  f"{frames / max(el, 1e-9):.1f} frames/s; {el / 60:.1f} min", flush=True)
+        pending = later
+        if pending:
+            print(f"[encode] {len(pending)} episode(s) claimed by another live encoder (e.g. "
+                  f"{pending[0][1]['episode_id']}); waiting {WAIT_S} s", flush=True)
+            time.sleep(WAIT_S)
     (out / "RECORDS.json").write_text(json.dumps(records, indent=0) + "\n")
     identity["episodes"] = len(records)
     ident_path.write_text(json.dumps(identity, indent=1, default=str) + "\n")
