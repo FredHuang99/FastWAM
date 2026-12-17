@@ -15,7 +15,7 @@
 #   docker exec mwam5090 bash -c 'cd /workspace/FastWAM-memory2 && git -c safe.directory="*" pull -q --ff-only origin memory2' && docker exec mwam5090 cat /workspace/FastWAM-memory2/scripts/robomme/robomme_gen16_post.sh > ~/robomme_gen16_post.sh && GD=$HOME/robomme16_gen nohup bash ~/robomme_gen16_post.sh > ~/robomme_gen16_post.log 2>&1 &
 # Log: ~/robomme_gen16_post.log (a progress line every 30 min; the last line says DONE or FAILED). It may be started
 # while the generation still runs: it waits (a line every 30 min) until both robomme_gen16_full_* containers have ended.
-# STEP=convert | encode | all (default all). Disk: GD's disk must hold the conversion and the caches (checked first).
+# STEP=convert | encode | all (default all). Disk: checked before each stage (conversion, then caches).
 set -u
 STEP=${STEP:-all}
 GD=${GD:-$HOME/robomme16_gen}
@@ -69,16 +69,22 @@ mkdir -p $CV $DN $LG && chmod a+rwx $CV $DN $LG || fail "cannot create folders i
 say "start $STEP on $(hostname); code $COMMIT; $(echo $ALL | wc -w) tasks, $KEPT episodes; $(free_gb $GD) GB free on $(df --output=source,target $GD | tail -n 1 | tr -s ' ')"
 say "lanes: GPU 0:$LANE_A | GPU 1:$LANE_B"
 
-# ---- disk (estimates; robomme_convert.py itself stops at < 20 GB free)
-NEED=0
-case $STEP in all) NEED=$(python3 -c "print(int($KEPT * ($CONV_GB + $CACHE_GB) * 1.1))");;
-              convert) NEED=$(python3 -c "print(int($KEPT * $CONV_GB * 1.1))");;
-              encode) NEED=$(python3 -c "print(int($KEPT * $CACHE_GB * 1.1))");; esac
-USED=$(du -s -BG $CV $DN 2>/dev/null | awk '{s += $1} END {print s + 0}')
-say "disk: about $NEED GB needed for $STEP (conversion $CONV_GB + cache $CACHE_GB GB per episode, +10 %), $USED GB already written"
-[ $(free_gb $GD) -gt $(( NEED - USED )) ] || fail "not enough disk on $GD"
+# ---- disk, checked before each stage on what that stage writes, +10 %, less what it already wrote (a restart).
+# Per episode: conversion 0.16 GB (the official PickXtimes / BinFill conversion 11-23 measured 0.136; more here for the
+# kept demonstration rows), cache 0.095 GB (card 54 measured 80-92 MB). robomme_convert.py itself also stops at < 20 GB.
+# 12-17 16:20 the first try checked both stages at once (1,570 GB against 1,539 free) and stopped before writing anything;
+# staged, the encoding is checked against what the conversion really left.
+disk_check() {   # $1 = convert | encode
+  local per dir need used
+  if [ $1 = convert ]; then per=$CONV_GB; dir=$CV; else per=$CACHE_GB; dir=$DN; fi
+  need=$(python3 -c "print(int($KEPT * $per * 1.1))")
+  used=$(du -s -BG $dir 2>/dev/null | awk '{print $1 + 0}')
+  say "disk for $1: about $need GB ($per GB per episode, +10 %), ${used:-0} GB already written, $(free_gb $GD) GB free"
+  [ $(free_gb $GD) -gt $(( need - ${used:-0} )) ] || fail "not enough disk on $GD for $1"
+}
 
 do_convert() {
+  disk_check convert
   local T=$GD/tools_conv
   mkdir -p $T || fail "mkdir $T"
   for f in scripts/robomme/robomme_convert.py scripts/robomme/h5_events.py src/fastwam/fullft/events.py src/fastwam/fullft/robomme_events_v4.py; do
@@ -122,7 +128,7 @@ do_convert() {
   for t in $ALL; do
     say "converted $t: $(python3 -c "import json,sys; print(len(json.load(open(sys.argv[1]))))" $CV/$t/RECORDS.json) episodes, $(du -sh $CV/$t | cut -f1)"
   done
-  say "conversion done: $(du -sh $CV | cut -f1); $(free_gb $GD) GB free"
+  say "conversion done: $(du -sh $CV | cut -f1) ($(du -s -BM $CV | awk -v k=$KEPT '{printf "%.0f", $1 / k}') MB per episode); $(free_gb $GD) GB free"
 }
 
 # where the encoder runs: inside mwam5090 when one of its mounts shows GD, else a sibling container of its image
@@ -153,6 +159,7 @@ lane_cmd() {   # $1 = tasks; one task after another, stop at the first failure; 
 
 do_encode() {
   for t in $ALL; do [ -s $CV/$t/RECORDS.json ] || fail "convert $t first (no $CV/$t/RECORDS.json)"; done
+  disk_check encode
   pick_route
   local G tasks
   for G in 0 1; do
