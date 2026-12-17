@@ -24,6 +24,7 @@
 #PBS -l walltime=96:00:00
 #PBS -j oe
 set -u
+JOB_T0=$(date +%s)   # 12-18: the walltime STOP counts from the job's start, not from the training's
 W=$HOME/mwam
 R=$W/FastWAM-memory2
 # 11-19 (plan v15): PBS runs the copy of this file made at qsub time; jobs queued days ahead (E24 / E25 behind cover_ar)
@@ -470,7 +471,11 @@ bash -c "$COND" || fail "condition not met: $COND"
 if [ $NOSAVE = 1 ]; then
   TIMER=""; step "stops at update $SA, before any resume checkpoint: no walltime STOP, no resubmission"
 else
-  ( sleep $(( WALL_H * 3600 - 2700 )); touch $F/$RUN/STOP; echo "[run] $(date '+%F %T') walltime near: STOP written" ) &
+  # 12-18: counted from the job's start. Before, the 45 min margin was counted from here, after the setup (cache
+  # fetches): 126805 (press_g1600) spent > 45 min in setup, so its STOP would have come after the walltime; PBS ended it
+  # at 96:00 without a save and 126806 resumed from update 60000 (~330 updates, ~30 min, redone).
+  WAIT_S=$(( WALL_H * 3600 - 2700 - ($(date +%s) - JOB_T0) )); [ $WAIT_S -lt 60 ] && WAIT_S=60
+  ( sleep $WAIT_S; touch $F/$RUN/STOP; echo "[run] $(date '+%F %T') walltime near: STOP written" ) &
   TIMER=$!
 fi
 X bash -c "RUN=$RUN AUTO_CLEAN=${AUTO_CLEAN:-0} bash scripts/fullft/export_watch.sh" > /dev/null 2>&1 &
