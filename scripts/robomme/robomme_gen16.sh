@@ -11,6 +11,8 @@
 #   used); TASKS (default all 16); DEADLINE_MIN (stop its own container after m minutes and print its log; 0 = none).
 #   5090: docker exec mwam5090 bash -c 'cd /workspace/FastWAM-memory2 && git -c safe.directory="*" pull -q --ff-only origin memory2' && docker exec mwam5090 cat /workspace/FastWAM-memory2/scripts/robomme/robomme_gen16.sh > ~/robomme_gen16.sh && MODE=trial G=0 DEADLINE_MIN=90 nohup bash ~/robomme_gen16.sh > ~/robomme_gen16_trial.log 2>&1 &
 #   tail -n 25 ~/robomme_gen16_trial.log
+#   GD: a host folder for the output (see below; 12-17 full runs on the 5090: GD=$HOME/robomme16_gen on its 3.6 TB root
+#   disk, DISK_TASKS = the 14 tasks of both runs). STALL_MIN: stop when nothing is logged that long (full: from the trial).
 # The last line says DONE or FAILED. Nothing is deleted.
 set -u
 MODE=${MODE:-trial}
@@ -52,23 +54,67 @@ if [ -z "$G" ]; then
   G=$(nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits | awk -F', ' '$1 <= 3' | sort -t, -k2 -n | head -n 1 | cut -d, -f1)
 fi
 NT=$(echo $TASKS | wc -w)
-OUT=${OUT:-$R/outputs/robomme_gen16/${MODE}_$TAG}     # inside $C (its workspace), as robomme_gen_a40.sh
-VF="--volumes-from $C"
-docker exec $C mkdir -p $OUT || fail "cannot create $OUT in $C"
+# 12-17 12:4x: GD = a folder on this host (a big disk) for the output instead of C's workspace. It is mounted into
+# RoboMME's container at the same path, and the per-task files are merged by HDF5 external links (robomme_gen.py
+# --link, absolute paths) instead of a second copy, so whatever reads data/record_dataset_<Task>.h5 later mounts GD at
+# that same path. Without GD: C's workspace and copies, as before.
+GD=${GD:-}
+if [ -n "$GD" ]; then
+  mkdir -p "$GD" || fail "cannot create $GD on this host"
+  GD=$(cd "$GD" && pwd -P)
+  OUT=${OUT:-$GD/${MODE}_$TAG}
+  VF="-v $GD:$GD"
+  LINK=--link; COPYF=1; WHERE="this host"
+  X() { bash -c "$1"; }
+  mkdir -p $OUT && chmod a+rwx $OUT || fail "cannot create $OUT on this host"
+else
+  OUT=${OUT:-$R/outputs/robomme_gen16/${MODE}_$TAG}     # inside $C (its workspace), as robomme_gen_a40.sh
+  VF="--volumes-from $C"
+  LINK=; COPYF=2; WHERE="$C"
+  X() { docker exec $C bash -c "$1"; }
+  X "mkdir -p $OUT" || fail "cannot create $OUT in $C"
+fi
 docker run --rm $VF $IMG bash -c "date +%s > $OUT/.visible_from_robomme" > /dev/null 2>&1
-docker exec $C test -s $OUT/.visible_from_robomme || fail "a file written by RoboMME's container at $OUT is not seen by $C"
-# 12-17 12:3x: full runs size themselves on the trial first (bytes per kept episode in trial_v1, per-episode files plus
-# the merged copy) and stop before starting if the container's disk cannot hold N x tasks x DISK_SHARE (concurrent runs
-# on the same disk, default 1) with 15 % to spare.
+X "test -s $OUT/.visible_from_robomme" || fail "a file written by RoboMME's container at $OUT is not seen on $WHERE"
+# Full runs size themselves on the trial (trial_v1 in C, per task: bytes of <Task>/work, i.e. the per-episode files,
+# per kept episode; minutes of attempts per kept episode). Disk: the tasks DISK_TASKS (default TASKS; give all tasks of
+# the runs sharing this disk) x N, twice that when merged by copies, x DISK_SHARE (default 1), + 15 %, less what
+# ${MODE}_* next to OUT already holds (a restart). Time: the slowest task at the trial's pace with W processes; a stall
+# = no attempt logged for STALL_MIN minutes (default 10 x the slowest trial attempt, at least 30) stops the run.
+STALL=0
 if [ "$MODE" = full ]; then
   TRD=$R/outputs/robomme_gen16/trial_v1
-  PER=$(docker exec $C bash -c "b=\$(du -sb $TRD 2>/dev/null | cut -f1); k=\$(cat $TRD/GEN_*.json 2>/dev/null | grep -o '\"kept\": [0-9]*' | awk '{s+=\$2} END {print s+0}'); [ \"\${k:-0}\" -gt 0 ] && echo \$(( b / k )) || echo 0")
-  FREE=$(docker exec $C df -B1 --output=avail $OUT | tail -n 1 | tr -d ' ')
-  NEED=$(( PER * N * NT * ${DISK_SHARE:-1} * 115 / 100 ))
-  say "disk: $(( PER / 1000000 )) MB per kept episode (trial_v1) -> about $(( NEED / 1000000000 )) GB for $NT tasks x $N x ${DISK_SHARE:-1} run(s); free $(( FREE / 1000000000 )) GB"
-  [ "${PER:-0}" -gt 0 ] || fail "no trial_v1 to size from (run MODE=trial first)"
-  [ "${FREE:-0}" -gt "$NEED" ] || fail "not enough disk in $C for this run (lower N, or fewer tasks per run)"
+  DT=${DISK_TASKS:-$TASKS}
+  TS=""
+  for t in $(echo $DT $TASKS | tr ' ' '\n' | sort -u); do
+    b=$(docker exec $C du -sb $TRD/$t/work 2>/dev/null | cut -f1)
+    j=$(docker exec $C cat $TRD/GEN_$t.json 2>/dev/null | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['kept'], d['minutes_of_attempts'], d['tries'])" 2>/dev/null)
+    [ -n "$b" ] && [ -n "$j" ] || fail "no trial_v1 numbers for $t in $C (MODE=trial TASKS=$t first)"
+    TS="$TS $t:$b:${j// /:}"
+  done
+  read NEED ETA STALL < <(python3 - "$N" "$W" "$COPYF" "${DISK_SHARE:-1}" "$DT" "$TASKS" $TS <<'PY'
+import sys
+n, w, cf, share = (int(x) for x in sys.argv[1:5])
+dt, ts = sys.argv[5].split(), sys.argv[6].split()
+d = {}
+for s in sys.argv[7:]:
+    t, b, k, m, tr = s.split(":")
+    d[t] = (int(b), int(k), float(m), int(tr))
+need = sum(d[t][0] / d[t][1] * n * cf for t in dt) * share * 1.15
+eta = max(d[t][2] / d[t][1] * n / w for t in ts) / 60
+stall = max(30, int(10 * max(d[t][2] / max(d[t][3], 1) for t in ts)) + 1)
+print(int(need), round(eta, 1), stall)
+PY
+)
+  USED=$(X "du -sbc $(dirname $OUT)/${MODE}_* 2>/dev/null | tail -n 1 | cut -f1")
+  LEFT=$(( NEED - ${USED:-0} )); [ $LEFT -gt 0 ] || LEFT=0
+  FREE=$(X "df -B1 --output=avail $OUT" | tail -n 1 | tr -d ' ')
+  say "disk: about $(( NEED / 1000000000 )) GB for $(echo $DT | wc -w) task(s) x $N ($([ $COPYF = 1 ] && echo 'merged by links' || echo 'merged by copies')), $(( ${USED:-0} / 1000000000 )) GB already there; free $(( FREE / 1000000000 )) GB on $(X "df --output=source,target $OUT" | tail -n 1 | tr -s ' ')"
+  [ "${NEED:-0}" -gt 0 ] || fail "could not size from trial_v1"
+  [ "${FREE:-0}" -gt "$LEFT" ] || fail "not enough disk for this run (GD= a bigger disk, lower N, or fewer tasks)"
+  say "time: about $ETA h at the trial's pace (the slowest task, $W process(es) each; more processes at once than the trial, so likely longer); a stall = $STALL min without an attempt logged"
 fi
+STALL_MIN=${STALL_MIN:-$STALL}
 T=$HOME/robomme_gen16_tools
 mkdir -p $T
 docker exec $C bash -c "cd $R && git -c safe.directory='*' pull -q --ff-only origin memory2" > /dev/null 2>&1
@@ -81,16 +127,27 @@ if [ "$(docker inspect -f '{{.State.Running}}' $name 2>/dev/null)" = "true" ]; t
 else
   docker rm $name > /dev/null 2>&1
   docker run -d --name $name --ulimit nofile=$NOFILE --gpus "device=$G" $VK -v $T:/tools:ro $VF $IMG \
-    uv run --no-sync python /tools/robomme_gen.py --out $OUT --n $N --workers $W --tasks $TASKS > /dev/null || fail "docker run"
+    uv run --no-sync python /tools/robomme_gen.py --out $OUT --n $N --workers $W $LINK --tasks $TASKS > /dev/null || fail "docker run"
   say "$name started (detached; survives a logout)"
 fi
-T0=$(date +%s)
+T0=$(date +%s); TP=$T0
 while :; do
   if [ "$DEADLINE_MIN" -gt 0 ] && [ $(( $(date +%s) - T0 )) -gt $(( DEADLINE_MIN * 60 )) ]; then
     say "no end after $DEADLINE_MIN min: its last log lines, then this script's own container is stopped"
     docker logs $name 2>&1 | tail -n 40
     docker stop $name > /dev/null 2>&1; docker rm $name > /dev/null 2>&1
     fail "$name did not finish within $DEADLINE_MIN min (renderer hang?)"
+  fi
+  if [ "$STALL_MIN" -gt 0 ] && [ $(( $(date +%s) - T0 )) -gt $(( STALL_MIN * 60 )) ] && \
+     [ -z "$(X "find $OUT -maxdepth 3 \( -name 'gen_w*.jsonl' -o -name '.record_dataset_*.tmp' -o -name 'record_dataset_*.h5' \) -mmin -$STALL_MIN 2>/dev/null | head -n 1")" ]; then
+    say "nothing logged for $STALL_MIN min: its last log lines, then this script's own container is stopped (a restart resumes)"
+    docker logs $name 2>&1 | tail -n 40
+    docker stop $name > /dev/null 2>&1; docker rm $name > /dev/null 2>&1
+    fail "$name stalled ($STALL_MIN min without an attempt logged)"
+  fi
+  if [ $(( $(date +%s) - TP )) -ge 1800 ]; then
+    TP=$(date +%s)
+    say "progress: kept $(X "cat $OUT/*/gen_w*.jsonl 2>/dev/null | grep -c '\"ok\": true'") of $(( N * NT )), failed attempts $(X "cat $OUT/*/gen_w*.jsonl 2>/dev/null | grep -c '\"ok\": false'"); $(( ($(date +%s) - T0) / 60 )) min"
   fi
   code=$(timeout 60 docker wait $name 2>/dev/null) && [ -n "$code" ] && break
   [ "$(docker inspect -f '{{.State.Running}}' $name 2>/dev/null)" = "true" ] || { code=$(docker inspect -f '{{.State.ExitCode}}' $name 2>/dev/null); break; }
@@ -100,7 +157,7 @@ docker logs $name 2>&1 | grep -E "^\[robomme-gen\]|Error|Traceback" | tail -n 40
 docker rm $name > /dev/null 2>&1
 say "per task (kept / tries = solver success; minutes of all attempts):"
 for t in $TASKS; do
-  docker exec $C cat $OUT/GEN_$t.json 2>/dev/null | python3 -c "import json,sys; d=json.load(sys.stdin); print(f\"  {d['task']:17s} kept {d['kept']:4d} / tries {d['tries']:4d} = {d['expert_success_rate']:.2f}; {d['minutes_of_attempts']:7.1f} min; {d['difficulty']}; errors {d['errors'][:2]}\")" 2>/dev/null || echo "  $t: no GEN_$t.json"
+  X "cat $OUT/GEN_$t.json" 2>/dev/null | python3 -c "import json,sys; d=json.load(sys.stdin); print(f\"  {d['task']:17s} kept {d['kept']:4d} / tries {d['tries']:4d} = {d['expert_success_rate']:.2f}; {d['minutes_of_attempts']:7.1f} min; {d['difficulty']}; errors {d['errors'][:2]}\")" 2>/dev/null || echo "  $t: no GEN_$t.json"
 done
 [ "${code:-1}" = 0 ] || fail "robomme_gen.py exit ${code:-?} (rows in $OUT/<Task>/gen_w*.jsonl)"
-say "DONE ($MODE): $C sees it at $OUT"
+say "DONE ($MODE): $WHERE has it at $OUT"

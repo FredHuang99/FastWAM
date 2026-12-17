@@ -225,7 +225,7 @@ def worker(job):
     return kept
 
 
-def merge(task: str, out: Path):
+def merge(task: str, out: Path, link: bool = False):
     import h5py
     rows = []
     for log in sorted((out / task).glob("gen_w*.jsonl")):
@@ -244,7 +244,10 @@ def merge(task: str, out: Path):
                 g = f"episode_{r['episode']}"
                 if g not in src:
                     raise SystemExit(f"{src_path} has no group {g} (groups {list(src.keys())[:5]})")
-                src.copy(src[g], dst, name=g)
+                if link:     # 12-17: an HDF5 external link (absolute path), not a second copy of the episode
+                    dst[g] = h5py.ExternalLink(str(src_path.resolve()), "/" + g)
+                else:
+                    src.copy(src[g], dst, name=g)
     os.replace(tmp, dst_path)
     tries = len(rows)
     diff = {}
@@ -254,7 +257,8 @@ def merge(task: str, out: Path):
                "episodes": [kept[0]["episode"], kept[-1]["episode"]] if kept else [],
                "seeds": [min(r["seed"] for r in kept), max(r["seed"] for r in kept)] if kept else [],
                "difficulty": diff, "minutes_of_attempts": round(sum(r.get("seconds", 0) for r in rows) / 60, 1),
-               "errors": sorted({r["error"] for r in rows if r.get("error")})[:10], "merged": str(dst_path)}
+               "errors": sorted({r["error"] for r in rows if r.get("error")})[:10], "merged": str(dst_path),
+               "merged_as": "external links" if link else "copies"}
     (out / f"GEN_{task}.json").write_text(json.dumps(summary, indent=1) + "\n")
     print(f"[robomme-gen] {task}: {json.dumps(summary)}", flush=True)
     return summary
@@ -267,6 +271,8 @@ def main():
     ap.add_argument("--n", type=int, required=True, help="kept episodes per task")
     ap.add_argument("--workers", type=int, default=1, help="processes per task")
     ap.add_argument("--merge-only", action="store_true")
+    ap.add_argument("--link", action="store_true", help="12-17: merge by HDF5 external links to the per-episode files "
+                    "(absolute paths; mount the output at the same path wherever it is read) instead of copying them")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -286,7 +292,7 @@ def main():
         print(f"[robomme-gen] {time.strftime('%F %T')} kept per worker {kept}", flush=True)
     bad = []
     for t in a.tasks:
-        s = merge(t, out)
+        s = merge(t, out, link=a.link)
         if s["kept"] < a.n:
             bad.append(f"{t}: {s['kept']} of {a.n}")
     if bad:
