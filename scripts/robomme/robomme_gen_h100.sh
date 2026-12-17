@@ -12,6 +12,10 @@
 #   docker exec mwam-h100n bash -c 'cd /workspace/FastWAM-memory2 && git -c safe.directory="*" pull -q --ff-only origin memory2' && docker exec mwam-h100n cat /workspace/FastWAM-memory2/scripts/robomme/robomme_gen_h100.sh > ~/robomme_gen_h100.sh && MODE=trial nohup bash ~/robomme_gen_h100.sh > ~/robomme_gen_trial.log 2>&1 &
 #   tail -n 25 ~/robomme_gen_trial.log
 # The last line says DONE or FAILED. Nothing is deleted.
+# 12-17 11:0x (user: just run the generation and see whether it fails): VKCHECK=0 starts without robomme_vk_h100.sh's
+# pass marker (its flags file is still used); N=<k> sets the kept episodes per task in trial mode too; DEADLINE_MIN=<m>
+# stops this script's own container if it has not ended after m minutes (the renderer smoke hung for 10 h instead of
+# failing) and prints its last log lines.
 set -u
 MODE=${MODE:-trial}
 TAG=${TAG:-v1}
@@ -27,10 +31,17 @@ say() { echo "[robomme-gen-h100] $(date '+%F %T') $*"; }
 fail() { say "FAILED: $*"; exit 1; }
 command -v docker > /dev/null || fail "no docker on this host"
 docker image inspect $IMG > /dev/null 2>&1 || fail "no image $IMG (robomme_setup_h100.sh first)"
-[ -s $H/VK_FLAGS.txt ] && [ -f $H/.done_vk ] || fail "the H100's Vulkan libraries are not set up (robomme_vk_h100.sh first)"
+VKCHECK=${VKCHECK:-1}
+DEADLINE_MIN=${DEADLINE_MIN:-0}
+[ -s $H/VK_FLAGS.txt ] || fail "no $H/VK_FLAGS.txt (robomme_vk_h100.sh first)"
+if [ "$VKCHECK" = 1 ]; then
+  [ -f $H/.done_vk ] || fail "the H100's Vulkan libraries are not set up (robomme_vk_h100.sh first; VKCHECK=0 to try anyway)"
+else
+  say "VKCHECK=0: starting without the renderer pass marker; deadline ${DEADLINE_MIN} min (0 = none)"
+fi
 VK=$(cat $H/VK_FLAGS.txt)
 case $MODE in
-  trial) N=10; W=1 ;;
+  trial) N=${N:-10}; W=1 ;;
   full)  N=${N:-400}; W=${W:-2} ;;
   *) fail "MODE=trial or MODE=full" ;;
 esac
@@ -58,8 +69,15 @@ else
     uv run --no-sync python /tools/robomme_gen.py --out $OUT --n $N --workers $W --tasks $TASKS > /dev/null || fail "docker run"
   say "$name started (detached; survives a logout)"
 fi
+T0=$(date +%s)
 while :; do
-  code=$(docker wait $name 2>/dev/null) && [ -n "$code" ] && break
+  if [ "$DEADLINE_MIN" -gt 0 ] && [ $(( $(date +%s) - T0 )) -gt $(( DEADLINE_MIN * 60 )) ]; then
+    say "no end after $DEADLINE_MIN min: its last log lines, then this script's own container is stopped"
+    docker logs $name 2>&1 | tail -n 40
+    docker stop $name > /dev/null 2>&1; docker rm $name > /dev/null 2>&1
+    fail "$name did not finish within $DEADLINE_MIN min (renderer hang?)"
+  fi
+  code=$(timeout 60 docker wait $name 2>/dev/null) && [ -n "$code" ] && break
   [ "$(docker inspect -f '{{.State.Running}}' $name 2>/dev/null)" = "true" ] || { code=$(docker inspect -f '{{.State.ExitCode}}' $name 2>/dev/null); break; }
   sleep 30
 done
