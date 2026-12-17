@@ -49,12 +49,17 @@ refpick() {   # sets REFARGS once a reference and its conversion are both here
   [ $CHECK_MODE = robomme ] || { REFARGS=" "; return 0; }
   [ -n "$REFARGS" ] && return 0
   local t
+  local cv
   for t in $REFS; do
-    if [ "$(X "find $V/ref/dense_robomme_g16_${t}_v1/cache -name COMPLETE.json 2>/dev/null | wc -l")" -ge 2 ] && X "test -e $V/gen16/convert_v4/$t/.transferred"; then
-      REFARGS="--check-robomme $V/ref/dense_robomme_g16_${t}_v1 --check-convert $V/gen16/convert_v4/$t"
-      say "pipeline check: against the 5090's $t cache (V/ref), re-encoded here from the copied conversion"
-      return 0
-    fi
+    [ "$(X "find $V/ref/dense_robomme_g16_${t}_v1/cache -name COMPLETE.json 2>/dev/null | wc -l")" -ge 2 ] || continue
+    # 23:3x: the bulk copy runs smallest task first at a few MB/s, so the reference's own episodes are also sent
+    # ahead into V/ref/convert_v4/<Task> (RECORDS.json + the npz of the first complete episodes)
+    if X "test -s $V/ref/convert_v4/$t/RECORDS.json"; then cv=$V/ref/convert_v4/$t
+    elif X "test -e $V/gen16/convert_v4/$t/.transferred"; then cv=$V/gen16/convert_v4/$t
+    else continue; fi
+    REFARGS="--check-robomme $V/ref/dense_robomme_g16_${t}_v1 --check-convert $cv"
+    say "pipeline check: against the 5090's $t cache (V/ref), re-encoded here from the copied conversion ($cv)"
+    return 0
   done
   return 1
 }
