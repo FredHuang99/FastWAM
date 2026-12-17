@@ -201,6 +201,9 @@ def encode_episode(enc, convert: Path, rec: dict, rule: str, batch: int, text_ca
            "action_valid": torch.from_numpy(z["action_valid"]).bool(),
            "joint_state": torch.from_numpy(z["joint_state"]).float(),
            "joint_action": torch.from_numpy(z["joint_action"]).float()}
+    for k in ("is_video_demo", "action_recorded"):   # 12-17: conversions made with --keep-video (H-23) carry these
+        if k in z.files:
+            out[k] = torch.from_numpy(z[k]).bool()
     for k in ("latent", "video_latent"):
         if not bool(out[k].isfinite().all()):
             raise SystemExit(f"non-finite {k} in {rec['episode_id']}")
@@ -253,9 +256,10 @@ def main(argv=None):
             keep += [r for r in rows if r["task"] == t][:args.limit]
         rows = keep
     for t in args.tasks:
-        src = convert / f"events_{t}.json"
-        if src.exists():
-            (out / "events" / src.name).write_text(src.read_text())
+        for name in (f"events_{t}.json", f"events_v4_{t}.json"):   # v4: --keep-video conversions (12-17)
+            src = convert / name
+            if src.exists():
+                (out / "events" / src.name).write_text(src.read_text())
     records, text_cache, t0, frames = [], {}, time.time(), 0
     for i, r in enumerate(rows):
         folder = out / "cache" / r["episode_id"].replace("/", "_")

@@ -183,3 +183,36 @@ def test_limit_and_size(world):
     assert z["front_rgb"].shape == (lengths[("PickXtimes", 0)], 224, 224, 3) and z["wrist_rgb"].dtype == np.uint8
     assert int(z["front_rgb"][0, 100, 100, 0]) == 2                  # a flat image stays flat after resizing
     assert len(json.loads((out / "RECORDS.json").read_text())) == 1
+
+
+def test_external_link_merge_same_as_copy(world, tmp_path):
+    """12-17: robomme_gen.py --link merges the per-episode files by HDF5 external links (absolute paths) instead of
+    copies; the conversion of such a file must equal the conversion of a file holding the same episodes itself."""
+    mod, data, meta, out, lengths = world
+    task = "PickXtimes"
+    parts = tmp_path / "parts"
+    parts.mkdir()
+    linked = tmp_path / "linked"
+    linked.mkdir()
+    for n, seed in ((0, 1000), (1, 1101)):
+        with h5py.File(parts / f"ep{n}.h5", "w") as h:
+            _write_episode(h, n, task, seed, GOALS[task][1])
+    with h5py.File(linked / f"record_dataset_{task}.h5", "w") as h:
+        for n in (0, 1):
+            h[f"episode_{n}"] = h5py.ExternalLink(str((parts / f"ep{n}.h5").resolve()), f"/episode_{n}")
+    copied = tmp_path / "copied"
+    copied.mkdir()
+    with h5py.File(copied / f"record_dataset_{task}.h5", "w") as h:
+        for n, seed in ((0, 1000), (1, 1101)):
+            _write_episode(h, n, task, seed, GOALS[task][1])
+    a, b = tmp_path / "out_linked", tmp_path / "out_copied"
+    assert _run(mod, linked, meta, a, "--tasks", task) == 0
+    assert _run(mod, copied, meta, b, "--tasks", task) == 0
+    ra, rb = json.loads((a / "RECORDS.json").read_text()), json.loads((b / "RECORDS.json").read_text())
+    assert len(ra) == len(rb) == 2
+    for x, y in zip(ra, rb):
+        assert {k: v for k, v in x.items() if k != "file"} == {k: v for k, v in y.items() if k != "file"}
+        za, zb = np.load(a / x["file"]), np.load(b / y["file"])
+        assert sorted(za.files) == sorted(zb.files)
+        for k in za.files:
+            assert np.array_equal(za[k], zb[k]), k
