@@ -10,6 +10,18 @@ byte on arrival. The HF token is read by huggingface_hub from the container's lo
   verify DIR [--name NAME]       every manifest file present with the same size and sha256; cache markers consistent
                                  (CACHE.json present, one COMPLETE.json per episode in RECORDS.json)
   ls                             names of the folders whose manifest is on the repo
+  put ... --known FILE           (12-18) FILE = a manifest of what the receiver already holds (e.g. the one saved by an
+                                 earlier put of the same folder, <folder>/.relayed_<NAME>.json): files with the same path
+                                 and sha256 are not uploaded; the new manifest still lists every file, so the receiver
+                                 checks the whole folder (the RoboMME generated roots go up in two parts: 200, then rest)
+  get --name NAME --dest D --into FOLDER   (12-18) download NAME's files into D (a staging folder), move them into
+                                 FOLDER (an earlier part of the same root, e.g. the first 200 episodes), put NAME's
+                                 manifest there and verify FOLDER as a whole against it
+  rm --name NAME --expect FILE   (12-18; user 12-18 00:38 approved: "新 H200 取到并核对过的 RoboMME 缓存，删掉中转站上的
+                                 副本") delete NAME/ from the relay in one commit, then squash the history so the space
+                                 is freed. Only RoboMME roots (dense_robomme_off_* / dense_robomme_g16_*), and only when
+                                 the relay's manifest of NAME has exactly the files of FILE (the manifest the receiver
+                                 verified against); anything else -> nothing deleted, exit 2.
 Exit code 0 only if the step fully succeeded. Run with a python that has huggingface_hub (5090: /opt/hf-tools/bin/python,
 H200: /opt/mwam/bin/python).
 """
@@ -18,12 +30,14 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import sys
 import time
 from pathlib import Path
 
 REPO = "hhyfred/memwam-caches"
 MANIFEST = "RELAY_MANIFEST.json"
+RM_PREFIXES = ("dense_robomme_off_", "dense_robomme_g16_")
 
 
 def sha256(path: Path, chunk: int = 1 << 24) -> str:
@@ -41,7 +55,8 @@ def files_of(folder: Path):
     out = []
     for p in sorted(folder.rglob("*")):
         rel = p.relative_to(folder)
-        if p.is_file() and not any(part.startswith(".") for part in rel.parts) and rel.name != MANIFEST:
+        if p.is_file() and not any(part.startswith(".") for part in rel.parts) and rel.name != MANIFEST \
+                and not rel.name.endswith((".tmp", ".norm_tmp")):     # 12-18: an interrupted write's leftovers
             out.append(rel.as_posix())
     return out
 
@@ -64,6 +79,10 @@ def cache_markers(folder: Path) -> list:
     if not (folder / "CACHE.json").exists():
         problems.append("CACHE.json missing (the build did not finish)")
     rows = json.loads(records.read_text(encoding="utf-8"))
+    if (folder / "CACHE.json").exists():     # 12-18: a root that grew (RoboMME 200 -> 400) needs a new build marker
+        n = json.loads((folder / "CACHE.json").read_text(encoding="utf-8")).get("episodes")
+        if n is not None and n != len(rows):
+            problems.append(f"CACHE.json says {n} episodes, RECORDS.json lists {len(rows)} (the build did not finish)")
     complete = len(list((folder / "cache").glob("*/COMPLETE.json")))
     if complete != len(rows):
         problems.append(f"COMPLETE.json in {complete} episode folders, RECORDS.json lists {len(rows)}")
@@ -88,12 +107,15 @@ def verify(folder: Path, manifest: dict) -> list:
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=("put", "get", "verify", "ls"))
+    ap.add_argument("cmd", choices=("put", "get", "verify", "ls", "rm"))
     ap.add_argument("folder", nargs="?")
     ap.add_argument("--name", default="")
     ap.add_argument("--dest", default="")
     ap.add_argument("--repo", default=REPO)
     ap.add_argument("--tries", type=int, default=3)
+    ap.add_argument("--known", default="", help="put: a manifest of files the receiver already holds (not uploaded)")
+    ap.add_argument("--expect", default="", help="rm: the manifest the receiver verified NAME against")
+    ap.add_argument("--into", default="", help="get: merge the downloaded files into this folder, then verify it")
     args = ap.parse_args()
 
     if args.cmd == "verify":
@@ -112,6 +134,36 @@ def main():
     from huggingface_hub import HfApi, snapshot_download
     api = HfApi()
 
+    if args.cmd == "rm":
+        name = args.name.strip("/")
+        if not name.startswith(RM_PREFIXES) or "/" in name:
+            print(f"[cache] rm {name}: refused (only {' / '.join(RM_PREFIXES)}* folders may be deleted)", flush=True)
+            sys.exit(2)
+        if not args.expect:
+            raise SystemExit("rm needs --expect (the manifest the receiver verified)")
+        from huggingface_hub import CommitOperationDelete, hf_hub_download
+        want = json.loads(Path(args.expect).read_text())["files"]
+        try:
+            got = json.loads(Path(hf_hub_download(args.repo, f"{name}/{MANIFEST}", repo_type="model",
+                                                  force_download=True)).read_text())["files"]
+        except Exception as e:                           # noqa: BLE001
+            print(f"[cache] rm {name}: no manifest on the relay ({type(e).__name__}); nothing deleted", flush=True)
+            sys.exit(2)
+        if got != want:
+            print(f"[cache] rm {name}: the relay's manifest differs from {args.expect} ({len(got)} vs {len(want)} files); "
+                  f"nothing deleted", flush=True)
+            sys.exit(2)
+        api.create_commit(repo_id=args.repo, repo_type="model", operations=[CommitOperationDelete(path_in_repo=f"{name}/")],
+                          commit_message=f"rm {name} (fetched and verified by the receiver)")
+        print(f"[cache] RM DONE {name}: {len(got)} files, {sum(r['size'] for r in got.values()) / 2 ** 30:.2f} GiB",
+              flush=True)
+        try:
+            api.super_squash_history(repo_id=args.repo, repo_type="model")
+            print("[cache] history squashed (the space is freed once HF recounts it)", flush=True)
+        except Exception as e:                           # noqa: BLE001 (the delete stands; the next rm squashes again)
+            print(f"[cache] squash failed: {type(e).__name__}: {e}", flush=True)
+        return
+
     if args.cmd == "ls":
         names = sorted({Path(x.path).parts[0] for x in api.list_repo_tree(args.repo, repo_type="model", recursive=True)
                         if hasattr(x, "size") and Path(x.path).name == MANIFEST})
@@ -128,12 +180,22 @@ def main():
         manifest = build_manifest(folder, name)
         print(f"[cache] {name}: manifest of {len(manifest['files'])} files, {manifest['total_bytes'] / 2 ** 30:.2f} GiB "
               f"({time.time() - t0:.0f} s)", flush=True)
+        allow = list(manifest["files"])   # 12-18: exactly the manifest's files (a file appearing meanwhile is not sent)
+        if args.known:
+            known = json.loads(Path(args.known).read_text())["files"]
+            allow = [rel for rel, row in manifest["files"].items() if known.get(rel, {}).get("sha256") != row["sha256"]]
+            print(f"[cache] {name}: {len(manifest['files']) - len(allow)} of {len(manifest['files'])} files already with "
+                  f"the receiver ({args.known}); uploading {len(allow)} "
+                  f"({sum(manifest['files'][r]['size'] for r in allow) / 2 ** 30:.2f} GiB)", flush=True)
         api.create_repo(args.repo, repo_type="model", private=True, exist_ok=True)
         for attempt in range(1, args.tries + 1):
+            if allow == []:
+                break
             try:
                 t0 = time.time()
                 api.upload_folder(repo_id=args.repo, repo_type="model", folder_path=str(folder), path_in_repo=name,
-                                  ignore_patterns=[".*", "*/.*", MANIFEST], commit_message=f"cache {name}")
+                                  allow_patterns=allow, ignore_patterns=[".*", "*/.*", MANIFEST, "*.tmp", "*.norm_tmp"],
+                                  commit_message=f"cache {name}")
                 print(f"[cache] {name}: uploaded in {time.time() - t0:.0f} s (attempt {attempt})", flush=True)
                 break
             except Exception as e:                       # noqa: BLE001 (network; retried, then reported)
@@ -145,6 +207,7 @@ def main():
         tmp.write_text(json.dumps(manifest, indent=1) + "\n")
         api.upload_file(path_or_fileobj=str(tmp), path_in_repo=f"{name}/{MANIFEST}", repo_id=args.repo,
                         repo_type="model", commit_message=f"cache {name} manifest")
+        (folder / f".relayed_{name}.json").write_text(json.dumps(manifest, indent=1) + "\n")   # 12-18: for --known
         print(f"[cache] PUT DONE {name} -> {args.repo}/{name}", flush=True)
         return
 
@@ -165,6 +228,17 @@ def main():
                 raise SystemExit(1)
             time.sleep(60 * attempt)
     folder = dest / args.name
+    if args.into:                                        # 12-18: a later part of a root -> merge, then check the whole
+        into = Path(args.into)
+        into.mkdir(parents=True, exist_ok=True)
+        moved = 0
+        for rel in files_of(folder):
+            (into / rel).parent.mkdir(parents=True, exist_ok=True)
+            os.replace(folder / rel, into / rel)
+            moved += 1
+        os.replace(folder / MANIFEST, into / MANIFEST)
+        print(f"[cache] {args.name}: {moved} files moved into {into}", flush=True)
+        folder = into
     manifest = json.loads((folder / MANIFEST).read_text())
     problems = verify(folder, manifest)
     print(f"[cache] GET {'OK' if not problems else 'FAILED'} {args.name}: {len(manifest['files'])} files, "

@@ -1,0 +1,120 @@
+#!/bin/bash
+# NTU GaaS (new H200), 12-18 01:2x (Opus): take the RoboMME 16-task roots off the cache relay as robomme_relay_h100.sh
+# puts them there, check every file, then delete the relay copy (user 12-18 00:38 approved: "新 H200 取到并核对过的
+# RoboMME 缓存，删掉中转站上的副本"; the H100 keeps the originals), so the relay has room for the next ones.
+#   dense_robomme_off_<T>_v1 / dense_robomme_g16_<T>_v1  -> $P/<name>   (cache_relay.py get: sha256 of every file)
+#   dense_robomme_g16_<T>_v1__rest                       -> merged into $P/dense_robomme_g16_<T>_v1 (get --into), the
+#                                                           whole root then checked against the rest's full manifest
+#   then  cache_relay.py rm --name <name> --expect <the manifest just verified>  (only RoboMME roots; only when the
+#   relay's manifest is exactly the verified one)
+# Home room: a download starts only if home keeps MARGIN_GB (default 200: the running trainings' saves) free after it.
+# CPU / network only, but GaaS jobs run on gpu_as with one GPU: so the job does not sit on that GPU while there is
+# nothing to take (the relay has nothing new, or the home is too full), after IDLE_MIN (120) idle minutes it submits
+# itself again to start AGAIN_H (3) hours later and ends. It ends for good when every root is here in full
+# (16 official + 14 generated, first part and rest), or at END (12-21 22:00: the † model needs the 4 GPUs from 12-22).
+#   cd ~/mwam && qsub FastWAM-memory2/scripts/gaas/robomme_fetch_h200.pbs          log: ~/mwam/logs/ROBOMME16_FETCH_<time>.txt
+# Status for the results snapshot: outputs/fullft/ROBOMME16_FETCH_H200.txt
+#PBS -N mwam_rmfetch
+#PBS -P gs_ccds_tianwei.zhang
+#PBS -q gpu_as
+#PBS -l select=1:ncpus=8:ngpus=1:mem=48gb
+#PBS -l walltime=48:00:00
+#PBS -j oe
+set -u
+W=$HOME/mwam
+R=$W/FastWAM-memory2
+P=${P:-$R/outputs/robomme16}
+HFPY=${HFPY:-$W/envs/hf-tools/bin/python}
+MARGIN_GB=${MARGIN_GB:-200}
+IDLE_MIN=${IDLE_MIN:-120}
+AGAIN_H=${AGAIN_H:-3}
+END=${END:-2026-12-21 22:00}
+NOFF=${NOFF:-16}
+NGEN=${NGEN:-14}
+mkdir -p $W/logs $P/.stage $R/outputs/fullft
+LOG=$W/logs/ROBOMME16_FETCH_$(date +%Y%m%d_%H%M).txt
+exec > >(tee -a "$LOG") 2>&1
+say() { echo "[rmfetch] $(TZ=Asia/Shanghai date '+%F %T') $*"; }
+cd $R
+say "host $(hostname); job ${PBS_JOBID:-none}; code $(git -c safe.directory='*' log --oneline -1 | cut -c1-50); into $P; home $(df -h $HOME | tail -n 1 | awk '{print $4}') free"
+ENDS=${ENDS:-$(TZ=Asia/Shanghai date -d "$END" +%s)}
+free_gb() { df -BG --output=avail $HOME | tail -n 1 | tr -dc 0-9; }
+relay_size_gb() {   # name -> GB the relay manifest lists (0 if unreadable)
+  HF_HUB_DOWNLOAD_TIMEOUT=60 $HFPY - "$1" <<'EOF' 2>/dev/null || echo 0
+import json, sys
+from huggingface_hub import hf_hub_download
+m = json.load(open(hf_hub_download("hhyfred/memwam-caches", f"{sys.argv[1]}/RELAY_MANIFEST.json", repo_type="model", force_download=True)))
+print(int(m["total_bytes"] / 1e9) + 1)
+EOF
+}
+status() {
+  { echo "== robomme_fetch_h200 $(TZ=Asia/Shanghai date '+%F %T') job ${PBS_JOBID:-none}; home $(free_gb) GB free"
+    tail -n 6 $LOG
+    echo "== here (verified): $(ls -d $P/dense_robomme_off_*_v1/.verified 2>/dev/null | wc -l) / $NOFF official, $(ls -d $P/dense_robomme_g16_*_v1/.verified 2>/dev/null | wc -l) / $NGEN generated first parts, $(ls -d $P/dense_robomme_g16_*_v1/.verified_rest 2>/dev/null | wc -l) / $NGEN rests; $(du -sh $P 2>/dev/null | cut -f1)"
+  } > $R/outputs/fullft/ROBOMME16_FETCH_H200.txt 2>&1
+}
+complete() {
+  [ "$(ls -d $P/dense_robomme_off_*_v1/.verified 2>/dev/null | wc -l)" -ge $NOFF ] &&
+  [ "$(ls -d $P/dense_robomme_g16_*_v1/.verified_rest 2>/dev/null | wc -l)" -ge $NGEN ]
+}
+IDLE0=$(date +%s)
+while :; do
+  if complete; then status; say "DONE: $NOFF official and $NGEN generated roots here in full, each verified; relay copies deleted"; exit 0; fi
+  [ $(date +%s) -ge $ENDS ] && { status; say "END ($END) reached; not resubmitted"; exit 0; }
+  NAMES=$($HFPY scripts/fullft/cache_relay.py ls 2>/dev/null | grep -E '^dense_robomme_(off|g16)_[A-Za-z]+_v1(__rest)?$')
+  got=0
+  for n in $NAMES; do
+    base=${n%__rest}
+    if [ "$n" = "$base" ]; then
+      if [ -f $P/$n/.verified ]; then       # here and checked before; the relay copy was not deleted yet
+        $HFPY scripts/fullft/cache_relay.py rm --name $n --expect $P/$n/RELAY_MANIFEST.json 2>&1 | tail -n 2; continue
+      fi
+    else
+      [ -f $P/$base/.verified ] || continue                          # its first part first
+      if [ -f $P/$base/.verified_rest ]; then
+        $HFPY scripts/fullft/cache_relay.py rm --name $n --expect $P/$base/RELAY_MANIFEST.json 2>&1 | tail -n 2; continue
+      fi
+    fi
+    need=$(relay_size_gb $n); fr=$(free_gb)
+    if [ $(( fr - need )) -lt $MARGIN_GB ]; then say "$n: $need GB, home $fr GB free, would leave < $MARGIN_GB GB: later"; continue; fi
+    say "$n: fetching $need GB (home $fr GB free)"
+    if [ "$n" = "$base" ]; then
+      (HF_HUB_DOWNLOAD_TIMEOUT=60 $HFPY scripts/fullft/cache_relay.py get --name $n --dest $P 2>&1 | tail -n 4; exit ${PIPESTATUS[0]})
+      ok=$?; [ $ok = 0 ] && touch $P/$n/.verified
+      man=$P/$n/RELAY_MANIFEST.json
+    else
+      (HF_HUB_DOWNLOAD_TIMEOUT=60 $HFPY scripts/fullft/cache_relay.py get --name $n --dest $P/.stage --into $P/$base 2>&1 | tail -n 4; exit ${PIPESTATUS[0]})
+      ok=$?; [ $ok = 0 ] && touch $P/$base/.verified_rest
+      man=$P/$base/RELAY_MANIFEST.json
+    fi
+    if [ $ok = 0 ]; then
+      say "$n: here and verified ($(du -sh $P/$base | cut -f1)); deleting the relay copy"
+      $HFPY scripts/fullft/cache_relay.py rm --name $n --expect $man 2>&1 | tail -n 2
+      got=1; IDLE0=$(date +%s)
+    else
+      say "$n: fetch / check FAILED (retried next round)"
+    fi
+    status
+  done
+  # a root put in one go (no __rest coming): its first part is the whole root
+  for d in $P/dense_robomme_g16_*_v1; do
+    [ -f $d/.verified ] && [ ! -f $d/.verified_rest ] || continue
+    $HFPY - $d <<'EOF' && touch $d/.verified_rest
+import json, sys
+from pathlib import Path
+d = Path(sys.argv[1])
+sys.exit(0 if len(json.loads((d / "RECORDS.json").read_text())) >= 400 else 1)
+EOF
+  done
+  status
+  if [ $got = 0 ] && [ $(( $(date +%s) - IDLE0 )) -ge $(( IDLE_MIN * 60 )) ]; then
+    at=$(TZ=Asia/Shanghai date -d "+$AGAIN_H hours" +%Y%m%d%H%M)
+    if [ $(( $(date +%s) + AGAIN_H * 3600 )) -lt $ENDS ] && qsub -a $at -v P=$P,MARGIN_GB=$MARGIN_GB,ENDS=$ENDS $R/scripts/gaas/robomme_fetch_h200.pbs > /tmp/rmfetch_next 2>&1; then
+      say "nothing to take for $IDLE_MIN min: resubmitted to start at $at ($(cat /tmp/rmfetch_next)); this job ends"
+    else
+      say "nothing to take for $IDLE_MIN min; not resubmitted ($(cat /tmp/rmfetch_next 2>/dev/null) / END $END)"
+    fi
+    status; exit 0
+  fi
+  [ $got = 1 ] || sleep 600
+done

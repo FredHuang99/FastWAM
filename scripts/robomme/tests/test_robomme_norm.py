@@ -93,3 +93,44 @@ def test_stats_from_borrows(tmp_path):
     assert torch.allclose(eb["proprio"], torch.clamp(eb["proprio_raw"] * sc + of, -5, 5))
     assert torch.equal(ea["actions"], eb["actions"])     # same raw actions, same statistics -> same normalised actions
     assert json.loads((b / "CACHE.json").read_text())["norm_sha256"] == sa["sha256"]
+
+
+def test_pool_official_roots(tmp_path):
+    """12-18: robomme_norm_pool.py pools the official roots' own train-split min / max; robomme_norm.py --stats-from
+    accepts the pooled file (same sha256 rule) for any root; a root with angle wraps stops the pooling."""
+    pspec = importlib.util.spec_from_file_location("robomme_norm_pool", HERE / "robomme_norm_pool.py")
+    pool = importlib.util.module_from_spec(pspec)
+    pspec.loader.exec_module(pool)
+    roots = []
+    for i, shift in enumerate((0.0, 5.0)):
+        r = tmp_path / f"off{i}"
+        r.mkdir()
+        make_root(r)
+        for k in range(3):
+            f = r / f"cache/PickXtimes_episode_{k}/encodings.pt"
+            e = torch.load(f, weights_only=True)
+            e["proprio_raw"] = e["proprio_raw"] + shift
+            torch.save(e, f)
+        assert run(r, "--stats-only") == 0
+        roots.append(r)
+    out = tmp_path / "NORM16_STATS.json"
+    assert pool.main(["--roots", *map(str, roots), "--out", str(out)]) == 0
+    p = json.loads(out.read_text())
+    s0, s1 = (json.loads((r / "NORM_STATS.json").read_text())["stats"] for r in roots)
+    assert p["stats"]["proprio"]["min"] == s0["proprio"]["min"] and p["stats"]["proprio"]["max"] == s1["proprio"]["max"]
+    assert p["stats"]["proprio"]["frames"] == s0["proprio"]["frames"] + s1["proprio"]["frames"]
+    assert p["set_by"]["proprio"]["max"][0] == "off1"
+    g = tmp_path / "gen"
+    g.mkdir()
+    make_root(g)
+    assert run(g, "--stats-from", str(out)) == 0
+    sg = json.loads((g / "NORM_STATS.json").read_text())
+    assert sg["sha256"] == p["sha256"] and json.loads((g / "CACHE.json").read_text())["norm_sha256"] == p["sha256"]
+    e = torch.load(g / "cache/PickXtimes_episode_0/encodings.pt", weights_only=True)
+    assert float(e["proprio"].min()) >= -1.0001                       # the pooled range covers both official roots
+    w = tmp_path / "wrapped"
+    w.mkdir()
+    make_root(w, wrap=True)
+    run(w, "--stats-only")
+    assert pool.main(["--roots", str(roots[0]), str(w), "--out", str(tmp_path / "x.json")]) == 1
+    assert not (tmp_path / "x.json").exists()
