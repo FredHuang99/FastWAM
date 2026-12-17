@@ -6,7 +6,7 @@
 #       events) reading GD/<run>/data/record_dataset_<Task>.h5 (HDF5 external links to the per-episode files: GD is
 #       mounted at the same path) -> GD/convert_v4/<Task> (as robomme_setup_h100.sh's convert mode does for the official
 #       data). Resumable (finished episodes are kept).
-#   2 encoding (GPU, two lanes: GPU 0 the tasks of full_a, GPU 1 those of full_b, one task after another):
+#   2 encoding (GPU; since 12-17 20:2x one task at a time on ONE GPU with a rest after each, see do_encode):
 #       robomme_encode.py (the LIBERO base's image pipeline, its own pipeline check against an RMBench cache built on
 #       this machine first) -> GD/dense/dense_robomme_g16_<Task>_v1 (one root per task; every 10th episode val).
 #       It runs inside mwam5090 when a mount of mwam5090 already shows GD; otherwise in a sibling container of
@@ -67,7 +67,7 @@ done
 [ -n "$ALL" ] || fail "no GEN_<Task>.json under $GD/full_a or $GD/full_b (generation not finished?)"
 mkdir -p $CV $DN $LG && chmod a+rwx $CV $DN $LG || fail "cannot create folders in $GD"
 say "start $STEP on $(hostname); code $COMMIT; $(echo $ALL | wc -w) tasks, $KEPT episodes; $(free_gb $GD) GB free on $(df --output=source,target $GD | tail -n 1 | tr -s ' ')"
-say "lanes: GPU 0:$LANE_A | GPU 1:$LANE_B"
+say "tasks: full_a:$LANE_A | full_b:$LANE_B"
 
 # ---- disk, checked before each stage on what that stage writes, +10 %, less what it already wrote (a restart).
 # Per episode: conversion 0.16 GB (the official PickXtimes / BinFill conversion 11-23 measured 0.136; more here for the
@@ -152,59 +152,67 @@ pick_route() {
   fail "neither $C nor a sibling container of its image sees $GD together with the code, the LIBERO base and $CHECK"
 }
 
-lane_cmd() {   # $1 = tasks; one task after another, stop at the first failure; LANE_DONE / LANE_FAILED markers
-  local s="cd $R && rm -f $GDC/logs/lane_\$G.done; for t in $1; do PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_encode.py --convert $GDC/convert_v4/\$t --out $GDC/dense/dense_robomme_g16_\${t}_v1 --check-root $CHECK --tasks \$t >> $GDC/logs/encode_\$t.log 2>&1 || { echo \$t > $GDC/logs/lane_\$G.failed; exit 1; }; done; date > $GDC/logs/lane_\$G.done"
-  echo "$s"
+# 12-17 20:2x: the first encoding (two lanes, both GPUs at once, 19:41) lost GPU 0 after 1 min ("CUDA error: unspecified
+# launch failure"; POWER_CHECK 19:45 "cards listed [1]", HEALTH 19:51 "0 of 2 GPUs") -- the 5090's known drop under two
+# loaded cards. The user's rule since 12-03 (Status 1919): one GPU task on this machine at a time, a rest after each.
+# So the encoding is now one task at a time on one GPU (ENC_GPU: default 1 when listed, else 0), each task its own
+# container, a rest of REST_MIN (default 20) minutes after each, and before each task both GPUs must be listed and idle
+# (< 2000 MiB). A task that fails while a GPU is missing is reported as a drop (save -> reboot -> up, then rerun:
+# finished episodes are kept).
+gpus_listed() { nvidia-smi --query-gpu=index --format=csv,noheader 2>/dev/null | tr -dc '0-9\n' | grep -c .; }
+enc_task() {   # $1 task, $2 GPU: run one task's encoding to its end; 0 = ok
+  local t=$1 G=$2 c="cd $R && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_encode.py --convert $GDC/convert_v4/$1 --out $GDC/dense/dense_robomme_g16_${1}_v1 --check-root $CHECK --tasks $1 >> $GDC/logs/encode_$1.log 2>&1; echo \$? > $GDC/logs/encode_$1.rc"
+  rm -f $LG/encode_$t.rc
+  if [ $ROUTE = exec ]; then
+    docker exec -d -e CUDA_VISIBLE_DEVICES=$G $C bash -c "$c" || return 1
+  else
+    docker rm -f robomme16_enc_$t > /dev/null 2>&1
+    docker run -d --name robomme16_enc_$t --gpus "device=$G" --volumes-from $C -v $GD:$GD --shm-size 16g $CIMG bash -c "$c" > /dev/null || return 1
+  fi
+  local tp=$(date +%s)
+  until [ -s $LG/encode_$t.rc ]; do
+    sleep 120
+    if [ $ROUTE = run ] && [ "$(docker inspect -f '{{.State.Running}}' robomme16_enc_$t 2>/dev/null)" != true ] && [ ! -s $LG/encode_$t.rc ]; then
+      echo 1 > $LG/encode_$t.rc
+    fi
+    if [ $(( $(date +%s) - tp )) -ge 1800 ]; then
+      tp=$(date +%s)
+      say "encode $t on GPU $G: $(find $DN/dense_robomme_g16_${t}_v1 -name COMPLETE.json 2>/dev/null | wc -l) / 400; all tasks $(find $DN -name COMPLETE.json | wc -l) of $KEPT; $(free_gb $GD) GB free; GPUs listed $(gpus_listed)"
+    fi
+  done
+  [ $ROUTE = run ] && docker rm robomme16_enc_$t > /dev/null 2>&1
+  [ "$(cat $LG/encode_$t.rc)" = 0 ]
 }
 
 do_encode() {
   for t in $ALL; do [ -s $CV/$t/RECORDS.json ] || fail "convert $t first (no $CV/$t/RECORDS.json)"; done
   disk_check encode
   pick_route
-  local G tasks
-  for G in 0 1; do
-    if [ $G = 0 ]; then tasks=$LANE_A; else tasks=$LANE_B; fi
-    [ -n "$tasks" ] || continue
-    local n=0
-    until [ "$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits -i $G | tr -dc 0-9)" -lt 2000 ]; do
-      n=$((n + 1)); [ $n -gt 72 ] && fail "GPU $G busy for 12 h"
-      [ $((n % 3)) = 1 ] && say "GPU $G busy ($(nvidia-smi --query-gpu=memory.used --format=csv,noheader -i $G)); waiting"
+  local G=${ENC_GPU:-} t n done
+  if [ -z "$G" ]; then
+    if nvidia-smi -i 1 > /dev/null 2>&1; then G=1; else G=0; fi
+  fi
+  say "encode: one task at a time on GPU $G (the 5090 rule: one GPU task at a time), a ${REST_MIN:-20}-min rest after each; order:$LANE_A$LANE_B"
+  for t in $LANE_A $LANE_B; do
+    done=$(find $DN/dense_robomme_g16_${t}_v1 -name COMPLETE.json 2>/dev/null | wc -l)
+    if [ -s $DN/dense_robomme_g16_${t}_v1/RECORDS.json ] && [ "$done" -ge "$(python3 -c "import json,sys; print(len(json.load(open(sys.argv[1]))))" $CV/$t/RECORDS.json)" ]; then
+      say "encode $t: done before ($done episodes)"; continue
+    fi
+    n=0
+    until [ "$(gpus_listed)" -ge 2 ] && [ "$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | tr -dc '0-9\n' | sort -n | tail -n 1)" -lt 2000 ]; do
+      [ "$(gpus_listed)" -lt 2 ] && fail "only $(gpus_listed) GPU(s) listed: a GPU dropped (gpu_drop_5090.sh save -> reboot -> up, then rerun STEP=encode)"
+      n=$((n + 1)); [ $n -gt 72 ] && fail "a GPU busy for 12 h"
+      [ $((n % 3)) = 1 ] && say "a GPU is busy ($(nvidia-smi --query-gpu=index,memory.used --format=csv,noheader | tr '\n' ' ')); waiting"
       sleep 600
     done
-    rm -f $LG/lane_$G.failed
-    if [ $ROUTE = exec ]; then
-      docker exec -d -e G=$G -e CUDA_VISIBLE_DEVICES=$G $C bash -c "$(lane_cmd "$tasks")" || fail "docker exec lane $G"
-    else
-      docker rm -f robomme16_enc_g$G > /dev/null 2>&1
-      docker run -d --name robomme16_enc_g$G --gpus "device=$G" -e G=$G --volumes-from $C -v $GD:$GD --shm-size 16g \
-        $CIMG bash -c "$(lane_cmd "$tasks")" > /dev/null || fail "docker run lane $G"
+    say "encode $t on GPU $G: start ($done done before)"
+    if ! enc_task $t $G; then
+      tail -n 30 $LG/encode_$t.log
+      [ "$(gpus_listed)" -lt 2 ] && fail "encode $t stopped and only $(gpus_listed) GPU(s) are listed: a GPU dropped (gpu_drop_5090.sh save -> reboot -> up, then rerun STEP=encode)"
+      fail "encode $t on GPU $G stopped (log $LG/encode_$t.log)"
     fi
-    say "encode lane GPU $G started:$tasks"
-  done
-  local t0=$(date +%s) tp=$(date +%s)
-  while :; do
-    for G in 0 1; do [ -e $LG/lane_$G.failed ] && { tail -n 30 $LG/encode_$(cat $LG/lane_$G.failed).log; fail "encode lane GPU $G stopped at $(cat $LG/lane_$G.failed) (log $LG/encode_$(cat $LG/lane_$G.failed).log)"; }; done
-    local done=1
-    for G in 0 1; do
-      if [ $G = 0 ]; then tasks=$LANE_A; else tasks=$LANE_B; fi
-      [ -n "$tasks" ] && [ ! -e $LG/lane_$G.done ] && done=0
-    done
-    [ $done = 1 ] && break
-    if [ $(( $(date +%s) - tp )) -ge 1800 ]; then
-      tp=$(date +%s)
-      say "encode: $(find $DN -name COMPLETE.json | wc -l) of $KEPT episodes; $(du -s -BG $DN | cut -f1); $(( ($(date +%s) - t0) / 60 )) min; $(free_gb $GD) GB free"
-    fi
-    if [ $ROUTE = run ]; then
-      for G in 0 1; do
-        if [ $G = 0 ]; then tasks=$LANE_A; else tasks=$LANE_B; fi
-        [ -n "$tasks" ] && [ ! -e $LG/lane_$G.done ] && [ "$(docker inspect -f '{{.State.Running}}' robomme16_enc_g$G 2>/dev/null)" != true ] && \
-          { docker logs robomme16_enc_g$G 2>&1 | tail -n 20; fail "encode lane GPU $G ended without finishing"; }
-      done
-    fi
-    sleep 120
-  done
-  for t in $ALL; do
-    say "encoded $t: $(python3 -c "import json,sys; r=json.load(open(sys.argv[1])); print(len(r), 'episodes, val', sum(x['split'] == 'val' for x in r))" $DN/dense_robomme_g16_${t}_v1/RECORDS.json), $(du -sh $DN/dense_robomme_g16_${t}_v1 | cut -f1); $(grep -m 1 '^\[check\] latent' $LG/encode_$t.log 2>/dev/null)"
+    say "encoded $t: $(python3 -c "import json,sys; r=json.load(open(sys.argv[1])); print(len(r), 'episodes, val', sum(x['split'] == 'val' for x in r))" $DN/dense_robomme_g16_${t}_v1/RECORDS.json), $(du -sh $DN/dense_robomme_g16_${t}_v1 | cut -f1); $(free_gb $GD) GB free; rest ${REST_MIN:-20} min"
+    sleep $(( ${REST_MIN:-20} * 60 ))
   done
   say "encoding done: $(du -sh $DN | cut -f1); $(free_gb $GD) GB free"
 }
