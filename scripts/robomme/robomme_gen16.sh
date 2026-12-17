@@ -51,17 +51,29 @@ esac
 if [ -z "$G" ]; then
   G=$(nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits | awk -F', ' '$1 <= 3' | sort -t, -k2 -n | head -n 1 | cut -d, -f1)
 fi
+NT=$(echo $TASKS | wc -w)
 OUT=${OUT:-$R/outputs/robomme_gen16/${MODE}_$TAG}     # inside $C (its workspace), as robomme_gen_a40.sh
 VF="--volumes-from $C"
 docker exec $C mkdir -p $OUT || fail "cannot create $OUT in $C"
 docker run --rm $VF $IMG bash -c "date +%s > $OUT/.visible_from_robomme" > /dev/null 2>&1
 docker exec $C test -s $OUT/.visible_from_robomme || fail "a file written by RoboMME's container at $OUT is not seen by $C"
+# 12-17 12:3x: full runs size themselves on the trial first (bytes per kept episode in trial_v1, per-episode files plus
+# the merged copy) and stop before starting if the container's disk cannot hold N x tasks x DISK_SHARE (concurrent runs
+# on the same disk, default 1) with 15 % to spare.
+if [ "$MODE" = full ]; then
+  TRD=$R/outputs/robomme_gen16/trial_v1
+  PER=$(docker exec $C bash -c "b=\$(du -sb $TRD 2>/dev/null | cut -f1); k=\$(cat $TRD/GEN_*.json 2>/dev/null | grep -o '\"kept\": [0-9]*' | awk '{s+=\$2} END {print s+0}'); [ \"\${k:-0}\" -gt 0 ] && echo \$(( b / k )) || echo 0")
+  FREE=$(docker exec $C df -B1 --output=avail $OUT | tail -n 1 | tr -d ' ')
+  NEED=$(( PER * N * NT * ${DISK_SHARE:-1} * 115 / 100 ))
+  say "disk: $(( PER / 1000000 )) MB per kept episode (trial_v1) -> about $(( NEED / 1000000000 )) GB for $NT tasks x $N x ${DISK_SHARE:-1} run(s); free $(( FREE / 1000000000 )) GB"
+  [ "${PER:-0}" -gt 0 ] || fail "no trial_v1 to size from (run MODE=trial first)"
+  [ "${FREE:-0}" -gt "$NEED" ] || fail "not enough disk in $C for this run (lower N, or fewer tasks per run)"
+fi
 T=$HOME/robomme_gen16_tools
 mkdir -p $T
 docker exec $C bash -c "cd $R && git -c safe.directory='*' pull -q --ff-only origin memory2" > /dev/null 2>&1
 COMMIT=$(docker exec $C git -c safe.directory='*' -C $R log --oneline -1 | cut -c1-12)
 docker exec $C cat $R/scripts/robomme/robomme_gen.py > $T/robomme_gen.py || fail "copy robomme_gen.py out of $C"
-NT=$(echo $TASKS | wc -w)
 say "start $MODE on $(hostname); code $COMMIT; $NT tasks x $N kept, $W process(es) per task; GPU $G ($(nvidia-smi --query-gpu=name,memory.used,memory.total --format=csv,noheader -i $G)); out $OUT; $(nproc) CPUs"
 name=robomme_gen16_${MODE}_$TAG
 if [ "$(docker inspect -f '{{.State.Running}}' $name 2>/dev/null)" = "true" ]; then
