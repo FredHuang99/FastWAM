@@ -7,8 +7,8 @@
 #   generated  V/gen16/convert_v4/<Task>  (14 tasks)  -> V/dense/dense_robomme_g16_<Task>_v1
 #              (copied from the 5090 by robomme_gen16_to_h100.sh; a task is ready once it has .transferred)
 # A task is encoded once its conversion is complete (RECORDS.json; official: its robomme_conv_<Task> container has
-# ended; generated: .transferred). scripts/robomme/robomme_encode.py, as on the A40 / 5090: LIBERO base image pipeline,
-# its own pipeline check against an RMBench cache of this machine (CHECK), every 10th episode val, resumable (finished
+# ended; generated: .transferred). scripts/robomme/robomme_encode.py, as on the A40 / 5090: LIBERO image pipeline,
+# its own pipeline check against an RMBench cache of this machine (CHECK, picked from CHECKS), every 10th episode val, resumable (finished
 # episodes kept). One task per GPU at a time; GPUS (default: the cards among 0-3 with < 2000 MiB in use at the start,
 # at most MAXG = 3) -- the user's cap on this machine is 4 cards. Official tasks first. Nothing is deleted.
 #   docker exec mwam-h100n bash -c 'cd /workspace/FastWAM-memory2 && git -c safe.directory="*" pull -q --ff-only origin memory2' && docker exec mwam-h100n cat /workspace/FastWAM-memory2/scripts/robomme/robomme_encode_h100.sh > ~/robomme_encode_h100.sh && nohup bash ~/robomme_encode_h100.sh > ~/robomme_encode_h100.log 2>&1 &
@@ -21,8 +21,12 @@ GPUS=${GPUS:-}
 C=mwam-h100n
 R=/workspace/FastWAM-memory2
 V=${V:-/mnt/hf/robomme16}
-CHECK=${CHECK:-$R/outputs/memory_v2/press/dense_observe_and_pickup_v1}
-BASE=/workspace/FastWAM/resources/base/libero_optional_idm_2cam224.pt
+CHECK=${CHECK:-}      # an RMBench dense cache here (its RoboTwin raw data too) for robomme_encode.py's pipeline check
+# 12-17 22:59 (the first start stopped at the self-check): mwam-h100n has no LIBERO base -- robomme_encode.py only
+# records --base's path / sha in IDENTITY.json, it loads the VAE / T5 from the check root's IDENTITY config, so the
+# base is not needed -- and no dense_observe_and_pickup_v1, but six other RMBench caches; the first of these present
+# is the check root (the check: re-encode its episode 0 and match the cached latents).
+CHECKS="dense_observe_and_pickup_v1 dense_press_button_v1 dense_swap_T_v1 dense_cover_blocks_v1 dense_rearrange_blocks_v1 dense_battery_try_v1 dense_blocks_ranking_try_v1"
 OFF=${OFF:-"BinFill PickXtimes SwingXtimes StopCube VideoUnmask VideoUnmaskSwap ButtonUnmask ButtonUnmaskSwap PickHighlight VideoRepick VideoPlaceButton VideoPlaceOrder MoveCube InsertPeg PatternLock RouteStick"}
 GEN=${GEN:-"ButtonUnmask PatternLock StopCube VideoPlaceButton VideoPlaceOrder VideoRepick VideoUnmask ButtonUnmaskSwap InsertPeg MoveCube PickHighlight RouteStick SwingXtimes VideoUnmaskSwap"}
 STATUS=$R/outputs/fullft/ROBOMME16_ENCODE_H100.txt
@@ -54,8 +58,12 @@ report() {
 }
 
 # ---- checks, GPUs
-X "test -s $R/scripts/robomme/robomme_encode.py && test -s $BASE && test -s $CHECK/IDENTITY.json && test -x /opt/mwam/bin/python" \
-  || fail "inside $C: need $R/scripts/robomme/robomme_encode.py, the LIBERO base, $CHECK (an RMBench cache built here) and /opt/mwam/bin/python"
+if [ -z "$CHECK" ]; then
+  for c in $CHECKS; do X "test -s $R/outputs/memory_v2/press/$c/IDENTITY.json && test -s $R/outputs/memory_v2/press/$c/RECORDS.json" && { CHECK=$R/outputs/memory_v2/press/$c; break; }; done
+fi
+[ -n "$CHECK" ] || fail "inside $C: no RMBench dense cache for the pipeline check (looked for: $CHECKS)"
+X "test -s $R/scripts/robomme/robomme_encode.py && test -s $CHECK/IDENTITY.json && test -x /opt/mwam/bin/python" \
+  || fail "inside $C: need $R/scripts/robomme/robomme_encode.py, $CHECK/IDENTITY.json and /opt/mwam/bin/python"
 X "cd $R && git -c safe.directory='*' pull -q --ff-only origin memory2" > /dev/null 2>&1
 COMMIT=$(X "git -c safe.directory='*' -C $R log --oneline -1" | cut -c1-60)
 if [ -z "$GPUS" ]; then
@@ -64,7 +72,7 @@ if [ -z "$GPUS" ]; then
 fi
 [ -n "$(echo $GPUS)" ] || fail "no idle GPU among 0-3"
 X "mkdir -p $V/dense $V/logs $V/gen16/convert_v4"
-say "start on $(hostname); code $COMMIT; GPUs: $GPUS; $(X "df -h $V | tail -n 1 | awk '{print \$4}'") free in $V; official first, then generated"
+say "start on $(hostname); code $COMMIT; check root $(basename $CHECK); GPUs: $GPUS; $(X "df -h $V | tail -n 1 | awk '{print \$4}'") free in $V; official first, then generated"
 
 # ---- the job list: kind:task, official first; skip what is already complete
 JOBS=""
