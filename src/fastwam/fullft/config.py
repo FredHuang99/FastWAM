@@ -32,6 +32,11 @@ class DataConfig:
     # (frame 0 = the episode's first row, P-b; history frames and the record may come from them, P-a) but no anchor
     # (no training target) is taken in them. See data.DenseEpisodes.
     shown: str = ""
+    # 12-19 (RoboMME Y0; the user's 12-19 decision 3; scripts/robomme/AUDIT16_V2_REGISTERED.md): "" = the events of
+    # data.events (as before); "v41_adj60" / "v41_cum60" / "v41_cum40" = RoboMME's body events by rule v4.1 with that
+    # turn rule, computed at the start from every dense episode's own proprio_raw (end-effector xyz, finger widths)
+    # and is_video_demo rows (data.robomme_v41_events; CPU; the same detector the policy server runs online).
+    events_rule: str = ""
 
 
 @dataclass

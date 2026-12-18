@@ -31,6 +31,7 @@ VARIANTS = ("none", "ar", "event", "tw", "clk", "prop", "arprop", "arev", "arclk
 FRAME_VARIANTS = ("ar", "event", "tw", "arprop", "arev", "arclk")
 CLOCK_CODE = 16                                            # arclk: sinusoidal timestamp dims
 LEDGER_KINDS = ("close", "open", "bottom", "top")          # events.py kinds
+KINDS_ROBOMME_V41 = ("close", "open", "bottom", "top", "turn_left", "turn_right", "reverse", "demo_end")   # = robomme_events_v4.KINDS_V41
 
 
 @dataclass(frozen=True)
@@ -115,10 +116,41 @@ class HistoryRule:
     # tasks (() = every task; card 50 uses [swap_T]). 0 = off: no random number is drawn, bit-identical to before.
     first_drop_p: float = 0.0
     first_drop_tasks: Tuple[str, ...] = ()
+    # 12-19 RoboMME official-data model Y0 (H-23 / H-25; FableAnswer v34 sections 3, 4 and 2.3; the user's 12-19
+    # decisions 1-3). All off by default: every earlier export and run is bit-identical.
+    #   anchor_row  the "ar" anchor frame: 0 = frame 0 (as before); s > 0 = frame s once the episode has reached it,
+    #               before that the latest frame (min(s, t - 1)); select() is the one definition, offline and online
+    #   kinds       ""  = the four kinds (close, open, bottom, top); "robomme_v41" = robomme_events_v4.KINDS_V41
+    #               (+ turn_left, turn_right, reverse, demo_end), the ledger's kind one-hot widens to 8
+    #   source_bit  arprop: one more ledger feature, 1 for an entry of the conditioning demonstration (phase "shown"),
+    #               0 for the policy's own; the LAST feature, so with every entry "done" the tokens equal those of the
+    #               same weights without it (Decision v2 A6: zero-initialised, like the whole ledger encoder)
+    #   overflow    ""  = keep the newest event_max entries (as before); "registered" = over event_max, delete in the
+    #               registered order: 'top' (oldest first), then the executed 'turn_left' / 'turn_right' / 'reverse',
+    #               then the executed 'bottom', then the oldest executed entries; demonstration entries other than
+    #               'top' are never deleted
+    #   align       ""  = entry j in slot j (as before); "end" = the n entries in the LAST n slots (the last n text
+    #               positions; ledger_slots marks them, so no other position gets a token): the instruction and the
+    #               record share the 128 text positions (instruction tokens + entries <= 128, checked per episode)
+    anchor_row: int = 0
+    kinds: str = ""
+    source_bit: bool = False
+    overflow: str = ""
+    align: str = ""
 
     def __post_init__(self):
         if self.variant not in VARIANTS:
             raise ValueError(f"history variant must be one of {VARIANTS}, got {self.variant!r}")
+        if int(self.anchor_row) < 0:
+            raise ValueError(f"history anchor_row must be >= 0, got {self.anchor_row}")
+        if self.kinds not in ("", "robomme_v41"):
+            raise ValueError(f"history kinds must be '' or 'robomme_v41', got {self.kinds!r}")
+        if self.overflow not in ("", "registered"):
+            raise ValueError(f"history overflow must be '' or 'registered', got {self.overflow!r}")
+        if self.align not in ("", "end"):
+            raise ValueError(f"history align must be '' or 'end', got {self.align!r}")
+        if (self.kinds or self.source_bit or self.overflow or self.align) and self.variant != "arprop":
+            raise ValueError("history kinds / source_bit / overflow / align are record settings: only with variant arprop")
         if not 0 <= int(self.ordinal) <= 64:
             raise ValueError(f"history ordinal (thermometer dims) must be 0..64, got {self.ordinal}")
         if int(self.ordinal) and self.variant != "arprop":
@@ -219,11 +251,17 @@ class HistoryRule:
         return self.event_max if self.variant in ("event", "prop", "arclk") else 0
 
     @property
+    def kind_list(self) -> Tuple[str, ...]:
+        """The ledger's kinds, in one-hot order (12-19: RoboMME's eight with kinds='robomme_v41')."""
+        return KINDS_ROBOMME_V41 if self.kinds == "robomme_v41" else LEDGER_KINDS
+
+    @property
     def ledger_features(self) -> int:
         """Input width of the ledger encoder (0 when the variant has no ledger)."""
         if self.variant == "arclk":
             return clock_dim()
-        return ledger_dim(self.slots, self.ordinal) if self.variant == "arprop" else 0
+        return ledger_dim(self.slots, self.ordinal, kinds=len(self.kind_list), source=int(bool(self.source_bit))) \
+            if self.variant == "arprop" else 0
 
 
 def select(rule: HistoryRule, t: int, events: Sequence[int] = (), rng: Optional[random.Random] = None
@@ -237,7 +275,7 @@ def select(rule: HistoryRule, t: int, events: Sequence[int] = (), rng: Optional[
         return [], []
     ids = set()
     if rule.anchor:
-        ids.add(0)
+        ids.add(min(int(rule.anchor_row), t - 1))          # 12-19: anchor_row 0 = frame 0, as before
     if rule.variant in ("ar", "tw", "arprop", "arev", "arclk"):
         ids.update(t - r for r in rule.recent if t - r > 0)
     if rule.variant == "tw":
@@ -293,11 +331,13 @@ def event_states(rule: HistoryRule, t: int, events: Sequence[int]) -> List[int]:
     return sorted({int(e) for e in events if 0 < int(e) < t})[-rule.event_max:]
 
 
-def ledger_dim(slots: int, ordinal: int = 0, proprio: int = 14) -> int:
+def ledger_dim(slots: int, ordinal: int = 0, proprio: int = 14, kinds: int = 4, source: int = 0) -> int:
     """Features of one ledger token: proprio (14) + kind one-hot (4) + arm one-hot (2) + rank one-hot (slots) + 1
     (valid flag) [+ ordinal thermometer (ordinal dims), 11-17 E4]. Rank 0 = the most recent entry.
-    11-28 (RoboMME, single arm): proprio = the proprio width of the base (LIBERO 8); 14 = exactly as before."""
-    return int(proprio) + len(LEDGER_KINDS) + 2 + int(slots) + 1 + int(ordinal)
+    11-28 (RoboMME, single arm): proprio = the proprio width of the base (LIBERO 8); 14 = exactly as before.
+    12-19 (RoboMME Y0): kinds = the one-hot width (8 with HistoryRule.kinds='robomme_v41'); source = 1 more feature
+    (HistoryRule.source_bit), the last one. Defaults: exactly as before."""
+    return int(proprio) + int(kinds) + 2 + int(slots) + 1 + int(ordinal) + int(source)
 
 
 def clock_dim(proprio: int = 14) -> int:
@@ -391,7 +431,35 @@ def ledger_entries(rule: HistoryRule, t: int, events: Sequence[dict], proprio_of
             known = with_repeats(known, proprio_of, rule.repeat_theta)
         else:
             known = with_ordinals(known)
+    if getattr(rule, "overflow", "") == "registered":
+        return registered_cut(known, int(rule.event_max))
     return known[-rule.event_max:]
+
+
+TURNS = ("turn_left", "turn_right", "reverse")
+
+
+def registered_cut(entries: Sequence[dict], cap: int) -> List[dict]:
+    """12-19 (the user's decision 2; FableAnswer v34 section 4): at most `cap` entries; over it, delete (oldest first
+    within each class) 'top', then the executed turns, then the executed 'bottom', then the oldest executed entries of
+    any kind. Demonstration entries (phase 'shown') other than 'top' are never deleted; if they alone exceed the cap,
+    the newest `cap` are kept (the audit's choice keeps every training episode under 64 after deleting 'top')."""
+    out = list(entries)
+    if len(out) <= cap:
+        return out
+    classes = (lambda e: e["kind"] == "top",
+               lambda e: e.get("phase") == "done" and e["kind"] in TURNS,
+               lambda e: e.get("phase") == "done" and e["kind"] == "bottom",
+               lambda e: e.get("phase") == "done")
+    for pred in classes:
+        while len(out) > cap:
+            i = next((k for k, e in enumerate(out) if pred(e)), None)
+            if i is None:
+                break
+            out.pop(i)
+        if len(out) <= cap:
+            return out
+    return out[-cap:]
 
 
 BUTTON_X = (-0.15, 0.0, 0.15)      # press_button: left / middle / check button x (press_told_text.py, repeat_theta.py)

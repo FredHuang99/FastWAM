@@ -167,28 +167,50 @@ def ledger_tensor(rule: HistoryRule, entries: Sequence[dict], proprio_of,
         raise ValueError(f"ledger: {len(entries)} entries for a task size {cap} in {slots} slots")
     dims = int(rule.ordinal)
     p = int(proprio_dim)
-    feat = torch.zeros(slots, ledger_dim(slots, dims, p))
+    kinds = rule.kind_list                              # 12-19: 8 with kinds='robomme_v41'; else the four, as before
+    src = int(bool(getattr(rule, "source_bit", False)))
+    feat = torch.zeros(slots, ledger_dim(slots, dims, p, kinds=len(kinds), source=src))
     valid = torch.zeros(slots, dtype=torch.bool)
-    kind0, arm0, rank0 = p, p + len(LEDGER_KINDS), p + len(LEDGER_KINDS) + 2
+    kind0, arm0, rank0 = p, p + len(kinds), p + len(kinds) + 2
     flag = rank0 + slots                                # the valid flag (= the last feature when dims == 0)
     n = len(entries)
     for j, e in enumerate(entries):
         k = off + j
         feat[k, :p] = proprio_of(int(e["frame"])).float()
-        feat[k, kind0 + LEDGER_KINDS.index(e["kind"])] = 1.0
+        feat[k, kind0 + kinds.index(e["kind"])] = 1.0
         feat[k, arm0 + int(e["arm"])] = 1.0
         feat[k, rank0 + (n - 1 - j)] = 1.0
         feat[k, flag] = 1.0
         if dims:                                        # 11-17 E4: KeyError if an entry carries no ordinal
             feat[k, flag + 1:flag + 1 + dims] = torch.tensor(ordinal_code(int(e["ordinal"]), dims))
+        if src and e.get("phase") == "shown":           # 12-19: the source bit, the last feature
+            feat[k, -1] = 1.0
         valid[k] = True
     return feat, valid
+
+
+def record_tensors(rule: HistoryRule, entries: Sequence[dict], proprio_of, proprio_dim: int,
+                   cap: Optional[int] = None) -> dict:
+    """The ledger inputs of one decision, the ONE definition for training (Samples) and the policy servers: ledger,
+    ledger_valid and, when the record does not use every slot's text position, ledger_slots. 12-19 align='end': the n
+    entries sit in the last n slots and only those positions get a token. Otherwise exactly data.ledger_tensor (+ the
+    card-42 mask when cap is given)."""
+    if getattr(rule, "align", "") == "end":
+        n = len(entries)
+        feat, valid = ledger_tensor(rule, entries, proprio_of, proprio_dim=proprio_dim, cap=n)
+        return {"ledger": feat, "ledger_valid": valid, "ledger_slots": ledger_slot_mask(rule, n)}
+    feat, valid = ledger_tensor(rule, entries, proprio_of, proprio_dim=proprio_dim, cap=cap)
+    out = {"ledger": feat, "ledger_valid": valid}
+    if cap is not None:
+        out["ledger_slots"] = ledger_slot_mask(rule, cap)
+    return out
 
 
 def ledger_slot_mask(rule: HistoryRule, cap: int) -> torch.Tensor:
     """12-01 card 42: [rule.slots] bool, True on the task's last `cap` slots (model.context adds only those)."""
     m = torch.zeros(rule.slots, dtype=torch.bool)
-    m[rule.slots - int(cap):] = True
+    if int(cap) > 0:                                    # 12-19: cap 0 (an empty record, align='end') -> no slot
+        m[rule.slots - int(cap):] = True
     return m
 
 
@@ -318,6 +340,29 @@ def load_events(paths: Sequence[str], rule: Optional[HistoryRule] = None) -> Dic
     return out
 
 
+def robomme_v41_events(episodes: "DenseEpisodes", name: str) -> Dict[str, List[dict]]:
+    """12-19 (RoboMME Y0; data.events_rule): every episode's body events by rule v4.1 (robomme_events_v4; name
+    'v41_adj60' | 'v41_cum60' | 'v41_cum40'), from its cache's proprio_raw (eef x y z roll pitch yaw + the two finger
+    widths) and is_video_demo rows; each event gets arm 0 (one arm). Frames are the cache's rows (data.shown '' or
+    'keep'; 'drop' renumbers the rows and is refused)."""
+    from .robomme_events_v4 import V41_CANDIDATES, detect_v4
+    key = str(name)[len("v41_"):] if str(name).startswith("v41_") else ""
+    if key not in V41_CANDIDATES:
+        raise ValueError(f"data.events_rule must be one of {['v41_' + k for k in V41_CANDIDATES]}, got {name!r}")
+    if getattr(episodes, "shown", "") == "drop":
+        raise ValueError("data.events_rule with data.shown=drop: the rows are renumbered; not supported")
+    import numpy as np
+    out: Dict[str, List[dict]] = {}
+    for r in episodes.records:
+        e = torch.load(episodes.folder(r) / "encodings.pt", map_location="cpu", weights_only=True, mmap=True)
+        raw = e["proprio_raw"].double().numpy()
+        n = raw.shape[0]
+        shown = e["is_video_demo"].bool().numpy() if "is_video_demo" in e else np.zeros(n, dtype=bool)
+        ev = detect_v4(raw[:, 6] + raw[:, 7], raw[:, :3], shown, V41_CANDIDATES[key])
+        out[r["episode_id"]] = [dict(x, arm=0) for x in ev]
+    return out
+
+
 class Samples(torch.utils.data.Dataset):
     """Item i -> one training sample (episode, anchor) of the given list; history per the rule."""
 
@@ -429,7 +474,12 @@ class Samples(torch.utils.data.Dataset):
             cap = self.rule.cap(self._task_of(episode_id)) if per_task else None
             rule_e = replace(self.rule, event_max=cap) if per_task else self.rule
             if episode_id not in self.checked_text:
-                check_ledger_slots(text, rule_e.event_max, f"in {episode_id}")
+                if self.rule.align == "end":                       # 12-19: only the positions a record can fill
+                    most = min(int(rule_e.event_max), len(self.events.get(episode_id, [])))
+                    if most:
+                        check_ledger_slots(text, most, f"in {episode_id} (instruction + its record > {text.shape[-2]})")
+                else:
+                    check_ledger_slots(text, rule_e.event_max, f"in {episode_id}")
                 self.checked_text.add(episode_id)
             entries = ledger_entries(rule_e, a, self.events.get(episode_id, []), lambda f: e["proprio"][f])
             if rng is not None and (float(self.rule.ledger_drop_p) > 0 or float(self.rule.ledger_over_p) > 0):
@@ -437,10 +487,7 @@ class Samples(torch.utils.data.Dataset):
                                          lambda f: e["proprio"][f], rng)          # plan v19 3.2 (4), training only
             if rng is not None and float(self.rule.record_dropout) > 0 and rng.random() < float(self.rule.record_dropout):
                 entries = []                     # plan v21 card 24b: the empty record (training only)
-            feat, valid = ledger_tensor(self.rule, entries, lambda f: e["proprio"][f], proprio_dim=pdim, cap=cap)
-            sample.update(ledger=feat, ledger_valid=valid)
-            if per_task:
-                sample["ledger_slots"] = ledger_slot_mask(self.rule, cap)
+            sample.update(record_tensors(self.rule, entries, lambda f: e["proprio"][f], pdim, cap=cap))
         return sample
 
     def _task_of(self, episode_id: str) -> str:

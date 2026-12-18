@@ -82,6 +82,11 @@ def build(cfg: RunConfig, device: str, log, limit_episodes: int = 0):
     else:
         items, vitems = train_items(episodes), val_items(episodes, cfg.data.val_anchors_per_task)
     events = load_events(cfg.data.events, rule) if cfg.data.events else {}    # 11-16: rule thresholds checked
+    if cfg.data.events_rule:                                       # 12-19 RoboMME Y0: v4.1 events from the caches
+        from .data import robomme_v41_events
+        events = robomme_v41_events(episodes, cfg.data.events_rule)
+        log(f"events: rule {cfg.data.events_rule} computed from {len(events)} episodes' proprio_raw / is_video_demo "
+            f"(max {max((len(v) for v in events.values()), default=0)} per episode)")
     polarity = video_polarity(episodes)
     train = Samples(episodes, items, rule, events, polarity, augment=True, seed=cfg.seed, decision=cfg.decision,
                     next_event=cfg.next_event_head, zoom_root=cfg.data.zoom_root, next_pose=cfg.next_pose,
