@@ -6,8 +6,12 @@
 # Our code and the model files are NOT baked in: the checkout is mounted at /workspace/FastWAM-memory2 and the resources
 # at /workspace/FastWAM (the H200s' layout), so a code change needs no rebuild.
 FROM robomme:582ab30
-ENV UV_LINK_MODE=copy UV_HTTP_TIMEOUT=300 PYTHONNOUSERSITE=1
-RUN uv venv /opt/mwam --python 3.11 --seed \
+# 12-19 04:4x: the first build failed at uv's bytecode compile ("No file descriptors available (os error 24)"; the
+# RoboMME image sets UV_COMPILE_BYTECODE): compiling is off here (Python compiles on first import), the build gets a
+# higher open-file limit (robomme_setup_8x5090_b.sh: docker build --ulimit), and uv's download cache is a build cache
+# mount, so a failed build does not download torch again.
+ENV UV_LINK_MODE=copy UV_HTTP_TIMEOUT=300 PYTHONNOUSERSITE=1 UV_COMPILE_BYTECODE=0 UV_CACHE_DIR=/root/.cache/uv
+RUN --mount=type=cache,target=/root/.cache/uv uv venv /opt/mwam --python 3.11 --seed \
  && uv pip install --python /opt/mwam/bin/python --index-url https://download.pytorch.org/whl/cu128 \
       torch==2.7.1+cu128 torchvision==0.22.1+cu128 \
  && uv pip install --python /opt/mwam/bin/python \

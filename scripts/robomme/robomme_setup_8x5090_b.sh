@@ -42,7 +42,7 @@ has base && has encoders || fail "stage A has not fetched the LIBERO base and th
 say "===== 1 docker build $IMG (pip downloads about 4 GB; 10-30 min)"
 if docker image inspect $IMG > /dev/null 2>&1; then say "$IMG exists"
 else
-  docker build --network host -f $DF -t $IMG $R/scripts/robomme/docker > $D/BUILD_policy.log 2>&1 \
+  DOCKER_BUILDKIT=1 docker build --progress plain --ulimit nofile=65536:65536 --network host -f $DF -t $IMG $R/scripts/robomme/docker > $D/BUILD_policy.log 2>&1 \
     || { tail -n 25 $D/BUILD_policy.log; fail "docker build (log $D/BUILD_policy.log)"; }
   say "built: $(docker image inspect $IMG --format '{{.Size}}' | awk '{printf "%.1f GB", $1/1e9}'); $(grep -a 'mwam venv' $D/BUILD_policy.log | tail -n 1 | sed 's/^#[0-9]* [0-9.]* //')"
 fi
