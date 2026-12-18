@@ -281,6 +281,26 @@ def reading(task, E, ev):
     return None
 
 
+def load_episode_npz(convert: Path, rec: dict) -> dict:
+    """12-19 fast path (the h5 reading took 1-5 h per task in the first version): the same rows from the H100's
+    --keep-video conversion of the same HDF5 (robomme_convert.py: every timestep kept, in order; eef_state /
+    gripper_state / joint_action as written; the subgoal texts as runs in the episode json). The body run with
+    --source npz checks itself against the first version: every episode's v4 event count must equal AUDIT16.json's."""
+    z = np.load(convert / rec["file"])
+    meta = json.loads((convert / rec["file"]).with_suffix(".json").read_text())
+    n = int(z["eef_state"].shape[0])
+    ja = np.asarray(z["joint_action"], np.float64)
+    sub = [""] * n
+    for a_, b_, t_ in meta.get("simple_subgoal_runs") or meta.get("grounded_subgoal_runs") or []:
+        for i in range(int(a_), int(b_) + 1):
+            if 0 <= i < n:
+                sub[i] = t_
+    return {"shown": np.asarray(z["is_video_demo"], bool), "xyz": np.asarray(z["eef_state"], np.float64)[:, :3],
+            "width": np.asarray(z["gripper_state"], np.float64)[:, :2].sum(axis=1), "cmd": ja[:, 7],
+            "valid": np.isfinite(ja).all(axis=1), "subgoal": sub, "goal": meta.get("goal", ""),
+            "difficulty": meta.get("difficulty") or "unknown", "seed": meta.get("seed"), "score": np.zeros(0), "frames": []}
+
+
 def ok_of(b):
     return bool(b["ok"]) if "ok" in b else (b.get("read") is not None and b.get("read") == b.get("truth"))
 
@@ -295,21 +315,41 @@ def deletion_counts(ev):
 
 
 # ---------------------------------------------------------------- per task
+def episodes_of(task, data, convert):
+    """(name, loader) per episode, in episode order: the HDF5 (as the first version) or the conversion (--source npz)"""
+    if convert:
+        root = Path(convert) / task
+        recs = [r for r in json.loads((root / "RECORDS.json").read_text()) if r["task"] == task]
+        recs.sort(key=lambda r: int(r["episode_id"].split("_")[-1]))
+        for r in recs:
+            yield "episode_" + str(int(r["episode_id"].split("_")[-1])), (lambda r=r: load_episode_npz(root, r))
+        return
+    with h5py.File(Path(data) / f"record_dataset_{task}.h5", "r") as f:
+        names = sorted((k for k in f.keys() if k.startswith("episode_")), key=lambda k: int(k.split("_")[1]))
+        for name in names:
+            yield name, (lambda name=name: a1.load_episode(f[name], False, False))
+
+
 def run_body(args):
-    task, data, episodes = args
-    path = Path(data) / f"record_dataset_{task}.h5"
+    task, data, episodes, convert, v1 = args
     t0 = time.time()
-    if not path.exists():
-        return task, {"error": f"missing {path}"}
+    if not convert and not (Path(data) / f"record_dataset_{task}.h5").exists():
+        return task, {"error": f"missing record_dataset_{task}.h5"}
+    if convert and not (Path(convert) / task / "RECORDS.json").exists():
+        return task, {"error": f"missing {task}/RECORDS.json under {convert}"}
     rows, a1s = [], {"pairs": 0, "width_events": 0, "command_events": 0}
     boundary_grip = 0
-    with h5py.File(path, "r") as f:
-        names = sorted((k for k in f.keys() if k.startswith("episode_")), key=lambda k: int(k.split("_")[1]))
-        for idx, name in enumerate(names):
+    v1_counts = {r["episode"]: r["events"] for r in (v1 or {}).get("tasks", {}).get(task, {}).get("rows", [])}
+    same_as_v1, compared = 0, 0
+    if True:
+        for idx, (name, load) in enumerate(episodes_of(task, data, convert)):
             if episodes is not None and idx not in episodes:
                 continue
-            E = a1.load_episode(f[name], False, False)
+            E = load()
             n = len(E["width"])
+            if v1_counts:                                   # the source check: v4 events per episode as the first version
+                compared += 1
+                same_as_v1 += int(len(v4.detect_v4(E["width"], E["xyz"], E["shown"], v4.V4)) == v1_counts.get(name, -1))
             if n == 0:
                 continue
             row = {"ep": name, "difficulty": E["difficulty"], "rows": n, "shown_rows": int(E["shown"].sum())}
@@ -331,7 +371,8 @@ def run_body(args):
                 if row[c]["B"] is None:
                     del row[c]["B"]
             rows.append(row)
-    out = {"episodes": len(rows), "seconds": round(time.time() - t0, 1), "gripper_events_at_the_switch": boundary_grip}
+    out = {"episodes": len(rows), "seconds": round(time.time() - t0, 1), "gripper_events_at_the_switch": boundary_grip,
+           "source": "npz" if convert else "h5", "v4_counts_as_first_version": [same_as_v1, compared]}
     if task in COUNTING4:
         tot = a1s["width_events"] + a1s["command_events"]
         out["A1"] = {**a1s, "agreement": round(2 * a1s["pairs"] / tot, 4) if tot else None}
@@ -472,6 +513,9 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--part", required=True, choices=["precheck", "body", "b3"])
     ap.add_argument("--tasks", default="")
+    ap.add_argument("--source", default="h5", choices=["h5", "npz"], help="body only: npz = the conversion (fast path)")
+    ap.add_argument("--convert", default="", help="--source npz: the conversion root (V/convert_v4)")
+    ap.add_argument("--v1", default="", help="AUDIT16.json of the first version (the source check)")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -492,8 +536,12 @@ def main():
     if a.part == "body":
         tasks = [t for t in (a.tasks.split(",") if a.tasks else TASKS) if t]
         body = {}
+        v1 = json.loads(Path(a.v1).read_text()) if a.v1 else None
+        conv = a.convert if a.source == "npz" else ""
+        if a.source == "npz" and not (conv and v1):
+            raise SystemExit("--source npz needs --convert and --v1 (the source check)")
         with ProcessPoolExecutor(max_workers=len(tasks)) as pool:
-            for t, s in pool.map(run_body, [(t, a.data, None) for t in tasks]):
+            for t, s in pool.map(run_body, [(t, a.data, None, conv, v1) for t in tasks]):
                 body[t] = s
                 b = s.get("B", {})
                 print(f"[audit16v2] {t:17s} eps {s.get('episodes', 0):4d} A1 {s.get('A1', {}).get('agreement')} "
@@ -503,16 +551,24 @@ def main():
         tot = sum(x["width_events"] + x["command_events"] for x in a1all)
         choice = choose_rule(body)
         c = choice["rule"]
+        checks = {t: body[t].get("v4_counts_as_first_version") for t in body}
+        equivalent = all(x and x[0] == x[1] and x[1] > 0 for x in checks.values()) if v1 else None
         bands = {t: body[t].get("B", {}).get(c, {}).get("band") for t in body}
-        summary = {**stamp, "A1_all_counting": {"agreement": round(2 * sum(x["pairs"] for x in a1all) / tot, 4) if tot else None,
+        summary = {**stamp, "source": a.source, "source_check_v4_counts": checks, "source_equivalent": equivalent,
+                   "A1_all_counting": {"agreement": round(2 * sum(x["pairs"] for x in a1all) / tot, 4) if tot else None,
                                                 "pass": bool(tot and 2 * sum(x["pairs"] for x in a1all) / tot >= 0.99)},
                    "event_rule": choice, "bands": bands,
                    "body_readable_tasks": [t for t in bands if bands[t] == "body-readable"],
                    "A3_max_after_top": {t: body[t]["A3"][c]["max"][1] for t in body if "A3" in body[t]},
                    "tasks": body}
-        (out / "AUDIT16_V2.json").write_text(json.dumps(summary, separators=(",", ":"), default=str))
+        name = "AUDIT16_V2.json" if a.source == "h5" else "AUDIT16_V2_NPZ.json"
+        (out / name).write_text(json.dumps(summary, separators=(",", ":"), default=str))
+        if v1:
+            print(f"[audit16v2] source {a.source}: v4 event counts equal to the first version in "
+                  f"{sum(x[0] for x in checks.values() if x)}/{sum(x[1] for x in checks.values() if x)} episodes -> "
+                  f"{'EQUIVALENT' if equivalent else 'NOT EQUIVALENT (this run is not used)'}", flush=True)
         print(f"[audit16v2] A1 {summary['A1_all_counting']}  event rule {c} ({choice['how']})", flush=True)
-        print(f"[audit16v2] body-readable ({c}): {summary['body_readable_tasks']} -> {out / 'AUDIT16_V2.json'}", flush=True)
+        print(f"[audit16v2] body-readable ({c}): {summary['body_readable_tasks']} -> {out / name}", flush=True)
         return 0
     b3 = {}
     with ProcessPoolExecutor(max_workers=len(B3_TASKS)) as pool:
