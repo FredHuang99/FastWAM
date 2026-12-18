@@ -1,0 +1,12 @@
+# 8-GPU RTX 5090 server queue (scripts/robomme/robomme_8x_autopilot.sh; "name | condition | command"; a job runs once:
+# its ~/mwam/q8x/<name>.done holds its rc; a new name to retry). Conditions and commands run in ~/mwam/FastWAM-memory2.
+#
+# 12-19 05:3x (Opus): FableAnswer v34 2.6 acceptance items 3(b) and 4 -- card 54's export robomme_g400_arprop e5, which the
+# A40 evaluated episode by episode on RoboMME's test set (ROBOMME_robomme_g400_arprop_e5_{BinFill,PickXtimes}.json, default
+# noise, root dense_robomme_v1), fetched from the relay (item 4: its download time, FETCH_TIMES.tsv) and re-evaluated here
+# unchanged: the same export, root, 50 test episodes, noise; compared episode by episode with the A40's rows (item 3(b);
+# the registered equivalence rule of 11-16 / 11-17, paired on the same scenes).
+fetch-g400-e5 | true | bash scripts/robomme/robomme_8x_fetch.sh export robomme_g400_arprop e5
+fetch-root-v1 | true | bash scripts/robomme/robomme_8x_fetch.sh cache dense_robomme_v1 outputs/memory_v2/press
+a3b-g400-e5-BinFill | grep -q '^rc 0' $HOME/mwam/q8x/fetch-g400-e5.done && grep -q '^rc 0' $HOME/mwam/q8x/fetch-root-v1.done | CK=outputs/fullft/exports/robomme_g400_arprop_e5/export_e5.pt ROOT=outputs/memory_v2/press/dense_robomme_v1 TASK=BinFill DATASET=test LABEL=x8_robomme_g400_arprop_e5_BinFill bash scripts/robomme/robomme_8x_eval.sh
+a3b-g400-e5-PickXtimes | grep -q '^rc 0' $HOME/mwam/q8x/fetch-g400-e5.done && grep -q '^rc 0' $HOME/mwam/q8x/fetch-root-v1.done | CK=outputs/fullft/exports/robomme_g400_arprop_e5/export_e5.pt ROOT=outputs/memory_v2/press/dense_robomme_v1 TASK=PickXtimes DATASET=test LABEL=x8_robomme_g400_arprop_e5_PickXtimes bash scripts/robomme/robomme_8x_eval.sh

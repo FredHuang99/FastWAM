@@ -113451,3 +113451,219 @@ tasks:
   hypothesis: "diagnostic 24 report with joint9 e30's whole row on the seed-0 bank (d24b_rows; described; a difference >= 10 is switch-back condition 3)"
   command: "cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag_v24.py d24"
   pass_if: "m['rc'] == 0"
+
+# ---------------------------------------------------------------------------------------------------------------------
+# 12-19 05:3x (Opus; H-25 release conditions, the user's 12-19 decision 5; H24_ROBOMME16_REGISTERED.md): the official-data
+# model Y0 (robomme16_y0, new H200, exports at 48,000 and 60,000 updates -> export_e48000.pt) on RoboMME's VALIDATION set,
+# 16 tasks x 50 episodes, one seed (the default noise), at 48,000 updates -- the release check for the dagger run:
+# "16 个任务的评测都跑通（出错回合 < 2%）；至少 4 个任务的验证集成功率 ≥ 20%；闭环日志里的记录条数分布和训练集相符".
+# The policy reads the 16-task lite root (scripts/robomme/eval_roots/robomme16_lite: NORM16 byte for byte, the encoder
+# paths of the H100 roots, every goal through T5). A2 (8-GPU 5090, 12-19 05:17, the unrounded reference): 85/90, the
+# alignment holds; VideoPlaceOrder 8/10 from two environment-side episodes -- the user approved 05:20 not to block (D-1219-9).
+- id: A40-H25-y0-lite-check
+  lane: a40cpu
+  kind: shell
+  after: []
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "the 16-task lite root is in the checkout and the encoder files its IDENTITY.json names exist on the A40"
+  command: "cd /workspace/FastWAM-memory2 && python3 -c \"import json, os, sys; L = 'scripts/robomme/eval_roots/robomme16_lite'; p = json.load(open(L + '/IDENTITY.json'))['config']['paths']; miss = [v for v in p.values() if not os.path.exists(v)]; print('lite root', L, 'paths', p, 'missing', miss); sys.exit(1 if miss or not os.path.getsize(L + '/NORM_STATS.json') else 0)\""
+  pass_if: "m['rc'] == 0"
+
+- id: A40-fetch-robomme16_y0-e48000
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 240
+  hypothesis: "fetch robomme16_y0 export_e48000 (H-25 Y0 at 48,000 updates) from the relay; sha256 checked; waits until it is there"
+  command: "RUN=robomme16_y0 TAG=e48000 bash /workspace/FastWAM-memory2/scripts/fullft/export_fetch.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-robomme16_y0-e48000-BinFill-val
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e48000, A40-R2-presence, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  requires_pass: [A40-fetch-robomme16_y0-e48000, A40-R2-presence, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-25 release check: Y0 at 48,000 updates on BinFill, RoboMME validation set (50 episodes), one seed, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme16_y0 TAG=e48000 TASK=BinFill DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e48000_BinFill_val bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-robomme16_y0-e48000-PickXtimes-val
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e48000, A40-R2-presence, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  requires_pass: [A40-fetch-robomme16_y0-e48000, A40-R2-presence, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-25 release check: Y0 at 48,000 updates on PickXtimes, RoboMME validation set (50 episodes), one seed, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme16_y0 TAG=e48000 TASK=PickXtimes DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e48000_PickXtimes_val bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-robomme16_y0-e48000-SwingXtimes-val
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e48000, A40-R2-presence, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  requires_pass: [A40-fetch-robomme16_y0-e48000, A40-R2-presence, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-25 release check: Y0 at 48,000 updates on SwingXtimes, RoboMME validation set (50 episodes), one seed, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme16_y0 TAG=e48000 TASK=SwingXtimes DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e48000_SwingXtimes_val bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-robomme16_y0-e48000-StopCube-val
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e48000, A40-R2-presence, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  requires_pass: [A40-fetch-robomme16_y0-e48000, A40-R2-presence, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-25 release check: Y0 at 48,000 updates on StopCube, RoboMME validation set (50 episodes), one seed, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme16_y0 TAG=e48000 TASK=StopCube DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e48000_StopCube_val bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-robomme16_y0-e48000-VideoUnmask-val
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e48000, A40-R2-presence, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  requires_pass: [A40-fetch-robomme16_y0-e48000, A40-R2-presence, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-25 release check: Y0 at 48,000 updates on VideoUnmask, RoboMME validation set (50 episodes), one seed, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme16_y0 TAG=e48000 TASK=VideoUnmask DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e48000_VideoUnmask_val bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-robomme16_y0-e48000-VideoUnmaskSwap-val
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e48000, A40-R2-presence, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  requires_pass: [A40-fetch-robomme16_y0-e48000, A40-R2-presence, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-25 release check: Y0 at 48,000 updates on VideoUnmaskSwap, RoboMME validation set (50 episodes), one seed, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme16_y0 TAG=e48000 TASK=VideoUnmaskSwap DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e48000_VideoUnmaskSwap_val bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-robomme16_y0-e48000-ButtonUnmask-val
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e48000, A40-R2-presence, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  requires_pass: [A40-fetch-robomme16_y0-e48000, A40-R2-presence, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-25 release check: Y0 at 48,000 updates on ButtonUnmask, RoboMME validation set (50 episodes), one seed, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme16_y0 TAG=e48000 TASK=ButtonUnmask DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e48000_ButtonUnmask_val bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-robomme16_y0-e48000-ButtonUnmaskSwap-val
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e48000, A40-R2-presence, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  requires_pass: [A40-fetch-robomme16_y0-e48000, A40-R2-presence, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-25 release check: Y0 at 48,000 updates on ButtonUnmaskSwap, RoboMME validation set (50 episodes), one seed, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme16_y0 TAG=e48000 TASK=ButtonUnmaskSwap DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e48000_ButtonUnmaskSwap_val bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-robomme16_y0-e48000-PickHighlight-val
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e48000, A40-R2-presence, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  requires_pass: [A40-fetch-robomme16_y0-e48000, A40-R2-presence, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-25 release check: Y0 at 48,000 updates on PickHighlight, RoboMME validation set (50 episodes), one seed, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme16_y0 TAG=e48000 TASK=PickHighlight DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e48000_PickHighlight_val bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-robomme16_y0-e48000-VideoRepick-val
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e48000, A40-R2-presence, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  requires_pass: [A40-fetch-robomme16_y0-e48000, A40-R2-presence, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-25 release check: Y0 at 48,000 updates on VideoRepick, RoboMME validation set (50 episodes), one seed, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme16_y0 TAG=e48000 TASK=VideoRepick DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e48000_VideoRepick_val bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-robomme16_y0-e48000-VideoPlaceButton-val
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e48000, A40-R2-presence, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  requires_pass: [A40-fetch-robomme16_y0-e48000, A40-R2-presence, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-25 release check: Y0 at 48,000 updates on VideoPlaceButton, RoboMME validation set (50 episodes), one seed, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme16_y0 TAG=e48000 TASK=VideoPlaceButton DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e48000_VideoPlaceButton_val bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-robomme16_y0-e48000-VideoPlaceOrder-val
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e48000, A40-R2-presence, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  requires_pass: [A40-fetch-robomme16_y0-e48000, A40-R2-presence, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-25 release check: Y0 at 48,000 updates on VideoPlaceOrder, RoboMME validation set (50 episodes), one seed, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme16_y0 TAG=e48000 TASK=VideoPlaceOrder DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e48000_VideoPlaceOrder_val bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-robomme16_y0-e48000-MoveCube-val
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e48000, A40-R2-presence, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  requires_pass: [A40-fetch-robomme16_y0-e48000, A40-R2-presence, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-25 release check: Y0 at 48,000 updates on MoveCube, RoboMME validation set (50 episodes), one seed, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme16_y0 TAG=e48000 TASK=MoveCube DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e48000_MoveCube_val bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-robomme16_y0-e48000-InsertPeg-val
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e48000, A40-R2-presence, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  requires_pass: [A40-fetch-robomme16_y0-e48000, A40-R2-presence, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-25 release check: Y0 at 48,000 updates on InsertPeg, RoboMME validation set (50 episodes), one seed, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme16_y0 TAG=e48000 TASK=InsertPeg DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e48000_InsertPeg_val bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-robomme16_y0-e48000-PatternLock-val
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e48000, A40-R2-presence, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  requires_pass: [A40-fetch-robomme16_y0-e48000, A40-R2-presence, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-25 release check: Y0 at 48,000 updates on PatternLock, RoboMME validation set (50 episodes), one seed, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme16_y0 TAG=e48000 TASK=PatternLock DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e48000_PatternLock_val bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-robomme16_y0-e48000-RouteStick-val
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e48000, A40-R2-presence, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  requires_pass: [A40-fetch-robomme16_y0-e48000, A40-R2-presence, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-25 release check: Y0 at 48,000 updates on RouteStick, RoboMME validation set (50 episodes), one seed, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme16_y0 TAG=e48000 TASK=RouteStick DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e48000_RouteStick_val bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+# 12-19 05:3x (Opus; FableAnswer v34 2.6 item 3(b)): the A40's per-episode rows of card 54's e5 test runs, for the
+# 8-GPU 5090's re-evaluation of the same export (same root, episodes, noise) -- episode by episode; copied as JSON so the
+# results snapshot carries them (outputs/fullft/*.json).
+- id: A40-x8-3b-rows
+  lane: a40cpu
+  kind: shell
+  after: []
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "copy closed_loop/robomme_g400_arprop_e5_{BinFill,PickXtimes}/episodes.jsonl (+ the policy log's text-source lines) to outputs/fullft/ROBOMME_EP_*.json"
+  command: "cd /workspace/FastWAM-memory2 && python3 -c \"import json, pathlib; [pathlib.Path('outputs/fullft/ROBOMME_EP_' + l + '.json').write_text(json.dumps({'label': l, 'rows': [json.loads(x) for x in open('outputs/robomme/closed_loop/' + l + '/episodes.jsonl') if x.strip()], 'text_lines': [x.strip() for x in open('outputs/robomme/closed_loop/' + l + '/policy.log', errors='replace') if 'text for' in x][:60]})) or print(l, 'ok') for l in ('robomme_g400_arprop_e5_BinFill', 'robomme_g400_arprop_e5_PickXtimes')]\""
+  pass_if: "m['rc'] == 0"
