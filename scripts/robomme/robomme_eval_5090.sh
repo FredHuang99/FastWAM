@@ -58,10 +58,12 @@ if [ -s $IN/SUMMARY.json ]; then
 fi
 rm -f $IN/episodes.jsonl
 # 12-15 (paper prep E2): NULL_EVENT (optional JSON, robomme_client.null_actions) goes into the job; unset = as before
-JOB=$($PY -c 'import json, sys; e = sys.argv[3].split(); j = {"task": sys.argv[1], "dataset": "test",
+# 12-19 (RoboMME 16 tasks): DATASET (test | val; default test, as before) and ROOT (the dense root whose NORM_STATS /
+# IDENTITY the server reads; default the server's own, as before)
+JOB=$($PY -c 'import json, sys; e = sys.argv[3].split(); j = {"task": sys.argv[1], "dataset": sys.argv[6],
 "episodes": [int(x) for x in e] or None, "max_steps": int(sys.argv[2]), "label": sys.argv[4]}
 if sys.argv[5].strip(): j["null_event"] = json.loads(sys.argv[5])
-print(json.dumps(j))' "$TASK" "$MAXSTEPS" "$EPISODES" "$LABEL" "${NULL_EVENT:-}")
+print(json.dumps(j))' "$TASK" "$MAXSTEPS" "$EPISODES" "$LABEL" "${NULL_EVENT:-}" "${DATASET:-test}")
 say "job $JOB; export $CK"
 # 12-15 (paper prep E2): one resident client = one evaluation at a time across chains (card 54's and E2's); wait for
 # the port's lock with a line every 5 min (the queue stops tasks silent for 120 min)
@@ -95,7 +97,7 @@ while :; do
   say "resident client is up"
   env ${NOISE_SALT:+MWAM_NOISE_SALT=$NOISE_SALT} MWAM_RPC_KEY=mwam-robomme-resident CUDA_VISIBLE_DEVICES=${GPU:-1} PYTHONPATH=src \
     PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True $PY -m fastwam.fullft.robomme_policy --checkpoint "$CK" \
-    --socket 127.0.0.1:$PORT --execute $EXECUTE --log $IN --job "$JOB" --accept-timeout 1200 > $IN/policy.log 2>&1
+    ${ROOT:+--root "$ROOT"} --socket 127.0.0.1:$PORT --execute $EXECUTE --log $IN --job "$JOB" --accept-timeout 1200 > $IN/policy.log 2>&1
   rc=$?
   flock -u 9
   grep "\[robomme-policy\]" $IN/policy.log | tail -n 8
