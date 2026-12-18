@@ -100,7 +100,7 @@ if has base; then say "LIBERO base checked before"
 else
   # 12-19 03:1x: as root (the image's venv Python lives under /root, so --user cannot start it), files handed back to
   # $(id -u):$(id -g) by hf_fetch.py; progress bars in $D/DL_base.log
-  docker run --rm --network host -e HOME=/tmp -e HF_HOME=/tmp/hf -e HF_HUB_DOWNLOAD_TIMEOUT=60 $HFENV -v $D/FastWAM/resources:/res \
+  docker run --rm --network host -e HOME=/tmp -e HF_HOME=/tmp/hf -e HF_HUB_DOWNLOAD_TIMEOUT=60 -e HF_HUB_DISABLE_XET=${HF_HUB_DISABLE_XET:-1} $HFENV -v $D/FastWAM/resources:/res \
     -v $R:/mwam:ro $IMG uv run --no-sync python /mwam/scripts/robomme/hf_fetch.py yuanty/fastwam --local-dir /res/base \
     --files libero_optional_idm_2cam224.pt libero_optional_idm_2cam224_dataset_stats.json --owner $(id -u):$(id -g) \
     > $D/DL_base.log 2>&1 || { tail -n 5 $D/DL_base.log; fail "LIBERO base download"; }
@@ -110,7 +110,7 @@ else
 fi
 if has encoders; then say "encoders fetched before"
 else
-  hfdl() { docker run --rm --network host -e HOME=/tmp -e HF_HOME=/tmp/hf -e HF_HUB_DOWNLOAD_TIMEOUT=60 $HFENV \
+  hfdl() { docker run --rm --network host -e HOME=/tmp -e HF_HOME=/tmp/hf -e HF_HUB_DOWNLOAD_TIMEOUT=60 -e HF_HUB_DISABLE_XET=${HF_HUB_DISABLE_XET:-1} $HFENV \
              -v $D/FastWAM/resources:/res -v $R:/mwam:ro $IMG uv run --no-sync python /mwam/scripts/robomme/hf_fetch.py \
              Wan-AI/Wan2.2-TI2V-5B --local-dir /res/encoders/Wan2.2-TI2V-5B --owner $(id -u):$(id -g) "$@"; }
   hfdl --files Wan2.2_VAE.pth models_t5_umt5-xxl-enc-bf16.pth >> $D/DL_enc.log 2>&1 || { tail -n 5 $D/DL_enc.log; fail "encoder download"; }
