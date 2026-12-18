@@ -22,7 +22,7 @@ case "${1:?export | cache}" in
           "${RUNC[@]}" bash -c "RUN=$RUN TAG=$TAG POLL=300 bash scripts/fullft/export_fetch.sh"; rc=$?
           f=$R/outputs/fullft/exports/${what}/export_${TAG}.pt;;
   cache)  NAME=${2:?NAME}; DEST=${3:?DEST}; what=$NAME
-          "${RUNC[@]}" bash -c "PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/cache_relay.py get --name $NAME --dest $DEST 2>&1 | tail -n 5; exit \${PIPESTATUS[0]}"; rc=$?
+          "${RUNC[@]}" bash -c "PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/cache_relay.py get --name $NAME --dest $DEST 2>&1 | tail -n 40; exit \${PIPESTATUS[0]}"; rc=$?
           f=$R/$DEST/$NAME;;
   *) say "unknown mode $1"; exit 1;;
 esac

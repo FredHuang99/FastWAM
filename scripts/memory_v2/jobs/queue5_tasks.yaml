@@ -113667,3 +113667,17 @@ tasks:
   hypothesis: "copy closed_loop/robomme_g400_arprop_e5_{BinFill,PickXtimes}/episodes.jsonl (+ the policy log's text-source lines) to outputs/fullft/ROBOMME_EP_*.json"
   command: "cd /workspace/FastWAM-memory2 && python3 -c \"import json, pathlib; [pathlib.Path('outputs/fullft/ROBOMME_EP_' + l + '.json').write_text(json.dumps({'label': l, 'rows': [json.loads(x) for x in open('outputs/robomme/closed_loop/' + l + '/episodes.jsonl') if x.strip()], 'text_lines': [x.strip() for x in open('outputs/robomme/closed_loop/' + l + '/policy.log', errors='replace') if 'text for' in x][:60]})) or print(l, 'ok') for l in ('robomme_g400_arprop_e5_BinFill', 'robomme_g400_arprop_e5_PickXtimes')]\""
   pass_if: "m['rc'] == 0"
+
+# 12-19 07:0x (Opus; FableAnswer v34 2.6 item 3(b)): the 8-GPU 5090 could not fetch dense_robomme_v1 from the cache relay
+# (cache_relay get: no RELAY_MANIFEST.json after the download, 05:50). Card 54's e5 test runs on the A40 used T5 for every
+# goal (their policy logs: "text for ...: t5"), so the 5090 needs only this root's NORM_STATS.json (byte for byte) and its
+# IDENTITY.json: copied here as one small JSON for the results snapshot; the 5090 builds its lite root from it.
+- id: A40-x8-3b-v1-lite
+  lane: a40cpu
+  kind: shell
+  after: []
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "dense_robomme_v1's NORM_STATS.json and IDENTITY.json (exact text + sha256) -> outputs/fullft/ROBOMME_V1_LITE.json"
+  command: "cd /workspace/FastWAM-memory2 && python3 -c \"import hashlib, json, pathlib; P = pathlib.Path('outputs/memory_v2/press/dense_robomme_v1'); f = {n: (P / n).read_bytes() for n in ('NORM_STATS.json', 'IDENTITY.json')}; d = {n: {'text': b.decode('utf-8'), 'sha256': hashlib.sha256(b).hexdigest()} for n, b in f.items()}; pathlib.Path('outputs/fullft/ROBOMME_V1_LITE.json').write_text(json.dumps(d)); print({n: v['sha256'][:16] for n, v in d.items()})\""
+  pass_if: "m['rc'] == 0"
