@@ -22,11 +22,15 @@ if [ -z "${W:-}" ]; then
   if [ "$R" = /workspace/FastWAM-memory2 ]; then W=/workspace/mwam_results; else W=$HOME/mwam/results_push; fi
 fi
 OUT=$R/outputs/fullft
+URL=${URL:-https://github.com/FredHuang99/FastWAM.git}
+[ "${1:-}" = setup ] && [ -n "${2:-}" ] && MACHINE=$2
+MACHINE=${MACHINE:-$(cat $W/MACHINE 2>/dev/null || echo a40)}
+# 12-19 05:3x: on the 8-GPU 5090 (host, no container) outputs/fullft is created by our containers as root, so the push's
+# own log / pid / stop files live in ~/mwam/push_x8 there (the user's first setup failed writing RESULTS_PUSH.log)
+[ "$MACHINE" = x8 ] && OUT=${PUSH_OUT:-$HOME/mwam/push_x8}
 mkdir -p $OUT
 PIDF=$OUT/RESULTS_PUSH.pid
 LOG=$OUT/RESULTS_PUSH.log
-URL=${URL:-https://github.com/FredHuang99/FastWAM.git}
-MACHINE=${MACHINE:-$(cat $W/MACHINE 2>/dev/null || echo a40)}
 BR=results-$MACHINE
 G() { git -c safe.directory='*' -C $W "$@"; }
 say() { echo "[push] $(TZ=Asia/Shanghai date '+%F %T') $*" >> $LOG; }
