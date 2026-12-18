@@ -58,21 +58,34 @@ def shown_rows(e: dict) -> int:
     return d
 
 
+# 12-19 shift_roots: what moves with the picture and what stays with the action. is_video_demo moves with the picture:
+# a generated episode has no picture after the demonstration's last action (the unrecorded move back to the start comes
+# first), so its last demonstration row's picture is already the execution's start; tagging it "done" keeps the jump
+# between the two segments at the phase switch, where rule v4.1 resets (3a), as in the official data.
+PICTURE_KEYS = ("latent", "video_latent", "video_valid", "proprio_raw", "proprio", "joint_state", "is_video_demo")
+ACTION_KEYS = ("actions_raw", "actions", "action_valid", "joint_action", "action_recorded")
+
+
 class DenseEpisodes:
     """12-18 shown (RoboMME, data.shown): "" = as before; "drop" = each episode is cut to its executed rows (every
     per-frame entry sliced [D:], RECORDS' length reduced by D; frame 0 = the first executed frame; X); "keep" = rows
     kept, record['_shown'] = D so train_items / val_items take anchors only at D .. length-1 (Y0 / dagger)."""
     def __init__(self, roots: Sequence[str], tasks: Sequence[str], capacity: int = 16, check: bool = True,
-                 shown: str = ""):
+                 shown: str = "", shift_roots: Sequence[str] = ()):
         if shown not in ("", "drop", "keep"):
             raise ValueError(f"data.shown must be '', 'drop' or 'keep', got {shown!r}")
         self.shown = shown
+        shift = {str(x).rstrip("/") for x in shift_roots}
+        unknown = shift - {str(x).rstrip("/") for x in roots}
+        if unknown:
+            raise ValueError(f"data.shift_roots {sorted(unknown)} are not data.roots")
         self.records: List[dict] = []
         for root in roots:
             rows = json.loads((Path(root) / "RECORDS.json").read_text(encoding="utf-8"))
             for r in rows:
                 if r["task"] in tasks:
-                    self.records.append({**r, "_root": str(root)})
+                    self.records.append({**r, "_root": str(root),
+                                         **({"_shift": 1} if str(root).rstrip("/") in shift else {})})
         missing = sorted(set(tasks) - {r["task"] for r in self.records})
         if missing:
             raise ValueError(f"No dense records for tasks {missing} under {list(roots)}")
@@ -85,9 +98,13 @@ class DenseEpisodes:
                     raise FileNotFoundError(f"{r['episode_id']}: no COMPLETE.json under {self.folder(r)}")
         self.capacity = capacity
         self._open: "OrderedDict[str, dict]" = OrderedDict()
+        for r in self.records:                          # 12-19: roots recorded one picture row ahead (shift_roots)
+            if r.get("_shift"):
+                r["length"] = int(r["length"]) - 1
         if shown:
             for r in self.records:
-                e = torch.load(self.folder(r) / "encodings.pt", map_location="cpu", weights_only=True, mmap=True)
+                e = self._shifted(torch.load(self.folder(r) / "encodings.pt", map_location="cpu", weights_only=True,
+                                             mmap=True), r)
                 d = shown_rows(e)
                 n = int(e["latent"].shape[0])
                 if n != int(r["length"]):
@@ -103,10 +120,35 @@ class DenseEpisodes:
     def folder(record: dict) -> Path:
         return Path(record["_root"]) / "cache" / record["episode_id"].replace("/", "_")
 
+    @staticmethod
+    def _shifted(e: dict, record: dict) -> dict:
+        """12-19 (FableAnswer v34 1.9; H100 check 12-19: our generated data's highlight starts at row 11, the official
+        data's at row 10): a root recorded with RoboMME's recorder after commit 01f1abe stores row r = (the picture and
+        state BEFORE action r, action r); the official training data stores (AFTER action r, action r). For such a root
+        (data.shift_roots) row r becomes (picture / state / phase of row r + 1, action of row r): the picture keys lose
+        their first row, the action keys their last. Unknown per-frame keys are refused, not guessed."""
+        if not record.get("_shift"):
+            return e
+        n = int(e["latent"].shape[0])
+        out = {}
+        for k, v in e.items():
+            if k in FRAME_FREE or not torch.is_tensor(v):
+                out[k] = v
+            elif int(v.shape[0]) != n:
+                raise ValueError(f"{record['episode_id']}: entry {k} has {v.shape[0]} rows, the episode {n}")
+            elif k in PICTURE_KEYS:
+                out[k] = v[1:]
+            elif k in ACTION_KEYS:
+                out[k] = v[:-1]
+            else:
+                raise ValueError(f"{record['episode_id']}: entry {k}: neither a picture / state nor an action key")
+        return out
+
     def __call__(self, episode_id: str) -> dict:
         if episode_id not in self._open:
             r = self.records[self.index[episode_id]]
-            e = torch.load(self.folder(r) / "encodings.pt", map_location="cpu", weights_only=True, mmap=True)
+            e = self._shifted(torch.load(self.folder(r) / "encodings.pt", map_location="cpu", weights_only=True,
+                                         mmap=True), r)
             d = int(r.get("_shown", 0))
             if self.shown == "drop" and d:              # X: the episode starts at its first executed row
                 n = int(e["latent"].shape[0])
@@ -354,7 +396,8 @@ def robomme_v41_events(episodes: "DenseEpisodes", name: str) -> Dict[str, List[d
     import numpy as np
     out: Dict[str, List[dict]] = {}
     for r in episodes.records:
-        e = torch.load(episodes.folder(r) / "encodings.pt", map_location="cpu", weights_only=True, mmap=True)
+        e = episodes._shifted(torch.load(episodes.folder(r) / "encodings.pt", map_location="cpu", weights_only=True,
+                                         mmap=True), r)
         raw = e["proprio_raw"].double().numpy()
         n = raw.shape[0]
         shown = e["is_video_demo"].bool().numpy() if "is_video_demo" in e else np.zeros(n, dtype=bool)

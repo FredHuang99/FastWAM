@@ -37,6 +37,10 @@ class DataConfig:
     # turn rule, computed at the start from every dense episode's own proprio_raw (end-effector xyz, finger widths)
     # and is_video_demo rows (data.robomme_v41_events; CPU; the same detector the policy server runs online).
     events_rule: str = ""
+    # 12-19 (FableAnswer v34 1.9; the H100 check of 12-19): data.roots recorded by RoboMME's recorder after its commit
+    # 01f1abe (our generated data: card 54's and the 14 tasks'), whose row r holds the picture BEFORE action r; their
+    # picture rows are moved one ahead to the official data's convention (data.DenseEpisodes._shifted). [] = as before.
+    shift_roots: List[str] = field(default_factory=list)
 
 
 @dataclass

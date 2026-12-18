@@ -205,3 +205,29 @@ def test_keep_set_holds_the_anchor_row():
     rule = HistoryRule(variant="arprop", event_max=6, anchor_row=16)
     assert 16 in keep_set(rule, 200, []) and 0 in keep_set(rule, 200, [])
     assert keep_set(HistoryRule(variant="ar"), 200, []) == {0} | set(range(168, 201))
+
+
+def test_shift_roots_move_the_pictures_one_row(tmp_path):
+    """12-19 (FableAnswer 1.9; the H100 check): a generated root (row r = the picture before action r) is read with
+    the official convention (row r = the picture after action r): picture / state keys from row r + 1, actions from row r,
+    phase of row r + 1 (see data.PICTURE_KEYS); RECORDS' length one less; v4.1 events from the shifted rows."""
+    root, eid, raw = _episode(tmp_path, n=50, demo=20)
+    f = tmp_path / "dense" / "cache" / eid.replace("/", "_") / "encodings.pt"
+    e = torch.load(f)
+    e["latent"] = torch.arange(50, dtype=torch.float32)[:, None, None, None, None].expand(50, 48, 1, 4, 4).clone()
+    e["actions"] = torch.arange(50, dtype=torch.float32)[:, None].expand(50, 7).clone()
+    torch.save(e, f)
+    plain = DenseEpisodes([root], ["RouteStick"], shown="keep")
+    moved = DenseEpisodes([root], ["RouteStick"], shown="keep", shift_roots=[root])
+    a, b = plain(eid), moved(eid)
+    assert b["latent"].shape[0] == 49 and int(moved.records[0]["length"]) == 49
+    assert torch.equal(b["latent"][:, 0, 0, 0, 0], a["latent"][1:, 0, 0, 0, 0])
+    assert torch.equal(b["actions"], a["actions"][:-1]) and torch.equal(b["is_video_demo"], a["is_video_demo"][1:])
+    assert torch.equal(b["proprio_raw"], a["proprio_raw"][1:])
+    ev = robomme_v41_events(moved, "v41_adj60")[eid]                  # the jump stays at the phase switch: no false event
+    assert [x["kind"] for x in ev] == ["demo_end"] and ev[0]["frame"] == 18
+    import pytest
+    e["mystery"] = torch.zeros(50)
+    torch.save(e, f)
+    with pytest.raises(ValueError):
+        DenseEpisodes([root], ["RouteStick"], shown="keep", shift_roots=[root])
