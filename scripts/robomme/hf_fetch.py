@@ -44,9 +44,17 @@ def drop_sparse(local_dir: str) -> None:
 def progress(local_dir: str, stop: threading.Event) -> None:
     last, t0 = None, time.time()
     while not stop.wait(60):
-        now = sum(os.stat(p).st_blocks * 512 for p in partials(local_dir) if os.path.exists(p))
+        # bytes written = min(size, allocated): a sparse xet file has size > allocated; XFS preallocates ahead of a
+        # growing file (12-19 04:2x: 'on disk 8.58 GB, 0.0 MB/s' for minutes while the file grew inside 8 GiB)
+        now = 0
+        for p in partials(local_dir):
+            try:
+                st = os.stat(p)
+            except FileNotFoundError:
+                continue
+            now += min(st.st_size, st.st_blocks * 512)
         rate = "" if last is None else f", {(now - last) / 60 / 1e6:.1f} MB/s"
-        print(f"[hf_fetch] {time.strftime('%H:%M:%S')} on disk {now / 1e9:.2f} GB{rate} ({(time.time() - t0) / 60:.0f} min)",
+        print(f"[hf_fetch] {time.strftime('%H:%M:%S')} UTC written {now / 1e9:.2f} GB{rate} ({(time.time() - t0) / 60:.0f} min)",
               flush=True)
         last = now
 
