@@ -64,6 +64,10 @@ class ScheduleConfig:
     eval_every: int = 500
     resume_every: int = 1000                             # overwrite the single resume checkpoint
     export_at_epochs: List[float] = field(default_factory=lambda: [10.0, 20.0, 30.0])   # bf16 inference exports
+    # 12-18 (RoboMME decision v2, H-25 / H-26: "在 4.8 万、6 万次更新各存一个检查点"; X and Y0 are compared at the same
+    # update count): bf16 exports at these update counts, named export_e<updates>.pt (digits only, so the relay, the
+    # watcher and last_export_relayed.sh treat them as any export). [] = off (every earlier run unchanged).
+    export_at_updates: List[int] = field(default_factory=list)
 
 
 @dataclass

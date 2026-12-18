@@ -438,6 +438,11 @@ def _train(cfg: RunConfig, args, smoke: bool, world: int, rank: int) -> dict:
                         export(model, run / f"export_e{int(e) if e == int(e) else e}.pt", cfg, state, log)
                     done_exports.add(e)
                     state["exports"] = sorted(done_exports)
+            for n in s.export_at_updates:              # 12-18: exports at update counts (export_e<updates>.pt)
+                if int(n) not in state.setdefault("exports_at_updates", []) and u >= int(n) and not smoke:
+                    if lead:
+                        export(model, run / f"export_e{int(n)}.pt", cfg, state, log)
+                    state["exports_at_updates"] = sorted(state["exports_at_updates"] + [int(n)])
             stop = ddp.flag_from_rank0(lead and (run / "STOP").exists(), world, device)   # same update everywhere
             if lead and not smoke and (u % s.resume_every == 0 or stop or u == total):
                 atomic_save({"model": model.state_dict(), "optimizer": opt.state_dict(), "state": dict(state)}, resume)
