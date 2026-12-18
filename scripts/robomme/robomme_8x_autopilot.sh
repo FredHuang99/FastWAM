@@ -44,7 +44,7 @@ while true; do
       [ -f $Q/$name.done ] || [ -f $Q/$name.running ] && continue
       [ $running -ge 8 ] && break
       [ $(( $(date +%s) - last_start )) -lt 240 ] && break
-      (cd $R && bash -c "$cond") < /dev/null > /dev/null 2>&1 || continue
+      (cd $R && bash -c "$cond") < /dev/null > /dev/null 2>&1 9>&- || continue
       say "start $name"
       ( exec 9>&-; cd $R && nohup bash -c "$cmd" < /dev/null > $Q/$name.log 2>&1; echo "rc $? $(date '+%F %T')" > $Q/$name.done ) > /dev/null 2>&1 &
       echo "$! $(date '+%F %T')" > $Q/$name.running
@@ -59,5 +59,5 @@ while true; do
       [ -f $Q/$n.done ] || [ -f $Q/$n.running ] || echo "  $n"; done
     echo "GPUs: $(nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader,nounits | tr '\n' ';')"
   } > $Q/STATUS.txt.tmp 2>/dev/null && mv $Q/STATUS.txt.tmp $Q/STATUS.txt
-  sleep 600
+  sleep 600 9>&-          # 12-19 05:3x: a child must not keep the lock (a killed loop's sleep held it for minutes)
 done
