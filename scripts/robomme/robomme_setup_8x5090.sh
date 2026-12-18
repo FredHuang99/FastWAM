@@ -75,18 +75,32 @@ fi
 
 say "===== 4 the existing image fastwam:installed (read only)"
 if docker image inspect fastwam:installed > /dev/null 2>&1; then
-  docker run --rm --entrypoint bash fastwam:installed -lc 'for p in /opt/mwam/bin/python /opt/conda/bin/python /usr/bin/python3 $(command -v python) ; do [ -x "$p" ] && echo "python $p" && "$p" -c "import sys; print(sys.version.split()[0])" 2>&1; done; P=$(command -v python || echo /usr/bin/python3); $P -c "import torch; print(\"torch\", torch.__version__, \"cuda\", torch.version.cuda, \"arch\", torch.cuda.get_arch_list())" 2>&1; $P -m pip list 2>/dev/null | grep -iE "^(torch|torchvision|diffusers|transformers|accelerate|einops|safetensors|huggingface|deepspeed|flash|numpy|hydra|omegaconf) " ; ls / /workspace 2>/dev/null | head -40' \
+  docker run --rm --entrypoint bash fastwam:installed -lc 'for p in /opt/mwam/bin/python /opt/conda/bin/python /usr/bin/python3 /usr/local/bin/python3 $(command -v python) ; do [ -x "$p" ] || continue; echo "python $p $("$p" -c "import sys; print(sys.version.split()[0])" 2>&1)"; "$p" -c "import torch; print(\"  torch\", torch.__version__, \"cuda\", torch.version.cuda, \"arch\", torch.cuda.get_arch_list())" 2>&1 | tail -n 1; "$p" -m pip list 2>/dev/null | grep -iE "^(torch|torchvision|diffusers|transformers|accelerate|einops|safetensors|huggingface|deepspeed|flash|numpy|hydra|omegaconf|fastwam) " | sed "s/^/  /"; done; ls / /workspace 2>/dev/null | tr "\\n" " " | head -c 600' \
     > $D/FASTWAM_INSTALLED.txt 2>&1
   head -n 40 $D/FASTWAM_INSTALLED.txt | while IFS= read -r l; do say "  $l"; done
 else say "no image fastwam:installed"; fi
 
 say "===== 5 model files"
+# 12-19 03:2x (user): HF_ENDPOINT from the caller's environment (e.g. HF_ENDPOINT=https://hf-mirror.com) is passed into the
+# download containers. A Hugging Face token the user saved himself (~/.cache/huggingface/token, mode 600) is mounted
+# read-only at $HF_HOME/token only when the endpoint is huggingface.co itself -- a mirror would receive it. This script
+# never reads or prints the token.
+HFENV=""
+[ -n "${HF_ENDPOINT:-}" ] && HFENV="-e HF_ENDPOINT=$HF_ENDPOINT"
+say "HF endpoint ${HF_ENDPOINT:-https://huggingface.co (default)}"
+TOK=$HOME/.cache/huggingface/token
+case "${HF_ENDPOINT:-https://huggingface.co}" in
+  https://huggingface.co|https://huggingface.co/)
+    if [ -s $TOK ]; then HFENV="$HFENV -v $TOK:/tmp/hf/token:ro"; say "HF token: the user's file is mounted (not read here)"
+    else say "HF token: none (unauthenticated)"; fi;;
+  *) say "HF token: not used with a mirror (it would be sent to ${HF_ENDPOINT})";;
+esac
 B=$D/FastWAM/resources/base
 if has base; then say "LIBERO base checked before"
 else
   # 12-19 03:1x: as root (the image's venv Python lives under /root, so --user cannot start it), files handed back to
   # $(id -u):$(id -g) by hf_fetch.py; progress bars in $D/DL_base.log
-  docker run --rm --network host -e HOME=/tmp -e HF_HOME=/tmp/hf -e HF_HUB_DOWNLOAD_TIMEOUT=60 -v $D/FastWAM/resources:/res \
+  docker run --rm --network host -e HOME=/tmp -e HF_HOME=/tmp/hf -e HF_HUB_DOWNLOAD_TIMEOUT=60 $HFENV -v $D/FastWAM/resources:/res \
     -v $R:/mwam:ro $IMG uv run --no-sync python /mwam/scripts/robomme/hf_fetch.py yuanty/fastwam --local-dir /res/base \
     --files libero_optional_idm_2cam224.pt libero_optional_idm_2cam224_dataset_stats.json --owner $(id -u):$(id -g) \
     > $D/DL_base.log 2>&1 || { tail -n 5 $D/DL_base.log; fail "LIBERO base download"; }
@@ -96,7 +110,7 @@ else
 fi
 if has encoders; then say "encoders fetched before"
 else
-  hfdl() { docker run --rm --network host -e HOME=/tmp -e HF_HOME=/tmp/hf -e HF_HUB_DOWNLOAD_TIMEOUT=60 \
+  hfdl() { docker run --rm --network host -e HOME=/tmp -e HF_HOME=/tmp/hf -e HF_HUB_DOWNLOAD_TIMEOUT=60 $HFENV \
              -v $D/FastWAM/resources:/res -v $R:/mwam:ro $IMG uv run --no-sync python /mwam/scripts/robomme/hf_fetch.py \
              Wan-AI/Wan2.2-TI2V-5B --local-dir /res/encoders/Wan2.2-TI2V-5B --owner $(id -u):$(id -g) "$@"; }
   hfdl --files Wan2.2_VAE.pth models_t5_umt5-xxl-enc-bf16.pth >> $D/DL_enc.log 2>&1 || { tail -n 5 $D/DL_enc.log; fail "encoder download"; }
