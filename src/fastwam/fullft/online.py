@@ -165,7 +165,7 @@ class FrameCache:
 
 def keep_set(rule: HistoryRule, current: int, events: List[int]) -> set:
     """Frames a later decision may still select (everything else can leave the cache)."""
-    keep = {0}
+    keep = {0, min(int(getattr(rule, "anchor_row", 0)), int(current))}      # 12-19: + the anchor row (0 = as before)
     horizon = max(rule.recent) if rule.recent else 0
     keep |= {i for i in range(max(0, current - horizon), current + 1)}
     if rule.variant == "tw":

@@ -163,3 +163,45 @@ def test_samples_with_the_y0_record(tmp_path):
     assert b["ledger"].shape[-1] == rule.ledger_features + 8 - 14 and b["ledger_slots"].shape == (2, 6)   # model: + pd - 14
     assert int(b["ledger_valid"][0].sum()) == 1 and bool(b["ledger"][0, -1, -1] == 1)   # demo_end, from the demo
     assert b["hist_ids"][0].tolist()[:2] == [4, 16]                     # anchor 20: t-16 = 4 and the anchor row 16
+
+
+def test_policy_server_record_equals_training(tmp_path):
+    """H-23: the policy server (robomme_policy, v4.1 online, the demonstration's frames sent first) builds the same
+    record as training (data.robomme_v41_events + ledger_entries + record_tensors) at every decision."""
+    from types import SimpleNamespace
+    from fastwam.fullft import robomme_policy as rp
+    from fastwam.fullft.data import record_tensors
+    root, eid, raw = _episode(tmp_path, n=60, demo=25)
+    eps = DenseEpisodes([root], ["RouteStick"], shown="keep")
+    rule = HistoryRule(variant="arprop", event_max=6, kinds="robomme_v41", source_bit=True, overflow="registered",
+                       align="end", anchor_row=16)
+    off = robomme_v41_events(eps, "v41_cum60")[eid]
+    pol = object.__new__(rp.RoboMMEPolicy)
+    pol.rule, pol.task = rule, "RouteStick"
+    pol.norm = SimpleNamespace(proprio=lambda x: x[:8].float())
+    pol.model = SimpleNamespace(proprio_encoder=SimpleNamespace(in_features=8))
+    pol.text = torch.zeros(1, 128, 16)
+    pol.text[0, :65] = 1.0                                              # the longest instruction (65 tokens)
+    pol.decisions, pol.prop = 0, {}
+    pol.v41, pol.v41_events = v4.DetectorV4(v4.V41_CANDIDATES["cum60"]), []
+    upto = -1
+    for current in range(25, 60, 8):
+        for j in range(upto + 1, current + 1):
+            eef, grip = raw[j, :6], raw[j, 6:8]
+            pol.prop[j] = np.concatenate([eef, grip])
+            pol.v41_events += [dict(e, arm=0) for e in pol.v41.step(j, float(grip.sum()), eef[:3], "shown" if j < 25 else "done")]
+        upto = current
+        known, ledger, entries = pol._memory(current)
+        want = ledger_entries(rule, current, off)
+        assert [(e["frame"], e["kind"], e["phase"]) for e in entries] == [(e["frame"], e["kind"], e["phase"]) for e in want]
+        r = record_tensors(rule, want, lambda f: torch.tensor(raw[f], dtype=torch.float32), 8)
+        assert torch.equal(ledger[0], r["ledger"]) and torch.equal(ledger[1], r["ledger_valid"]) and torch.equal(ledger[2], r["ledger_slots"])
+        pol.decisions += 1
+    assert any(e["kind"] == "demo_end" for e in entries)
+
+
+def test_keep_set_holds_the_anchor_row():
+    from fastwam.fullft.online import keep_set
+    rule = HistoryRule(variant="arprop", event_max=6, anchor_row=16)
+    assert 16 in keep_set(rule, 200, []) and 0 in keep_set(rule, 200, [])
+    assert keep_set(HistoryRule(variant="ar"), 200, []) == {0} | set(range(168, 201))

@@ -3,7 +3,9 @@ GPU; the simulator side (scripts/robomme/robomme_client.py) runs in RoboMME's ow
 socket in a folder both containers mount (multiprocessing.connection with an authkey read from a key file). Every
 message is bytes: a 4-byte big-endian header length, a JSON header, then raw uint8 image bytes -- neither side
 unpickles the other's numpy (the two images pin different numpy versions).
-  request {"cmd": "reset", "task", "episode", "goal"}                         -> {"ok": true}
+  request {"cmd": "reset", "task", "episode", "goal"}                         -> {"ok": true, "demo": "keep" | "skip"}
+          (12-19 Y0: "keep" = a model trained with data.shown=keep; the client then sends the conditioning
+          demonstration's frames first, as frames 0.. with "shown": true, then its own frames)
   request {"cmd": "decide", "frames": [{"frame", "eef" [6], "grip" [2], "shape" [H, W, 3]}, ...]} + per frame the
           front then the wrist image bytes (every frame since the last decision, contiguous from 0)
                                                                               -> {"ok": true, "actions": [[7] x execute]}
@@ -200,7 +202,12 @@ class RoboMMEPolicy:
         self.seen_upto = -1
         self.prop: Dict[int, "np.ndarray"] = {}         # frame -> raw eef (6) + gripper widths (2), whole episode
         self.stream = None
-        if self.rule.variant == "arprop":
+        self.v41, self.v41_events = None, []            # 12-19 Y0: rule v4.1 online (data.events_rule)
+        key = str(getattr(self.cfg.data, "events_rule", "") or "")
+        if self.rule.variant == "arprop" and key:
+            from .robomme_events_v4 import V41_CANDIDATES, DetectorV4
+            self.v41 = DetectorV4(V41_CANDIDATES[key[len("v41_"):]])
+        elif self.rule.variant == "arprop":
             from .events import rule_for
             from .robomme_events import EventStream
             self.stream = EventStream(rule_for(self.rule))
@@ -234,7 +241,10 @@ class RoboMMEPolicy:
             eef, grip = np.asarray(f["eef"], np.float64), np.asarray(f["grip"], np.float64)
             self.raw[j] = (np.array(front), np.array(wrist), eef, grip)
             self.prop[j] = np.concatenate([eef, grip])
-            if self.stream is not None:
+            if getattr(self, "v41", None) is not None:  # 12-19 Y0: the same detector as data.robomme_v41_events
+                phase = "shown" if bool(f.get("shown", False)) else "done"
+                self.v41_events += [dict(e, arm=0) for e in self.v41.step(j, float(grip[:2].sum()), eef[:3], phase)]
+            elif self.stream is not None:
                 self.stream.step(j, eef[:3])
         self.seen_upto = current = got[-1]
         known, ledger, entries = self._memory(current)
@@ -272,6 +282,20 @@ class RoboMMEPolicy:
         from .events import event_frames
         from .history import clock_frames, ledger_entries
         rule, dim = self.rule, int(self.model.proprio_encoder.in_features)
+        if rule.variant == "arprop" and getattr(self, "v41", None) is not None:   # 12-19 Y0 (v4.1 events, data.record_tensors)
+            from .data import record_tensors
+            seen = list(self.v41_events)
+            known = event_frames(seen, before=current, known_by=current - int(rule.lag))
+            entries = ledger_entries(rule, current, seen, self._proprio_of)
+            if os.environ.get("MWAM_LEDGER", "").strip().lower() == "off":
+                entries = []
+            elif os.environ.get("MWAM_LEDGER", "").strip():
+                raise ValueError("RoboMME closed loop: MWAM_LEDGER supports only 'off'")
+            r = record_tensors(rule, entries, self._proprio_of, dim)
+            used = int(r["ledger_slots"].sum()) if "ledger_slots" in r else int(rule.event_max)
+            if used:
+                check_ledger_slots(self.text[0], used, "(online instruction + record)")
+            return known, (r["ledger"], r["ledger_valid"], r.get("ledger_slots")), entries
         if rule.variant == "arprop":
             import dataclasses
             if getattr(rule, "count_mode", ""):
@@ -350,7 +374,9 @@ def serve(policy, socket: str, key: bytes, log_dir: Path, job: Optional[dict] = 
                 try:
                     if cmd == "reset":
                         policy.reset(header["task"], int(header["episode"]), header["goal"])
-                        reply = {"ok": True}
+                        # 12-19 Y0 (data.shown=keep): the client sends the conditioning demonstration's frames first
+                        shown = getattr(getattr(getattr(policy, "cfg", None), "data", None), "shown", "")
+                        reply = {"ok": True, "demo": "keep" if shown == "keep" else "skip"}
                     elif cmd == "decide":
                         t0 = time.monotonic()
                         acts = policy.decide(split_images(header["frames"], payload))

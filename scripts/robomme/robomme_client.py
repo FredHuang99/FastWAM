@@ -44,6 +44,33 @@ def last(x, ndim: int):
     return a[-1] if a.ndim == ndim + 1 else a
 
 
+def nth(x, i: int, ndim: int):
+    """Element i of a RoboMME *_list observation value (12-19: the conditioning demonstration's frames)."""
+    if isinstance(x, (list, tuple)):
+        return np.asarray(x[i])
+    a = np.asarray(x)
+    return a[i] if a.ndim == ndim + 1 else a
+
+
+def list_len(obs: dict) -> int:
+    x = obs["front_rgb_list"]
+    if isinstance(x, (list, tuple)):
+        return len(x)
+    a = np.asarray(x)
+    return int(a.shape[0]) if a.ndim == 4 else 1
+
+
+def frame_at(obs: dict, i: int, k: int, shown: bool) -> tuple:
+    """12-19 Y0: element i of the reset's lists as frame k; shown = a frame of the conditioning demonstration."""
+    front = np.ascontiguousarray(np.asarray(nth(obs["front_rgb_list"], i, 3), dtype=np.uint8))
+    wrist = np.ascontiguousarray(np.asarray(nth(obs["wrist_rgb_list"], i, 3), dtype=np.uint8))
+    eef = np.asarray(nth(obs["eef_state_list"], i, 1), dtype=np.float64).reshape(-1)[:6]
+    grip = np.asarray(nth(obs["gripper_state_list"], i, 1), dtype=np.float64).reshape(-1)[:2]
+    if front.shape != wrist.shape or front.ndim != 3:
+        raise ValueError(f"front {front.shape} / wrist {wrist.shape}")
+    return {"frame": k, "eef": eef.tolist(), "grip": grip.tolist(), "shape": list(front.shape), "shown": bool(shown)}, front, wrist
+
+
 def frame_of(obs: dict, k: int) -> tuple:
     front = np.ascontiguousarray(np.asarray(last(obs["front_rgb_list"], 3), dtype=np.uint8))
     wrist = np.ascontiguousarray(np.asarray(last(obs["wrist_rgb_list"], 3), dtype=np.uint8))
@@ -109,8 +136,13 @@ def run_episode(env, remote: Remote, task: str, episode: int, max_steps: int, nu
     t0 = time.monotonic()
     obs, info = env.reset()
     goal = info["task_goal"][0] if isinstance(info.get("task_goal"), (list, tuple)) else str(info.get("task_goal"))
-    remote.call({"cmd": "reset", "task": task, "episode": int(episode), "goal": goal})
-    pending, k, steps = [frame_of(obs, 0)], 0, 0
+    rep = remote.call({"cmd": "reset", "task": task, "episode": int(episode), "goal": goal})
+    if rep.get("demo") == "keep":                       # 12-19 Y0: the demonstration's frames first, then the current
+        n = list_len(obs)
+        pending = [frame_at(obs, i, i, i < n - 1) for i in range(n)]
+        k, steps = n - 1, 0
+    else:
+        pending, k, steps = [frame_of(obs, 0)], 0, 0
     status, error = "max_steps", ""
     todo = sorted(int(x) for x in (null or {}).get("at", [])) if null else []
     events, last_action = [], None
