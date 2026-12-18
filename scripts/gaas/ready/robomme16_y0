@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# 12-19 03:1x (Opus; H-25, the official-data model Y0): readiness of robomme16_y0 on this machine's data, CPU, run by
+# gaas_run.pbs in the container (repository root) instead of the automatic arprop checks -- those look for
+# outputs/fullft/events/events_<task>.json, and this line computes its events from the caches (data.events_rule=v41_cum40).
+# robomme16_y0_ready.py: every episode of the 16 roots has proprio_raw / is_video_demo; the record's text positions are
+# padding (align end); events per episode by task next to the audit's second version (reported) ->
+# outputs/fullft/READY_arprop_robomme16_y0.
+cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme16_y0_ready.py robomme16_y0
