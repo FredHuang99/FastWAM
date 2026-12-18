@@ -6,7 +6,9 @@
 # noise, root dense_robomme_v1), fetched from the relay (item 4: its download time, FETCH_TIMES.tsv) and re-evaluated here
 # unchanged: the same export, root, 50 test episodes, noise; compared episode by episode with the A40's rows (item 3(b);
 # the registered equivalence rule of 11-16 / 11-17, paired on the same scenes).
-fetch-g400-e5 | true | bash scripts/robomme/robomme_8x_fetch.sh export robomme_g400_arprop e5
-fetch-root-v1 | true | bash scripts/robomme/robomme_8x_fetch.sh cache dense_robomme_v1 outputs/memory_v2/press
-a3b-g400-e5-BinFill | grep -q '^rc 0' $HOME/mwam/q8x/fetch-g400-e5.done && grep -q '^rc 0' $HOME/mwam/q8x/fetch-root-v1.done | CK=outputs/fullft/exports/robomme_g400_arprop_e5/export_e5.pt ROOT=outputs/memory_v2/press/dense_robomme_v1 TASK=BinFill DATASET=test LABEL=x8_robomme_g400_arprop_e5_BinFill bash scripts/robomme/robomme_8x_eval.sh
-a3b-g400-e5-PickXtimes | grep -q '^rc 0' $HOME/mwam/q8x/fetch-g400-e5.done && grep -q '^rc 0' $HOME/mwam/q8x/fetch-root-v1.done | CK=outputs/fullft/exports/robomme_g400_arprop_e5/export_e5.pt ROOT=outputs/memory_v2/press/dense_robomme_v1 TASK=PickXtimes DATASET=test LABEL=x8_robomme_g400_arprop_e5_PickXtimes bash scripts/robomme/robomme_8x_eval.sh
+# 12-19 05:4x: the checkout moved to /data (the system disk had 45 GB; the user 05:35 "现在做吧"); the first two fetches
+# were stopped for the move (their .done has rc != 0) and restart under new names (the HF download resumes its files).
+fetch-g400-e5-b | true | bash scripts/robomme/robomme_8x_fetch.sh export robomme_g400_arprop e5
+fetch-root-v1-b | true | bash scripts/robomme/robomme_8x_fetch.sh cache dense_robomme_v1 outputs/memory_v2/press
+a3b-g400-e5-BinFill | grep -q '^rc 0' $HOME/mwam/q8x/fetch-g400-e5-b.done && grep -q '^rc 0' $HOME/mwam/q8x/fetch-root-v1-b.done | CK=outputs/fullft/exports/robomme_g400_arprop_e5/export_e5.pt ROOT=outputs/memory_v2/press/dense_robomme_v1 TASK=BinFill DATASET=test LABEL=x8_robomme_g400_arprop_e5_BinFill bash scripts/robomme/robomme_8x_eval.sh
+a3b-g400-e5-PickXtimes | grep -q '^rc 0' $HOME/mwam/q8x/fetch-g400-e5-b.done && grep -q '^rc 0' $HOME/mwam/q8x/fetch-root-v1-b.done | CK=outputs/fullft/exports/robomme_g400_arprop_e5/export_e5.pt ROOT=outputs/memory_v2/press/dense_robomme_v1 TASK=PickXtimes DATASET=test LABEL=x8_robomme_g400_arprop_e5_PickXtimes bash scripts/robomme/robomme_8x_eval.sh

@@ -11,7 +11,7 @@
 #     machine's rule, 12-19 01:50: a card idle for 3 minutes; robomme_8x_eval.sh / robomme_8x_run.sh) sees the card
 #     the previous one took as busy.
 #   4 ~/mwam/q8x/STATUS.txt: the time, the code, the jobs running / done (rc) / waiting.
-# Nothing here deletes anything. One loop at a time (flock on ~/mwam/q8x/.lock). Stop: kill the loop's process
+# ~/mwam/q8x/PAUSE present: no new job starts (running ones go on). Nothing here deletes anything. One loop at a time (flock on ~/mwam/q8x/.lock). Stop: kill the loop's process
 # (the pid in its first log line); running jobs go on.
 #   mkdir -p ~/mwam/bin && cp ~/mwam/FastWAM-memory2/scripts/robomme/robomme_8x_autopilot.sh ~/mwam/bin/autopilot.sh && nohup bash ~/mwam/bin/autopilot.sh >> ~/mwam/autopilot.log 2>&1 &
 #   cat ~/mwam/q8x/STATUS.txt; tail -n 20 ~/mwam/autopilot.log
@@ -35,7 +35,8 @@ while true; do
     if kill -0 "$pid" 2>/dev/null; then running=$((running + 1))
     else n=$(basename "$f" .running); [ -f $Q/$n.done ] || echo "rc lost $(date '+%F %T')" > $Q/$n.done; rm -f "$f"; fi
   done
-  if [ -s "$QF" ]; then
+  if [ -f $Q/PAUSE ]; then say "paused ($Q/PAUSE): no new job"
+  elif [ -s "$QF" ]; then
     while IFS= read -r line; do
       case "$line" in ''|\#*) continue;; esac
       name=$(echo "$line" | cut -d'|' -f1 | xargs); cond=$(echo "$line" | cut -d'|' -f2); cmd=$(echo "$line" | cut -d'|' -f3-)
