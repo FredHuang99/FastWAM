@@ -47,6 +47,15 @@ else
   say "built: $(docker image inspect $IMG --format '{{.Size}}' | awk '{printf "%.1f GB", $1/1e9}'); $(grep -a 'mwam venv' $D/BUILD_policy.log | tail -n 1 | sed 's/^#[0-9]* [0-9.]* //')"
 fi
 docker tag $IMG mwam-policy:latest
+# the encoder layout every other machine uses (eval_roots/robomme16_lite/IDENTITY.json: resources/encoders/<file>,
+# resources/tokenizer/google/umt5-xxl): relative links to stage A's download folder, so they resolve in the container too
+RS=$(readlink -f $D/FastWAM)/resources
+mkdir -p $RS/tokenizer/google
+for f in Wan2.2_VAE.pth models_t5_umt5-xxl-enc-bf16.pth; do
+  [ -e $RS/encoders/$f ] || ln -s Wan2.2-TI2V-5B/$f $RS/encoders/$f
+done
+[ -e $RS/tokenizer/google/umt5-xxl ] || ln -s ../../encoders/Wan2.2-TI2V-5B/google/umt5-xxl $RS/tokenizer/google/umt5-xxl
+say "encoder layout: $(cd $RS && ls -l encoders/Wan2.2_VAE.pth encoders/models_t5_umt5-xxl-enc-bf16.pth tokenizer/google/umt5-xxl 2>&1 | awk '{print $(NF-2), $(NF-1), $NF}' | tr '\n' ';')"
 RUNP=(docker run --rm --network host --ipc host -v $R:/workspace/FastWAM-memory2:ro -v $(readlink -f $D/FastWAM):/workspace/FastWAM:ro \
       -e PYTHONPATH=/workspace/FastWAM-memory2/src -e PYTHONDONTWRITEBYTECODE=1 -e HOME=/tmp)
 

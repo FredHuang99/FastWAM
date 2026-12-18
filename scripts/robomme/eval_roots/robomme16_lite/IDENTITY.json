@@ -1,0 +1,21 @@
+{
+ "what": "12-19 (Opus): the 16-task RoboMME models' evaluation root, lite: the pooled normaliser and the encoder paths, no cached episodes. Used by robomme_policy.py --root for X / Y0 / dagger on the A40 (validation) and the 8-GPU 5090 (test). Text: no goal map (convert ''), so every goal is encoded by T5 on the evaluating GPU with the training call (memory_s1.encode_text), memoised per goal -- the same rule on every machine.",
+ "config": {
+  "root": "/workspace/FastWAM",
+  "paths": {
+   "vae": "/workspace/FastWAM/resources/encoders/Wan2.2_VAE.pth",
+   "t5": "/workspace/FastWAM/resources/encoders/models_t5_umt5-xxl-enc-bf16.pth",
+   "tokenizer": "/workspace/FastWAM/resources/tokenizer/google/umt5-xxl"
+  }
+ },
+ "convert": "",
+ "norm": {
+  "file": "NORM_STATS.json = the H100's /mnt/hf/robomme16/dense/NORM16_STATS.json, byte for byte",
+  "file_sha256_16": "1b1d40d7fee575b1",
+  "stats_sha256_16": "672dd83b214d71d9"
+ },
+ "identity_from": {
+  "file": "dense_robomme_off_BinFill_v1/IDENTITY.json (H100)",
+  "file_sha256_16": "3fceb4d6d95778b8"
+ }
+}
