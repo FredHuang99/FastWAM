@@ -9,7 +9,7 @@
 # From 11-25 the loop runs `results_push.sh once` each round, so a newer version of this file is used without a restart.
 #   setup (once, interactive; the user types a GitHub fine-grained token with Contents read/write on FredHuang99/FastWAM;
 #   stored only in $W/.git/credentials, mode 600, never printed), then the loop starts:
-#     results_push.sh setup <machine>        machine: a40 | a100 | h100 | h200o | h200n | g5090
+#     results_push.sh setup <machine>        machine: a40 | a100 | h100 | h200o | h200n | g5090 | x8 (12-19: the 8-GPU 5090)
 #   then: results_push.sh start [minutes] | restart [minutes] | status | stop | once
 # Containers: R=/workspace/FastWAM-memory2, W=/workspace/mwam_results. New H200 (GaaS, no container): R / W under
 # ~/mwam (W=~/mwam/results_push); there the loop runs inside each slot job (gaas_run.pbs), never on the login node.
@@ -68,7 +68,7 @@ common() {      # every machine
   # health: one line per check; "BAD" marks what needs a look
   {
     echo "machine $MACHINE host $(hostname) at $(TZ=Asia/Shanghai date '+%F %T')"
-    if [ "$MACHINE" != h200n ]; then      # the new H200 has no auto_pull: each job pulls when it starts
+    if [ "$MACHINE" != h200n ] && [ "$MACHINE" != x8 ]; then  # new H200: each job pulls; x8: the autopilot pulls
       pid_alive $OUT/AUTO_PULL.pid && echo "ok   auto_pull alive (last log $(age_min $OUT/AUTO_PULL.log) min)" || echo "BAD  auto_pull not running"
     fi
     case $MACHINE in
@@ -79,6 +79,8 @@ common() {      # every machine
              pgrep -f "[h]200_queue.sh" >/dev/null && echo "ok   h200_queue alive (log $(age_min "$f") min)" || echo "BAD  h200_queue not running";;
       g5090) pid_alive $OUT/Q5090.pid && echo "ok   q5090 runner alive" || echo "BAD  q5090 runner not running";;
       h200n) echo "info pushed from slot job ${PBS_JOBID:-?} on $(hostname)";;
+      x8) pgrep -f "[b]in/autopilot.sh" > /dev/null && echo "ok   autopilot alive (STATUS $(age_min $HOME/mwam/q8x/STATUS.txt) min old)" \
+            || echo "BAD  autopilot not running (start: see scripts/robomme/robomme_8x_autopilot.sh)";;
     esac
     # 11-28 (plan v22b part 3 section 4 item 3): a container whose nvidia-smi fails cannot start any training (the old
     # H200 and the H100 sat 26 h like this before anyone knew); the user's fix is one command (container_restart.sh)
@@ -88,7 +90,7 @@ common() {      # every machine
     # 12-04 02:33: the 5090's GPU0 fell off the bus at ~23:24 (12-03, idle) and HEALTH said nothing: nvidia-smi simply
     # listed GPU 1 alone. A machine whose GPUs are all ours to watch must list them all.
     local want have
-    want=$(case $MACHINE in g5090) echo 2;; h100) echo 4;; *) echo 0;; esac)
+    want=$(case $MACHINE in g5090) echo 2;; h100) echo 4;; x8) echo 8;; *) echo 0;; esac)
     have=$(awk -F', ' 'NF >= 5 && $1 ~ /^[0-9]+$/' $S/report/gpus.txt 2>/dev/null | wc -l)
     [ "$want" -gt 0 ] && [ "$have" -lt "$want" ] && echo "BAD  nvidia-smi lists $have of $want GPUs (one fell off the bus?)"
     awk -F', ' 'NF >= 5 && $1 ~ /^[0-9]+$/ {u = $5; gsub(/[^0-9]/, "", u); m = $3; gsub(/[^0-9]/, "", m);
@@ -236,6 +238,31 @@ h100_part() {  # 12-02 14:4x: the H100 queue left GPU 2 idle for ~45 min (12-02 
   } > $S/report/H100_QUEUE_STATE.txt 2>&1
 }
 
+x8_part() {     # 12-19 05:4x (Opus; the user 05:31 "把这台机器加入巡检"): the 8-GPU RTX 5090 server (host, no container)
+  local S=$1 f d H=$HOME/mwam
+  mkdir -p $S/q8x $S/x8 $S/closed_loop_8x
+  cp -p $H/q8x/STATUS.txt $S/report/Q8X_STATUS.txt 2>/dev/null
+  ls $H/q8x/ 2>/dev/null | grep -v '\.log$' > $S/q8x/MARKERS.txt
+  for f in $H/q8x/*.done; do [ -e "$f" ] && echo "$(basename $f .done): $(cat $f)"; done > $S/q8x/DONE.txt 2>/dev/null
+  for f in $(ls -t $H/q8x/*.log 2>/dev/null | head -n 30); do tail -n 80 "$f" | tail -c 30000 > $S/q8x/$(basename "$f"); done
+  tail -n 60 $H/autopilot.log > $S/x8/autopilot.log 2>/dev/null
+  cp -p $H/results/FETCH_TIMES.tsv $S/x8/ 2>/dev/null
+  find $H/results -maxdepth 1 -name '*.json' -size -1500k -exec cp -p {} $S/x8/ \; 2>/dev/null
+  for f in $H/results/*.log $H/SETUP_8X.txt $H/ENVCHECK.log $H/TESTS_policy.log; do
+    [ -f "$f" ] && grep -a "^\[\|passed\|FAILED\|Error" "$f" | tail -n 120 | tail -c 40000 > $S/x8/$(basename "$f"); done
+  tail -n 40 $HOME/robomme_setup_8x.log > $S/x8/robomme_setup_8x.log 2>/dev/null
+  tail -n 40 $HOME/robomme_setup_8x_b.log > $S/x8/robomme_setup_8x_b.log 2>/dev/null
+  for d in $(ls -td $R/outputs/robomme/closed_loop_8x/*/ 2>/dev/null | head -n 40); do
+    f=$S/closed_loop_8x/$(basename $d); mkdir -p $f
+    cp -p $d/SUMMARY_ALL.json $f/ 2>/dev/null
+    [ -f $d/episodes.jsonl ] && tail -c 300000 $d/episodes.jsonl > $f/episodes.jsonl
+    tail -n 40 $d/policy.log 2>/dev/null | tail -c 20000 > $f/policy.log
+    grep -a "text for" $d/policy.log 2>/dev/null | head -n 60 > $f/text_lines.txt
+    tail -n 30 $d/client.log 2>/dev/null | tail -c 20000 > $f/client.log
+  done
+  docker ps --format '{{.Names}} {{.Image}} {{.RunningFor}} {{.Status}}' > $S/x8/docker_ps.txt 2>/dev/null
+}
+
 snapshot() {
   local S=$W/snap
   rm -rf $S; mkdir -p $S
@@ -246,6 +273,7 @@ snapshot() {
     g5090) g5090_part $S; hf_report $S;;
     h200n) h200n_part $S;;
     h100) h100_part $S;;
+    x8) x8_part $S;;
   esac
 }
 
@@ -263,7 +291,7 @@ push_once() {
 case "${1:-}" in
   setup)
     [ -n "${2:-}" ] && MACHINE=$2 && BR=results-$MACHINE
-    case $MACHINE in a40|a100|h100|h200o|h200n|g5090) ;; *) echo "machine must be one of a40 a100 h100 h200o h200n g5090"; exit 2;; esac
+    case $MACHINE in a40|a100|h100|h200o|h200n|g5090|x8) ;; *) echo "machine must be one of a40 a100 h100 h200o h200n g5090 x8"; exit 2;; esac
     mkdir -p $W
     [ -d $W/.git ] || git -c safe.directory='*' init -q $W
     echo "$MACHINE" > $W/MACHINE
