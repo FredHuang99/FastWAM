@@ -6,7 +6,7 @@
 #            (scripts/robomme/a2_ref.json), the nine demonstration tasks x 10 training episodes
 #   bash ~/mwam/FastWAM-memory2/scripts/robomme/robomme_8x_run.sh smoke16      (log: ~/mwam/results/smoke16.log)
 set -u
-JOB=${1:?smoke16 | a2}
+JOB=${1:?smoke16 | a2 | a2x}
 D=${D:-$HOME/mwam}
 R=$D/FastWAM-memory2
 IMG=robomme:582ab30
@@ -29,6 +29,10 @@ case $JOB in
   smoke16) ARGS="--smoke16 --out /out/smoke16.json";;
   a2)      [ -s $R/scripts/robomme/a2_ref.json ] || { say "no scripts/robomme/a2_ref.json yet"; exit 1; }
            ARGS="--ref /mwam/scripts/robomme/a2_ref.json --out /out/A2.json";;
+  a2x)     # 12-19 05:1x: the same A2 against the unrounded reference (a2ref --exact, H100 05:05; the first one rounded
+           # the rows to 0.1 mm); A2.json of the first run is kept
+           [ -s $R/scripts/robomme/a2_ref_exact.json ] || { say "no scripts/robomme/a2_ref_exact.json yet"; exit 1; }
+           ARGS="--ref /mwam/scripts/robomme/a2_ref_exact.json --out /out/A2_EXACT.json";;
   *) say "unknown job $JOB"; exit 1;;
 esac
 G=""
