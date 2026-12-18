@@ -72,7 +72,7 @@ def write_json(path: Path, value) -> None:
 # ----------------------------------------------------------------------------- setup
 def build(cfg: RunConfig, device: str, log, limit_episodes: int = 0):
     rule = cfg.rule
-    episodes = DenseEpisodes(cfg.data.roots, cfg.data.tasks, capacity=cfg.data.episode_cache)
+    episodes = DenseEpisodes(cfg.data.roots, cfg.data.tasks, capacity=cfg.data.episode_cache, shown=cfg.data.shown)
     if limit_episodes:
         keep = []
         for task in cfg.data.tasks:

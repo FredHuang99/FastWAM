@@ -43,8 +43,30 @@ def load_text_table(path: str, episode_ids: Sequence[str]) -> Dict[str, torch.Te
     return {e: table["by_instruction"][table["episodes"][e]]["text"] for e in episode_ids}
 
 
+FRAME_FREE = ("text", "text_valid")                 # the only cache entries that are not one row per frame
+
+
+def shown_rows(e: dict) -> int:
+    """12-18: the number of leading conditioning-video rows (is_video_demo) of a cache; 0 without that entry. They must
+    form one block at the start (RoboMME plays the video before the policy acts); anything else is refused."""
+    if "is_video_demo" not in e:
+        return 0
+    m = e["is_video_demo"].bool()
+    d = int(m.sum())
+    if d and not bool(m[:d].all()):
+        raise ValueError(f"is_video_demo rows are not one block at the start ({d} rows)")
+    return d
+
+
 class DenseEpisodes:
-    def __init__(self, roots: Sequence[str], tasks: Sequence[str], capacity: int = 16, check: bool = True):
+    """12-18 shown (RoboMME, data.shown): "" = as before; "drop" = each episode is cut to its executed rows (every
+    per-frame entry sliced [D:], RECORDS' length reduced by D; frame 0 = the first executed frame; X); "keep" = rows
+    kept, record['_shown'] = D so train_items / val_items take anchors only at D .. length-1 (Y0 / dagger)."""
+    def __init__(self, roots: Sequence[str], tasks: Sequence[str], capacity: int = 16, check: bool = True,
+                 shown: str = ""):
+        if shown not in ("", "drop", "keep"):
+            raise ValueError(f"data.shown must be '', 'drop' or 'keep', got {shown!r}")
+        self.shown = shown
         self.records: List[dict] = []
         for root in roots:
             rows = json.loads((Path(root) / "RECORDS.json").read_text(encoding="utf-8"))
@@ -63,6 +85,19 @@ class DenseEpisodes:
                     raise FileNotFoundError(f"{r['episode_id']}: no COMPLETE.json under {self.folder(r)}")
         self.capacity = capacity
         self._open: "OrderedDict[str, dict]" = OrderedDict()
+        if shown:
+            for r in self.records:
+                e = torch.load(self.folder(r) / "encodings.pt", map_location="cpu", weights_only=True, mmap=True)
+                d = shown_rows(e)
+                n = int(e["latent"].shape[0])
+                if n != int(r["length"]):
+                    raise ValueError(f"{r['episode_id']}: {n} frames in the cache, RECORDS says {r['length']}")
+                if d >= n:
+                    raise ValueError(f"{r['episode_id']}: no executed row ({d} shown of {n})")
+                r["_shown"] = d
+                if shown == "drop":
+                    r["length"] = n - d
+                del e
 
     @staticmethod
     def folder(record: dict) -> Path:
@@ -70,8 +105,21 @@ class DenseEpisodes:
 
     def __call__(self, episode_id: str) -> dict:
         if episode_id not in self._open:
-            path = self.folder(self.records[self.index[episode_id]]) / "encodings.pt"
-            self._open[episode_id] = torch.load(path, map_location="cpu", weights_only=True, mmap=True)
+            r = self.records[self.index[episode_id]]
+            e = torch.load(self.folder(r) / "encodings.pt", map_location="cpu", weights_only=True, mmap=True)
+            d = int(r.get("_shown", 0))
+            if self.shown == "drop" and d:              # X: the episode starts at its first executed row
+                n = int(e["latent"].shape[0])
+                cut = {}
+                for k, v in e.items():
+                    if k in FRAME_FREE or not torch.is_tensor(v):
+                        cut[k] = v
+                    elif int(v.shape[0]) != n:
+                        raise ValueError(f"{episode_id}: entry {k} has {v.shape[0]} rows, the episode {n}")
+                    else:
+                        cut[k] = v[d:]
+                e = cut
+            self._open[episode_id] = e
             while len(self._open) > self.capacity:
                 self._open.popitem(last=False)
         self._open.move_to_end(episode_id)
@@ -422,8 +470,14 @@ def _zoom_of(self, episode_id: str, length: int) -> dict:
 Samples.zoom_of = _zoom_of
 
 
+def first_anchor(episodes: DenseEpisodes, r: dict) -> int:
+    """12-18: the first anchor of an episode: its first executed row with data.shown "keep", else 0."""
+    return int(r.get("_shown", 0)) if episodes.shown == "keep" else 0
+
+
 def train_items(episodes: DenseEpisodes) -> List[Tuple[str, int]]:
-    return [(r["episode_id"], a) for r in episodes.split("train") for a in range(int(r["length"]))]
+    return [(r["episode_id"], a) for r in episodes.split("train")
+            for a in range(first_anchor(episodes, r), int(r["length"]))]
 
 
 def val_items(episodes: DenseEpisodes, per_task: int) -> List[Tuple[str, int]]:
@@ -431,7 +485,7 @@ def val_items(episodes: DenseEpisodes, per_task: int) -> List[Tuple[str, int]]:
     out = []
     for task in sorted({r["task"] for r in episodes.records}):
         frames = [(r["episode_id"], a) for r in episodes.split("val") if r["task"] == task
-                  for a in range(int(r["length"]))]
+                  for a in range(first_anchor(episodes, r), int(r["length"]))]
         if not frames:
             continue
         step = max(1, len(frames) // per_task)

@@ -25,6 +25,13 @@ class DataConfig:
                                                          # {"episodes": {episode_id: instruction}, "by_instruction":
                                                          # {instruction: {"text": [L, D]}}} (scripts/fullft/
                                                          # press_told_text.py); "" = the cache's own text (unchanged)
+    # 12-18 (RoboMME decision v2, H-25 / H-26): what to do with the conditioning-video rows of --keep-video caches
+    # (is_video_demo; the environment acts there, never a training target). "" = as before (no such rows are read
+    # specially); "drop" = the three-frame control X: every episode starts at its first executed row (the rows before
+    # are cut from every per-frame tensor; frame 0 = the first executed frame); "keep" = Y0 / dagger: the rows stay
+    # (frame 0 = the episode's first row, P-b; history frames and the record may come from them, P-a) but no anchor
+    # (no training target) is taken in them. See data.DenseEpisodes.
+    shown: str = ""
 
 
 @dataclass
