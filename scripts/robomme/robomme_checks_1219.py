@@ -17,6 +17,8 @@
 from __future__ import annotations
 
 import argparse
+import base64
+import zlib
 import json
 import sys
 import time
@@ -145,9 +147,18 @@ def a2ref(a):
                 sh = np.where(E["shown"])[0]
                 dn = np.where(~E["shown"])[0][:5]
                 rows = lambda idx: [[round(float(v), 4) for v in E["xyz"][i]] + [round(float(E["width"][i]), 4)] for i in idx]
-                eps.append({"episode": name, "seed": E["seed"], "difficulty": E["difficulty"], "goal": E["goal"],
-                            "shown_rows": int(len(sh)), "first_done_row": int(dn[0]) if len(dn) else None,
-                            "shown": rows(sh), "done_first5": rows(dn)})
+                one = {"episode": name, "seed": E["seed"], "difficulty": E["difficulty"], "goal": E["goal"],
+                       "shown_rows": int(len(sh)), "first_done_row": int(dn[0]) if len(dn) else None}
+                if getattr(a, "exact", False):
+                    # 12-19 04:5x: the first reference rounded to 0.1 mm; the A2 run then differed mostly by adjacent
+                    # events swapping order -- what a rounding can do to a threshold crossing. The rows as read, float64
+                    # bytes, zlib + base64 (decoded by robomme_a2.py).
+                    pack = lambda idx: base64.b64encode(zlib.compress(np.ascontiguousarray(
+                        np.column_stack([E["xyz"][idx], E["width"][idx]]), np.float64).tobytes(), 9)).decode()
+                    one.update(shown_z=pack(sh), done_first5_z=pack(dn), dtype_xyz=str(np.asarray(E["xyz"]).dtype))
+                else:
+                    one.update(shown=rows(sh), done_first5=rows(dn))
+                eps.append(one)
         res["tasks"][task] = eps
         print(f"[checks] a2ref {task:17s} episodes {len(eps)} shown rows {[e['shown_rows'] for e in eps]}", flush=True)
     Path(a.out).write_text(json.dumps(res, separators=(",", ":")))
@@ -162,6 +173,7 @@ def main():
     p.add_argument("--out", required=True); p.add_argument("--k", type=int, default=5)
     p = sub.add_parser("tokens"); p.add_argument("--dense", required=True); p.add_argument("--out", required=True)
     p = sub.add_parser("a2ref"); p.add_argument("--data", required=True); p.add_argument("--out", required=True)
+    p.add_argument("--exact", action="store_true", help="12-19: the rows unrounded (float64, zlib + base64)")
     p.add_argument("--k", type=int, default=10)
     a = ap.parse_args()
     return {"offbyone": offbyone, "tokens": tokens, "a2ref": a2ref}[a.cmd](a)

@@ -9,6 +9,9 @@ reference rows:
     offsets -3..+3);
   - events (rule v4.1, adj60, phase "shown"): kinds in the same order, positions <= 1 cm (registered line);
   - the reset's last element against the reference's first executed rows (where the executed segment starts).
+12-19 04:5x: an exact reference (a2ref --exact: the rows unrounded) is used when present; at the first difference the
+kinds and frames of both sides are printed; "pairs within 2 rows" (A1's pairing) is descriptive, not the line; an
+environment error keeps its traceback in A2.json.
 Writes A2.json and prints one line per episode and a summary. Pass (registered): every episode's event kinds and order
 equal and every event position <= 1 cm; the row offset is reported either way.
   uv run --no-sync python /mwam/scripts/robomme/robomme_a2.py --ref /mwam/scripts/robomme/a2_ref.json --out /out/A2.json
@@ -54,6 +57,26 @@ def lists(obs):
     eef = np.array([np.asarray(nth(obs["eef_state_list"], i, 1), np.float64).reshape(-1)[:3] for i in range(n)])
     grip = np.array([float(np.asarray(nth(obs["gripper_state_list"], i, 1), np.float64).reshape(-1)[:2].sum()) for i in range(n)])
     return eef, grip
+
+
+def unpack(z):
+    """robomme_checks_1219.py a2ref --exact: float64 rows [n, 4] (x y z width), zlib + base64."""
+    import base64
+    import zlib
+    return np.frombuffer(zlib.decompress(base64.b64decode(z)), np.float64).reshape(-1, 4)
+
+
+def pairs_within(ea, eb, rows):
+    """A1's pairing, descriptive: events of the same kind <= `rows` frames apart, each used once, in order; returns
+    'paired / eval / ref'."""
+    used, n = set(), 0
+    for x in ea:
+        for j, y in enumerate(eb):
+            if j not in used and y["kind"] == x["kind"] and abs(int(y["frame"]) - int(x["frame"])) <= rows:
+                used.add(j)
+                n += 1
+                break
+    return f"{n}/{len(ea)}/{len(eb)}"
 
 
 def best_offset(a, b, span=3):
@@ -158,7 +181,7 @@ def main():
                     xyz, width = lists(obs)
                 finally:
                     env.close()
-                R = np.asarray(e["shown"], np.float64)
+                R = unpack(e["shown_z"]) if "shown_z" in e else np.asarray(e["shown"], np.float64)
                 rx, rw = R[:, :3], R[:, 3]
                 row.update(eval_rows=int(len(xyz)), ref_shown_rows=int(len(R)))
                 o = best_offset(rx, xyz)
@@ -168,18 +191,28 @@ def main():
                 same, dmax, ka, kb = compare_events(ev_eval, ev_ref)
                 row.update(events_same=bool(same), event_max_m=None if dmax is None else round(dmax, 4),
                            events_eval=len(ka), events_ref=len(kb), passed=bool(same and dmax is not None and dmax <= 0.01))
-                D5 = np.asarray(e["done_first5"], np.float64)
+                D5 = unpack(e["done_first5_z"]) if "done_first5_z" in e else np.asarray(e["done_first5"], np.float64)
                 if len(D5):
                     dl = [float(np.linalg.norm(xyz[-1] - D5[j, :3])) for j in range(len(D5))]
                     row["last_vs_first_done_m"] = [round(x, 4) for x in dl]
+                row["ref_exact"] = "shown_z" in e
+                row["pairs_within2"] = pairs_within(ev_eval, ev_ref, 2)      # descriptive (A1's pairing), not the line
                 if not same:
                     row["kinds_eval"], row["kinds_ref"] = ka[:40], kb[:40]
+                    i = next((j for j in range(min(len(ka), len(kb))) if ka[j] != kb[j]), min(len(ka), len(kb)))
+                    row["first_diff"] = {"index": i,
+                                         "eval": [(x["kind"], int(x["frame"])) for x in ev_eval[max(0, i - 2):i + 3]],
+                                         "ref": [(x["kind"], int(x["frame"])) for x in ev_ref[max(0, i - 2):i + 3]]}
             except Exception as exc:                                     # noqa: BLE001
-                row.update(error=f"{type(exc).__name__}: {exc}"[:300], passed=False)
+                import traceback
+                row.update(error=f"{type(exc).__name__}: {exc}"[:300], passed=False,
+                           traceback=traceback.format_exc()[-1500:])
             rows.append(row)
             print(f"[a2] {task:17s} ep {k}: rows eval {row.get('eval_rows')} ref {row.get('ref_shown_rows')} offset "
                   f"{row.get('row_offset')} ({row.get('offset_mean_m')} m); events {row.get('events_eval')}/{row.get('events_ref')} "
-                  f"same {row.get('events_same')} max {row.get('event_max_m')} m -> {'PASS' if row.get('passed') else 'FAIL'}"
+                  f"same {row.get('events_same')} max {row.get('event_max_m')} m; pairs within 2 rows {row.get('pairs_within2')} "
+                  f"-> {'PASS' if row.get('passed') else 'FAIL'}"
+                  f"{' first diff ' + str(row['first_diff']) if row.get('first_diff') else ''}"
                   f"{' ' + row['error'] if row.get('error') else ''}", flush=True)
     passed = sum(bool(r.get("passed")) for r in rows)
     summary = {"what": "A2 (H21_H22 A; FableAnswer 7.5)", "at": time.strftime("%F %T"), "episodes": len(rows),
