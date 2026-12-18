@@ -22,11 +22,27 @@ Events (each {"frame", "confirmed", "kind", "family", "phase", "xyz", ...}):
              same family are dropped; gripper events are never dropped (a gripper change needs no path).
 Every event carries the phase of its frame ("shown" = the conditioning demonstration, "done" = the policy's own
 execution) and the xyz at its frame.
+
+Rule v4.1 (12-19, Opus; FableAnswer v34 approval 3, the user's 12-19 decisions; registered in
+scripts/robomme/AUDIT16_V2_REGISTERED.md before the audit's second version ran). Three switches, all off by default, so
+RuleV4() and V4 are exactly the frozen v4 above:
+  phase_reset (3a) at the first row of a new phase (the conditioning demonstration -> the policy's own execution), the
+             height and horizontal detectors start afresh from that row: the jump between the two segments (an
+             unrecorded move back to the start) is no path and makes no event; the debounce restarts as at the
+             episode's start. The gripper detector is not touched.
+  demo_end   (3b) one 'demo_end' event (family 'marker') at the last row of the demonstration, xyz = that row's
+             end-effector position; confirmed at the first row of the execution (online: when the first own frame
+             arrives).
+  turn_mode  (3c) 'adjacent' (v4: two consecutive xy steps' headings differ by >= turn_deg) or 'cumulative': the
+             heading has turned by >= turn_deg since the reference heading (the heading of the step at the last
+             horizontal event; before any, the first step's heading); left / right / reverse as before, by the
+             signed turn from the reference. Which of adjacent 60, cumulative 60 and cumulative 40 the RoboMME models
+             use is chosen by the audit's second version under the rule registered there (V41_CANDIDATES).
 """
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import List, Optional, Sequence
 
 import numpy as np
@@ -47,9 +63,17 @@ class RuleV4:
     use_gripper: bool = True
     use_height: bool = True
     use_horizontal: bool = True
+    phase_reset: bool = False                 # v4.1 3a
+    demo_end: bool = False                    # v4.1 3b
+    turn_mode: str = "adjacent"               # v4.1 3c: "adjacent" (v4) | "cumulative"
 
 
 V4 = RuleV4()
+V41 = RuleV4(phase_reset=True, demo_end=True)                     # 3a + 3b, adjacent 60 degrees (the status quo)
+V41_CANDIDATES = {"adj60": V41,
+                  "cum60": replace(V41, turn_mode="cumulative", turn_deg=60.0),
+                  "cum40": replace(V41, turn_mode="cumulative", turn_deg=40.0)}
+KINDS_V41 = ("close", "open", "bottom", "top", "turn_left", "turn_right", "reverse", "demo_end")
 
 
 @dataclass
@@ -68,6 +92,10 @@ class _State:
     seg_frame: int = 0
     seg_path: float = 0.0
     heading: Optional[float] = None
+    ref_heading: Optional[float] = None       # v4.1 cumulative turns
+    # phases (v4.1)
+    last_phase: Optional[str] = None
+    last_frame: Optional[int] = None
     # path and debounce
     last_xyz: Optional[np.ndarray] = None
     path_h: float = float("inf")       # path since the last height event
@@ -98,6 +126,14 @@ class DetectorV4:
         s.xyz_at[frame] = p.copy()
         s.phase_at[frame] = phase
         out: List[dict] = []
+        if s.last_phase is not None and phase != s.last_phase:        # v4.1: a new phase starts at this row
+            if r.demo_end and s.last_phase == "shown" and s.last_frame is not None:
+                out.append(self._event(s.last_frame, frame, "demo_end", "marker"))
+            if r.phase_reset:
+                s.z_dir, s.z_ext, s.z_ext_frame, s.z_anchor = 0, None, 0, None
+                s.seg_xy, s.seg_frame, s.seg_path, s.heading, s.ref_heading = None, 0, 0.0, None, None
+                s.last_xyz, s.path_h, s.path_xy = None, float("inf"), float("inf")
+        s.last_phase, s.last_frame = phase, frame
         d = 0.0
         if s.last_xyz is not None:
             d = float(np.linalg.norm(p - s.last_xyz))
@@ -161,7 +197,17 @@ class DetectorV4:
                     v = p[:2] - s.seg_xy
                     if float(np.linalg.norm(v)) > 1e-9:
                         h = math.atan2(float(v[1]), float(v[0]))
-                        if s.heading is not None:
+                        if r.turn_mode == "cumulative":                  # v4.1 3c
+                            if s.ref_heading is None:
+                                s.ref_heading = h
+                            else:
+                                diff = math.degrees((h - s.ref_heading + math.pi) % (2 * math.pi) - math.pi)
+                                if abs(diff) >= r.turn_deg and s.path_xy >= r.min_path:
+                                    kind = "reverse" if abs(diff) >= r.reverse_deg else ("turn_left" if diff > 0 else "turn_right")
+                                    out.append(self._event(s.seg_frame, frame, kind, "horizontal", angle=round(diff, 1)))
+                                    s.path_xy = 0.0
+                                    s.ref_heading = h
+                        elif s.heading is not None:
                             diff = math.degrees((h - s.heading + math.pi) % (2 * math.pi) - math.pi)
                             if abs(diff) >= r.turn_deg and s.path_xy >= r.min_path:
                                 kind = "reverse" if abs(diff) >= r.reverse_deg else ("turn_left" if diff > 0 else "turn_right")
@@ -207,6 +253,18 @@ def releases(events: Sequence[dict], phase: Optional[str] = None) -> List[dict]:
             if holding and (phase is None or e["phase"] == phase):
                 out.append(e)
             holding = False
+    return out
+
+
+def button_presses_closed(events: Sequence[dict], phase: Optional[str] = None) -> List[dict]:
+    """Audit v2 (12-19, FableAnswer v34 1.11 item 4): 'bottom' events while the gripper is CLOSED ON NOTHING (the last
+    gripper event before it is a close without a hold). The descent before a grasp (gripper still open) is no press."""
+    out, state = [], "open"
+    for e in sorted(events, key=lambda e: (e["frame"], e["family"] != "gripper")):
+        if e["family"] == "gripper":
+            state = ("holding" if e.get("hold") else "closed_empty") if e["kind"] == "close" else "open"
+        elif e["kind"] == "bottom" and state == "closed_empty" and (phase is None or e["phase"] == phase):
+            out.append(e)
     return out
 
 
