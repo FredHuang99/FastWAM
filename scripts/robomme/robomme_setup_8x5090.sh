@@ -84,8 +84,11 @@ say "===== 5 model files"
 B=$D/FastWAM/resources/base
 if has base; then say "LIBERO base checked before"
 else
-  docker run --rm --network host --user $(id -u):$(id -g) -e HOME=/tmp -e HF_HOME=/tmp/hf -e HF_HUB_DOWNLOAD_TIMEOUT=60 -v $D/FastWAM/resources:/res $IMG \
-    uv run --no-sync hf download yuanty/fastwam libero_optional_idm_2cam224.pt libero_optional_idm_2cam224_dataset_stats.json --local-dir /res/base \
+  # 12-19 03:1x: as root (the image's venv Python lives under /root, so --user cannot start it), files handed back to
+  # $(id -u):$(id -g) by hf_fetch.py; progress bars in $D/DL_base.log
+  docker run --rm --network host -e HOME=/tmp -e HF_HOME=/tmp/hf -e HF_HUB_DOWNLOAD_TIMEOUT=60 -v $D/FastWAM/resources:/res \
+    -v $R:/mwam:ro $IMG uv run --no-sync python /mwam/scripts/robomme/hf_fetch.py yuanty/fastwam --local-dir /res/base \
+    --files libero_optional_idm_2cam224.pt libero_optional_idm_2cam224_dataset_stats.json --owner $(id -u):$(id -g) \
     > $D/DL_base.log 2>&1 || { tail -n 5 $D/DL_base.log; fail "LIBERO base download"; }
   sz=$(stat -c %s $B/libero_optional_idm_2cam224.pt); sh=$(sha256sum $B/libero_optional_idm_2cam224.pt | cut -c1-8)
   [ "$sz" = 12041735545 ] && [ "$sh" = 26b4efff ] || fail "LIBERO base: $sz bytes, sha256 $sh... (the 5090 copy of 11-23: 12041735545, 26b4efff...)"
@@ -93,9 +96,10 @@ else
 fi
 if has encoders; then say "encoders fetched before"
 else
-  hfdl() { docker run --rm --network host --user $(id -u):$(id -g) -e HOME=/tmp -e HF_HOME=/tmp/hf -e HF_HUB_DOWNLOAD_TIMEOUT=60 \
-             -v $D/FastWAM/resources:/res $IMG uv run --no-sync hf download Wan-AI/Wan2.2-TI2V-5B "$@" --local-dir /res/encoders/Wan2.2-TI2V-5B; }
-  hfdl Wan2.2_VAE.pth models_t5_umt5-xxl-enc-bf16.pth >> $D/DL_enc.log 2>&1 || { tail -n 5 $D/DL_enc.log; fail "encoder download"; }
+  hfdl() { docker run --rm --network host -e HOME=/tmp -e HF_HOME=/tmp/hf -e HF_HUB_DOWNLOAD_TIMEOUT=60 \
+             -v $D/FastWAM/resources:/res -v $R:/mwam:ro $IMG uv run --no-sync python /mwam/scripts/robomme/hf_fetch.py \
+             Wan-AI/Wan2.2-TI2V-5B --local-dir /res/encoders/Wan2.2-TI2V-5B --owner $(id -u):$(id -g) "$@"; }
+  hfdl --files Wan2.2_VAE.pth models_t5_umt5-xxl-enc-bf16.pth >> $D/DL_enc.log 2>&1 || { tail -n 5 $D/DL_enc.log; fail "encoder download"; }
   hfdl --include 'google/umt5-xxl/*' >> $D/DL_enc.log 2>&1 || { tail -n 5 $D/DL_enc.log; fail "tokenizer download"; }
   done_ encoders
   say "encoders: $(cd $D/FastWAM/resources/encoders/Wan2.2-TI2V-5B && ls -la Wan2.2_VAE.pth models_t5_umt5-xxl-enc-bf16.pth 2>&1 | awk '{print $9, $5}' | tr '\n' ' '); tokenizer files $(ls $D/FastWAM/resources/encoders/Wan2.2-TI2V-5B/google/umt5-xxl 2>/dev/null | wc -l)"
