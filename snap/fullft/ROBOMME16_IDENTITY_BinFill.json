@@ -1,0 +1,268 @@
+{
+ "config": {
+  "root": "/workspace/FastWAM",
+  "paths": {
+   "base": "/workspace/FastWAM/resources/base/robotwin_uncond_3cam_384.pt",
+   "stats": "/workspace/FastWAM/resources/base/robotwin_uncond_3cam_384_dataset_stats.json",
+   "vae": "/workspace/FastWAM/resources/encoders/Wan2.2_VAE.pth",
+   "t5": "/workspace/FastWAM/resources/encoders/models_t5_umt5-xxl-enc-bf16.pth",
+   "tokenizer": "/workspace/FastWAM/resources/tokenizer/google/umt5-xxl",
+   "raw": "/workspace/FastWAM/resources/RMBench/data/demo_clean",
+   "prepared": "/workspace/FastWAM/resources/prepared_dense_h100_v1",
+   "cache": "/workspace/FastWAM/resources/cache_s1_dense_h100_v1",
+   "run": "/workspace/FastWAM/outputs/memory_s1_variable_t_h100_phase_seed17"
+  },
+  "seed": 17,
+  "global_batch": 16,
+  "steps": 2000,
+  "micro_batch": 2,
+  "learning_rate": 0.0001,
+  "min_learning_rate": 1e-05,
+  "warmup": 100,
+  "checkpoint_every": 100,
+  "validate_every": 500,
+  "milestone_every": 500,
+  "validation": {
+   "schedule": "deferred"
+  },
+  "log_every": 10,
+  "validation_anchors_per_task": 32,
+  "hf": {
+   "enabled": true,
+   "python": "/opt/hf-tools/bin/python",
+   "backup_repo": "hhyfred/fastwam-memory-s1-backup",
+   "assets_repo": "hhyfred/fastwam-memory-s1-assets",
+   "quota_gib": 93.132257462,
+   "reserve_gib": 10
+  },
+  "closed_loop": {
+   "enabled": false,
+   "simulator_python": "/opt/rmbench-fused-env/bin/python",
+   "simulator_root": "resources/RMBench",
+   "curobo_backend": "fused_graph_v1",
+   "internal_seed": 17,
+   "official_seed": 42,
+   "internal_episodes": 10,
+   "official_episodes": 100,
+   "evidence_manifest": "resources/evidence_ranges.json"
+  },
+  "history": {
+   "train_phase": "uniform",
+   "online_phase": "episode_seeded",
+   "train_min": 1,
+   "train_max": 16,
+   "online_period": 8,
+   "online_cycle": [],
+   "archive_stride": 1,
+   "cache_shard_frames": 64,
+   "reader_checkpointing": true,
+   "validation_periods": [
+    1,
+    4,
+    8,
+    16
+   ],
+   "online_mode": "fixed"
+  },
+  "backup_budget": {
+   "extra_stop_checkpoints": 1,
+   "auxiliary_history_gib": 4,
+   "weight_versions": 6
+  },
+  "integration": {
+   "reference_root": "resources/reference/FastWAM",
+   "public_rmbench_root": "resources/reference/RMBench",
+   "output": "outputs/fastwam_rmbench_integration_h100_phase_v1",
+   "attention_backend": "math",
+   "subprocess_timeout": 3600
+  },
+  "rootcause": {
+   "episode_timeout": 3600
+  },
+  "recovery": {
+   "old_run_id": "memory_s1_variable_t_seed17_v2",
+   "ready_directory": "outputs/recovery_aws_h100/restored",
+   "output": "outputs/recovery_aws_h100",
+   "expected_world_size": 1,
+   "image": "nvcr.io/nvidia/pytorch:25.11-py3",
+   "cuda_arch": "9.0",
+   "max_jobs": 4
+  },
+  "time_budget": {
+   "hours": 72,
+   "lease_file": "outputs/recovery_aws_h100/lease.json"
+  },
+  "startup": {
+   "require_ready": true,
+   "cpu_cache_gib": 64,
+   "local_reserve_gib": 20,
+   "expected_world_size": 1,
+   "parent_config": "configs/memory_s1/s1_variable_t_h100.yaml",
+   "parent_snapshot": "outputs/recovery_aws_h100/phase_parent"
+  },
+  "hardware": {
+   "extensions_directory": "outputs/recovery_h100_resume_v1/simulator/torch_extensions_sm90",
+   "warmup_lock_directory": "outputs/s1_controlled_retraining_h100_v1/warmup_locks"
+  }
+ },
+ "convert": "/mnt/hf/robomme16/convert_v4/BinFill",
+ "convert_identity": {
+  "script_sha256": "c031d12b30fb0bd097cc5522ba9dfc2a569de3531632a2e7f96f8036e9bcc588",
+  "commit": "2ee52d1 robo",
+  "tasks": [
+   "BinFill"
+  ],
+  "size": 0,
+  "limit": 0,
+  "keep_video": true,
+  "rule": "RuleV4(width_start=0.002, width_delta=0.01, width_stable=0.0015, width_stable_rows=3, hold_width=0.005, z_delta=0.012, min_path=0.015, xy_step=0.02, turn_deg=60.0, reverse_deg=150.0, use_gripper=True, use_height=True, use_horizontal=True)",
+  "sources": [
+   {
+    "path": "/mnt/hf/robomme16/data/record_dataset_BinFill.h5",
+    "bytes": 40186950704,
+    "sha256": "1b3a7139c541e20e2d9f0fdfa0635f29777a280372e076b5ea340e76ac7cec7f"
+   }
+  ],
+  "seconds": 15053.1
+ },
+ "image_pipeline": "RobotVideoDataset LIBERO: uint8/255 -> Resize([224,224]) per camera -> front|wrist -> ResizeSmallestSide+CenterCrop [224,448] -> Normalize(0.5,0.5)",
+ "clip": {
+  "num_frames": 33,
+  "ratio": 4,
+  "offsets": [
+   0,
+   4,
+   8,
+   12,
+   16,
+   20,
+   24,
+   28,
+   32
+  ],
+  "padding": "repeat"
+ },
+ "check": {
+  "robomme_check": {
+   "ref": "/mnt/hf/robomme16/ref/dense_robomme_g16_ButtonUnmask_v1",
+   "convert": "/mnt/hf/robomme16/ref/convert_v4/ButtonUnmask",
+   "episodes": [
+    {
+     "episode": "ButtonUnmask_episode_0001000",
+     "length": 219,
+     "latent0": [
+      true,
+      0.015625,
+      {
+       "max": 0.015625,
+       "mean": 0.001236399170011282,
+       "scale": 2.484375,
+       "steps": 1.0,
+       "rel_l2": 0.003519799094647169,
+       "frac_diff": 0.3659651279449463,
+       "recipe": false,
+       "ok": true
+      }
+     ],
+     "clip0": [
+      true,
+      0.03125,
+      {
+       "max": 0.03125,
+       "mean": 0.0016371451783925295,
+       "scale": 4.25,
+       "steps": 1.0,
+       "rel_l2": 0.00374202081002295,
+       "frac_diff": 0.39019984006881714,
+       "recipe": false,
+       "ok": true
+      }
+     ],
+     "clip_last": [
+      true,
+      0.03125,
+      {
+       "max": 0.03125,
+       "mean": 0.0018493271199986339,
+       "scale": 3.796875,
+       "steps": 2.0,
+       "rel_l2": 0.003938016481697559,
+       "frac_diff": 0.4229733645915985,
+       "recipe": false,
+       "ok": true
+      }
+     ]
+    },
+    {
+     "episode": "ButtonUnmask_episode_0001001",
+     "length": 217,
+     "latent0": [
+      true,
+      0.0234375,
+      {
+       "max": 0.0234375,
+       "mean": 0.0012333757476881146,
+       "scale": 2.375,
+       "steps": 1.5,
+       "rel_l2": 0.003611963475123048,
+       "frac_diff": 0.35809949040412903,
+       "recipe": false,
+       "ok": true
+      }
+     ],
+     "clip0": [
+      true,
+      0.046875,
+      {
+       "max": 0.046875,
+       "mean": 0.0016199412057176232,
+       "scale": 4.125,
+       "steps": 1.5,
+       "rel_l2": 0.003738719504326582,
+       "frac_diff": 0.38474348187446594,
+       "recipe": false,
+       "ok": true
+      }
+     ],
+     "clip_last": [
+      true,
+      0.03125,
+      {
+       "max": 0.03125,
+       "mean": 0.0019187681609764695,
+       "scale": 4.1875,
+       "steps": 1.0,
+       "rel_l2": 0.003996140789240599,
+       "frac_diff": 0.4267113208770752,
+       "recipe": false,
+       "ok": true
+      }
+     ]
+    }
+   ],
+   "tolerance": {
+    "action_atol": 0.002,
+    "action_rtol": 0.002,
+    "vae_atol": 0.002,
+    "vae_rtol": 0.002
+   },
+   "cross_machine": {
+    "bf16_steps": 4,
+    "rel_l2": 0.01
+   }
+  },
+  "last_clip": {
+   "repeat": [
+    true,
+    0.03125
+   ]
+  },
+  "image_pipeline_selftest": true
+ },
+ "val_every": 10,
+ "base": {
+  "path": "/workspace/FastWAM/resources/base/libero_optional_idm_2cam224.pt",
+  "sha256": null
+ },
+ "episodes": 100
+}

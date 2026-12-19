@@ -1,0 +1,39 @@
+[mb1] 2026-12-16 13:15:52 start on gpu24; repo f171f99 E2 fix step 2: root cause = the resident RoboMME cli; MB=/workspace/memobench; 128 cores; 9.7T free
+[mb1] 2026-12-16 13:15:55 step code done
+[mb1] 2026-12-16 13:15:55 MEMOBench at 8d26033 docs(README): document reference-video context
+ + websockets==16.0
+ + werkzeug==3.1.5
+ + zipp==3.23.0
+[mb1] 2026-12-16 13:21:53 step env done
+[mb1] env: python 3.10.22 mujoco 3.4.0 robosuite 1.4.0 numpy 1.22.4
+[mb1] 2026-12-16 13:22:20 LIBERO (assets) at 8f1084e Add support for dataset download from huggingface
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+/workspace/memobench/tools/lib/python3.12/site-packages/huggingface_hub/constants.py:303: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+[mb1] assets.zip -> /workspace/memobench/hf/assets.zip
+[mb1] assets.zip: 457675 entries; first ['inspire/hdd/project/embodied-multimodality/public/syfei/libero_new/release/dataset/LIBERO-plus-0/assets/', 'inspire/hdd/project/embodied-multimodality/public/syfei/libero_new/release/dataset/LIBERO-plus-0/assets/scenes/', 'inspire/hdd/project/embodied-multimodality/public/syfei/libero_new/release/dataset/LIBERO-plus-0/assets/scenes/kitchen_table_WoodFine001_REFL_6K.xml', 'inspire/hdd/project/embodied-multimodality/public/syfei/libero_new/release/dataset/LIBERO-plus-0/assets/scenes/kitchen_table_Bricks02_COL_VAR2_6K.xml', 'inspire/hdd/project/embodied-multimodality/public/syfei/libero_new/release/dataset/LIBERO-plus-0/assets/scenes/light.sh', 'inspire/hdd/project/embodied-multimodality/public/syfei/libero_new/release/dataset/LIBERO-plus-0/assets/scenes/libero_tabletop_base_style.xml', 'inspire/hdd/project/embodied-multimodality/public/syfei/libero_new/release/dataset/LIBERO-plus-0/assets/scenes/office_book_shelf/', 'inspire/hdd/project/embodied-multimodality/public/syfei/libero_new/release/dataset/LIBERO-plus-0/assets/scenes/office_book_shelf/office_book_shelf.xml', 'inspire/hdd/project/embodied-multimodality/public/syfei/libero_new/release/dataset/LIBERO-plus-0/assets/scenes/office_book_shelf/office_book_shelf.mtl', 'inspire/hdd/project/embodied-multimodality/public/syfei/libero_new/release/dataset/LIBERO-plus-0/assets/scenes/office_book_shelf/office_book_shelf.xml.bak', 'inspire/hdd/project/embodied-multimodality/public/syfei/libero_new/release/dataset/LIBERO-plus-0/assets/scenes/office_book_shelf/collision/', 'inspire/hdd/project/embodied-multimodality/public/syfei/libero_new/release/dataset/LIBERO-plus-0/assets/scenes/office_book_shelf/collision/office_book_shelf_ch.stl']
+[mb1] 2026-12-16 13:27:40 assets.zip groups (from /workspace/memobench/assets_x/inspire): hdd 
+[mb1] 2026-12-16 13:28:31 step assets done
+[mb1] 2026-12-16 13:28:34 LIBERO assets: articulated_objects hdd scenes serving_region.xml stable_hope_objects stable_scanned_objects textures turbosquid_objects wall.xml wall_frames.stl  (9.9G)
+/workspace/memobench/tools/lib/python3.12/site-packages/huggingface_hub/constants.py:303: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+  File "/workspace/memobench/tools/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/memobench/tools/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 277, in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/memobench/tools/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1039, in hf_hub_download
+    return _hf_hub_download_to_local_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/memobench/tools/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1538, in _hf_hub_download_to_local_dir
+    _download_to_tmp_and_move(
+  File "/workspace/memobench/tools/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 2059, in _download_to_tmp_and_move
+    xet_get(
+  File "/workspace/memobench/tools/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 590, in xet_get
+    with session.new_file_download_group(
+RuntimeError: Task error: File reconstruction error: CAS Client Error: Request middleware error: error sending request for url (https://us.aws.cdn.hf.co/xorbs/default/a6681e2c2fed3ed7d6ecf19bb3a2e16ab4723e4b480b3b84d59f6eab39d331a7)
+[mb1] 2026-12-16 13:57:18 FAILED: download MEMOBench.zip
+[mb1] 2026-12-16 13:57:18 finished, exit code 1; log /workspace/FastWAM-memory2/outputs/fullft/MB_STAGE1_20261216_0515.txt

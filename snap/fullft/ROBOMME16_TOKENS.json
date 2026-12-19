@@ -1,0 +1,103 @@
+{
+"what": "instruction T5 tokens per official dense episode (text context 128)",
+"at": "2026-12-18 17:56:39",
+"tasks": {
+"BinFill": {
+"episodes": 100,
+"min": 32,
+"max": 42,
+"free_positions_min": 86
+},
+"ButtonUnmaskSwap": {
+"episodes": 100,
+"min": 36,
+"max": 47,
+"free_positions_min": 81
+},
+"ButtonUnmask": {
+"episodes": 100,
+"min": 33,
+"max": 44,
+"free_positions_min": 84
+},
+"InsertPeg": {
+"episodes": 100,
+"min": 49,
+"max": 49,
+"free_positions_min": 79
+},
+"MoveCube": {
+"episodes": 100,
+"min": 36,
+"max": 36,
+"free_positions_min": 92
+},
+"PatternLock": {
+"episodes": 100,
+"min": 37,
+"max": 37,
+"free_positions_min": 91
+},
+"PickHighlight": {
+"episodes": 100,
+"min": 41,
+"max": 41,
+"free_positions_min": 87
+},
+"PickXtimes": {
+"episodes": 100,
+"min": 36,
+"max": 43,
+"free_positions_min": 85
+},
+"RouteStick": {
+"episodes": 100,
+"min": 45,
+"max": 45,
+"free_positions_min": 83
+},
+"StopCube": {
+"episodes": 100,
+"min": 36,
+"max": 37,
+"free_positions_min": 91
+},
+"SwingXtimes": {
+"episodes": 100,
+"min": 53,
+"max": 65,
+"free_positions_min": 63
+},
+"VideoPlaceButton": {
+"episodes": 100,
+"min": 38,
+"max": 38,
+"free_positions_min": 90
+},
+"VideoPlaceOrder": {
+"episodes": 100,
+"min": 37,
+"max": 37,
+"free_positions_min": 91
+},
+"VideoRepick": {
+"episodes": 100,
+"min": 46,
+"max": 53,
+"free_positions_min": 75
+},
+"VideoUnmaskSwap": {
+"episodes": 100,
+"min": 33,
+"max": 44,
+"free_positions_min": 84
+},
+"VideoUnmask": {
+"episodes": 100,
+"min": 33,
+"max": 44,
+"free_positions_min": 84
+}
+},
+"max_tokens": 65
+}

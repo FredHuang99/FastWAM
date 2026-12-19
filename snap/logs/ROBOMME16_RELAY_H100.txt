@@ -1,0 +1,40 @@
+== robomme_relay_h100 2026-12-19 20:27:53; pool: 672dd83b214d71d9
+[robomme-relay-h100] 2026-12-19 20:01:38 generated InsertPeg: put dense_robomme_g16_InsertPeg_v1 (first, 200 episodes, 15G)
+[robomme-relay-h100] 2026-12-19 20:12:27 generated InsertPeg: on the relay
+[robomme-relay-h100] 2026-12-19 20:12:46 generated ButtonUnmask: normalise the rest with the pool
+[robomme-relay-h100] 2026-12-19 20:14:28 generated ButtonUnmask: put dense_robomme_g16_ButtonUnmask_v1__rest (only the files the new H200 does not have)
+[robomme-relay-h100] 2026-12-19 20:21:11 generated ButtonUnmask: rest on the relay
+[robomme-relay-h100] 2026-12-19 20:21:31 generated PatternLock: normalise the rest with the pool
+[robomme-relay-h100] 2026-12-19 20:22:33 generated PatternLock: put dense_robomme_g16_PatternLock_v1__rest (only the files the new H200 does not have)
+[robomme-relay-h100] 2026-12-19 20:27:43 generated PatternLock: rest on the relay
+== root | episodes | normalised with the pool | on the relay
+off BinFill | 100 | yes | yes
+off PickXtimes | 100 | yes | yes
+off SwingXtimes | 100 | yes | yes
+off StopCube | 100 | yes | yes
+off VideoUnmask | 100 | yes | yes
+off VideoUnmaskSwap | 100 | yes | yes
+off ButtonUnmask | 100 | yes | yes
+off ButtonUnmaskSwap | 100 | yes | yes
+off PickHighlight | 100 | yes | yes
+off VideoRepick | 100 | yes | yes
+off VideoPlaceButton | 100 | yes | yes
+off VideoPlaceOrder | 100 | yes | yes
+off MoveCube | 100 | yes | yes
+off InsertPeg | 100 | yes | yes
+off PatternLock | 100 | yes | yes
+off RouteStick | 100 | yes | yes
+g16 ButtonUnmask | 400 | yes | first rest
+g16 PatternLock | 400 | yes | first rest
+g16 StopCube | 200 | yes | first 
+g16 VideoPlaceButton | 200 | yes | first 
+g16 VideoPlaceOrder | 200 | yes | first 
+g16 VideoRepick | 200 | yes | first 
+g16 VideoUnmask | 400 | no | first 
+g16 ButtonUnmaskSwap | 200 | yes | first 
+g16 InsertPeg | 200 | yes | first 
+g16 MoveCube | 200 | yes | first 
+g16 PickHighlight | 200 | yes | first 
+g16 RouteStick | 200 | yes | first 
+g16 SwingXtimes | 200 | yes | first 
+g16 VideoUnmaskSwap | 200 | yes | first 

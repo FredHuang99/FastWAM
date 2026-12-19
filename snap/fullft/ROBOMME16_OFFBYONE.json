@@ -1,0 +1,555 @@
+{
+"what": "frame convention: official vs generated (FableAnswer 1.9)",
+"at": "2026-12-18 17:56:26",
+"PickHighlight": {
+"official": [
+{
+"episode": "PickHighlight/episode_0000000",
+"rows": 308,
+"size": [
+256,
+256
+],
+"demo_rows": 0,
+"window": [
+10,
+108
+],
+"excess_rows_0_3": [
+0,
+0,
+1,
+1
+],
+"excess_rows_30_34": [
+176,
+176,
+176,
+176,
+176
+]
+},
+{
+"episode": "PickHighlight/episode_0000001",
+"rows": 276,
+"size": [
+256,
+256
+],
+"demo_rows": 0,
+"window": [
+10,
+101
+],
+"excess_rows_0_3": [
+0,
+0,
+0,
+0
+],
+"excess_rows_30_34": [
+329,
+329,
+329,
+329,
+329
+]
+},
+{
+"episode": "PickHighlight/episode_0000002",
+"rows": 435,
+"size": [
+256,
+256
+],
+"demo_rows": 0,
+"window": [
+10,
+100
+],
+"excess_rows_0_3": [
+0,
+0,
+0,
+0
+],
+"excess_rows_30_34": [
+399,
+399,
+399,
+399,
+399
+]
+},
+{
+"episode": "PickHighlight/episode_0000003",
+"rows": 652,
+"size": [
+256,
+256
+],
+"demo_rows": 0,
+"window": [
+10,
+105
+],
+"excess_rows_0_3": [
+0,
+0,
+0,
+0
+],
+"excess_rows_30_34": [
+679,
+679,
+679,
+679,
+679
+]
+},
+{
+"episode": "PickHighlight/episode_0000004",
+"rows": 320,
+"size": [
+256,
+256
+],
+"demo_rows": 0,
+"window": [
+10,
+101
+],
+"excess_rows_0_3": [
+0,
+0,
+0,
+0
+],
+"excess_rows_30_34": [
+156,
+156,
+156,
+156,
+156
+]
+}
+],
+"generated": [
+{
+"episode": "PickHighlight/episode_0001000",
+"rows": 231,
+"size": [
+256,
+256
+],
+"demo_rows": 0,
+"window": [
+11,
+105
+],
+"excess_rows_0_3": [
+0,
+0,
+0,
+0
+],
+"excess_rows_30_34": [
+131,
+131,
+131,
+131,
+131
+]
+},
+{
+"episode": "PickHighlight/episode_0001001",
+"rows": 214,
+"size": [
+256,
+256
+],
+"demo_rows": 0,
+"window": [
+11,
+101
+],
+"excess_rows_0_3": [
+0,
+0,
+0,
+0
+],
+"excess_rows_30_34": [
+139,
+139,
+139,
+139,
+139
+]
+},
+{
+"episode": "PickHighlight/episode_0001002",
+"rows": 369,
+"size": [
+256,
+256
+],
+"demo_rows": 0,
+"window": [
+11,
+103
+],
+"excess_rows_0_3": [
+0,
+0,
+0,
+0
+],
+"excess_rows_30_34": [
+537,
+537,
+537,
+537,
+537
+]
+},
+{
+"episode": "PickHighlight/episode_0001003",
+"rows": 555,
+"size": [
+256,
+256
+],
+"demo_rows": 0,
+"window": [
+11,
+102
+],
+"excess_rows_0_3": [
+0,
+0,
+0,
+0
+],
+"excess_rows_30_34": [
+559,
+559,
+559,
+559,
+559
+]
+},
+{
+"episode": "PickHighlight/episode_0001004",
+"rows": 228,
+"size": [
+256,
+256
+],
+"demo_rows": 0,
+"window": [
+11,
+102
+],
+"excess_rows_0_3": [
+-1,
+0,
+0,
+0
+],
+"excess_rows_30_34": [
+221,
+221,
+221,
+221,
+221
+]
+}
+],
+"official_as_expected": true,
+"generated_as_expected": true,
+"expected": {
+"official": 10,
+"generated": 11
+}
+},
+"VideoUnmask": {
+"official": [
+{
+"episode": "VideoUnmask/episode_0000000",
+"rows": 239,
+"size": [
+256,
+256
+],
+"demo_rows": 66,
+"window": [
+0,
+31
+],
+"excess_rows_0_3": [
+315,
+315,
+315,
+315
+],
+"excess_rows_30_34": [
+315,
+315,
+0,
+0,
+0
+]
+},
+{
+"episode": "VideoUnmask/episode_0000001",
+"rows": 225,
+"size": [
+256,
+256
+],
+"demo_rows": 66,
+"window": [
+0,
+31
+],
+"excess_rows_0_3": [
+263,
+263,
+263,
+263
+],
+"excess_rows_30_34": [
+263,
+263,
+0,
+0,
+0
+]
+},
+{
+"episode": "VideoUnmask/episode_0000002",
+"rows": 228,
+"size": [
+256,
+256
+],
+"demo_rows": 66,
+"window": [
+0,
+31
+],
+"excess_rows_0_3": [
+296,
+296,
+296,
+296
+],
+"excess_rows_30_34": [
+296,
+296,
+0,
+0,
+0
+]
+},
+{
+"episode": "VideoUnmask/episode_0000003",
+"rows": 399,
+"size": [
+256,
+256
+],
+"demo_rows": 66,
+"window": [
+0,
+31
+],
+"excess_rows_0_3": [
+238,
+238,
+238,
+238
+],
+"excess_rows_30_34": [
+238,
+238,
+0,
+0,
+0
+]
+},
+{
+"episode": "VideoUnmask/episode_0000004",
+"rows": 263,
+"size": [
+256,
+256
+],
+"demo_rows": 66,
+"window": [
+0,
+31
+],
+"excess_rows_0_3": [
+199,
+199,
+199,
+199
+],
+"excess_rows_30_34": [
+199,
+199,
+0,
+0,
+0
+]
+}
+],
+"generated": [
+{
+"episode": "VideoUnmask/episode_0001000",
+"rows": 172,
+"size": [
+256,
+256
+],
+"demo_rows": 66,
+"window": [
+1,
+32
+],
+"excess_rows_0_3": [
+-1,
+306,
+306,
+306
+],
+"excess_rows_30_34": [
+306,
+306,
+306,
+0,
+0
+]
+},
+{
+"episode": "VideoUnmask/episode_0001001",
+"rows": 169,
+"size": [
+256,
+256
+],
+"demo_rows": 66,
+"window": [
+1,
+32
+],
+"excess_rows_0_3": [
+0,
+238,
+238,
+238
+],
+"excess_rows_30_34": [
+238,
+238,
+238,
+0,
+0
+]
+},
+{
+"episode": "VideoUnmask/episode_0001002",
+"rows": 172,
+"size": [
+256,
+256
+],
+"demo_rows": 66,
+"window": [
+1,
+32
+],
+"excess_rows_0_3": [
+3,
+305,
+305,
+305
+],
+"excess_rows_30_34": [
+305,
+305,
+305,
+1,
+0
+]
+},
+{
+"episode": "VideoUnmask/episode_0001003",
+"rows": 330,
+"size": [
+256,
+256
+],
+"demo_rows": 66,
+"window": [
+1,
+32
+],
+"excess_rows_0_3": [
+0,
+253,
+253,
+253
+],
+"excess_rows_30_34": [
+253,
+253,
+253,
+0,
+0
+]
+},
+{
+"episode": "VideoUnmask/episode_0001004",
+"rows": 173,
+"size": [
+256,
+256
+],
+"demo_rows": 66,
+"window": [
+1,
+32
+],
+"excess_rows_0_3": [
+-2,
+304,
+304,
+304
+],
+"excess_rows_30_34": [
+304,
+304,
+304,
+0,
+0
+]
+}
+],
+"official_as_expected": true,
+"generated_as_expected": true,
+"expected": {
+"official": [
+0,
+31
+],
+"generated": [
+1,
+32
+]
+}
+},
+"verdict": "ONE ROW: shift the generated data's frames by +1 when assembling samples"
+}

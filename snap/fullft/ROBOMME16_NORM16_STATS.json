@@ -1,0 +1,199 @@
+{
+ "mode": "min/max -> [-1, 1] (LIBERO base normaliser), clamp +-5; train split only; actions absolute",
+ "stats": {
+  "proprio": {
+   "min": [
+    -0.3360835909843445,
+    -0.36765244603157043,
+    0.009394317865371704,
+    -3.2014312744140625,
+    -0.1505577564239502,
+    -2.056987762451172,
+    0.0,
+    0.0
+   ],
+   "max": [
+    0.17497915029525757,
+    0.34311148524284363,
+    0.5211054086685181,
+    3.1494123935699463,
+    0.08499813079833984,
+    2.1067864894866943,
+    0.03999999910593033,
+    0.03999999910593033
+   ],
+   "frames": 689050,
+   "scale": [
+    3.9134137630462646,
+    2.813873767852783,
+    3.9084551334381104,
+    0.3149188160896301,
+    8.490553855895996,
+    0.4803334176540375,
+    50.0,
+    50.0
+   ],
+   "offset": [
+    0.3152341842651367,
+    0.03452754020690918,
+    -1.0367172956466675,
+    0.00819098949432373,
+    0.27831876277923584,
+    -0.011960029602050781,
+    -1.0,
+    -1.0
+   ]
+  },
+  "actions": {
+   "min": [
+    -0.3363798260688782,
+    -0.3680899143218994,
+    -0.002784870332106948,
+    -3.149965524673462,
+    -0.0940776914358139,
+    -2.025709390640259,
+    -1.0
+   ],
+   "max": [
+    0.17456579208374023,
+    0.342941552400589,
+    0.5211052894592285,
+    3.1846132278442383,
+    0.08477529138326645,
+    2.1105122566223145,
+    1.0
+   ],
+   "frames": 426008,
+   "scale": [
+    3.914310932159424,
+    2.8128151893615723,
+    3.817594289779663,
+    0.3157274127006531,
+    11.182369232177734,
+    0.4835330545902252,
+    1.0
+   ],
+   "offset": [
+    0.3166952133178711,
+    0.035368919372558594,
+    -0.9893684983253479,
+    -0.005469560623168945,
+    0.05201148986816406,
+    -0.020502567291259766,
+    0.0
+   ]
+  }
+ },
+ "sha256": "672dd83b214d71d93838a71d2fbfc65926f57ed31a4b420225a980677d09e047",
+ "pooled_from": {
+  "dense_robomme_off_BinFill_v1": {
+   "sha256": "ba9f5f1c9d5d36f231dde8eaa830f581280761fe1b2e6a901b48c3e9e207526f",
+   "train_episodes": 90
+  },
+  "dense_robomme_off_PickXtimes_v1": {
+   "sha256": "b5277f6e18522db0d00668d40b25cb24a7108a80c2741cafe01a1e6804508ac0",
+   "train_episodes": 90
+  },
+  "dense_robomme_off_SwingXtimes_v1": {
+   "sha256": "2bf94aeea19e2299be997a2f44ff84393ed5b713ea47abae34bbc01fef866e7e",
+   "train_episodes": 90
+  },
+  "dense_robomme_off_StopCube_v1": {
+   "sha256": "d80b9d944fc5011a4d7b7bbaec4aefb6453cee11822653e1444aff111d4b06ca",
+   "train_episodes": 90
+  },
+  "dense_robomme_off_VideoUnmask_v1": {
+   "sha256": "b79f86e56b1ad42bb90b6d9721898e17ae7b51e236c38a81031286f061c9408b",
+   "train_episodes": 90
+  },
+  "dense_robomme_off_VideoUnmaskSwap_v1": {
+   "sha256": "4e0a75fd9342080795c3f46eed8ecaeb610a6aa32d94052e35fa2cf7e9439df9",
+   "train_episodes": 90
+  },
+  "dense_robomme_off_ButtonUnmask_v1": {
+   "sha256": "1adf11484850bdf0cafc488aca2894f038766c622ea93acadd5296a57e6b4913",
+   "train_episodes": 90
+  },
+  "dense_robomme_off_ButtonUnmaskSwap_v1": {
+   "sha256": "c04126efdd497c6aa505a0fef17749e56ca15f3d904ed6da2123196e04e73ab0",
+   "train_episodes": 90
+  },
+  "dense_robomme_off_PickHighlight_v1": {
+   "sha256": "b5ac14b04f73ea71ce3ec890166507c2b8bf14a24d63b835128cc8f35bc76dee",
+   "train_episodes": 90
+  },
+  "dense_robomme_off_VideoRepick_v1": {
+   "sha256": "e4e72fdf7ce3a0b110ecf40e99561b7db863403966f95df6148a2ebbc80c15b9",
+   "train_episodes": 90
+  },
+  "dense_robomme_off_VideoPlaceButton_v1": {
+   "sha256": "7601a6dfb1b19103f4cfa2a8ca758f699beff1d070f481936a609a82a4395c02",
+   "train_episodes": 90
+  },
+  "dense_robomme_off_VideoPlaceOrder_v1": {
+   "sha256": "31a519d3299425ea97f09b26f7c5cd63a4e35f7cd703906a4c02accfde12692f",
+   "train_episodes": 90
+  },
+  "dense_robomme_off_MoveCube_v1": {
+   "sha256": "9feb98205623d5ccefd28bf800ed44bb7839fd3a7813dc0eeb38b9fa12c740ea",
+   "train_episodes": 90
+  },
+  "dense_robomme_off_InsertPeg_v1": {
+   "sha256": "d361ff1d101d9abc7722198508da11be71c2c8c259bda48d9dd12e1666a01903",
+   "train_episodes": 90
+  },
+  "dense_robomme_off_PatternLock_v1": {
+   "sha256": "4d6ab954c5c63b5395ed60f74e4e68980f6d0e6f61a099d31a7367b6adbf930a",
+   "train_episodes": 90
+  },
+  "dense_robomme_off_RouteStick_v1": {
+   "sha256": "e09014525750447986c90a21402b2d2177a86033752626800cb97bde62d73f20",
+   "train_episodes": 90
+  }
+ },
+ "set_by": {
+  "proprio": {
+   "min": [
+    "dense_robomme_off_SwingXtimes_v1",
+    "dense_robomme_off_InsertPeg_v1",
+    "dense_robomme_off_InsertPeg_v1",
+    "dense_robomme_off_InsertPeg_v1",
+    "dense_robomme_off_InsertPeg_v1",
+    "dense_robomme_off_InsertPeg_v1",
+    "dense_robomme_off_BinFill_v1",
+    "dense_robomme_off_BinFill_v1"
+   ],
+   "max": [
+    "dense_robomme_off_VideoUnmask_v1",
+    "dense_robomme_off_InsertPeg_v1",
+    "dense_robomme_off_InsertPeg_v1",
+    "dense_robomme_off_PatternLock_v1",
+    "dense_robomme_off_InsertPeg_v1",
+    "dense_robomme_off_PickHighlight_v1",
+    "dense_robomme_off_BinFill_v1",
+    "dense_robomme_off_BinFill_v1"
+   ]
+  },
+  "actions": {
+   "min": [
+    "dense_robomme_off_SwingXtimes_v1",
+    "dense_robomme_off_InsertPeg_v1",
+    "dense_robomme_off_PickXtimes_v1",
+    "dense_robomme_off_PatternLock_v1",
+    "dense_robomme_off_BinFill_v1",
+    "dense_robomme_off_PickHighlight_v1",
+    "dense_robomme_off_BinFill_v1"
+   ],
+   "max": [
+    "dense_robomme_off_VideoUnmask_v1",
+    "dense_robomme_off_InsertPeg_v1",
+    "dense_robomme_off_InsertPeg_v1",
+    "dense_robomme_off_VideoPlaceButton_v1",
+    "dense_robomme_off_InsertPeg_v1",
+    "dense_robomme_off_PickHighlight_v1",
+    "dense_robomme_off_BinFill_v1"
+   ]
+  }
+ },
+ "rule": "card 54 extended (Status 14.94): official train splits pooled, min/max per dimension"
+}

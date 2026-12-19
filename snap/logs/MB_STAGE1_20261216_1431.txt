@@ -1,0 +1,29 @@
+[mb1] 2026-12-16 22:31:40 start on gpu24; repo 9a5e953 MEMOBench stage 1: asset root found inside assets.zi; MB=/workspace/memobench; 128 cores; 9.7T free
+[mb1] 2026-12-16 22:31:40 MEMOBench at 8d26033 docs(README): document reference-video context
+[mb1] env: python 3.10.22 mujoco 3.4.0 robosuite 1.4.0 numpy 1.22.4
+[mb1] 2026-12-16 22:31:40 moved the misplaced hdd copy out of the LIBERO assets
+[mb1] 2026-12-16 22:31:40 assets.zip asset root /workspace/memobench/assets_x/inspire/hdd/project/embodied-multimodality/public/syfei/libero_new/release/dataset/LIBERO-plus-0/assets: articulated_objects new_objects scenes serving_region.xml stable_hope_objects stable_scanned_objects textures turbosquid_objects wall.xml wall_frames.stl 
+[mb1] 2026-12-16 22:32:43 step assets2 done
+[mb1] 2026-12-16 22:32:45 LIBERO assets: articulated_objects new_objects scenes serving_region.xml stable_hope_objects stable_scanned_objects textures turbosquid_objects wall.xml wall_frames.stl  (9.5G)
+  File "/workspace/memobench/tools/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 382, in http_get
+    raise ValueError(
+ValueError: The file is too large to be downloaded using the regular download method.  Install `hf_xet` with `pip install hf_xet` for xet-powered downloads.
+[mb1] 2026-12-16 22:32:46 download try 1 failed
+  File "/workspace/memobench/tools/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 382, in http_get
+    raise ValueError(
+ValueError: The file is too large to be downloaded using the regular download method.  Install `hf_xet` with `pip install hf_xet` for xet-powered downloads.
+[mb1] 2026-12-16 22:34:47 download try 2 failed
+  File "/workspace/memobench/tools/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 382, in http_get
+    raise ValueError(
+ValueError: The file is too large to be downloaded using the regular download method.  Install `hf_xet` with `pip install hf_xet` for xet-powered downloads.
+[mb1] 2026-12-16 22:36:47 download try 3 failed
+  File "/workspace/memobench/tools/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 382, in http_get
+    raise ValueError(
+ValueError: The file is too large to be downloaded using the regular download method.  Install `hf_xet` with `pip install hf_xet` for xet-powered downloads.
+[mb1] 2026-12-16 22:38:48 download try 4 failed
+  File "/workspace/memobench/tools/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 382, in http_get
+    raise ValueError(
+ValueError: The file is too large to be downloaded using the regular download method.  Install `hf_xet` with `pip install hf_xet` for xet-powered downloads.
+[mb1] 2026-12-16 22:40:48 download try 5 failed
+[mb1] 2026-12-16 22:40:48 FAILED: download MEMOBench.zip
+[mb1] 2026-12-16 22:40:48 finished, exit code 1; log /workspace/FastWAM-memory2/outputs/fullft/MB_STAGE1_20261216_1431.txt

@@ -1,0 +1,67 @@
+[h100-1219] 2026-12-19 01:56:25 start: code 3d1dbc1 8-GPU 5090 (jss-Rack-Server) RoboMME setup, stage A (FableAnsw
+[h100-1219] 2026-12-19 01:56:37 [checks] offbyone PickHighlight: official [[10, 108], [10, 101], [10, 100], [10, 105], [10, 101]] (expected 10: True); generated [[11, 105], [11, 101], [11, 103], [11, 102], [11, 102]] (expected 11: True)
+[h100-1219] 2026-12-19 01:56:37 [checks] offbyone VideoUnmask: official [[0, 31], [0, 31], [0, 31], [0, 31], [0, 31]] (expected [0, 31]: True); generated [[1, 32], [1, 32], [1, 32], [1, 32], [1, 32]] (expected [1, 32]: True)
+[h100-1219] 2026-12-19 01:56:37 [checks] offbyone verdict: ONE ROW: shift the generated data's frames by +1 when assembling samples
+[h100-1219] 2026-12-19 01:57:25 [checks] tokens BinFill           episodes  100 tokens 32-42  free >= 86
+[h100-1219] 2026-12-19 01:57:26 [checks] tokens ButtonUnmaskSwap  episodes  100 tokens 36-47  free >= 81
+[h100-1219] 2026-12-19 01:57:26 [checks] tokens ButtonUnmask      episodes  100 tokens 33-44  free >= 84
+[h100-1219] 2026-12-19 01:57:26 [checks] tokens InsertPeg         episodes  100 tokens 49-49  free >= 79
+[h100-1219] 2026-12-19 01:57:26 [checks] tokens MoveCube          episodes  100 tokens 36-36  free >= 92
+[h100-1219] 2026-12-19 01:57:27 [checks] tokens PatternLock       episodes  100 tokens 37-37  free >= 91
+[h100-1219] 2026-12-19 01:57:27 [checks] tokens PickHighlight     episodes  100 tokens 41-41  free >= 87
+[h100-1219] 2026-12-19 01:57:27 [checks] tokens PickXtimes        episodes  100 tokens 36-43  free >= 85
+[h100-1219] 2026-12-19 01:57:28 [checks] tokens RouteStick        episodes  100 tokens 45-45  free >= 83
+[h100-1219] 2026-12-19 01:57:28 [checks] tokens StopCube          episodes  100 tokens 36-37  free >= 91
+[h100-1219] 2026-12-19 01:57:28 [checks] tokens SwingXtimes       episodes  100 tokens 53-65  free >= 63
+[h100-1219] 2026-12-19 01:57:28 [checks] tokens VideoPlaceButton  episodes  100 tokens 38-38  free >= 90
+[h100-1219] 2026-12-19 01:57:29 [checks] tokens VideoPlaceOrder   episodes  100 tokens 37-37  free >= 91
+[h100-1219] 2026-12-19 01:57:29 [checks] tokens VideoRepick       episodes  100 tokens 46-53  free >= 75
+[h100-1219] 2026-12-19 01:57:29 [checks] tokens VideoUnmaskSwap   episodes  100 tokens 33-44  free >= 84
+[h100-1219] 2026-12-19 01:57:30 [checks] tokens VideoUnmask       episodes  100 tokens 33-44  free >= 84
+[h100-1219] 2026-12-19 01:57:30 [checks] tokens: longest instruction 65 tokens -> at least 63 free positions
+[h100-1219] 2026-12-19 02:00:51 [checks] a2ref VideoUnmask       episodes 10 shown rows [66, 66, 66, 66, 66, 66, 66, 66, 66, 66]
+[h100-1219] 2026-12-19 02:00:52 [checks] a2ref VideoUnmaskSwap   episodes 10 shown rows [168, 168, 114, 216, 168, 114, 168, 168, 114, 168]
+[h100-1219] 2026-12-19 02:00:52 [checks] a2ref VideoRepick       episodes 10 shown rows [321, 343, 313, 214, 255, 312, 317, 159, 270, 256]
+[h100-1219] 2026-12-19 02:00:52 [checks] a2ref VideoPlaceButton  episodes 10 shown rows [765, 757, 743, 759, 803, 772, 728, 750, 805, 751]
+[h100-1219] 2026-12-19 02:00:53 [checks] a2ref VideoPlaceOrder   episodes 10 shown rows [940, 1105, 957, 1124, 1118, 762, 715, 930, 942, 953]
+[h100-1219] 2026-12-19 02:00:53 [checks] a2ref MoveCube          episodes 10 shown rows [234, 258, 243, 161, 236, 246, 240, 267, 160, 173]
+[h100-1219] 2026-12-19 02:00:53 [checks] a2ref InsertPeg         episodes 10 shown rows [238, 284, 240, 217, 241, 247, 253, 242, 229, 250]
+[h100-1219] 2026-12-19 02:00:53 [checks] a2ref PatternLock       episodes 10 shown rows [48, 63, 130, 153, 33, 56, 82, 179, 74, 24]
+[h100-1219] 2026-12-19 02:00:54 [checks] a2ref RouteStick        episodes 10 shown rows [100, 100, 250, 250, 150, 150, 200, 250, 150, 100]
+[h100-1219] 2026-12-19 02:00:54 [checks] a2ref -> /mnt/hf/robomme16/audit2/A2_REF.json (0.89 MB)
+[h100-1219] 2026-12-19 02:00:55 checks done
+[h100-1219] 2026-12-19 02:00:58 registration in the checkout: 143db1d 2026-12-19 01:51:58 +0800; code e11a0da RoboMME Y0 record (H-23 training side; FableAnswer v
+[h100-1219] 2026-12-19 02:00:58 audit v2 (a): the 25 strip episodes
+[h100-1219] 2026-12-19 02:03:12 [audit16v2] precheck VideoUnmask       0:[0, 31] 1:[0, 31] 2:[0, 31] 3:[0, 31] 4:[0, 31]
+[h100-1219] 2026-12-19 02:03:12 [audit16v2] precheck ButtonUnmask      0:[0, 31] 1:[0, 31] 2:[0, 31] 3:[0, 31] 4:[0, 31]
+[h100-1219] 2026-12-19 02:03:13 [audit16v2] precheck PickHighlight     0:[10, 108] 1:[10, 101] 2:[10, 100] 3:[10, 105] 4:[10, 101]
+[h100-1219] 2026-12-19 02:03:13 [audit16v2] precheck VideoUnmaskSwap   0:[0, 31] 1:[0, 31] 2:[0, 31] 3:[0, 31] 4:[0, 31]
+[h100-1219] 2026-12-19 02:03:13 [audit16v2] precheck ButtonUnmaskSwap  0:[0, 31] 1:[0, 31] 2:[0, 31] 3:[0, 31] 4:[0, 31]
+[h100-1219] 2026-12-19 02:03:13 [audit16v2] precheck OK
+[h100-1219] 2026-12-19 02:03:14 audit v2 (b): the body, 16 tasks
+[h100-1219] 2026-12-19 03:08:06 [audit16v2] BinFill           eps  100 A1 0.9903 adj60 1.0 cum60 1.0 cum40 1.0  max/p99 adj60 38/36.02 cum60 41/38.03 cum40 44/42.02 
+[h100-1219] 2026-12-19 03:08:06 [audit16v2] PickXtimes        eps  100 A1 0.9969 adj60 1.0 cum60 1.0 cum40 1.0  max/p99 adj60 43/42.01 cum60 44/43.01 cum40 44/44.0 
+[h100-1219] 2026-12-19 03:08:07 [audit16v2] SwingXtimes       eps  100 A1 0.9904 adj60 0.87 cum60 0.85 cum40 0.84  max/p99 adj60 21/20.01 cum60 21/20.01 cum40 23/21.02 
+[h100-1219] 2026-12-19 03:08:07 [audit16v2] StopCube          eps  100 A1 1.0   max/p99 adj60 4/3.01 cum60 4/3.01 cum40 4/3.01 
+[h100-1219] 2026-12-19 03:08:07 [audit16v2] VideoUnmask       eps  100 A1 None   max/p99 adj60 15/11.04 cum60 15/12.03 cum40 16/12.04 
+[h100-1219] 2026-12-19 03:08:08 [audit16v2] VideoUnmaskSwap   eps  100 A1 None   max/p99 adj60 17/15.02 cum60 18/14.04 cum40 18/16.02 
+[h100-1219] 2026-12-19 03:08:08 [audit16v2] ButtonUnmask      eps  100 A1 None   max/p99 adj60 18/17.01 cum60 18/17.01 cum40 18/18.0 
+[h100-1219] 2026-12-19 03:08:08 [audit16v2] ButtonUnmaskSwap  eps  100 A1 None   max/p99 adj60 24/24.0 cum60 25/25.0 cum40 27/25.02 
+[h100-1219] 2026-12-19 03:08:08 [audit16v2] PickHighlight     eps  100 A1 None   max/p99 adj60 30/25.05 cum60 29/25.04 cum40 31/27.04 
+[h100-1219] 2026-12-19 03:08:09 [audit16v2] VideoRepick       eps  100 A1 None adj60 0.57 cum60 0.57 cum40 0.57  max/p99 adj60 36/34.02 cum60 36/35.01 cum40 37/35.02 
+[h100-1219] 2026-12-19 03:08:09 [audit16v2] VideoPlaceButton  eps  100 A1 None adj60 0.88 cum60 0.88 cum40 0.88  max/p99 adj60 44/42.02 cum60 45/43.02 cum40 47/45.02 
+[h100-1219] 2026-12-19 03:08:09 [audit16v2] VideoPlaceOrder   eps  100 A1 None adj60 0.86 cum60 0.86 cum40 0.86  max/p99 adj60 58/56.02 cum60 58/55.03 cum40 61/59.02 
+[h100-1219] 2026-12-19 03:08:10 [audit16v2] MoveCube          eps  100 A1 None adj60 1.0 cum60 1.0 cum40 1.0  max/p99 adj60 14/14.0 cum60 16/15.01 cum40 21/18.03 
+[h100-1219] 2026-12-19 03:08:10 [audit16v2] InsertPeg         eps  100 A1 None adj60 0.99 cum60 0.99 cum40 0.99  max/p99 adj60 18/16.02 cum60 19/18.01 cum40 24/22.02 
+[h100-1219] 2026-12-19 03:08:10 [audit16v2] PatternLock       eps  100 A1 None adj60 0.31 cum60 0.44 cum40 0.84  max/p99 adj60 11/11.0 cum60 11/11.0 cum40 13/13.0 
+[h100-1219] 2026-12-19 03:08:10 [audit16v2] RouteStick        eps  100 A1 None adj60 0.2 cum60 1.0 cum40 1.0  max/p99 adj60 11/9.02 cum60 39/37.02 cum40 43/41.02 
+[h100-1219] 2026-12-19 03:08:11 [audit16v2] A1 {'agreement': 0.9933, 'pass': True}  event rule cum40 (none >= 90 % on both: the highest mean, >= 30 points above the status quo)
+[h100-1219] 2026-12-19 03:08:11 [audit16v2] body-readable (cum40): ['BinFill', 'PickXtimes', 'MoveCube', 'InsertPeg', 'RouteStick'] -> /mnt/hf/robomme16/audit2/AUDIT16_V2.json
+[h100-1219] 2026-12-19 03:08:12 audit v2 (c): B3 on every episode of the five image tasks (about 5 h)
+[h100-1219] 2026-12-19 04:00:44 [audit16v2] B3 VideoUnmask       eps 100 windows 100 coverage {"first_row": 1.0, "row16": 1.0, "row32": 0.0, "row48": 0.0, "first_own_event+8": 0.0, "latest_event+8_at_each_grasp": 0.0}
+[h100-1219] 2026-12-19 04:00:44 [audit16v2] B3 ButtonUnmask      eps 100 windows 100 coverage {"first_row": 1.0, "row16": 1.0, "row32": 0.0, "row48": 0.0, "first_own_event+8": 0.0, "latest_event+8_at_each_grasp": 0.0}
+[h100-1219] 2026-12-19 04:00:44 [audit16v2] B3 PickHighlight     eps 100 windows 100 coverage {"first_row": 0.0, "row16": 1.0, "row32": 1.0, "row48": 1.0, "first_own_event+8": 1.0, "latest_event+8_at_each_grasp": 0.0}
+[h100-1219] 2026-12-19 04:00:45 [audit16v2] B3 VideoUnmaskSwap   eps 100 windows 100 coverage {"first_row": 1.0, "row16": 1.0, "row32": 0.0, "row48": 0.0, "first_own_event+8": 0.0, "latest_event+8_at_each_grasp": 0.0}
+[h100-1219] 2026-12-19 04:00:45 [audit16v2] B3 ButtonUnmaskSwap  eps 100 windows 100 coverage {"first_row": 1.0, "row16": 1.0, "row32": 0.0, "row48": 0.0, "first_own_event+8": 0.0, "latest_event+8_at_each_grasp": 0.0}
+[h100-1219] 2026-12-19 04:00:45 [audit16v2] anchor {'rule': 'row16', 'how': 'first rule >= 95 % on all three', 'coverage': {'VideoUnmask': 1.0, 'ButtonUnmask': 1.0, 'PickHighlight': 1.0}}
+[h100-1219] 2026-12-19 04:00:46 done

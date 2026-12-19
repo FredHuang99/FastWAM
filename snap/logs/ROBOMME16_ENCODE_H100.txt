@@ -1,0 +1,50 @@
+== robomme_encode_h100 2026-12-19 20:11:49 on gpu24; GPUs:0 1 2 
+[robomme-enc-h100] 2026-12-19 18:47:06 encoded g200 VideoPlaceButton on GPU 0: 200 episodes, 28G
+[robomme-enc-h100] 2026-12-19 18:47:14 encode gen ButtonUnmask on GPU 0: start (200 of 400 done before)
+[robomme-enc-h100] 2026-12-19 19:10:58 progress: running gen:ButtonUnmask=GPU0 g200:VideoPlaceOrder=GPU1 g200:InsertPeg=GPU2; left 16 task(s); 159 min
+[robomme-enc-h100] 2026-12-19 19:19:33 encoded g200 VideoPlaceOrder on GPU 1: 200 episodes, 33G
+[robomme-enc-h100] 2026-12-19 19:19:48 encode gen PatternLock on GPU 1: start (200 of 400 done before)
+[robomme-enc-h100] 2026-12-19 19:32:23 encoded g200 InsertPeg on GPU 2: 200 episodes, 15G
+[robomme-enc-h100] 2026-12-19 19:32:30 encode gen StopCube on GPU 2: start (200 of 400 done before)
+[robomme-enc-h100] 2026-12-19 19:36:44 encoded gen ButtonUnmask on GPU 0: 400 episodes, 16G
+[robomme-enc-h100] 2026-12-19 19:36:51 encode gen VideoUnmask on GPU 0: start (200 of 400 done before)
+[robomme-enc-h100] 2026-12-19 19:41:41 progress: running gen:VideoUnmask=GPU0 gen:PatternLock=GPU1 gen:StopCube=GPU2; left 13 task(s); 189 min
+[robomme-enc-h100] 2026-12-19 20:03:01 encoded gen PatternLock on GPU 1: 400 episodes, 12G
+[robomme-enc-h100] 2026-12-19 20:03:18 encode gen ButtonUnmaskSwap on GPU 1: start (200 of 400 done before)
+== kind task | conversion episodes | encoded episodes
+off BinFill | 100 | 100
+off PickXtimes | 100 | 100
+off SwingXtimes | 100 | 100
+off StopCube | 100 | 100
+off VideoUnmask | 100 | 100
+off VideoUnmaskSwap | 100 | 100
+off ButtonUnmask | 100 | 100
+off ButtonUnmaskSwap | 100 | 100
+off PickHighlight | 100 | 100
+off VideoRepick | 100 | 100
+off VideoPlaceButton | 100 | 100
+off VideoPlaceOrder | 100 | 100
+off MoveCube | 100 | 100
+off InsertPeg | 100 | 100
+off PatternLock | 100 | 100
+off RouteStick | 100 | 100
+g16 ButtonUnmask | 400 | 400
+g16 PatternLock | 400 | 400
+g16 StopCube | 400 | 310
+g16 VideoPlaceButton | 200 | 200
+g16 VideoPlaceOrder | 200 | 200
+g16 VideoRepick | 200 | 200
+g16 VideoUnmask | 400 | 333
+g16 ButtonUnmaskSwap | 400 | 211
+g16 InsertPeg | 200 | 200
+g16 MoveCube | 400 | 200
+g16 PickHighlight | 400 | 200
+g16 RouteStick | 400 | 200
+g16 SwingXtimes | 388 | 200
+g16 VideoUnmaskSwap | 400 | 200
+/dev/sda1        15T  5.6T  8.2T  41% /mnt/hf
+319G	/mnt/hf/robomme16/dense
+0, 13463 MiB, 87 %
+1, 13463 MiB, 87 %
+2, 13463 MiB, 68 %
+3, 73169 MiB, 0 %
