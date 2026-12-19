@@ -1,0 +1,5 @@
+[ready] press_button: 410 dense episodes (root /workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_g360_v1); event lists: 410 by id, 410 after matching by episode number; e.g. dense ['press_button/episode_0000000', 'press_button/episode_0000001'] / events ['press_button/episode_0000000', 'press_button/episode_0000001']
+[ready] press_button: close frames equal in 820/820 episode-arms (1.000, need >= 0.95); text positions not padding in 0 episodes []
+[ready] ALL CHECKS PASSED -> /workspace/FastWAM-memory2/outputs/fullft/READY_arprop_press_g400_precheck5090
+[relay] put /workspace/FastWAM-memory2/outputs/fullft/PRESS_G400_PRECHECK.json (1036 bytes) -> hhyfred/memwam-diag-v1/diag/press_button_fast_g360/PRESS_G400_PRECHECK.json
+[g400pre] 2026-12-03 06:58:24 PRECHECK PASS -> relay diag/press_button_fast_g360/PRESS_G400_PRECHECK.json

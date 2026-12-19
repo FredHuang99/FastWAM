@@ -1,0 +1,24 @@
+{
+ "task": "observe_and_pickup",
+ "writer": "v3c",
+ "rule": "EventRule(gripper_high=0.65, gripper_low=0.35, delta=0.012, min_path=0.015, use_gripper=True, use_reversal=True, provisional=0.002)",
+ "data": "/workspace/FastWAM-memory2/outputs/fullft/gen_obs/links_dense_observe_and_pickup_gen800b_v1/data",
+ "check": {
+  "every_demo_has_events": true,
+  "share_within_official_range_pm2": 1.0,
+  "official": {
+   "n": 50,
+   "min": 3,
+   "median": 3.0,
+   "max": 3
+  },
+  "generated": {
+   "n": 800,
+   "min": 2,
+   "median": 3.0,
+   "max": 3
+  },
+  "median_within_2": true,
+  "pass": true
+ }
+}

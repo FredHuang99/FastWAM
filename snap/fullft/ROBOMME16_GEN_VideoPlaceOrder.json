@@ -1,0 +1,34 @@
+{
+ "task": "VideoPlaceOrder",
+ "kept": 400,
+ "tries": 636,
+ "expert_success_rate": 0.6289,
+ "episodes": [
+  1000,
+  1399
+ ],
+ "seeds": [
+  7900000,
+  7939900
+ ],
+ "difficulty": {
+  "easy": 200,
+  "medium": 100,
+  "hard": 100
+ },
+ "minutes_of_attempts": 407.4,
+ "errors": [
+  "TypeError: catching classes that do not inherit from BaseException is not allowed was raised from the environment creator for VideoPlaceOrder with kwargs ({'obs_mode': 'rgb+depth+segmentation', 'control_mode': 'pd_joint_pos', 'render_mode': 'rgb_array', 'reward_mode': 'dense', 'seed': 7900400, 'diff",
+  "TypeError: catching classes that do not inherit from BaseException is not allowed was raised from the environment creator for VideoPlaceOrder with kwargs ({'obs_mode': 'rgb+depth+segmentation', 'control_mode': 'pd_joint_pos', 'render_mode': 'rgb_array', 'reward_mode': 'dense', 'seed': 7900700, 'diff",
+  "TypeError: catching classes that do not inherit from BaseException is not allowed was raised from the environment creator for VideoPlaceOrder with kwargs ({'obs_mode': 'rgb+depth+segmentation', 'control_mode': 'pd_joint_pos', 'render_mode': 'rgb_array', 'reward_mode': 'dense', 'seed': 7901000, 'diff",
+  "TypeError: catching classes that do not inherit from BaseException is not allowed was raised from the environment creator for VideoPlaceOrder with kwargs ({'obs_mode': 'rgb+depth+segmentation', 'control_mode': 'pd_joint_pos', 'render_mode': 'rgb_array', 'reward_mode': 'dense', 'seed': 7901001, 'diff",
+  "TypeError: catching classes that do not inherit from BaseException is not allowed was raised from the environment creator for VideoPlaceOrder with kwargs ({'obs_mode': 'rgb+depth+segmentation', 'control_mode': 'pd_joint_pos', 'render_mode': 'rgb_array', 'reward_mode': 'dense', 'seed': 7901300, 'diff",
+  "TypeError: catching classes that do not inherit from BaseException is not allowed was raised from the environment creator for VideoPlaceOrder with kwargs ({'obs_mode': 'rgb+depth+segmentation', 'control_mode': 'pd_joint_pos', 'render_mode': 'rgb_array', 'reward_mode': 'dense', 'seed': 7901400, 'diff",
+  "TypeError: catching classes that do not inherit from BaseException is not allowed was raised from the environment creator for VideoPlaceOrder with kwargs ({'obs_mode': 'rgb+depth+segmentation', 'control_mode': 'pd_joint_pos', 'render_mode': 'rgb_array', 'reward_mode': 'dense', 'seed': 7901401, 'diff",
+  "TypeError: catching classes that do not inherit from BaseException is not allowed was raised from the environment creator for VideoPlaceOrder with kwargs ({'obs_mode': 'rgb+depth+segmentation', 'control_mode': 'pd_joint_pos', 'render_mode': 'rgb_array', 'reward_mode': 'dense', 'seed': 7901402, 'diff",
+  "TypeError: catching classes that do not inherit from BaseException is not allowed was raised from the environment creator for VideoPlaceOrder with kwargs ({'obs_mode': 'rgb+depth+segmentation', 'control_mode': 'pd_joint_pos', 'render_mode': 'rgb_array', 'reward_mode': 'dense', 'seed': 7901403, 'diff",
+  "TypeError: catching classes that do not inherit from BaseException is not allowed was raised from the environment creator for VideoPlaceOrder with kwargs ({'obs_mode': 'rgb+depth+segmentation', 'control_mode': 'pd_joint_pos', 'render_mode': 'rgb_array', 'reward_mode': 'dense', 'seed': 7901500, 'diff"
+ ],
+ "merged": "/root/robomme16_gen/full_a/data/record_dataset_VideoPlaceOrder.h5",
+ "merged_as": "external links"
+}

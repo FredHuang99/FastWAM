@@ -1,0 +1,33 @@
+{
+ "task": "VideoRepick",
+ "kept": 400,
+ "tries": 416,
+ "expert_success_rate": 0.9615,
+ "episodes": [
+  1000,
+  1399
+ ],
+ "seeds": [
+  7700000,
+  7739900
+ ],
+ "difficulty": {
+  "easy": 200,
+  "medium": 100,
+  "hard": 100
+ },
+ "minutes_of_attempts": 333.2,
+ "errors": [
+  "TypeError: catching classes that do not inherit from BaseException is not allowed was raised from the environment creator for VideoRepick with kwargs ({'obs_mode': 'rgb+depth+segmentation', 'control_mode': 'pd_joint_pos', 'render_mode': 'rgb_array', 'reward_mode': 'dense', 'seed': 7700200, 'difficul",
+  "TypeError: catching classes that do not inherit from BaseException is not allowed was raised from the environment creator for VideoRepick with kwargs ({'obs_mode': 'rgb+depth+segmentation', 'control_mode': 'pd_joint_pos', 'render_mode': 'rgb_array', 'reward_mode': 'dense', 'seed': 7701800, 'difficul",
+  "TypeError: catching classes that do not inherit from BaseException is not allowed was raised from the environment creator for VideoRepick with kwargs ({'obs_mode': 'rgb+depth+segmentation', 'control_mode': 'pd_joint_pos', 'render_mode': 'rgb_array', 'reward_mode': 'dense', 'seed': 7704200, 'difficul",
+  "TypeError: catching classes that do not inherit from BaseException is not allowed was raised from the environment creator for VideoRepick with kwargs ({'obs_mode': 'rgb+depth+segmentation', 'control_mode': 'pd_joint_pos', 'render_mode': 'rgb_array', 'reward_mode': 'dense', 'seed': 7716900, 'difficul",
+  "TypeError: catching classes that do not inherit from BaseException is not allowed was raised from the environment creator for VideoRepick with kwargs ({'obs_mode': 'rgb+depth+segmentation', 'control_mode': 'pd_joint_pos', 'render_mode': 'rgb_array', 'reward_mode': 'dense', 'seed': 7722900, 'difficul",
+  "TypeError: catching classes that do not inherit from BaseException is not allowed was raised from the environment creator for VideoRepick with kwargs ({'obs_mode': 'rgb+depth+segmentation', 'control_mode': 'pd_joint_pos', 'render_mode': 'rgb_array', 'reward_mode': 'dense', 'seed': 7725800, 'difficul",
+  "TypeError: catching classes that do not inherit from BaseException is not allowed was raised from the environment creator for VideoRepick with kwargs ({'obs_mode': 'rgb+depth+segmentation', 'control_mode': 'pd_joint_pos', 'render_mode': 'rgb_array', 'reward_mode': 'dense', 'seed': 7727000, 'difficul",
+  "TypeError: catching classes that do not inherit from BaseException is not allowed was raised from the environment creator for VideoRepick with kwargs ({'obs_mode': 'rgb+depth+segmentation', 'control_mode': 'pd_joint_pos', 'render_mode': 'rgb_array', 'reward_mode': 'dense', 'seed': 7730500, 'difficul",
+  "TypeError: catching classes that do not inherit from BaseException is not allowed was raised from the environment creator for VideoRepick with kwargs ({'obs_mode': 'rgb+depth+segmentation', 'control_mode': 'pd_joint_pos', 'render_mode': 'rgb_array', 'reward_mode': 'dense', 'seed': 7738500, 'difficul"
+ ],
+ "merged": "/root/robomme16_gen/full_a/data/record_dataset_VideoRepick.h5",
+ "merged_as": "external links"
+}

@@ -1,0 +1,33 @@
+{
+ "task": "SwingXtimes",
+ "kept": 400,
+ "tries": 414,
+ "expert_success_rate": 0.9662,
+ "episodes": [
+  1000,
+  1399
+ ],
+ "seeds": [
+  7000000,
+  7039900
+ ],
+ "difficulty": {
+  "easy": 200,
+  "medium": 100,
+  "hard": 100
+ },
+ "minutes_of_attempts": 271.4,
+ "errors": [
+  "TypeError: catching classes that do not inherit from BaseException is not allowed was raised from the environment creator for SwingXtimes with kwargs ({'obs_mode': 'rgb+depth+segmentation', 'control_mode': 'pd_joint_pos', 'render_mode': 'rgb_array', 'reward_mode': 'dense', 'seed': 7009400, 'difficul",
+  "TypeError: catching classes that do not inherit from BaseException is not allowed was raised from the environment creator for SwingXtimes with kwargs ({'obs_mode': 'rgb+depth+segmentation', 'control_mode': 'pd_joint_pos', 'render_mode': 'rgb_array', 'reward_mode': 'dense', 'seed': 7009800, 'difficul",
+  "TypeError: catching classes that do not inherit from BaseException is not allowed was raised from the environment creator for SwingXtimes with kwargs ({'obs_mode': 'rgb+depth+segmentation', 'control_mode': 'pd_joint_pos', 'render_mode': 'rgb_array', 'reward_mode': 'dense', 'seed': 7011900, 'difficul",
+  "TypeError: catching classes that do not inherit from BaseException is not allowed was raised from the environment creator for SwingXtimes with kwargs ({'obs_mode': 'rgb+depth+segmentation', 'control_mode': 'pd_joint_pos', 'render_mode': 'rgb_array', 'reward_mode': 'dense', 'seed': 7013300, 'difficul",
+  "TypeError: catching classes that do not inherit from BaseException is not allowed was raised from the environment creator for SwingXtimes with kwargs ({'obs_mode': 'rgb+depth+segmentation', 'control_mode': 'pd_joint_pos', 'render_mode': 'rgb_array', 'reward_mode': 'dense', 'seed': 7015800, 'difficul",
+  "TypeError: catching classes that do not inherit from BaseException is not allowed was raised from the environment creator for SwingXtimes with kwargs ({'obs_mode': 'rgb+depth+segmentation', 'control_mode': 'pd_joint_pos', 'render_mode': 'rgb_array', 'reward_mode': 'dense', 'seed': 7019900, 'difficul",
+  "TypeError: catching classes that do not inherit from BaseException is not allowed was raised from the environment creator for SwingXtimes with kwargs ({'obs_mode': 'rgb+depth+segmentation', 'control_mode': 'pd_joint_pos', 'render_mode': 'rgb_array', 'reward_mode': 'dense', 'seed': 7021100, 'difficul",
+  "TypeError: catching classes that do not inherit from BaseException is not allowed was raised from the environment creator for SwingXtimes with kwargs ({'obs_mode': 'rgb+depth+segmentation', 'control_mode': 'pd_joint_pos', 'render_mode': 'rgb_array', 'reward_mode': 'dense', 'seed': 7032200, 'difficul",
+  "TypeError: catching classes that do not inherit from BaseException is not allowed was raised from the environment creator for SwingXtimes with kwargs ({'obs_mode': 'rgb+depth+segmentation', 'control_mode': 'pd_joint_pos', 'render_mode': 'rgb_array', 'reward_mode': 'dense', 'seed': 7038000, 'difficul"
+ ],
+ "merged": "/root/robomme16_gen/full_b/data/record_dataset_SwingXtimes.h5",
+ "merged_as": "external links"
+}

@@ -1,0 +1,20 @@
+[tgen] 2026-12-03 08:03:20 swap_T: checkout 064ffc9 q5090: comment time of card 47 (commit time); GPU 1; seeds from 40000000, 400 scenes
+xargs: echo: terminated by signal 13
+[tgen] 2026-12-03 08:04:53 swap_T: render seeds 0 3 4 : gen exit 0
+[gencheck] episode 0: PASS; cam 0 mean 0.096 >8 0.0; cam 1 mean 0.116 >8 0.0; cam 2 mean 0.104 >8 0.0 (away 0.2, 0.116, 0.104); frames [344, 345]; instruction same True
+[gencheck] episode 1: PASS; cam 0 mean 0.25 >8 0.0; cam 1 mean 0.225 >8 5e-05; cam 2 mean 0.25 >8 0.00013 (away 0.47, 0.22, 0.241); frames [331, 347]; instruction same True
+[gencheck] episode 2: PASS; cam 0 mean 0.241 >8 0.0; cam 1 mean 0.234 >8 9e-05; cam 2 mean 0.237 >8 0.00013 (away 0.461, 0.229, 0.226); frames [349, 347]; instruction same True
+GEN CHECK (background) PASS
+[W1203 08:04:54.497424223 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[tgen] 2026-12-03 08:04:54 swap_T: card 8's render gate (background): exit 0
+[tgen] 2026-12-03 08:04:54 swap_T: training scenes: 400 from seed 40000000
+[tgen] 2026-12-03 10:19:08 swap_T: training gen exit 0; 400 hdf5
+[genstats] frames: {'official_median': 344.0, 'generated_median': 344.0, 'pass': True}
+[genstats] success_rate: {'official': 0.9091, 'generated': 0.939, 'pass': True}
+[genstats] head_brightness: {'official_min': 232.09, 'official_max': 232.32, 'generated_median': 232.23, 'pass': True}
+[genstats] frames official 331-358 (n 50), generated 328-373 (n 400); head brightness official median 232.23
+GEN STATS PASS
+[tgen] 2026-12-03 10:19:17 swap_T: dense_swap_T_g400_v1: 400 episodes -> build_dense (val 0)
+[tgen] 2026-12-03 10:22:52 swap_T: build exit 1 ([W1203 10:22:52.765670308 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator()))
+[tgen] 2026-12-03 10:22:52 swap_T: dense_swap_T_g400_v1: no CACHE.json: stop (report)
+[tgen] 2026-12-03 10:22:52 finished, exit code 1; log /workspace/FastWAM-memory2/outputs/fullft/TASK_GEN_swap_T_20261203_0803.txt

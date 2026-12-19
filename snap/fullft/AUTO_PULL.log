@@ -1,0 +1,60 @@
+[pull] 2026-12-18 06:41:05 alive; at 789df87c gaas_run.pbs: the walltime STOP is counted from the job's sta
+[pull] 2026-12-18 07:41:08 alive; at 789df87c gaas_run.pbs: the walltime STOP is counted from the job's sta
+[pull] 2026-12-18 08:41:11 alive; at 789df87c gaas_run.pbs: the walltime STOP is counted from the job's sta
+[pull] 2026-12-18 09:41:14 alive; at 789df87c gaas_run.pbs: the walltime STOP is counted from the job's sta
+[pull] 2026-12-18 10:41:17 alive; at 789df87c gaas_run.pbs: the walltime STOP is counted from the job's sta
+[pull] 2026-12-18 11:41:20 alive; at 789df87c gaas_run.pbs: the walltime STOP is counted from the job's sta
+[pull] 2026-12-18 12:41:23 alive; at 789df87c gaas_run.pbs: the walltime STOP is counted from the job's sta
+[pull] 2026-12-18 13:21:26 pulled 2 commit(s) -> 786912ba H-26 robomme16_x registered before training (RoboMME decision; files: scripts/gaas/gaas_queue.txt src/fastwam/fullft/config.py src/fastwam/fullft/data.py src/fastwam/fullft/tests/test_shown_rows.py src/fastwam/fullft/train.py 
+[pull] 2026-12-18 13:41:27 alive; at 786912ba H-26 robomme16_x registered before training (RoboMME decision
+[pull] 2026-12-18 14:41:30 alive; at 786912ba H-26 robomme16_x registered before training (RoboMME decision
+[pull] 2026-12-18 15:41:33 alive; at 786912ba H-26 robomme16_x registered before training (RoboMME decision
+[pull] 2026-12-18 16:41:36 alive; at 786912ba H-26 robomme16_x registered before training (RoboMME decision
+[pull] 2026-12-18 17:41:39 alive; at 786912ba H-26 robomme16_x registered before training (RoboMME decision
+[pull] 2026-12-18 18:41:42 alive; at 786912ba H-26 robomme16_x registered before training (RoboMME decision
+[pull] 2026-12-18 19:41:45 alive; at 786912ba H-26 robomme16_x registered before training (RoboMME decision
+[pull] 2026-12-18 20:41:48 alive; at 786912ba H-26 robomme16_x registered before training (RoboMME decision
+[pull] 2026-12-18 21:41:51 alive; at 786912ba H-26 robomme16_x registered before training (RoboMME decision
+[pull] 2026-12-18 22:41:55 alive; at 786912ba H-26 robomme16_x registered before training (RoboMME decision
+[pull] 2026-12-18 23:41:58 alive; at 786912ba H-26 robomme16_x registered before training (RoboMME decision
+[pull] 2026-12-19 00:42:02 alive; at 786912ba H-26 robomme16_x registered before training (RoboMME decision
+[pull] 2026-12-19 01:42:05 alive; at 786912ba H-26 robomme16_x registered before training (RoboMME decision
+[pull] 2026-12-19 01:52:06 pulled 1 commit(s) -> 143db1dd RoboMME audit v2 REGISTERED before it runs (the user's 12-19 ; files: scripts/robomme/AUDIT16_V2_REGISTERED.md scripts/robomme/robomme_audit16_v2.py scripts/robomme/robomme_checks_1219.py scripts/robomme/robomme_h100_1219.sh src/fastwam/fullft/robomme_events_v4.py src/fastwam/fullft/tests/test_robomme_events_v4.py 
+[pull] 2026-12-19 02:02:07 pulled 2 commit(s) -> e11a0da3 RoboMME Y0 record (H-23 training side; FableAnswer v34 3, 4, ; files: scripts/robomme/robomme_setup_8x5090.sh src/fastwam/fullft/config.py src/fastwam/fullft/data.py src/fastwam/fullft/history.py src/fastwam/fullft/tests/test_y0_record.py src/fastwam/fullft/train.py 
+[pull] 2026-12-19 02:12:08 pulled 4 commit(s) -> c2202921 A2 runner (H21_H22 table A; FableAnswer 7.5) and the 8-GPU 50; files: scripts/robomme/H24_ROBOMME16_REGISTERED.md scripts/robomme/robomme_8x_run.sh scripts/robomme/robomme_a2.py scripts/robomme/robomme_client.py src/fastwam/fullft/config.py src/fastwam/fullft/data.py src/fastwam/fullft/online.py src/fastwam/fullft/robomme_policy.py src/fastwam/fullft/tests/test_y0_record.py src/fastwam/fullft/train.py 
+[pull] 2026-12-19 02:32:09 pulled 1 commit(s) -> 03abb5b6 A2 reference (robomme_checks_1219.py a2ref on the H100, 12-19; files: scripts/robomme/a2_ref.json 
+[pull] 2026-12-19 02:42:10 alive; at 03abb5b6 A2 reference (robomme_checks_1219.py a2ref on the H100, 12-19
+[pull] 2026-12-19 02:52:10 pulled 1 commit(s) -> e19ebc68 audit v2 fast path (body only; to be approved by the user bef; files: scripts/robomme/robomme_audit16_v2.py 
+[pull] 2026-12-19 03:02:11 pulled 1 commit(s) -> e42f441c robomme_eval_5090.sh: DATASET (test | val, default test) and ; files: scripts/robomme/robomme_eval_5090.sh 
+[pull] 2026-12-19 03:12:12 pulled 1 commit(s) -> ebfaf4a0 robomme16_y0 queue line (H-25, the official-data model Y0): e; files: scripts/gaas/gaas_queue.txt scripts/gaas/ready/robomme16_y0 scripts/robomme/robomme16_y0_ready.py 
+[pull] 2026-12-19 03:22:13 pulled 1 commit(s) -> e5430269 8-GPU 5090 setup step 5: downloads as root inside the robomme; files: scripts/robomme/hf_fetch.py scripts/robomme/robomme_setup_8x5090.sh 
+[pull] 2026-12-19 03:32:14 pulled 1 commit(s) -> fce8622d 8-GPU 5090 setup step 5: HF_ENDPOINT from the caller (e.g. ht; files: scripts/robomme/robomme_setup_8x5090.sh 
+[pull] 2026-12-19 03:42:14 alive; at fce8622d 8-GPU 5090 setup step 5: HF_ENDPOINT from the caller (e.g. ht
+[pull] 2026-12-19 04:02:16 pulled 1 commit(s) -> ec63bc97 8-GPU 5090 downloads: HF_HUB_DISABLE_XET=1 by default (the xe; files: scripts/robomme/hf_fetch.py scripts/robomme/robomme_setup_8x5090.sh 
+[pull] 2026-12-19 04:32:17 pulled 2 commit(s) -> 2c529aeb 8-GPU 5090 stage B (FableAnswer v34 7.8, the policy side): do; files: scripts/robomme/docker/policy.Dockerfile scripts/robomme/hf_fetch.py scripts/robomme/policy_env_check.py scripts/robomme/robomme_setup_8x5090_b.sh 
+[pull] 2026-12-19 04:42:18 alive; at 2c529aeb 8-GPU 5090 stage B (FableAnswer v34 7.8, the policy side): do
+[pull] 2026-12-19 04:52:19 pulled 2 commit(s) -> 029204da policy image build: no bytecode compile (UV_COMPILE_BYTECODE=; files: scripts/robomme/docker/policy.Dockerfile scripts/robomme/eval_roots/robomme16_lite/IDENTITY.json scripts/robomme/eval_roots/robomme16_lite/NORM_STATS.json scripts/robomme/policy_env_check.py scripts/robomme/robomme_setup_8x5090_b.sh 
+[pull] 2026-12-19 05:02:20 pulled 1 commit(s) -> 5a525e05 A2 diagnostics (12-19 04:5x, after 62/90 with mostly adjacent; files: scripts/robomme/robomme_a2.py scripts/robomme/robomme_checks_1219.py 
+[pull] 2026-12-19 05:12:21 pulled 1 commit(s) -> d5e5f2de A2 against the unrounded reference: scripts/robomme/a2_ref_ex; files: scripts/robomme/a2_ref_exact.json scripts/robomme/robomme_8x_run.sh 
+[pull] 2026-12-19 05:32:23 pulled 1 commit(s) -> 38eb07dc 8-GPU 5090 autopilot (the user 05:20: automate): robomme_8x_a; files: scripts/memory_v2/jobs/queue5_tasks.yaml scripts/robomme/q8x.txt scripts/robomme/robomme_8x_autopilot.sh scripts/robomme/robomme_8x_eval.sh scripts/robomme/robomme_8x_fetch.sh 
+[pull] 2026-12-19 05:42:23 pulled 4 commit(s) -> 2766be63 autopilot: children run with the lock fd closed (sleep, condi; files: scripts/fullft/results_push.sh scripts/robomme/q8x.txt scripts/robomme/robomme_8x_autopilot.sh 
+[pull] 2026-12-19 05:42:23 alive; at 2766be63 autopilot: children run with the lock fd closed (sleep, condi
+[pull] 2026-12-19 06:42:26 alive; at 2766be63 autopilot: children run with the lock fd closed (sleep, condi
+[pull] 2026-12-19 07:12:28 pulled 1 commit(s) -> 32abfa55 patrol 07:0x: 3(b) without the cache relay -- dense_robomme_v; files: scripts/memory_v2/jobs/queue5_tasks.yaml scripts/robomme/q8x.txt scripts/robomme/robomme_8x_fetch.sh scripts/robomme/x8_v1_lite.sh 
+[pull] 2026-12-19 07:42:30 alive; at 32abfa55 patrol 07:0x: 3(b) without the cache relay -- dense_robomme_v
+[pull] 2026-12-19 08:42:33 alive; at 32abfa55 patrol 07:0x: 3(b) without the cache relay -- dense_robomme_v
+[pull] 2026-12-19 09:42:36 alive; at 32abfa55 patrol 07:0x: 3(b) without the cache relay -- dense_robomme_v
+[pull] 2026-12-19 10:02:37 pulled 1 commit(s) -> 11976c03 patrol 10:0x: x8_v1_lite.sh writes inside the policy image (o; files: scripts/robomme/q8x.txt scripts/robomme/x8_v1_lite.sh 
+[pull] 2026-12-19 10:12:38 pulled 1 commit(s) -> 913add49 item 3(a) without new jobs: the policy server fingerprints ea; files: scripts/fullft/results_push.sh scripts/memory_v2/jobs/queue5_tasks.yaml scripts/robomme/closed_loop_digest.py src/fastwam/fullft/robomme_policy.py src/fastwam/fullft/tests/test_frame0.py 
+[pull] 2026-12-19 10:42:39 alive; at 913add49 item 3(a) without new jobs: the policy server fingerprints ea
+[pull] 2026-12-19 11:42:42 alive; at 913add49 item 3(a) without new jobs: the policy server fingerprints ea
+[pull] 2026-12-19 12:42:45 alive; at 913add49 item 3(a) without new jobs: the policy server fingerprints ea
+[pull] 2026-12-19 13:02:47 pulled 1 commit(s) -> 03d8f06e patrol 13:0x: robomme_8x_eval.sh makes its run folder inside ; files: scripts/robomme/q8x.txt scripts/robomme/robomme_8x_eval.sh 
+[pull] 2026-12-19 13:42:49 alive; at 03d8f06e patrol 13:0x: robomme_8x_eval.sh makes its run folder inside 
+[pull] 2026-12-19 14:42:52 alive; at 03d8f06e patrol 13:0x: robomme_8x_eval.sh makes its run folder inside 
+[pull] 2026-12-19 15:42:55 alive; at 03d8f06e patrol 13:0x: robomme_8x_eval.sh makes its run folder inside 
+[pull] 2026-12-19 16:42:58 alive; at 03d8f06e patrol 13:0x: robomme_8x_eval.sh makes its run folder inside 
+[pull] 2026-12-19 17:43:01 alive; at 03d8f06e patrol 13:0x: robomme_8x_eval.sh makes its run folder inside 
+[pull] 2026-12-19 18:43:04 alive; at 03d8f06e patrol 13:0x: robomme_8x_eval.sh makes its run folder inside 
+[pull] 2026-12-19 19:43:07 alive; at 03d8f06e patrol 13:0x: robomme_8x_eval.sh makes its run folder inside 
+[pull] 2026-12-19 20:43:10 alive; at 03d8f06e patrol 13:0x: robomme_8x_eval.sh makes its run folder inside 

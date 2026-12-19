@@ -1,0 +1,80 @@
+== ROBOMME16_POST, copied 2026-12-17 21:07:59 from gpu5090:/root/robomme_gen16_post.log
+Traceback (most recent call last):
+  File "/workspace/FastWAM-memory2/scripts/robomme/robomme_encode.py", line 292, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/FastWAM-memory2/scripts/robomme/robomme_encode.py", line 273, in main
+    e = encode_episode(enc, convert, r, rule, args.batch, text_cache)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/FastWAM-memory2/scripts/robomme/robomme_encode.py", line 192, in encode_episode
+    video.append(enc.clips(torch.stack(clips)))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 121, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/FastWAM-memory2/scripts/robomme/robomme_encode.py", line 111, in clips
+    return self.vae.model.encode(clips.to(self.device, torch.bfloat16), self.vae.scale).detach().cpu()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: unspecified launch failure
+Search for `cudaErrorLaunchFailure' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+[robomme-gen16-post] 2026-12-17 19:45:04 FAILED: encode lane GPU 0 stopped at ButtonUnmask (log /root/robomme16_gen/logs/encode_ButtonUnmask.log)
+[robomme-gen16-post] 2026-12-17 20:47:12 start encode on gpu5090; code f1062383 rob; 14 tasks, 5600 episodes; 906 GB free on /dev/nvme0n1p2 /
+[robomme-gen16-post] 2026-12-17 20:47:12 tasks: full_a: ButtonUnmask PatternLock StopCube VideoPlaceButton VideoPlaceOrder VideoRepick VideoUnmask | full_b: ButtonUnmaskSwap InsertPeg MoveCube PickHighlight RouteStick SwingXtimes VideoUnmaskSwap
+[robomme-gen16-post] 2026-12-17 20:47:12 disk for encode: about 585 GB (0.095 GB per episode, +10 %), 1 GB already written, 906 GB free
+[robomme-gen16-post] 2026-12-17 20:47:13 encoder: a sibling container of mwam5090's image nvcr.io/nvidia/pytorch:25.11-py3 (--volumes-from mwam5090 -v /root/robomme16_gen:/root/robomme16_gen)
+[robomme-gen16-post] 2026-12-17 20:47:13 encode: one task at a time on GPU 1 (the 5090 rule: one GPU task at a time), a 20-min rest after each; order: ButtonUnmask PatternLock StopCube VideoPlaceButton VideoPlaceOrder VideoRepick VideoUnmask ButtonUnmaskSwap InsertPeg MoveCube PickHighlight RouteStick SwingXtimes VideoUnmaskSwap
+[robomme-gen16-post] 2026-12-17 20:47:13 encode ButtonUnmask on GPU 1: start (5 done before)
+[encode] ButtonUnmask/episode_0001045: 223 frames; 46/400 episodes; 20.7 frames/s; 8.7 min
+[encode] ButtonUnmask/episode_0001046: 237 frames; 47/400 episodes; 20.7 frames/s; 8.9 min
+[encode] ButtonUnmask/episode_0001047: 378 frames; 48/400 episodes; 20.7 frames/s; 9.2 min
+[encode] ButtonUnmask/episode_0001048: 231 frames; 49/400 episodes; 20.7 frames/s; 9.4 min
+[encode] ButtonUnmask/episode_0001049: 226 frames; 50/400 episodes; 20.7 frames/s; 9.5 min
+[encode] ButtonUnmask/episode_0001050: 208 frames; 51/400 episodes; 20.7 frames/s; 9.7 min
+[encode] ButtonUnmask/episode_0001051: 372 frames; 52/400 episodes; 20.7 frames/s; 10.0 min
+[encode] ButtonUnmask/episode_0001052: 223 frames; 53/400 episodes; 20.7 frames/s; 10.2 min
+Traceback (most recent call last):
+  File "/workspace/FastWAM-memory2/scripts/robomme/robomme_encode.py", line 292, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/FastWAM-memory2/scripts/robomme/robomme_encode.py", line 273, in main
+    e = encode_episode(enc, convert, r, rule, args.batch, text_cache)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/FastWAM-memory2/scripts/robomme/robomme_encode.py", line 183, in encode_episode
+    latent = torch.cat([enc.frames(images[i:i + batch]) for i in range(0, n, batch)])
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 121, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/FastWAM-memory2/scripts/robomme/robomme_encode.py", line 106, in frames
+    return encode_latent(self.vae, images.to(self.device)).cpu()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: unspecified launch failure
+Search for `cudaErrorLaunchFailure' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+[robomme-gen16-post] 2026-12-17 20:59:14 FAILED: encode ButtonUnmask stopped and only 1 GPU(s) are listed: a GPU dropped (gpu_drop_5090.sh save -> reboot -> up, then rerun STEP=encode)
+== per task: generated kept | converted episodes | encoded episodes
+ButtonUnmask 400 | 400 | 53
+PatternLock 400 | 400 | 0
+StopCube 400 | 400 | 0
+VideoPlaceButton 400 | 400 | 0
+VideoPlaceOrder 400 | 400 | 0
+VideoRepick 400 | 400 | 0
+VideoUnmask 400 | 400 | 0
+ButtonUnmaskSwap 400 | 400 | 7
+InsertPeg 400 | 400 | 0
+MoveCube 400 | 400 | 0
+PickHighlight 400 | 400 | 0
+RouteStick 400 | 400 | 0
+SwingXtimes 400 | 400 | 0
+VideoUnmaskSwap 400 | 400 | 0
+== disk
+/dev/nvme0n1p2  3.6T  2.6T  904G  75% /
+633G	/root/robomme16_gen/convert_v4
+2.4G	/root/robomme16_gen/dense

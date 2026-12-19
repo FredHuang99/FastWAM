@@ -1,0 +1,96 @@
+[13b] 2026-11-30 06:54:13 start; checkout 7d63c26 pool5: comment time = actual time (14:27); GPU 1
+[fetch] 2026-11-30 06:54:18 obs_cf800_e5 already here and checked
+[13b] 2026-11-30 06:54:18 obs_cf800_e5 split val window wait
+[probe] obs_cf800 split val; 5 demos with a grasp; first close at frame median 116 (min 113, max 117) of length median 149; a 48-frame choice window = 32.3 % of the training anchors
+[probe] motion onset (5 % of the way to the grasp pose) at frame median 71 (min 71, max 72); window [8, m - 25]
+wait  : 100 anchors; action loss true 0.00111, frame-0 swapped 0.00162 (+45.7 %, higher at 63/100), no history 0.00146 (+31.8 %)
+late  : 15 anchors; action loss true 0.00170, frame-0 swapped 0.00169 (-0.4 %, higher at 7/15), no history 0.00490 (+188.9 %)
+OBS PROBE obs_cf800: frame 0 IS used before the arm moves (>= 2 %)
+-> /workspace/FastWAM-memory2/outputs/fullft/align/OBS_PROBE_obs_cf800_wait_val.json
+[13b] 2026-11-30 06:55:10 obs_cf800_e5 split val window onset
+[probe] obs_cf800 split val; 5 demos with a grasp; first close at frame median 116 (min 113, max 117) of length median 149; a 48-frame choice window = 32.3 % of the training anchors
+[probe] motion onset (5 % of the way to the grasp pose) at frame median 71 (min 71, max 72); window [m - 24, m + 8]
+onset : 100 anchors; action loss true 0.08400, frame-0 swapped 0.08246 (-1.8 %, higher at 65/100), no history 0.07306 (-13.0 %)
+late  : 15 anchors; action loss true 0.00170, frame-0 swapped 0.00169 (-0.4 %, higher at 7/15), no history 0.00490 (+189.0 %)
+OBS PROBE obs_cf800: frame 0 is NOT used at the motion onset (< 2 %)
+-> /workspace/FastWAM-memory2/outputs/fullft/align/OBS_PROBE_obs_cf800_onset_val.json
+[13b] 2026-11-30 06:56:04 obs_cf800_e5 split train window wait
+[probe] obs_cf800 split train; 800 demos with a grasp; first close at frame median 116.0 (min 112, max 124) of length median 149.0; a 48-frame choice window = 32.1 % of the training anchors
+[probe] motion onset (5 % of the way to the grasp pose) at frame median 71.0 (min 71, max 73); window [8, m - 25]
+  return F.linear(input, self.weight, self.bias)
+Traceback (most recent call last):
+  File "/workspace/FastWAM-memory2/scripts/fullft/obs_probe.py", line 259, in <module>
+    main()
+  File "/workspace/FastWAM-memory2/scripts/fullft/obs_probe.py", line 214, in main
+    _, asw = model.loss(swapped, noise, model.history(swapped), aux=aux_s)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/FastWAM-memory2/src/fastwam/fullft/model.py", line 396, in loss
+    xv, xa = self._joint_layer(*args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/FastWAM-memory2/src/fastwam/fullft/model.py", line 349, in _joint_layer
+    xv = self.mot._apply_expert_post_block_tensor(block=vb, residual_x=rv, mixed_attn_out=o[:, :n], gate_msa=gv,
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/FastWAM-memory2/src/fastwam/models/wan22/mot.py", line 143, in _apply_expert_post_block_tensor
+    x = x + block.cross_attn(
+            ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1777, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1788, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/FastWAM-memory2/src/fastwam/models/wan22/wan_video_dit.py", line 216, in forward
+    k = self.norm_k(self.k(ctx))
+                    ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1777, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1788, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: unspecified launch failure
+Search for `cudaErrorLaunchFailure' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+[13b] obs_cf800_e5 split train window wait: probe FAILED (exit code 1)
+[13b] 2026-11-30 06:59:02 obs_cf800_e5 split train window onset
+Traceback (most recent call last):
+  File "/workspace/FastWAM-memory2/scripts/fullft/obs_probe.py", line 259, in <module>
+    main()
+  File "/workspace/FastWAM-memory2/scripts/fullft/obs_probe.py", line 122, in main
+    model, cfg, _ = load_export(args.export, device)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/FastWAM-memory2/src/fastwam/fullft/online.py", line 49, in load_export
+    model.to(device=device, dtype=torch.bfloat16).eval()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1373, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/workspace/FastWAM-memory2/src/fastwam/models/wan22/wan_video_dit.py", line 401, in _apply
+    result = super()._apply(fn)
+             ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 961, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1359, in convert
+    return t.to(
+           ^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py", line 411, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: CUDA unknown error - this may be due to an incorrectly set up environment, e.g. changing env variable CUDA_VISIBLE_DEVICES after program start. Setting the available devices to be zero.
+[13b] obs_cf800_e5 split train window onset: probe FAILED (exit code 1)
+[13b] 2026-11-30 06:59:19 CARD 13B done
+[13b] 2026-11-30 06:59:19 finished, exit code 1; log /workspace/FastWAM-memory2/outputs/fullft/CARD13B_5090_20261130_0654.txt

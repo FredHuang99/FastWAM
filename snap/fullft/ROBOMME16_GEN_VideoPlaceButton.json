@@ -1,0 +1,26 @@
+{
+ "task": "VideoPlaceButton",
+ "kept": 400,
+ "tries": 437,
+ "expert_success_rate": 0.9153,
+ "episodes": [
+  1000,
+  1399
+ ],
+ "seeds": [
+  7800000,
+  7839900
+ ],
+ "difficulty": {
+  "easy": 200,
+  "medium": 100,
+  "hard": 100
+ },
+ "minutes_of_attempts": 378.5,
+ "errors": [
+  "SceneGenerationError: Target 3 sampling failed: spawn_random_target: Region crowded or constraints too tight, no feasible position found. Try: increase region/decrease target/decrease min_gap.",
+  "SceneGenerationError: Target 4 sampling failed: spawn_random_target: Region crowded or constraints too tight, no feasible position found. Try: increase region/decrease target/decrease min_gap."
+ ],
+ "merged": "/root/robomme16_gen/full_a/data/record_dataset_VideoPlaceButton.h5",
+ "merged_as": "external links"
+}

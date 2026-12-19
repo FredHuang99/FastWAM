@@ -1,0 +1,26 @@
+{
+ "task": "ButtonUnmaskSwap",
+ "kept": 400,
+ "tries": 404,
+ "expert_success_rate": 0.9901,
+ "episodes": [
+  1000,
+  1399
+ ],
+ "seeds": [
+  7500000,
+  7539900
+ ],
+ "difficulty": {
+  "easy": 200,
+  "medium": 100,
+  "hard": 100
+ },
+ "minutes_of_attempts": 257.9,
+ "errors": [
+  "IndexError: index 2 is out of bounds for dimension 0 with size 2",
+  "IndexError: list index out of range"
+ ],
+ "merged": "/root/robomme16_gen/full_b/data/record_dataset_ButtonUnmaskSwap.h5",
+ "merged_as": "external links"
+}

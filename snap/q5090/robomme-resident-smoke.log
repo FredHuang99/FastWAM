@@ -1,0 +1,11 @@
+[robomme-eval] 2026-12-01 20:57:32 checkout e7a9eee Disk forecast: a run that is training but has not wr; GPU 1
+[robomme-eval] 2026-12-01 20:57:42 resident client is up
+[robomme-eval] 2026-12-01 20:57:42 job {"task": "PickXtimes", "dataset": "test", "episodes": [0], "max_steps": 200, "label": "resident_smoke_base"}; export outputs/robomme/base_export/export_e0.pt
+[robomme-policy] outputs/robomme/base_export/export_e0.pt: history ar, action dim 7, steps 10, execute 8, norm e791b810e9af4ab1
+[robomme-policy] 2026-12-01 12:58:32 listening on 127.0.0.1:47613
+[robomme-policy] 2026-12-01 12:58:42 client connected
+[robomme-policy] text for 'pick up the green cube and place it on the target, repeating this action three times, then press the button to stop': cache PickXtimes_episode_0000009
+[robomme-policy] 2026-12-01 12:58:52 PickXtimes episode 0: max_steps after 200 steps (7.0 s)
+[robomme-policy] SUMMARY {"task": "PickXtimes", "dataset": "test", "episodes": 1, "success": 0, "errors": 0, "status": {"max_steps": 1}, "max_steps": 200, "label": "resident_smoke_base"}
+[robomme-policy] 2026-12-01 12:58:52 close
+[robomme-eval] 2026-12-01 20:58:53 SUMMARY {"task":"PickXtimes","dataset":"test","episodes":1,"success":0,"errors":0,"status":{"max_steps":1},"max_steps":200,"label":"resident_smoke_base"}
