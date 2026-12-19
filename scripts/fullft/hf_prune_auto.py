@@ -10,7 +10,7 @@ exports/<run>_<tag>/ of hhyfred/memwam-fullft is deleted only when ALL hold:
   3 evaluated on the A40: at least one queue5 task uses that checkpoint, and every such task not on hold is done
   4 the relay copy is older than 24 h (the 5090's early looks / probes fetch new exports from the relay); measured
     by the A40 copy's mtime (11-28: a history squash resets the relay's commit dates)
-  5 (12-02, stricter only) not named in any line of scripts/fullft/q5090.txt: the 5090 was down from 12-01 23:14 to at
+  5 (12-02, stricter only; OFF since 12-19 22:39 with the user's OK, PRUNE_GUARD5=1 turns it back on) not named in any line of scripts/fullft/q5090.txt: the 5090 was down from 12-01 23:14 to at
     least 12-03, so its early looks / probes on new exports had not run; an export a 5090 line names is kept
 Oldest first, until the projected usage is at most STOP (80 %; 50 % since 12-18). One commit, then super_squash_history (the quota reflects it
 within 36 h; an export deleted once is never counted again). Writes outputs/fullft/HF_PRUNE_AUTO.json.
@@ -29,6 +29,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import time
 from pathlib import Path
@@ -72,7 +73,12 @@ def last_exports() -> dict:
 
 
 def named_by_5090() -> str:
-    """The non-comment text of scripts/fullft/q5090.txt (guard 5: an export named there is kept)."""
+    """The non-comment text of scripts/fullft/q5090.txt (guard 5: an export named there is kept).
+    12-19 22:39: OFF unless PRUNE_GUARD5=1. User 16:23: the dual 5090 gets no more tasks (q5090 stays paused), so guard 5
+    only blocked; to the 22:00 question (drop guard 5, back to the 11-27 / 12-03 rule, ~100 GB on the relay) the user
+    answered "我同意你推荐删除的东西". Guards 1-4 unchanged."""
+    if os.environ.get("PRUNE_GUARD5", "0") != "1":
+        return ""
     p = R / "scripts/fullft/q5090.txt"
     if not p.exists():
         return ""
