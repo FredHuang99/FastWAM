@@ -1,0 +1,38 @@
+
+[queue5] 2026-12-04 17:55:36 $ bash -c cd /workspace/FastWAM-memory2 && D=outputs/fullft/bank_blocks_ranking_try_a40 && C=outputs/memory_v2/closed_loop && mkdir -p $D && until /opt/hf-tools/bin/python scripts/memory_v2/migrate/relay.py get --prefix diag/bank_blocks_ranking_try_a40 --out $D && [ -s $D/bank_blocks_ranking_try_a40.tgz.sha256 ]; do echo "waiting for diag/bank_blocks_ranking_try_a40 $(date '+%F %T')"; sleep 300; done && (cd $D && sha256sum -c bank_blocks_ranking_try_a40.tgz.sha256) && if [ -d $C/scenes_seed42_n100_blocks_ranking_try ]; then mkdir -p $D/x && tar xzf $D/bank_blocks_ranking_try_a40.tgz -C $D/x && diff -r -q $D/x/scenes_seed42_n100_blocks_ranking_try $C/scenes_seed42_n100_blocks_ranking_try; else tar xzf $D/bank_blocks_ranking_try_a40.tgz -C $C; fi && bash scripts/fullft/a40_prep_task.sh blocks_ranking_try
+Traceback (most recent call last):
+  File "/opt/hf-tools/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 866, in hf_raise_for_status
+    response.raise_for_status()
+  File "/opt/hf-tools/lib/python3.12/site-packages/httpx2/_models.py", line 827, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx2.HTTPStatusError: Client error '404 Not Found' for url 'https://huggingface.co/api/models/hhyfred/memwam-diag-v1/tree/main/diag%2Fbank_blocks_ranking_try_a40?recursive=true&expand=false'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/migration/raid_runtime_v1/payload/memory2/scripts/memory_v2/migrate/relay.py", line 81, in <module>
+    main()
+  File "/migration/raid_runtime_v1/payload/memory2/scripts/memory_v2/migrate/relay.py", line 49, in main
+    names = [x.path for x in api.list_repo_tree(args.repo, path_in_repo=prefix, repo_type="model", recursive=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hf-tools/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 3969, in list_repo_tree
+    for path_info in paginate(path=tree_url, headers=headers, params={"recursive": recursive, "expand": expand}):
+  File "/opt/hf-tools/lib/python3.12/site-packages/huggingface_hub/utils/_pagination.py", line 36, in paginate
+    hf_raise_for_status(r)
+  File "/opt/hf-tools/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 886, in hf_raise_for_status
+    raise _format(RemoteEntryNotFoundError, message, response, repo_type=repo_type, repo_id=repo_id) from e
+huggingface_hub.errors.RemoteEntryNotFoundError: 404 Client Error. (Request ID: Root=1-6b128e1a-66440a2160118dd22b907c00;210f7f34-f8b4-4a70-8058-584ec99e04bc)
+
+Entry Not Found for url: https://huggingface.co/api/models/hhyfred/memwam-diag-v1/tree/main/diag%2Fbank_blocks_ranking_try_a40?recursive=true&expand=false.
+diag/bank_blocks_ranking_try_a40 does not exist on "main"
+waiting for diag/bank_blocks_ranking_try_a40 2026-12-04 09:55:38
+[relay] get hhyfred/memwam-diag-v1/diag/bank_blocks_ranking_try_a40/bank_blocks_ranking_try_a40.tgz -> outputs/fullft/bank_blocks_ranking_try_a40/bank_blocks_ranking_try_a40.tgz (17166 bytes)
+[relay] get hhyfred/memwam-diag-v1/diag/bank_blocks_ranking_try_a40/bank_blocks_ranking_try_a40.tgz.sha256 -> outputs/fullft/bank_blocks_ranking_try_a40/bank_blocks_ranking_try_a40.tgz.sha256 (98 bytes)
+bank_blocks_ranking_try_a40.tgz: OK
+[prep] 2026-12-04 10:00:43 blocks_ranking_try; disk: /dev/nvme1n1p1  7.0T  6.1T  554G  92% /migration
+blocks_ranking_try: outputs/memory_v2/closed_loop/scenes_seed42_n100_blocks_ranking_try/blocks_ranking_try.json complete (100 scenes, next seed 4300101)
+[text] blocks_ranking_try: 'There is a button and three colored cubes arranged in a random row on the table. Each time the cubes are rearranged, the arm presses the button until the arrangement is successful.' -> cache/blocks_ranking_try_episode_0000000/encodings.pt (182 MiB; 50 training episodes share the instruction)
+[text] blocks_ranking_try: 2 files checked against dense_blocks_ranking_try_v1/RELAY_MANIFEST.json (sha256); marker .text_only
+[text] blocks_ranking_try: 'There is a button and three colored cubes arranged in a random row on the table. Each time the cubes are rearranged, the arm presses the button until the arrangement is successful.' -> cache/blocks_ranking_try_episode_0000000/encodings.pt (50 training episodes share it); fingerprint fb87cfdef741
+[prep] 2026-12-04 10:01:30 blocks_ranking_try ready

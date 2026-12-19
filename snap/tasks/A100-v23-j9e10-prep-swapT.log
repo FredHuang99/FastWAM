@@ -1,0 +1,11 @@
+
+[queue5] 2026-12-04 17:55:36 $ bash -c cd /workspace/FastWAM-memory2 && D=outputs/fullft/bank_swap_T_a40 && C=outputs/memory_v2/closed_loop && mkdir -p $D && until /opt/hf-tools/bin/python scripts/memory_v2/migrate/relay.py get --prefix diag/bank_swap_T_a40 --out $D && [ -s $D/bank_swap_T_a40.tgz.sha256 ]; do echo "waiting for diag/bank_swap_T_a40 $(date '+%F %T')"; sleep 300; done && (cd $D && sha256sum -c bank_swap_T_a40.tgz.sha256) && if [ -d $C/scenes_seed42_n100_swap_T ]; then mkdir -p $D/x && tar xzf $D/bank_swap_T_a40.tgz -C $D/x && diff -r -q $D/x/scenes_seed42_n100_swap_T $C/scenes_seed42_n100_swap_T; else tar xzf $D/bank_swap_T_a40.tgz -C $C; fi && bash scripts/fullft/a40_prep_task.sh swap_T
+[relay] get hhyfred/memwam-diag-v1/diag/bank_swap_T_a40/bank_swap_T_a40.tgz -> outputs/fullft/bank_swap_T_a40/bank_swap_T_a40.tgz (17125 bytes)
+[relay] get hhyfred/memwam-diag-v1/diag/bank_swap_T_a40/bank_swap_T_a40.tgz.sha256 -> outputs/fullft/bank_swap_T_a40/bank_swap_T_a40.tgz.sha256 (86 bytes)
+bank_swap_T_a40.tgz: OK
+[prep] 2026-12-04 09:55:41 swap_T; disk: /dev/nvme1n1p1  7.0T  6.1T  554G  92% /migration
+swap_T: outputs/memory_v2/closed_loop/scenes_seed42_n100_swap_T/swap_T.json complete (100 scenes, next seed 4300108)
+[text] swap_T: 'Swap the poses of the two T-blocks, including both position and orientation.' -> cache/swap_T_episode_0000000/encodings.pt (62 MiB; 50 training episodes share the instruction)
+[text] swap_T: 2 files checked against dense_swap_T_v1/RELAY_MANIFEST.json (sha256); marker .text_only
+[text] swap_T: 'Swap the poses of the two T-blocks, including both position and orientation.' -> cache/swap_T_episode_0000000/encodings.pt (50 training episodes share it); fingerprint 0e5f5bc1105d
+[prep] 2026-12-04 09:55:47 swap_T ready
