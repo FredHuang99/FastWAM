@@ -1,0 +1,11 @@
+[fetch] disk before: /dev/sdb1       7.3T  4.6T  2.8T  63% /workspace/FastWAM-memory2
+[fetch] 2026-12-18 21:40:52 fetching robomme_g400_arprop_e5 (attempt 1)
+[relay] get hhyfred/memwam-fullft/exports/robomme_g400_arprop_e5/export_e5.pt -> /workspace/FastWAM-memory2/outputs/fullft/exports/robomme_g400_arprop_e5/export_e5.pt (12042378249 bytes)
+[relay] get hhyfred/memwam-fullft/exports/robomme_g400_arprop_e5/export_e5.pt.sha256 -> /workspace/FastWAM-memory2/outputs/fullft/exports/robomme_g400_arprop_e5/export_e5.pt.sha256 (79 bytes)
+export_e5.pt: OK
+total 19498944
+drwxr-xr-x 2 root root          53 Dec 18 21:46 .
+drwxr-xr-x 3 root root          44 Dec 18 21:27 ..
+-rw-r--r-- 1 root root 12042378249 Dec 18 21:46 export_e5.pt
+-rw-r--r-- 1 root root          79 Dec 18 21:46 export_e5.pt.sha256
+[8x-fetch] 2026-12-19 05:46:44 export robomme_g400_arprop_e5: rc 0, 354 s, 12042378249 bytes

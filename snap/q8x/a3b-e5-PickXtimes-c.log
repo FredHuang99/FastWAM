@@ -1,0 +1,11 @@
+[8x-eval] 2026-12-19 13:12:08 x8_robomme_g400_arprop_e5_PickXtimes: 50 episodes to run (PickXtimes test; export outputs/fullft/exports/robomme_g400_arprop_e5/export_e5.pt; root outputs/eval_roots/robomme_v1_lite)
+[8x-eval] 2026-12-19 13:15:12 GPU 1, port 47701; code 03d8f06 patrol 13:0x: robomme_8x_eval.sh makes its run folde
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme_g400_arprop_e5/export_e5.pt: history arprop, action dim 7, steps 10, execute 8, norm e791b810e9af4ab1
+[robomme-policy] 2026-12-19 05:16:51 listening on 127.0.0.1:47701
+[8x-eval] 2026-12-19 13:16:52 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-19 05:46:09 PickXtimes episode 48: success after 529 steps (37.5 s)
+[robomme-client] 2026-12-19 05:46:21 PickXtimes episode 49: fail after 164 steps (11.7 s)
+[robomme-client] DONE {"task": "PickXtimes", "dataset": "test", "episodes": 50, "success": 40, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 40, "errors": 0, "missing": []}
+[8x-eval] 2026-12-19 13:46:22 client exit 0; every requested episode has a row
