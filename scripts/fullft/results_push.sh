@@ -218,6 +218,9 @@ h100_part() {  # 12-02 14:4x: the H100 queue left GPU 2 idle for ~45 min (12-02 
   # (rearr_pw_h100_wa19) next in h100_queue.txt; why a line does not start, read-only: the markers its condition reads,
   # freezes / claims / QUEUE_GPU files, and each unfinished line's condition exit code (the same test the queue runs).
   local S=$1 f run sets cond rc
+  # 12-20 05:0x: the three newest relay put logs of the RoboMME16 relay (a failing put retried every 5 min, cause unseen)
+  for f in $(ls -t /mnt/hf/robomme16/logs/relay_put_*.log 2>/dev/null | head -n 3); do
+    tail -n 60 "$f" | tail -c 20000 > $S/logs/$(basename "$f"); done
   {
     echo "h100 queue state $(date '+%F %T') (container clock)"
     for f in $OUT/READY_rearr_v3c $OUT/events/events_rearrange_blocks_v3c.json \

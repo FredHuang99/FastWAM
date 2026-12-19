@@ -15,6 +15,8 @@
 #   docker exec mwam-h100n cat /workspace/FastWAM-memory2/scripts/robomme/robomme_relay_h100.sh > ~/robomme_relay_h100.sh && nohup bash ~/robomme_relay_h100.sh > ~/robomme_relay_h100.log 2>&1 &
 #   tail -n 20 ~/robomme_relay_h100.log
 set -u
+# 12-20 05:0x: a failed put no longer ends the round (VideoRepick's rest failed every 5 min from 03:48 and starved
+# InsertPeg / SwingXtimes behind it): the next root is tried; a round where every put failed sleeps 10 min.
 C=mwam-h100n
 R=/workspace/FastWAM-memory2
 V=${V:-/mnt/hf/robomme16}
@@ -113,8 +115,7 @@ while [ $(( $(date +%s) - T0 )) -lt $(( HOURS * 3600 )) ]; do
       encoded off $t || continue
       normed $d || { say "official $t: normalise with the pool"; norm_apply $d norm_off_$t.log || { say "official $t: normalisation FAILED (log $V/logs/norm_off_$t.log)"; continue; }; }
       say "official $t: put $n ($(X "du -sh $d | cut -f1"))"
-      if put $d $n; then say "official $t: on the relay"; else say "official $t: put failed (log relay_put_$n.log); next round"; fi
-      did=1; break
+      if put $d $n; then say "official $t: on the relay"; did=1; break; else say "official $t: put failed (log relay_put_$n.log); try the next root"; fi
     done
     if [ $did = 0 ]; then
       for t in $GEN; do
@@ -123,8 +124,7 @@ while [ $(( $(date +%s) - T0 )) -lt $(( HOURS * 3600 )) ]; do
         if encoded gen $t; then stage=all; elif encoded g200 $t; then stage=first; else continue; fi
         normed $d || { say "generated $t: normalise with the pool"; norm_apply $d norm_g16_$t.log || { say "generated $t: normalisation FAILED"; continue; }; }
         say "generated $t: put $n ($stage, $(rows $d) episodes, $(X "du -sh $d | cut -f1"))"
-        if put $d $n; then say "generated $t: on the relay"; else say "generated $t: put failed; next round"; fi
-        did=1; break
+        if put $d $n; then say "generated $t: on the relay"; did=1; break; else say "generated $t: put failed (log relay_put_$n.log); try the next root"; fi
       done
     fi
     if [ $did = 0 ]; then
@@ -136,8 +136,7 @@ while [ $(( $(date +%s) - T0 )) -lt $(( HOURS * 3600 )) ]; do
         [ "$(X "python3 -c \"import json; print(len(json.load(open('$d/.relayed_$n.json'))['files']))\"")" -lt "$(X "find $d -type f ! -name '.*' | wc -l")" ] || { X "cp $d/.relayed_$n.json $d/.relayed_${n}__rest.json"; continue; }
         normed $d || { say "generated $t: normalise the rest with the pool"; norm_apply $d norm_g16_$t.log || { say "generated $t: normalisation FAILED"; continue; }; }
         say "generated $t: put ${n}__rest (only the files the new H200 does not have)"
-        if put $d ${n}__rest $d/.relayed_$n.json; then say "generated $t: rest on the relay"; else say "generated $t: put failed; next round"; fi
-        did=1; break
+        if put $d ${n}__rest $d/.relayed_$n.json; then say "generated $t: rest on the relay"; did=1; break; else say "generated $t: rest put failed (log relay_put_${n}__rest.log); try the next root"; fi
       done
     fi
     # all up?
