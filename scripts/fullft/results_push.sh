@@ -262,6 +262,7 @@ x8_part() {     # 12-19 05:4x (Opus; the user 05:31 "把这台机器加入巡检
     [ -f $d/episodes.jsonl ] && tail -c 300000 $d/episodes.jsonl > $f/episodes.jsonl
     tail -n 40 $d/policy.log 2>/dev/null | tail -c 20000 > $f/policy.log
     grep -a "text for" $d/policy.log 2>/dev/null | head -n 60 > $f/text_lines.txt
+    python3 $R/scripts/robomme/closed_loop_digest.py $d $f/digest.json > /dev/null 2>&1   # 12-19: rows, frame0, record lengths
     tail -n 30 $d/client.log 2>/dev/null | tail -c 20000 > $f/client.log
   done
   docker ps --format '{{.Names}} {{.Image}} {{.RunningFor}} {{.Status}}' > $S/x8/docker_ps.txt 2>/dev/null

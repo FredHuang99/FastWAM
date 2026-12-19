@@ -114,6 +114,21 @@ class Norm:
         return a
 
 
+def frame_fingerprint(img) -> dict:
+    """12-19 (FableAnswer v34 2.6 item 3(a): the first frame's picture on two machines): one camera's uint8 image [H, W, 3]
+    -> its shape, sha256, per-channel mean / std and an 8 x 8 average-pooled thumbnail (uint8, base64), so two machines'
+    pictures of the same episode can be compared without moving the images."""
+    import base64
+    import numpy as np
+    a = np.ascontiguousarray(np.asarray(img, dtype=np.uint8))
+    h, w = (a.shape[0] // 8) * 8, (a.shape[1] // 8) * 8
+    thumb = a[:h, :w].reshape(h // 8, 8, w // 8, 8, -1).mean(axis=(1, 3)).round().astype(np.uint8)
+    f = a.reshape(-1, a.shape[-1]).astype(np.float64)
+    return {"shape": list(a.shape), "sha256": hashlib.sha256(a.tobytes()).hexdigest(),
+            "mean": [round(float(x), 3) for x in f.mean(0)], "std": [round(float(x), 3) for x in f.std(0)],
+            "thumb_shape": list(thumb.shape), "thumb_b64": base64.b64encode(thumb.tobytes()).decode()}
+
+
 def noise_for(episode: int, frame: int, action_dim: int, salt: str = "") -> torch.Tensor:
     key = f"robomme-closed-loop|{int(episode)}|{int(frame)}" + (f"|{salt}" if salt else "")
     seed = int(hashlib.sha256(key.encode()).hexdigest()[:15], 16)
@@ -200,6 +215,7 @@ class RoboMMEPolicy:
         self.text = None
         self.decisions = 0
         self.seen_upto = -1
+        self._frame0_done = False                      # 12-19 item 3(a): the episode's own first frame, fingerprinted once
         self.prop: Dict[int, "np.ndarray"] = {}         # frame -> raw eef (6) + gripper widths (2), whole episode
         self.stream = None
         self.v41, self.v41_events = None, []            # 12-19 Y0: rule v4.1 online (data.events_rule)
@@ -239,6 +255,16 @@ class RoboMMEPolicy:
         for f, front, wrist in frames:
             j = int(f["frame"])
             eef, grip = np.asarray(f["eef"], np.float64), np.asarray(f["grip"], np.float64)
+            if not bool(f.get("shown", False)) and not getattr(self, "_frame0_done", True):
+                self._frame0_done = True
+                out0 = getattr(self, "frame0_path", None)
+                if out0 is not None:
+                    try:
+                        with open(out0, "a") as fh:
+                            fh.write(json.dumps({"task": self.task, "episode": self.episode, "frame": j,
+                                                 "front": frame_fingerprint(front), "wrist": frame_fingerprint(wrist)}) + "\n")
+                    except OSError as e:                # a fingerprint never stops an evaluation
+                        print(f"[robomme-policy] frame0 fingerprint not written: {e}", flush=True)
             self.raw[j] = (np.array(front), np.array(wrist), eef, grip)
             self.prop[j] = np.concatenate([eef, grip])
             if getattr(self, "v41", None) is not None:  # 12-19 Y0: the same detector as data.robomme_v41_events
@@ -349,6 +375,7 @@ def serve(policy, socket: str, key: bytes, log_dir: Path, job: Optional[dict] = 
     from multiprocessing.connection import Listener
     log_dir.mkdir(parents=True, exist_ok=True)
     dec = (log_dir / "decisions.jsonl").open("a")
+    policy.frame0_path = log_dir / "frame0.jsonl"        # 12-19: item 3(a), one line per episode
     address, family = endpoint(socket)
     if family == "AF_UNIX" and os.path.exists(address):
         os.unlink(address)

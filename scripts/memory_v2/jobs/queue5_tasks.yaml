@@ -113681,3 +113681,166 @@ tasks:
   hypothesis: "dense_robomme_v1's NORM_STATS.json and IDENTITY.json (exact text + sha256) -> outputs/fullft/ROBOMME_V1_LITE.json"
   command: "cd /workspace/FastWAM-memory2 && python3 -c \"import hashlib, json, pathlib; P = pathlib.Path('outputs/memory_v2/press/dense_robomme_v1'); f = {n: (P / n).read_bytes() for n in ('NORM_STATS.json', 'IDENTITY.json')}; d = {n: {'text': b.decode('utf-8'), 'sha256': hashlib.sha256(b).hexdigest()} for n, b in f.items()}; pathlib.Path('outputs/fullft/ROBOMME_V1_LITE.json').write_text(json.dumps(d)); print({n: v['sha256'][:16] for n, v in d.items()})\""
   pass_if: "m['rc'] == 0"
+
+# 12-19 10:1x (Opus, patrol): each H-25 validation run, digested for the results snapshot (scripts/robomme/
+# closed_loop_digest.py: episodes.jsonl; frame0.jsonl -- the episode's own first frame, both cameras, for item 3(a); the
+# record's length per episode from decisions.jsonl -- release condition 3; the text-source lines) -> ROBOMME_D_<label>.json
+- id: A40-H25-digest-BinFill
+  lane: a40cpu
+  kind: shell
+  after: [A40-H25-robomme16_y0-e48000-BinFill-val]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "digest of the H-25 validation run of BinFill (rows, frame0 fingerprints, record lengths) for the snapshot"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_BinFill_val outputs/fullft/ROBOMME_D_robomme16_y0_e48000_BinFill_val.json"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-digest-PickXtimes
+  lane: a40cpu
+  kind: shell
+  after: [A40-H25-robomme16_y0-e48000-PickXtimes-val]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "digest of the H-25 validation run of PickXtimes (rows, frame0 fingerprints, record lengths) for the snapshot"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_PickXtimes_val outputs/fullft/ROBOMME_D_robomme16_y0_e48000_PickXtimes_val.json"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-digest-SwingXtimes
+  lane: a40cpu
+  kind: shell
+  after: [A40-H25-robomme16_y0-e48000-SwingXtimes-val]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "digest of the H-25 validation run of SwingXtimes (rows, frame0 fingerprints, record lengths) for the snapshot"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_SwingXtimes_val outputs/fullft/ROBOMME_D_robomme16_y0_e48000_SwingXtimes_val.json"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-digest-StopCube
+  lane: a40cpu
+  kind: shell
+  after: [A40-H25-robomme16_y0-e48000-StopCube-val]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "digest of the H-25 validation run of StopCube (rows, frame0 fingerprints, record lengths) for the snapshot"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_StopCube_val outputs/fullft/ROBOMME_D_robomme16_y0_e48000_StopCube_val.json"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-digest-VideoUnmask
+  lane: a40cpu
+  kind: shell
+  after: [A40-H25-robomme16_y0-e48000-VideoUnmask-val]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "digest of the H-25 validation run of VideoUnmask (rows, frame0 fingerprints, record lengths) for the snapshot"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_VideoUnmask_val outputs/fullft/ROBOMME_D_robomme16_y0_e48000_VideoUnmask_val.json"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-digest-VideoUnmaskSwap
+  lane: a40cpu
+  kind: shell
+  after: [A40-H25-robomme16_y0-e48000-VideoUnmaskSwap-val]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "digest of the H-25 validation run of VideoUnmaskSwap (rows, frame0 fingerprints, record lengths) for the snapshot"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_VideoUnmaskSwap_val outputs/fullft/ROBOMME_D_robomme16_y0_e48000_VideoUnmaskSwap_val.json"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-digest-ButtonUnmask
+  lane: a40cpu
+  kind: shell
+  after: [A40-H25-robomme16_y0-e48000-ButtonUnmask-val]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "digest of the H-25 validation run of ButtonUnmask (rows, frame0 fingerprints, record lengths) for the snapshot"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_ButtonUnmask_val outputs/fullft/ROBOMME_D_robomme16_y0_e48000_ButtonUnmask_val.json"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-digest-ButtonUnmaskSwap
+  lane: a40cpu
+  kind: shell
+  after: [A40-H25-robomme16_y0-e48000-ButtonUnmaskSwap-val]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "digest of the H-25 validation run of ButtonUnmaskSwap (rows, frame0 fingerprints, record lengths) for the snapshot"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_ButtonUnmaskSwap_val outputs/fullft/ROBOMME_D_robomme16_y0_e48000_ButtonUnmaskSwap_val.json"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-digest-PickHighlight
+  lane: a40cpu
+  kind: shell
+  after: [A40-H25-robomme16_y0-e48000-PickHighlight-val]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "digest of the H-25 validation run of PickHighlight (rows, frame0 fingerprints, record lengths) for the snapshot"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_PickHighlight_val outputs/fullft/ROBOMME_D_robomme16_y0_e48000_PickHighlight_val.json"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-digest-VideoRepick
+  lane: a40cpu
+  kind: shell
+  after: [A40-H25-robomme16_y0-e48000-VideoRepick-val]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "digest of the H-25 validation run of VideoRepick (rows, frame0 fingerprints, record lengths) for the snapshot"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_VideoRepick_val outputs/fullft/ROBOMME_D_robomme16_y0_e48000_VideoRepick_val.json"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-digest-VideoPlaceButton
+  lane: a40cpu
+  kind: shell
+  after: [A40-H25-robomme16_y0-e48000-VideoPlaceButton-val]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "digest of the H-25 validation run of VideoPlaceButton (rows, frame0 fingerprints, record lengths) for the snapshot"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_VideoPlaceButton_val outputs/fullft/ROBOMME_D_robomme16_y0_e48000_VideoPlaceButton_val.json"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-digest-VideoPlaceOrder
+  lane: a40cpu
+  kind: shell
+  after: [A40-H25-robomme16_y0-e48000-VideoPlaceOrder-val]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "digest of the H-25 validation run of VideoPlaceOrder (rows, frame0 fingerprints, record lengths) for the snapshot"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_VideoPlaceOrder_val outputs/fullft/ROBOMME_D_robomme16_y0_e48000_VideoPlaceOrder_val.json"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-digest-MoveCube
+  lane: a40cpu
+  kind: shell
+  after: [A40-H25-robomme16_y0-e48000-MoveCube-val]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "digest of the H-25 validation run of MoveCube (rows, frame0 fingerprints, record lengths) for the snapshot"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_MoveCube_val outputs/fullft/ROBOMME_D_robomme16_y0_e48000_MoveCube_val.json"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-digest-InsertPeg
+  lane: a40cpu
+  kind: shell
+  after: [A40-H25-robomme16_y0-e48000-InsertPeg-val]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "digest of the H-25 validation run of InsertPeg (rows, frame0 fingerprints, record lengths) for the snapshot"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_InsertPeg_val outputs/fullft/ROBOMME_D_robomme16_y0_e48000_InsertPeg_val.json"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-digest-PatternLock
+  lane: a40cpu
+  kind: shell
+  after: [A40-H25-robomme16_y0-e48000-PatternLock-val]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "digest of the H-25 validation run of PatternLock (rows, frame0 fingerprints, record lengths) for the snapshot"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_PatternLock_val outputs/fullft/ROBOMME_D_robomme16_y0_e48000_PatternLock_val.json"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-digest-RouteStick
+  lane: a40cpu
+  kind: shell
+  after: [A40-H25-robomme16_y0-e48000-RouteStick-val]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "digest of the H-25 validation run of RouteStick (rows, frame0 fingerprints, record lengths) for the snapshot"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_RouteStick_val outputs/fullft/ROBOMME_D_robomme16_y0_e48000_RouteStick_val.json"
+  pass_if: "m['rc'] == 0"
