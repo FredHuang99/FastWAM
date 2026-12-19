@@ -10,16 +10,16 @@
 # were stopped for the move (their .done has rc != 0) and restart under new names (the HF download resumes its files).
 fetch-g400-e5-b | true | bash scripts/robomme/robomme_8x_fetch.sh export robomme_g400_arprop e5
 fetch-root-v1-b | true | bash scripts/robomme/robomme_8x_fetch.sh cache dense_robomme_v1 outputs/memory_v2/press
-a3b-g400-e5-BinFill | grep -q '^rc 0' $HOME/mwam/q8x/fetch-g400-e5-b.done && grep -q '^rc 0' $HOME/mwam/q8x/fetch-root-v1-b.done | CK=outputs/fullft/exports/robomme_g400_arprop_e5/export_e5.pt ROOT=outputs/memory_v2/press/dense_robomme_v1 TASK=BinFill DATASET=test LABEL=x8_robomme_g400_arprop_e5_BinFill bash scripts/robomme/robomme_8x_eval.sh
-a3b-g400-e5-PickXtimes | grep -q '^rc 0' $HOME/mwam/q8x/fetch-g400-e5-b.done && grep -q '^rc 0' $HOME/mwam/q8x/fetch-root-v1-b.done | CK=outputs/fullft/exports/robomme_g400_arprop_e5/export_e5.pt ROOT=outputs/memory_v2/press/dense_robomme_v1 TASK=PickXtimes DATASET=test LABEL=x8_robomme_g400_arprop_e5_PickXtimes bash scripts/robomme/robomme_8x_eval.sh
 
 # 12-19 07:0x (Opus, patrol): dense_robomme_v1 could not be fetched from the cache relay (fetch-root-v1-b: no
 # RELAY_MANIFEST.json after the download). The A40's e5 runs used T5 for every goal, so 3(b) needs only that root's
 # NORM_STATS.json + IDENTITY.json: the A40 puts them in its snapshot (A40-x8-3b-v1-lite), x8_v1_lite.sh builds
 # outputs/eval_roots/robomme_v1_lite here; the two 3(b) runs use it (new names; the old ones wait for a fetch that failed).
-v1-lite | git fetch -q origin results-a40 && git cat-file -e origin/results-a40:snap/fullft/ROBOMME_V1_LITE.json | bash scripts/robomme/x8_v1_lite.sh
-a3b-e5-BinFill-b | grep -q '^rc 0' $HOME/mwam/q8x/fetch-g400-e5-b.done && grep -q '^rc 0' $HOME/mwam/q8x/v1-lite.done | CK=outputs/fullft/exports/robomme_g400_arprop_e5/export_e5.pt ROOT=outputs/eval_roots/robomme_v1_lite TASK=BinFill DATASET=test LABEL=x8_robomme_g400_arprop_e5_BinFill bash scripts/robomme/robomme_8x_eval.sh
-a3b-e5-PickXtimes-b | grep -q '^rc 0' $HOME/mwam/q8x/fetch-g400-e5-b.done && grep -q '^rc 0' $HOME/mwam/q8x/v1-lite.done | CK=outputs/fullft/exports/robomme_g400_arprop_e5/export_e5.pt ROOT=outputs/eval_roots/robomme_v1_lite TASK=PickXtimes DATASET=test LABEL=x8_robomme_g400_arprop_e5_PickXtimes bash scripts/robomme/robomme_8x_eval.sh
+# 12-19 10:0x: v1-lite failed (PermissionError: outputs/ belongs to root here) -> x8_v1_lite.sh writes inside the image;
+# retried as v1-lite-b; the first two 3(b) lines (which waited for the failed relay fetch) are removed.
+v1-lite-b | git fetch -q origin results-a40 && git cat-file -e origin/results-a40:snap/fullft/ROBOMME_V1_LITE.json | bash scripts/robomme/x8_v1_lite.sh
+a3b-e5-BinFill-b | grep -q '^rc 0' $HOME/mwam/q8x/fetch-g400-e5-b.done && grep -q '^rc 0' $HOME/mwam/q8x/v1-lite-b.done | CK=outputs/fullft/exports/robomme_g400_arprop_e5/export_e5.pt ROOT=outputs/eval_roots/robomme_v1_lite TASK=BinFill DATASET=test LABEL=x8_robomme_g400_arprop_e5_BinFill bash scripts/robomme/robomme_8x_eval.sh
+a3b-e5-PickXtimes-b | grep -q '^rc 0' $HOME/mwam/q8x/fetch-g400-e5-b.done && grep -q '^rc 0' $HOME/mwam/q8x/v1-lite-b.done | CK=outputs/fullft/exports/robomme_g400_arprop_e5/export_e5.pt ROOT=outputs/eval_roots/robomme_v1_lite TASK=PickXtimes DATASET=test LABEL=x8_robomme_g400_arprop_e5_PickXtimes bash scripts/robomme/robomme_8x_eval.sh
 #
 # 12-19 07:0x (Opus, patrol; FableAnswer v34 2.6 items 2 and 3(c)): Y0 at 48,000 updates (robomme16_y0 export_e48000, on
 # the relay about 12-20 afternoon) on RoboMME's validation set, 16 tasks x 50 episodes, the default noise -- the same

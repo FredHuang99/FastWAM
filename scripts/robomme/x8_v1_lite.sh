@@ -8,7 +8,9 @@ set -eu
 cd ${R:-$HOME/mwam/FastWAM-memory2}
 git fetch -q origin results-a40
 git show origin/results-a40:snap/fullft/ROBOMME_V1_LITE.json > /tmp/x8_v1_lite.json
-python3 - <<'PY'
+# 12-19 10:0x: outputs/ belongs to root here (our containers create it), so the files are written inside the policy
+# image as root (the first run failed: PermissionError on outputs/eval_roots)
+docker run --rm -i -v "$PWD":/r -w /r -v /tmp/x8_v1_lite.json:/tmp/x8_v1_lite.json:ro mwam-policy:latest /opt/mwam/bin/python - <<'PY'
 import hashlib, json, pathlib
 d = json.load(open("/tmp/x8_v1_lite.json"))
 out = pathlib.Path("outputs/eval_roots/robomme_v1_lite"); out.mkdir(parents=True, exist_ok=True)
