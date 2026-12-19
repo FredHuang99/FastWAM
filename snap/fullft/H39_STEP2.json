@@ -1,0 +1,367 @@
+{
+ "run": "H-39 step two (registered ed8957c): seed-0 cells re-scored on the official Mem-0 scene list",
+ "cells": [
+  {
+   "task": "swap_blocks",
+   "label": "joint9_e30_s0",
+   "folder": "d24",
+   "rows": [
+    "3",
+    "1",
+    "2"
+   ],
+   "old_on_our_bank": {
+    "success": 100,
+    "scenes": 100
+   },
+   "new_on_official_list": {
+    "success": 100,
+    "scenes": 100
+   },
+   "new_episodes": {
+    "100097": 1,
+    "100190": 1,
+    "100194": 1
+   },
+   "problems": []
+  },
+  {
+   "task": "swap_T",
+   "label": "swapT_g400_e10_s0",
+   "folder": "d24",
+   "rows": [
+    "3"
+   ],
+   "old_on_our_bank": {
+    "success": 100,
+    "scenes": 100
+   },
+   "new_on_official_list": {
+    "success": 100,
+    "scenes": 100
+   },
+   "new_episodes": {
+    "100013": 1,
+    "100015": 1,
+    "100019": 1,
+    "100039": 1,
+    "100064": 1,
+    "100072": 1,
+    "100083": 1,
+    "100108": 1
+   },
+   "problems": []
+  },
+  {
+   "task": "swap_T",
+   "label": "joint9_e30_s50_s0",
+   "folder": "d24",
+   "rows": [
+    "1",
+    "2"
+   ],
+   "old_on_our_bank": {
+    "success": 95,
+    "scenes": 100
+   },
+   "new_on_official_list": {
+    "success": 96,
+    "scenes": 100
+   },
+   "new_episodes": {
+    "100013": 1,
+    "100015": 1,
+    "100019": 1,
+    "100039": 1,
+    "100064": 1,
+    "100072": 1,
+    "100083": 1,
+    "100108": 1
+   },
+   "problems": []
+  },
+  {
+   "task": "observe_and_pickup",
+   "label": "obs_s1600_e10_s0",
+   "folder": "d19",
+   "rows": [
+    "3"
+   ],
+   "old_on_our_bank": {
+    "success": 92,
+    "scenes": 100
+   },
+   "new_on_official_list": {
+    "success": 87,
+    "scenes": 96
+   },
+   "new_episodes": {
+    "100013": "error",
+    "100018": 0,
+    "100058": "error",
+    "100065": 1,
+    "100083": "error",
+    "100099": "error"
+   },
+   "problems": [
+    {
+     "seed": 100013,
+     "what": "ERROR (scene could not run)"
+    },
+    {
+     "seed": 100058,
+     "what": "ERROR (scene could not run)"
+    },
+    {
+     "seed": 100083,
+     "what": "ERROR (scene could not run)"
+    },
+    {
+     "seed": 100099,
+     "what": "ERROR (scene could not run)"
+    }
+   ]
+  },
+  {
+   "task": "observe_and_pickup",
+   "label": "obs_arprop_e30_s0",
+   "folder": "d24",
+   "rows": [
+    "1"
+   ],
+   "old_on_our_bank": {
+    "success": 17,
+    "scenes": 100
+   },
+   "new_on_official_list": {
+    "success": 16,
+    "scenes": 96
+   },
+   "new_episodes": {
+    "100013": "error",
+    "100018": 0,
+    "100058": "error",
+    "100065": 0,
+    "100083": "error",
+    "100099": "error"
+   },
+   "problems": [
+    {
+     "seed": 100013,
+     "what": "ERROR (scene could not run)"
+    },
+    {
+     "seed": 100058,
+     "what": "ERROR (scene could not run)"
+    },
+    {
+     "seed": 100083,
+     "what": "ERROR (scene could not run)"
+    },
+    {
+     "seed": 100099,
+     "what": "ERROR (scene could not run)"
+    }
+   ]
+  },
+  {
+   "task": "observe_and_pickup",
+   "label": "joint9_e30_s0",
+   "folder": "d24",
+   "rows": [
+    "2"
+   ],
+   "old_on_our_bank": {
+    "success": 20,
+    "scenes": 100
+   },
+   "new_on_official_list": {
+    "success": 20,
+    "scenes": 96
+   },
+   "new_episodes": {
+    "100013": "error",
+    "100018": 0,
+    "100058": "error",
+    "100065": 0,
+    "100083": "error",
+    "100099": "error"
+   },
+   "problems": [
+    {
+     "seed": 100013,
+     "what": "ERROR (scene could not run)"
+    },
+    {
+     "seed": 100058,
+     "what": "ERROR (scene could not run)"
+    },
+    {
+     "seed": 100083,
+     "what": "ERROR (scene could not run)"
+    },
+    {
+     "seed": 100099,
+     "what": "ERROR (scene could not run)"
+    }
+   ]
+  }
+ ],
+ "rows": {
+  "3": {
+   "old": [
+    100,
+    100,
+    96,
+    99,
+    99,
+    99,
+    100,
+    92,
+    51
+   ],
+   "old_avg": 92.89,
+   "new": [
+    100,
+    100,
+    96,
+    99,
+    99,
+    99,
+    100,
+    91,
+    51
+   ],
+   "new_avg": 92.78,
+   "scenes_per_cell": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    96,
+    100
+   ],
+   "order": [
+    "put_back_block",
+    "swap_blocks",
+    "battery_try",
+    "cover_blocks",
+    "rearrange_blocks",
+    "blocks_ranking_try",
+    "swap_T",
+    "observe_and_pickup",
+    "press_button"
+   ]
+  },
+  "1": {
+   "old": [
+    100,
+    100,
+    96,
+    99,
+    99,
+    99,
+    95,
+    17,
+    28
+   ],
+   "old_avg": 81.44,
+   "new": [
+    100,
+    100,
+    96,
+    99,
+    99,
+    99,
+    96,
+    17,
+    28
+   ],
+   "new_avg": 81.56,
+   "scenes_per_cell": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    96,
+    100
+   ],
+   "order": [
+    "put_back_block",
+    "swap_blocks",
+    "battery_try",
+    "cover_blocks",
+    "rearrange_blocks",
+    "blocks_ranking_try",
+    "swap_T",
+    "observe_and_pickup",
+    "press_button"
+   ]
+  },
+  "2": {
+   "old": [
+    100,
+    100,
+    94,
+    95,
+    99,
+    99,
+    95,
+    20,
+    0
+   ],
+   "old_avg": 78.0,
+   "new": [
+    100,
+    100,
+    94,
+    95,
+    99,
+    99,
+    96,
+    21,
+    0
+   ],
+   "new_avg": 78.22,
+   "scenes_per_cell": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    96,
+    100
+   ],
+   "order": [
+    "put_back_block",
+    "swap_blocks",
+    "battery_try",
+    "cover_blocks",
+    "rearrange_blocks",
+    "blocks_ranking_try",
+    "swap_T",
+    "observe_and_pickup",
+    "press_button"
+   ]
+  }
+ },
+ "notes": [
+  "observe_and_pickup obs_s1600_e10_s0: 4 official scenes without a result -> registered items 4/5: report over the scenes that ran, tell the user",
+  "observe_and_pickup obs_arprop_e30_s0: 4 official scenes without a result -> registered items 4/5: report over the scenes that ran, tell the user",
+  "observe_and_pickup joint9_e30_s0: 4 official scenes without a result -> registered items 4/5: report over the scenes that ran, tell the user"
+ ],
+ "fablequeue": {
+  "relation_flips_row3": [],
+  "row3_avg_move": 0.10999999999999943,
+  "write": false
+ },
+ "row3_minus_row1": 11.22
+}

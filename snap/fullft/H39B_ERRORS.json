@@ -1,0 +1,527 @@
+{
+ "what": "H-39 step two: ERROR.json of the official observe_and_pickup scenes that could not run",
+ "cells": {
+  "h39b/obs_s1600_e10_s0off/on/observe_and_pickup": {
+   "100013": {
+    "exists": true,
+    "files": [
+     "ERROR.json",
+     "job.json",
+     "simulator.log",
+     "simulator_progress",
+     "simulator_result.json"
+    ],
+    "error": {
+     "error": "RuntimeError('[backend] pid=182382 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=182382 module=__main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\n============= Config =============\\n\\n\\x1b[95mMessy Table:\\x1b[0m False\\n\\x1b[95mRandom Background:\\x1b[0m False\\n\\x1b[95mRandom Light:\\x1b[0m False\\n\\x1b[95mRandom Table Height:\\x1b[0m 0\\n\\x1b[95mRandom Head Camera Distance:\\x1b[0m 0\\n\\x1b[94mHead Camera Config:\\x1b[0m LargeView, True\\n\\x1b[94mWrist Camera Config:\\x1b[0m LargeView, True\\n\\x1b[94mEmbodiment Config:\\x1b[0m aloha-agilex\\n\\n==================================\\n[episode_setup] running task=observe_and_pickup seed=100013 job_id=obs_s1600_e10_s0off:on:observe_and_pickup:100013 scene_number=14 scene_total=1\\n[backend] pid=182510 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=182510 module=__mp_main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\n[backend] pid=182511 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=182511 module=__mp_main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\nWarp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.\\n[planner_warmup] waiting batch=1\\n[planner_warmup] running batch=1 wait_seconds=5.2318908274173737e-05\\nWarp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.\\n[planner_warmup] waiting batch=1\\n[planner_warmup] complete batch=1 seconds=4.883834379026666\\n[planner_warmup] running batch=1 wait_seconds=3.62794835283421\\n[fused verified] pid=182510 optimizers=5 captures=10 replays=284\\n[planner_warmup] waiting batch=10\\n[planner_warmup] complete batch=1 seconds=4.8827695299405605\\n[planner_warmup] running batch=10 wait_seconds=4.523392850998789\\n[fused verified] pid=182511 optimizers=5 captures=10 replays=284\\n[planner_warmup] waiting batch=10\\n[planner_warmup] complete batch=10 seconds=3.840591566869989\\n[planner_warmup] running batch=10 wait_seconds=3.4752364170271903\\n[fused verified] pid=182510 optimizers=10 captures=20 replays=599\\n[planner_warmup] complete batch=10 seconds=3.9234452398959547\\n[fused verified] pid=182511 optimizers=10 captures=20 replays=599\\n[episode] error task=observe_and_pickup seed=100013 job_id=obs_s1600_e10_s0off:on:observe_and_pickup:100013 scene_number=14 scene_total=1 seconds=33.88471743906848 timings=None\\n[episode] observe_and_pickup seed=100013 status=error seconds=33.9\\nTraceback (most recent call last):\\n  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_worker.py\", line 25, in <module>\\n    main()\\n  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_adapter.py\", line 448, in main\\n    sim_eval.run_episode(run_args, official)\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 292, in run_episode\\n    official.main({\"task_name\": scene[\"task\"], \"task_config\": \"demo_clean\", \"ckpt_setting\": episode_tag,\\n  File \"/workspace/FastWAM/resources/RMBench/scripts/eval_policy.py\", line 172, in main\\n    st_seed, suc_num, task_total_reward = eval_policy(task_name,\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 268, in evaluate\\n    return single_episode(task, environment, config, model, start, **unused)\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 256, in single_episode\\n    raise RuntimeError(value[\"error\"])\\nRuntimeError: Traceback (most recent call last):\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 179, in single_episode\\n    environment.setup_demo(now_ep_num=scene[\"ordinal\"], seed=scene[\"seed\"], is_test=True, **config)\\n  File \"/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py\", line 10, in setup_demo\\n    super()._init_task_env_(**kwags)\\n  File \"/workspace/FastWAM/resources/RMBench/envs/_base_task.py\", line 144, in _init_task_env_\\n    raise UnStableError(\\nenvs.utils.create_actor.UnStableError: Objects is unstable in seed(100013), unstable objects: 013_playingcards\\n\\n')",
+     "time": "2026-12-16 20:48:22"
+    },
+    "log_tails": {
+     "simulator.log": [
+      "[fused verified] pid=182511 optimizers=10 captures=20 replays=599",
+      "[episode] error task=observe_and_pickup seed=100013 job_id=obs_s1600_e10_s0off:on:observe_and_pickup:100013 scene_number=14 scene_total=1 seconds=33.88471743906848 timings=None",
+      "[episode] observe_and_pickup seed=100013 status=error seconds=33.9",
+      "Traceback (most recent call last):",
+      "  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_worker.py\", line 25, in <module>",
+      "    main()",
+      "  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_adapter.py\", line 448, in main",
+      "    sim_eval.run_episode(run_args, official)",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 292, in run_episode",
+      "    official.main({\"task_name\": scene[\"task\"], \"task_config\": \"demo_clean\", \"ckpt_setting\": episode_tag,",
+      "  File \"/workspace/FastWAM/resources/RMBench/scripts/eval_policy.py\", line 172, in main",
+      "    st_seed, suc_num, task_total_reward = eval_policy(task_name,",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 268, in evaluate",
+      "    return single_episode(task, environment, config, model, start, **unused)",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 256, in single_episode",
+      "    raise RuntimeError(value[\"error\"])",
+      "RuntimeError: Traceback (most recent call last):",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 179, in single_episode",
+      "    environment.setup_demo(now_ep_num=scene[\"ordinal\"], seed=scene[\"seed\"], is_test=True, **config)",
+      "  File \"/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py\", line 10, in setup_demo",
+      "    super()._init_task_env_(**kwags)",
+      "  File \"/workspace/FastWAM/resources/RMBench/envs/_base_task.py\", line 144, in _init_task_env_",
+      "    raise UnStableError(",
+      "envs.utils.create_actor.UnStableError: Objects is unstable in seed(100013), unstable objects: 013_playingcards",
+      ""
+     ]
+    }
+   },
+   "100058": {
+    "exists": true,
+    "files": [
+     "ERROR.json",
+     "job.json",
+     "simulator.log",
+     "simulator_progress",
+     "simulator_result.json"
+    ],
+    "error": {
+     "error": "RuntimeError('[backend] pid=182756 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=182756 module=__main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\n============= Config =============\\n\\n\\x1b[95mMessy Table:\\x1b[0m False\\n\\x1b[95mRandom Background:\\x1b[0m False\\n\\x1b[95mRandom Light:\\x1b[0m False\\n\\x1b[95mRandom Table Height:\\x1b[0m 0\\n\\x1b[95mRandom Head Camera Distance:\\x1b[0m 0\\n\\x1b[94mHead Camera Config:\\x1b[0m LargeView, True\\n\\x1b[94mWrist Camera Config:\\x1b[0m LargeView, True\\n\\x1b[94mEmbodiment Config:\\x1b[0m aloha-agilex\\n\\n==================================\\n[episode_setup] running task=observe_and_pickup seed=100058 job_id=obs_s1600_e10_s0off:on:observe_and_pickup:100058 scene_number=59 scene_total=1\\n[backend] pid=182825 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=182825 module=__mp_main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\n[backend] pid=182826 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=182826 module=__mp_main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\nWarp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.\\n[planner_warmup] waiting batch=1\\n[planner_warmup] running batch=1 wait_seconds=5.23680355399847e-05\\nWarp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.\\n[planner_warmup] waiting batch=1\\n[planner_warmup] complete batch=1 seconds=4.991803430952132\\n[planner_warmup] running batch=1 wait_seconds=3.688216915121302\\n[fused verified] pid=182825 optimizers=5 captures=10 replays=284\\n[planner_warmup] waiting batch=10\\n[planner_warmup] complete batch=1 seconds=5.224133586976677\\n[planner_warmup] running batch=10 wait_seconds=4.867222810862586\\n[fused verified] pid=182826 optimizers=5 captures=10 replays=284\\n[planner_warmup] waiting batch=10\\n[planner_warmup] complete batch=10 seconds=4.058217855868861\\n[planner_warmup] running batch=10 wait_seconds=3.6912698929663748\\n[fused verified] pid=182825 optimizers=10 captures=20 replays=599\\n[planner_warmup] complete batch=10 seconds=3.9889400999527425\\n[fused verified] pid=182826 optimizers=10 captures=20 replays=599\\n[episode] error task=observe_and_pickup seed=100058 job_id=obs_s1600_e10_s0off:on:observe_and_pickup:100058 scene_number=59 scene_total=1 seconds=29.44989550882019 timings=None\\n[episode] observe_and_pickup seed=100058 status=error seconds=29.4\\nTraceback (most recent call last):\\n  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_worker.py\", line 25, in <module>\\n    main()\\n  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_adapter.py\", line 448, in main\\n    sim_eval.run_episode(run_args, official)\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 292, in run_episode\\n    official.main({\"task_name\": scene[\"task\"], \"task_config\": \"demo_clean\", \"ckpt_setting\": episode_tag,\\n  File \"/workspace/FastWAM/resources/RMBench/scripts/eval_policy.py\", line 172, in main\\n    st_seed, suc_num, task_total_reward = eval_policy(task_name,\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 268, in evaluate\\n    return single_episode(task, environment, config, model, start, **unused)\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 256, in single_episode\\n    raise RuntimeError(value[\"error\"])\\nRuntimeError: Traceback (most recent call last):\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 179, in single_episode\\n    environment.setup_demo(now_ep_num=scene[\"ordinal\"], seed=scene[\"seed\"], is_test=True, **config)\\n  File \"/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py\", line 10, in setup_demo\\n    super()._init_task_env_(**kwags)\\n  File \"/workspace/FastWAM/resources/RMBench/envs/_base_task.py\", line 144, in _init_task_env_\\n    raise UnStableError(\\nenvs.utils.create_actor.UnStableError: Objects is unstable in seed(100058), unstable objects: 010_mouse\\n\\n')",
+     "time": "2026-12-16 20:49:01"
+    },
+    "log_tails": {
+     "simulator.log": [
+      "[fused verified] pid=182826 optimizers=10 captures=20 replays=599",
+      "[episode] error task=observe_and_pickup seed=100058 job_id=obs_s1600_e10_s0off:on:observe_and_pickup:100058 scene_number=59 scene_total=1 seconds=29.44989550882019 timings=None",
+      "[episode] observe_and_pickup seed=100058 status=error seconds=29.4",
+      "Traceback (most recent call last):",
+      "  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_worker.py\", line 25, in <module>",
+      "    main()",
+      "  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_adapter.py\", line 448, in main",
+      "    sim_eval.run_episode(run_args, official)",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 292, in run_episode",
+      "    official.main({\"task_name\": scene[\"task\"], \"task_config\": \"demo_clean\", \"ckpt_setting\": episode_tag,",
+      "  File \"/workspace/FastWAM/resources/RMBench/scripts/eval_policy.py\", line 172, in main",
+      "    st_seed, suc_num, task_total_reward = eval_policy(task_name,",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 268, in evaluate",
+      "    return single_episode(task, environment, config, model, start, **unused)",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 256, in single_episode",
+      "    raise RuntimeError(value[\"error\"])",
+      "RuntimeError: Traceback (most recent call last):",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 179, in single_episode",
+      "    environment.setup_demo(now_ep_num=scene[\"ordinal\"], seed=scene[\"seed\"], is_test=True, **config)",
+      "  File \"/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py\", line 10, in setup_demo",
+      "    super()._init_task_env_(**kwags)",
+      "  File \"/workspace/FastWAM/resources/RMBench/envs/_base_task.py\", line 144, in _init_task_env_",
+      "    raise UnStableError(",
+      "envs.utils.create_actor.UnStableError: Objects is unstable in seed(100058), unstable objects: 010_mouse",
+      ""
+     ]
+    }
+   },
+   "100083": {
+    "exists": true,
+    "files": [
+     "ERROR.json",
+     "job.json",
+     "simulator.log",
+     "simulator_progress",
+     "simulator_result.json"
+    ],
+    "error": {
+     "error": "RuntimeError('[backend] pid=184465 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=184465 module=__main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\n============= Config =============\\n\\n\\x1b[95mMessy Table:\\x1b[0m False\\n\\x1b[95mRandom Background:\\x1b[0m False\\n\\x1b[95mRandom Light:\\x1b[0m False\\n\\x1b[95mRandom Table Height:\\x1b[0m 0\\n\\x1b[95mRandom Head Camera Distance:\\x1b[0m 0\\n\\x1b[94mHead Camera Config:\\x1b[0m LargeView, True\\n\\x1b[94mWrist Camera Config:\\x1b[0m LargeView, True\\n\\x1b[94mEmbodiment Config:\\x1b[0m aloha-agilex\\n\\n==================================\\n[episode_setup] running task=observe_and_pickup seed=100083 job_id=obs_s1600_e10_s0off:on:observe_and_pickup:100083 scene_number=84 scene_total=1\\n[backend] pid=184535 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=184535 module=__mp_main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\n[backend] pid=184534 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=184534 module=__mp_main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\nWarp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.\\n[planner_warmup] waiting batch=1\\n[planner_warmup] running batch=1 wait_seconds=6.34088646620512e-05\\nWarp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.\\n[planner_warmup] waiting batch=1\\n[planner_warmup] complete batch=1 seconds=5.112459677970037\\n[planner_warmup] running batch=1 wait_seconds=3.82245863112621\\n[fused verified] pid=184535 optimizers=5 captures=10 replays=284\\n[planner_warmup] waiting batch=10\\n[planner_warmup] complete batch=1 seconds=5.068078748881817\\n[planner_warmup] running batch=10 wait_seconds=4.740750120021403\\n[fused verified] pid=184534 optimizers=5 captures=10 replays=284\\n[planner_warmup] waiting batch=10\\n[planner_warmup] complete batch=10 seconds=3.8379820769187063\\n[planner_warmup] running batch=10 wait_seconds=3.4530233470723033\\n[fused verified] pid=184535 optimizers=10 captures=20 replays=599\\n[planner_warmup] complete batch=10 seconds=3.9965551861096174\\n[fused verified] pid=184534 optimizers=10 captures=20 replays=599\\n[episode] error task=observe_and_pickup seed=100083 job_id=obs_s1600_e10_s0off:on:observe_and_pickup:100083 scene_number=84 scene_total=1 seconds=29.38897289405577 timings=None\\n[episode] observe_and_pickup seed=100083 status=error seconds=29.4\\nTraceback (most recent call last):\\n  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_worker.py\", line 25, in <module>\\n    main()\\n  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_adapter.py\", line 448, in main\\n    sim_eval.run_episode(run_args, official)\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 292, in run_episode\\n    official.main({\"task_name\": scene[\"task\"], \"task_config\": \"demo_clean\", \"ckpt_setting\": episode_tag,\\n  File \"/workspace/FastWAM/resources/RMBench/scripts/eval_policy.py\", line 172, in main\\n    st_seed, suc_num, task_total_reward = eval_policy(task_name,\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 268, in evaluate\\n    return single_episode(task, environment, config, model, start, **unused)\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 256, in single_episode\\n    raise RuntimeError(value[\"error\"])\\nRuntimeError: Traceback (most recent call last):\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 179, in single_episode\\n    environment.setup_demo(now_ep_num=scene[\"ordinal\"], seed=scene[\"seed\"], is_test=True, **config)\\n  File \"/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py\", line 10, in setup_demo\\n    super()._init_task_env_(**kwags)\\n  File \"/workspace/FastWAM/resources/RMBench/envs/_base_task.py\", line 144, in _init_task_env_\\n    raise UnStableError(\\nenvs.utils.create_actor.UnStableError: Objects is unstable in seed(100083), unstable objects: 010_mouse, 009_toycar\\n\\n')",
+     "time": "2026-12-16 20:49:41"
+    },
+    "log_tails": {
+     "simulator.log": [
+      "[fused verified] pid=184534 optimizers=10 captures=20 replays=599",
+      "[episode] error task=observe_and_pickup seed=100083 job_id=obs_s1600_e10_s0off:on:observe_and_pickup:100083 scene_number=84 scene_total=1 seconds=29.38897289405577 timings=None",
+      "[episode] observe_and_pickup seed=100083 status=error seconds=29.4",
+      "Traceback (most recent call last):",
+      "  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_worker.py\", line 25, in <module>",
+      "    main()",
+      "  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_adapter.py\", line 448, in main",
+      "    sim_eval.run_episode(run_args, official)",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 292, in run_episode",
+      "    official.main({\"task_name\": scene[\"task\"], \"task_config\": \"demo_clean\", \"ckpt_setting\": episode_tag,",
+      "  File \"/workspace/FastWAM/resources/RMBench/scripts/eval_policy.py\", line 172, in main",
+      "    st_seed, suc_num, task_total_reward = eval_policy(task_name,",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 268, in evaluate",
+      "    return single_episode(task, environment, config, model, start, **unused)",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 256, in single_episode",
+      "    raise RuntimeError(value[\"error\"])",
+      "RuntimeError: Traceback (most recent call last):",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 179, in single_episode",
+      "    environment.setup_demo(now_ep_num=scene[\"ordinal\"], seed=scene[\"seed\"], is_test=True, **config)",
+      "  File \"/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py\", line 10, in setup_demo",
+      "    super()._init_task_env_(**kwags)",
+      "  File \"/workspace/FastWAM/resources/RMBench/envs/_base_task.py\", line 144, in _init_task_env_",
+      "    raise UnStableError(",
+      "envs.utils.create_actor.UnStableError: Objects is unstable in seed(100083), unstable objects: 010_mouse, 009_toycar",
+      ""
+     ]
+    }
+   },
+   "100099": {
+    "exists": true,
+    "files": [
+     "ERROR.json",
+     "job.json",
+     "simulator.log",
+     "simulator_progress",
+     "simulator_result.json"
+    ],
+    "error": {
+     "error": "RuntimeError('[backend] pid=184790 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=184790 module=__main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\n============= Config =============\\n\\n\\x1b[95mMessy Table:\\x1b[0m False\\n\\x1b[95mRandom Background:\\x1b[0m False\\n\\x1b[95mRandom Light:\\x1b[0m False\\n\\x1b[95mRandom Table Height:\\x1b[0m 0\\n\\x1b[95mRandom Head Camera Distance:\\x1b[0m 0\\n\\x1b[94mHead Camera Config:\\x1b[0m LargeView, True\\n\\x1b[94mWrist Camera Config:\\x1b[0m LargeView, True\\n\\x1b[94mEmbodiment Config:\\x1b[0m aloha-agilex\\n\\n==================================\\n[episode_setup] running task=observe_and_pickup seed=100099 job_id=obs_s1600_e10_s0off:on:observe_and_pickup:100099 scene_number=98 scene_total=1\\n[backend] pid=184868 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=184868 module=__mp_main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\n[backend] pid=184867 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=184867 module=__mp_main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\nWarp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.\\n[planner_warmup] waiting batch=1\\n[planner_warmup] running batch=1 wait_seconds=5.2748946473002434e-05\\nWarp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.\\n[planner_warmup] waiting batch=1\\n[planner_warmup] complete batch=1 seconds=5.00083611602895\\n[planner_warmup] running batch=1 wait_seconds=3.2418106799013913\\n[fused verified] pid=184868 optimizers=5 captures=10 replays=284\\n[planner_warmup] waiting batch=10\\n[planner_warmup] complete batch=1 seconds=5.08650319208391\\n[planner_warmup] running batch=10 wait_seconds=4.764200317207724\\n[fused verified] pid=184867 optimizers=5 captures=10 replays=284\\n[planner_warmup] waiting batch=10\\n[planner_warmup] complete batch=10 seconds=3.904009925900027\\n[planner_warmup] running batch=10 wait_seconds=3.5131288280244917\\n[fused verified] pid=184868 optimizers=10 captures=20 replays=599\\n[planner_warmup] complete batch=10 seconds=3.90005395677872\\n[fused verified] pid=184867 optimizers=10 captures=20 replays=599\\n[episode] error task=observe_and_pickup seed=100099 job_id=obs_s1600_e10_s0off:on:observe_and_pickup:100099 scene_number=98 scene_total=1 seconds=29.67329913401045 timings=None\\n[episode] observe_and_pickup seed=100099 status=error seconds=29.7\\nTraceback (most recent call last):\\n  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_worker.py\", line 25, in <module>\\n    main()\\n  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_adapter.py\", line 448, in main\\n    sim_eval.run_episode(run_args, official)\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 292, in run_episode\\n    official.main({\"task_name\": scene[\"task\"], \"task_config\": \"demo_clean\", \"ckpt_setting\": episode_tag,\\n  File \"/workspace/FastWAM/resources/RMBench/scripts/eval_policy.py\", line 172, in main\\n    st_seed, suc_num, task_total_reward = eval_policy(task_name,\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 268, in evaluate\\n    return single_episode(task, environment, config, model, start, **unused)\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 256, in single_episode\\n    raise RuntimeError(value[\"error\"])\\nRuntimeError: Traceback (most recent call last):\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 179, in single_episode\\n    environment.setup_demo(now_ep_num=scene[\"ordinal\"], seed=scene[\"seed\"], is_test=True, **config)\\n  File \"/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py\", line 10, in setup_demo\\n    super()._init_task_env_(**kwags)\\n  File \"/workspace/FastWAM/resources/RMBench/envs/_base_task.py\", line 144, in _init_task_env_\\n    raise UnStableError(\\nenvs.utils.create_actor.UnStableError: Objects is unstable in seed(100099), unstable objects: 009_toycar\\n\\n')",
+     "time": "2026-12-16 20:50:20"
+    },
+    "log_tails": {
+     "simulator.log": [
+      "[fused verified] pid=184867 optimizers=10 captures=20 replays=599",
+      "[episode] error task=observe_and_pickup seed=100099 job_id=obs_s1600_e10_s0off:on:observe_and_pickup:100099 scene_number=98 scene_total=1 seconds=29.67329913401045 timings=None",
+      "[episode] observe_and_pickup seed=100099 status=error seconds=29.7",
+      "Traceback (most recent call last):",
+      "  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_worker.py\", line 25, in <module>",
+      "    main()",
+      "  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_adapter.py\", line 448, in main",
+      "    sim_eval.run_episode(run_args, official)",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 292, in run_episode",
+      "    official.main({\"task_name\": scene[\"task\"], \"task_config\": \"demo_clean\", \"ckpt_setting\": episode_tag,",
+      "  File \"/workspace/FastWAM/resources/RMBench/scripts/eval_policy.py\", line 172, in main",
+      "    st_seed, suc_num, task_total_reward = eval_policy(task_name,",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 268, in evaluate",
+      "    return single_episode(task, environment, config, model, start, **unused)",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 256, in single_episode",
+      "    raise RuntimeError(value[\"error\"])",
+      "RuntimeError: Traceback (most recent call last):",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 179, in single_episode",
+      "    environment.setup_demo(now_ep_num=scene[\"ordinal\"], seed=scene[\"seed\"], is_test=True, **config)",
+      "  File \"/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py\", line 10, in setup_demo",
+      "    super()._init_task_env_(**kwags)",
+      "  File \"/workspace/FastWAM/resources/RMBench/envs/_base_task.py\", line 144, in _init_task_env_",
+      "    raise UnStableError(",
+      "envs.utils.create_actor.UnStableError: Objects is unstable in seed(100099), unstable objects: 009_toycar",
+      ""
+     ]
+    }
+   }
+  },
+  "h39b/obs_arprop_e30_s0off/on/observe_and_pickup": {
+   "100013": {
+    "exists": true,
+    "files": [
+     "ERROR.json",
+     "job.json",
+     "simulator.log",
+     "simulator_progress",
+     "simulator_result.json"
+    ],
+    "error": {
+     "error": "RuntimeError('[backend] pid=185305 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=185305 module=__main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\n============= Config =============\\n\\n\\x1b[95mMessy Table:\\x1b[0m False\\n\\x1b[95mRandom Background:\\x1b[0m False\\n\\x1b[95mRandom Light:\\x1b[0m False\\n\\x1b[95mRandom Table Height:\\x1b[0m 0\\n\\x1b[95mRandom Head Camera Distance:\\x1b[0m 0\\n\\x1b[94mHead Camera Config:\\x1b[0m LargeView, True\\n\\x1b[94mWrist Camera Config:\\x1b[0m LargeView, True\\n\\x1b[94mEmbodiment Config:\\x1b[0m aloha-agilex\\n\\n==================================\\n[episode_setup] running task=observe_and_pickup seed=100013 job_id=obs_arprop_e30_s0off:on:observe_and_pickup:100013 scene_number=14 scene_total=1\\n[backend] pid=185375 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=185375 module=__mp_main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\n[backend] pid=185376 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=185376 module=__mp_main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\nWarp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.\\n[planner_warmup] waiting batch=1\\n[planner_warmup] running batch=1 wait_seconds=5.511380732059479e-05\\nWarp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.\\n[planner_warmup] waiting batch=1\\n[planner_warmup] complete batch=1 seconds=5.042629570001736\\n[planner_warmup] running batch=1 wait_seconds=4.088177193887532\\n[fused verified] pid=185375 optimizers=5 captures=10 replays=284\\n[planner_warmup] waiting batch=10\\n[planner_warmup] complete batch=1 seconds=5.282589293085039\\n[planner_warmup] running batch=10 wait_seconds=4.938702010083944\\n[fused verified] pid=185376 optimizers=5 captures=10 replays=284\\n[planner_warmup] waiting batch=10\\n[planner_warmup] complete batch=10 seconds=3.9640224468894303\\n[planner_warmup] running batch=10 wait_seconds=3.5664234519936144\\n[fused verified] pid=185375 optimizers=10 captures=20 replays=599\\n[planner_warmup] complete batch=10 seconds=4.073096445994452\\n[fused verified] pid=185376 optimizers=10 captures=20 replays=599\\n[episode] error task=observe_and_pickup seed=100013 job_id=obs_arprop_e30_s0off:on:observe_and_pickup:100013 scene_number=14 scene_total=1 seconds=29.868987526046112 timings=None\\n[episode] observe_and_pickup seed=100013 status=error seconds=29.9\\nTraceback (most recent call last):\\n  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_worker.py\", line 25, in <module>\\n    main()\\n  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_adapter.py\", line 448, in main\\n    sim_eval.run_episode(run_args, official)\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 292, in run_episode\\n    official.main({\"task_name\": scene[\"task\"], \"task_config\": \"demo_clean\", \"ckpt_setting\": episode_tag,\\n  File \"/workspace/FastWAM/resources/RMBench/scripts/eval_policy.py\", line 172, in main\\n    st_seed, suc_num, task_total_reward = eval_policy(task_name,\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 268, in evaluate\\n    return single_episode(task, environment, config, model, start, **unused)\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 256, in single_episode\\n    raise RuntimeError(value[\"error\"])\\nRuntimeError: Traceback (most recent call last):\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 179, in single_episode\\n    environment.setup_demo(now_ep_num=scene[\"ordinal\"], seed=scene[\"seed\"], is_test=True, **config)\\n  File \"/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py\", line 10, in setup_demo\\n    super()._init_task_env_(**kwags)\\n  File \"/workspace/FastWAM/resources/RMBench/envs/_base_task.py\", line 144, in _init_task_env_\\n    raise UnStableError(\\nenvs.utils.create_actor.UnStableError: Objects is unstable in seed(100013), unstable objects: 013_playingcards\\n\\n')",
+     "time": "2026-12-16 20:56:55"
+    },
+    "log_tails": {
+     "simulator.log": [
+      "[fused verified] pid=185376 optimizers=10 captures=20 replays=599",
+      "[episode] error task=observe_and_pickup seed=100013 job_id=obs_arprop_e30_s0off:on:observe_and_pickup:100013 scene_number=14 scene_total=1 seconds=29.868987526046112 timings=None",
+      "[episode] observe_and_pickup seed=100013 status=error seconds=29.9",
+      "Traceback (most recent call last):",
+      "  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_worker.py\", line 25, in <module>",
+      "    main()",
+      "  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_adapter.py\", line 448, in main",
+      "    sim_eval.run_episode(run_args, official)",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 292, in run_episode",
+      "    official.main({\"task_name\": scene[\"task\"], \"task_config\": \"demo_clean\", \"ckpt_setting\": episode_tag,",
+      "  File \"/workspace/FastWAM/resources/RMBench/scripts/eval_policy.py\", line 172, in main",
+      "    st_seed, suc_num, task_total_reward = eval_policy(task_name,",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 268, in evaluate",
+      "    return single_episode(task, environment, config, model, start, **unused)",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 256, in single_episode",
+      "    raise RuntimeError(value[\"error\"])",
+      "RuntimeError: Traceback (most recent call last):",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 179, in single_episode",
+      "    environment.setup_demo(now_ep_num=scene[\"ordinal\"], seed=scene[\"seed\"], is_test=True, **config)",
+      "  File \"/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py\", line 10, in setup_demo",
+      "    super()._init_task_env_(**kwags)",
+      "  File \"/workspace/FastWAM/resources/RMBench/envs/_base_task.py\", line 144, in _init_task_env_",
+      "    raise UnStableError(",
+      "envs.utils.create_actor.UnStableError: Objects is unstable in seed(100013), unstable objects: 013_playingcards",
+      ""
+     ]
+    }
+   },
+   "100058": {
+    "exists": true,
+    "files": [
+     "ERROR.json",
+     "job.json",
+     "simulator.log",
+     "simulator_progress",
+     "simulator_result.json"
+    ],
+    "error": {
+     "error": "RuntimeError('[backend] pid=185507 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=185507 module=__main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\n============= Config =============\\n\\n\\x1b[95mMessy Table:\\x1b[0m False\\n\\x1b[95mRandom Background:\\x1b[0m False\\n\\x1b[95mRandom Light:\\x1b[0m False\\n\\x1b[95mRandom Table Height:\\x1b[0m 0\\n\\x1b[95mRandom Head Camera Distance:\\x1b[0m 0\\n\\x1b[94mHead Camera Config:\\x1b[0m LargeView, True\\n\\x1b[94mWrist Camera Config:\\x1b[0m LargeView, True\\n\\x1b[94mEmbodiment Config:\\x1b[0m aloha-agilex\\n\\n==================================\\n[episode_setup] running task=observe_and_pickup seed=100058 job_id=obs_arprop_e30_s0off:on:observe_and_pickup:100058 scene_number=59 scene_total=1\\n[backend] pid=185578 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=185578 module=__mp_main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\n[backend] pid=185577 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=185577 module=__mp_main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\nWarp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.\\n[planner_warmup] waiting batch=1\\n[planner_warmup] running batch=1 wait_seconds=8.674291893839836e-05\\nWarp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.\\n[planner_warmup] waiting batch=1\\n[planner_warmup] complete batch=1 seconds=5.006408398970962\\n[planner_warmup] running batch=1 wait_seconds=3.7169858990237117\\n[fused verified] pid=185578 optimizers=5 captures=10 replays=284\\n[planner_warmup] waiting batch=10\\n[planner_warmup] complete batch=1 seconds=5.0234985910356045\\n[planner_warmup] running batch=10 wait_seconds=4.690263796132058\\n[fused verified] pid=185577 optimizers=5 captures=10 replays=284\\n[planner_warmup] waiting batch=10\\n[planner_warmup] complete batch=10 seconds=3.9498530018609017\\n[planner_warmup] running batch=10 wait_seconds=3.56506765820086\\n[fused verified] pid=185578 optimizers=10 captures=20 replays=599\\n[planner_warmup] complete batch=10 seconds=3.8911005321424454\\n[fused verified] pid=185577 optimizers=10 captures=20 replays=599\\n[episode] error task=observe_and_pickup seed=100058 job_id=obs_arprop_e30_s0off:on:observe_and_pickup:100058 scene_number=59 scene_total=1 seconds=28.9426670470275 timings=None\\n[episode] observe_and_pickup seed=100058 status=error seconds=28.9\\nTraceback (most recent call last):\\n  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_worker.py\", line 25, in <module>\\n    main()\\n  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_adapter.py\", line 448, in main\\n    sim_eval.run_episode(run_args, official)\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 292, in run_episode\\n    official.main({\"task_name\": scene[\"task\"], \"task_config\": \"demo_clean\", \"ckpt_setting\": episode_tag,\\n  File \"/workspace/FastWAM/resources/RMBench/scripts/eval_policy.py\", line 172, in main\\n    st_seed, suc_num, task_total_reward = eval_policy(task_name,\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 268, in evaluate\\n    return single_episode(task, environment, config, model, start, **unused)\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 256, in single_episode\\n    raise RuntimeError(value[\"error\"])\\nRuntimeError: Traceback (most recent call last):\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 179, in single_episode\\n    environment.setup_demo(now_ep_num=scene[\"ordinal\"], seed=scene[\"seed\"], is_test=True, **config)\\n  File \"/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py\", line 10, in setup_demo\\n    super()._init_task_env_(**kwags)\\n  File \"/workspace/FastWAM/resources/RMBench/envs/_base_task.py\", line 144, in _init_task_env_\\n    raise UnStableError(\\nenvs.utils.create_actor.UnStableError: Objects is unstable in seed(100058), unstable objects: 010_mouse\\n\\n')",
+     "time": "2026-12-16 20:57:34"
+    },
+    "log_tails": {
+     "simulator.log": [
+      "[fused verified] pid=185577 optimizers=10 captures=20 replays=599",
+      "[episode] error task=observe_and_pickup seed=100058 job_id=obs_arprop_e30_s0off:on:observe_and_pickup:100058 scene_number=59 scene_total=1 seconds=28.9426670470275 timings=None",
+      "[episode] observe_and_pickup seed=100058 status=error seconds=28.9",
+      "Traceback (most recent call last):",
+      "  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_worker.py\", line 25, in <module>",
+      "    main()",
+      "  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_adapter.py\", line 448, in main",
+      "    sim_eval.run_episode(run_args, official)",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 292, in run_episode",
+      "    official.main({\"task_name\": scene[\"task\"], \"task_config\": \"demo_clean\", \"ckpt_setting\": episode_tag,",
+      "  File \"/workspace/FastWAM/resources/RMBench/scripts/eval_policy.py\", line 172, in main",
+      "    st_seed, suc_num, task_total_reward = eval_policy(task_name,",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 268, in evaluate",
+      "    return single_episode(task, environment, config, model, start, **unused)",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 256, in single_episode",
+      "    raise RuntimeError(value[\"error\"])",
+      "RuntimeError: Traceback (most recent call last):",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 179, in single_episode",
+      "    environment.setup_demo(now_ep_num=scene[\"ordinal\"], seed=scene[\"seed\"], is_test=True, **config)",
+      "  File \"/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py\", line 10, in setup_demo",
+      "    super()._init_task_env_(**kwags)",
+      "  File \"/workspace/FastWAM/resources/RMBench/envs/_base_task.py\", line 144, in _init_task_env_",
+      "    raise UnStableError(",
+      "envs.utils.create_actor.UnStableError: Objects is unstable in seed(100058), unstable objects: 010_mouse",
+      ""
+     ]
+    }
+   },
+   "100083": {
+    "exists": true,
+    "files": [
+     "ERROR.json",
+     "job.json",
+     "simulator.log",
+     "simulator_progress",
+     "simulator_result.json"
+    ],
+    "error": {
+     "error": "RuntimeError('[backend] pid=185710 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=185710 module=__main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\n============= Config =============\\n\\n\\x1b[95mMessy Table:\\x1b[0m False\\n\\x1b[95mRandom Background:\\x1b[0m False\\n\\x1b[95mRandom Light:\\x1b[0m False\\n\\x1b[95mRandom Table Height:\\x1b[0m 0\\n\\x1b[95mRandom Head Camera Distance:\\x1b[0m 0\\n\\x1b[94mHead Camera Config:\\x1b[0m LargeView, True\\n\\x1b[94mWrist Camera Config:\\x1b[0m LargeView, True\\n\\x1b[94mEmbodiment Config:\\x1b[0m aloha-agilex\\n\\n==================================\\n[episode_setup] running task=observe_and_pickup seed=100083 job_id=obs_arprop_e30_s0off:on:observe_and_pickup:100083 scene_number=84 scene_total=1\\n[backend] pid=185780 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=185780 module=__mp_main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\n[backend] pid=185779 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=185779 module=__mp_main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\nWarp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.\\nWarp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.\\n[planner_warmup] waiting batch=1\\n[planner_warmup] running batch=1 wait_seconds=5.2249059081077576e-05\\n[planner_warmup] waiting batch=1\\n[planner_warmup] complete batch=1 seconds=5.035417273174971\\n[planner_warmup] running batch=1 wait_seconds=4.965384868904948\\n[fused verified] pid=185780 optimizers=5 captures=10 replays=284\\n[planner_warmup] waiting batch=10\\n[planner_warmup] complete batch=1 seconds=4.969830573070794\\n[planner_warmup] running batch=10 wait_seconds=4.636181333102286\\n[fused verified] pid=185779 optimizers=5 captures=10 replays=284\\n[planner_warmup] waiting batch=10\\n[planner_warmup] complete batch=10 seconds=3.8612435390241444\\n[planner_warmup] running batch=10 wait_seconds=3.4562960360199213\\n[fused verified] pid=185780 optimizers=10 captures=20 replays=599\\n[planner_warmup] complete batch=10 seconds=3.847707485081628\\n[fused verified] pid=185779 optimizers=10 captures=20 replays=599\\n[episode] error task=observe_and_pickup seed=100083 job_id=obs_arprop_e30_s0off:on:observe_and_pickup:100083 scene_number=84 scene_total=1 seconds=30.049328244058415 timings=None\\n[episode] observe_and_pickup seed=100083 status=error seconds=30.0\\nTraceback (most recent call last):\\n  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_worker.py\", line 25, in <module>\\n    main()\\n  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_adapter.py\", line 448, in main\\n    sim_eval.run_episode(run_args, official)\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 292, in run_episode\\n    official.main({\"task_name\": scene[\"task\"], \"task_config\": \"demo_clean\", \"ckpt_setting\": episode_tag,\\n  File \"/workspace/FastWAM/resources/RMBench/scripts/eval_policy.py\", line 172, in main\\n    st_seed, suc_num, task_total_reward = eval_policy(task_name,\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 268, in evaluate\\n    return single_episode(task, environment, config, model, start, **unused)\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 256, in single_episode\\n    raise RuntimeError(value[\"error\"])\\nRuntimeError: Traceback (most recent call last):\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 179, in single_episode\\n    environment.setup_demo(now_ep_num=scene[\"ordinal\"], seed=scene[\"seed\"], is_test=True, **config)\\n  File \"/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py\", line 10, in setup_demo\\n    super()._init_task_env_(**kwags)\\n  File \"/workspace/FastWAM/resources/RMBench/envs/_base_task.py\", line 144, in _init_task_env_\\n    raise UnStableError(\\nenvs.utils.create_actor.UnStableError: Objects is unstable in seed(100083), unstable objects: 010_mouse, 009_toycar\\n\\n')",
+     "time": "2026-12-16 20:58:15"
+    },
+    "log_tails": {
+     "simulator.log": [
+      "[fused verified] pid=185779 optimizers=10 captures=20 replays=599",
+      "[episode] error task=observe_and_pickup seed=100083 job_id=obs_arprop_e30_s0off:on:observe_and_pickup:100083 scene_number=84 scene_total=1 seconds=30.049328244058415 timings=None",
+      "[episode] observe_and_pickup seed=100083 status=error seconds=30.0",
+      "Traceback (most recent call last):",
+      "  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_worker.py\", line 25, in <module>",
+      "    main()",
+      "  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_adapter.py\", line 448, in main",
+      "    sim_eval.run_episode(run_args, official)",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 292, in run_episode",
+      "    official.main({\"task_name\": scene[\"task\"], \"task_config\": \"demo_clean\", \"ckpt_setting\": episode_tag,",
+      "  File \"/workspace/FastWAM/resources/RMBench/scripts/eval_policy.py\", line 172, in main",
+      "    st_seed, suc_num, task_total_reward = eval_policy(task_name,",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 268, in evaluate",
+      "    return single_episode(task, environment, config, model, start, **unused)",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 256, in single_episode",
+      "    raise RuntimeError(value[\"error\"])",
+      "RuntimeError: Traceback (most recent call last):",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 179, in single_episode",
+      "    environment.setup_demo(now_ep_num=scene[\"ordinal\"], seed=scene[\"seed\"], is_test=True, **config)",
+      "  File \"/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py\", line 10, in setup_demo",
+      "    super()._init_task_env_(**kwags)",
+      "  File \"/workspace/FastWAM/resources/RMBench/envs/_base_task.py\", line 144, in _init_task_env_",
+      "    raise UnStableError(",
+      "envs.utils.create_actor.UnStableError: Objects is unstable in seed(100083), unstable objects: 010_mouse, 009_toycar",
+      ""
+     ]
+    }
+   },
+   "100099": {
+    "exists": true,
+    "files": [
+     "ERROR.json",
+     "job.json",
+     "simulator.log",
+     "simulator_progress",
+     "simulator_result.json"
+    ],
+    "error": {
+     "error": "RuntimeError('[backend] pid=185911 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=185911 module=__main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\n============= Config =============\\n\\n\\x1b[95mMessy Table:\\x1b[0m False\\n\\x1b[95mRandom Background:\\x1b[0m False\\n\\x1b[95mRandom Light:\\x1b[0m False\\n\\x1b[95mRandom Table Height:\\x1b[0m 0\\n\\x1b[95mRandom Head Camera Distance:\\x1b[0m 0\\n\\x1b[94mHead Camera Config:\\x1b[0m LargeView, True\\n\\x1b[94mWrist Camera Config:\\x1b[0m LargeView, True\\n\\x1b[94mEmbodiment Config:\\x1b[0m aloha-agilex\\n\\n==================================\\n[episode_setup] running task=observe_and_pickup seed=100099 job_id=obs_arprop_e30_s0off:on:observe_and_pickup:100099 scene_number=98 scene_total=1\\n[backend] pid=185981 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=185981 module=__mp_main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\n[backend] pid=185980 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=185980 module=__mp_main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\nWarp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.\\n[planner_warmup] waiting batch=1\\n[planner_warmup] running batch=1 wait_seconds=6.072409451007843e-05\\nWarp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.\\n[planner_warmup] waiting batch=1\\n[planner_warmup] complete batch=1 seconds=4.995721984887496\\n[planner_warmup] running batch=1 wait_seconds=3.4720761380158365\\n[fused verified] pid=185981 optimizers=5 captures=10 replays=284\\n[planner_warmup] waiting batch=10\\n[planner_warmup] complete batch=1 seconds=5.250871856929734\\n[planner_warmup] running batch=10 wait_seconds=4.911293467041105\\n[fused verified] pid=185980 optimizers=5 captures=10 replays=284\\n[planner_warmup] waiting batch=10\\n[planner_warmup] complete batch=10 seconds=3.9671320009510964\\n[planner_warmup] running batch=10 wait_seconds=3.580155333969742\\n[fused verified] pid=185981 optimizers=10 captures=20 replays=599\\n[planner_warmup] complete batch=10 seconds=4.097100449027494\\n[fused verified] pid=185980 optimizers=10 captures=20 replays=599\\n[episode] error task=observe_and_pickup seed=100099 job_id=obs_arprop_e30_s0off:on:observe_and_pickup:100099 scene_number=98 scene_total=1 seconds=29.58207075088285 timings=None\\n[episode] observe_and_pickup seed=100099 status=error seconds=29.6\\nTraceback (most recent call last):\\n  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_worker.py\", line 25, in <module>\\n    main()\\n  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_adapter.py\", line 448, in main\\n    sim_eval.run_episode(run_args, official)\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 292, in run_episode\\n    official.main({\"task_name\": scene[\"task\"], \"task_config\": \"demo_clean\", \"ckpt_setting\": episode_tag,\\n  File \"/workspace/FastWAM/resources/RMBench/scripts/eval_policy.py\", line 172, in main\\n    st_seed, suc_num, task_total_reward = eval_policy(task_name,\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 268, in evaluate\\n    return single_episode(task, environment, config, model, start, **unused)\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 256, in single_episode\\n    raise RuntimeError(value[\"error\"])\\nRuntimeError: Traceback (most recent call last):\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 179, in single_episode\\n    environment.setup_demo(now_ep_num=scene[\"ordinal\"], seed=scene[\"seed\"], is_test=True, **config)\\n  File \"/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py\", line 10, in setup_demo\\n    super()._init_task_env_(**kwags)\\n  File \"/workspace/FastWAM/resources/RMBench/envs/_base_task.py\", line 144, in _init_task_env_\\n    raise UnStableError(\\nenvs.utils.create_actor.UnStableError: Objects is unstable in seed(100099), unstable objects: 009_toycar\\n\\n')",
+     "time": "2026-12-16 20:58:54"
+    },
+    "log_tails": {
+     "simulator.log": [
+      "[fused verified] pid=185980 optimizers=10 captures=20 replays=599",
+      "[episode] error task=observe_and_pickup seed=100099 job_id=obs_arprop_e30_s0off:on:observe_and_pickup:100099 scene_number=98 scene_total=1 seconds=29.58207075088285 timings=None",
+      "[episode] observe_and_pickup seed=100099 status=error seconds=29.6",
+      "Traceback (most recent call last):",
+      "  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_worker.py\", line 25, in <module>",
+      "    main()",
+      "  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_adapter.py\", line 448, in main",
+      "    sim_eval.run_episode(run_args, official)",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 292, in run_episode",
+      "    official.main({\"task_name\": scene[\"task\"], \"task_config\": \"demo_clean\", \"ckpt_setting\": episode_tag,",
+      "  File \"/workspace/FastWAM/resources/RMBench/scripts/eval_policy.py\", line 172, in main",
+      "    st_seed, suc_num, task_total_reward = eval_policy(task_name,",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 268, in evaluate",
+      "    return single_episode(task, environment, config, model, start, **unused)",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 256, in single_episode",
+      "    raise RuntimeError(value[\"error\"])",
+      "RuntimeError: Traceback (most recent call last):",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 179, in single_episode",
+      "    environment.setup_demo(now_ep_num=scene[\"ordinal\"], seed=scene[\"seed\"], is_test=True, **config)",
+      "  File \"/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py\", line 10, in setup_demo",
+      "    super()._init_task_env_(**kwags)",
+      "  File \"/workspace/FastWAM/resources/RMBench/envs/_base_task.py\", line 144, in _init_task_env_",
+      "    raise UnStableError(",
+      "envs.utils.create_actor.UnStableError: Objects is unstable in seed(100099), unstable objects: 009_toycar",
+      ""
+     ]
+    }
+   }
+  },
+  "h39b/joint9_e30_s0off/on/observe_and_pickup": {
+   "100013": {
+    "exists": true,
+    "files": [
+     "ERROR.json",
+     "job.json",
+     "simulator.log",
+     "simulator_progress",
+     "simulator_result.json"
+    ],
+    "error": {
+     "error": "RuntimeError('[backend] pid=186370 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=186370 module=__main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\n============= Config =============\\n\\n\\x1b[95mMessy Table:\\x1b[0m False\\n\\x1b[95mRandom Background:\\x1b[0m False\\n\\x1b[95mRandom Light:\\x1b[0m False\\n\\x1b[95mRandom Table Height:\\x1b[0m 0\\n\\x1b[95mRandom Head Camera Distance:\\x1b[0m 0\\n\\x1b[94mHead Camera Config:\\x1b[0m LargeView, True\\n\\x1b[94mWrist Camera Config:\\x1b[0m LargeView, True\\n\\x1b[94mEmbodiment Config:\\x1b[0m aloha-agilex\\n\\n==================================\\n[episode_setup] running task=observe_and_pickup seed=100013 job_id=joint9_e30_s0off:on:observe_and_pickup:100013 scene_number=14 scene_total=1\\n[backend] pid=186441 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=186441 module=__mp_main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\n[backend] pid=186440 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=186440 module=__mp_main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\nWarp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.\\n[planner_warmup] waiting batch=1\\n[planner_warmup] running batch=1 wait_seconds=6.0854945331811905e-05\\nWarp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.\\n[planner_warmup] waiting batch=1\\n[planner_warmup] complete batch=1 seconds=5.009114347863942\\n[planner_warmup] running batch=1 wait_seconds=3.5404531680978835\\n[fused verified] pid=186441 optimizers=5 captures=10 replays=284\\n[planner_warmup] waiting batch=10\\n[planner_warmup] complete batch=1 seconds=5.1236771799158305\\n[planner_warmup] running batch=10 wait_seconds=4.787134004989639\\n[fused verified] pid=186440 optimizers=5 captures=10 replays=284\\n[planner_warmup] waiting batch=10\\n[planner_warmup] complete batch=10 seconds=3.9977869850117713\\n[planner_warmup] running batch=10 wait_seconds=3.6004080530256033\\n[fused verified] pid=186441 optimizers=10 captures=20 replays=599\\n[planner_warmup] complete batch=10 seconds=4.044258288107812\\n[fused verified] pid=186440 optimizers=10 captures=20 replays=599\\n[episode] error task=observe_and_pickup seed=100013 job_id=joint9_e30_s0off:on:observe_and_pickup:100013 scene_number=14 scene_total=1 seconds=29.435379825998098 timings=None\\n[episode] observe_and_pickup seed=100013 status=error seconds=29.4\\nTraceback (most recent call last):\\n  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_worker.py\", line 25, in <module>\\n    main()\\n  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_adapter.py\", line 448, in main\\n    sim_eval.run_episode(run_args, official)\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 292, in run_episode\\n    official.main({\"task_name\": scene[\"task\"], \"task_config\": \"demo_clean\", \"ckpt_setting\": episode_tag,\\n  File \"/workspace/FastWAM/resources/RMBench/scripts/eval_policy.py\", line 172, in main\\n    st_seed, suc_num, task_total_reward = eval_policy(task_name,\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 268, in evaluate\\n    return single_episode(task, environment, config, model, start, **unused)\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 256, in single_episode\\n    raise RuntimeError(value[\"error\"])\\nRuntimeError: Traceback (most recent call last):\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 179, in single_episode\\n    environment.setup_demo(now_ep_num=scene[\"ordinal\"], seed=scene[\"seed\"], is_test=True, **config)\\n  File \"/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py\", line 10, in setup_demo\\n    super()._init_task_env_(**kwags)\\n  File \"/workspace/FastWAM/resources/RMBench/envs/_base_task.py\", line 144, in _init_task_env_\\n    raise UnStableError(\\nenvs.utils.create_actor.UnStableError: Objects is unstable in seed(100013), unstable objects: 013_playingcards\\n\\n')",
+     "time": "2026-12-16 21:00:58"
+    },
+    "log_tails": {
+     "simulator.log": [
+      "[fused verified] pid=186440 optimizers=10 captures=20 replays=599",
+      "[episode] error task=observe_and_pickup seed=100013 job_id=joint9_e30_s0off:on:observe_and_pickup:100013 scene_number=14 scene_total=1 seconds=29.435379825998098 timings=None",
+      "[episode] observe_and_pickup seed=100013 status=error seconds=29.4",
+      "Traceback (most recent call last):",
+      "  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_worker.py\", line 25, in <module>",
+      "    main()",
+      "  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_adapter.py\", line 448, in main",
+      "    sim_eval.run_episode(run_args, official)",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 292, in run_episode",
+      "    official.main({\"task_name\": scene[\"task\"], \"task_config\": \"demo_clean\", \"ckpt_setting\": episode_tag,",
+      "  File \"/workspace/FastWAM/resources/RMBench/scripts/eval_policy.py\", line 172, in main",
+      "    st_seed, suc_num, task_total_reward = eval_policy(task_name,",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 268, in evaluate",
+      "    return single_episode(task, environment, config, model, start, **unused)",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 256, in single_episode",
+      "    raise RuntimeError(value[\"error\"])",
+      "RuntimeError: Traceback (most recent call last):",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 179, in single_episode",
+      "    environment.setup_demo(now_ep_num=scene[\"ordinal\"], seed=scene[\"seed\"], is_test=True, **config)",
+      "  File \"/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py\", line 10, in setup_demo",
+      "    super()._init_task_env_(**kwags)",
+      "  File \"/workspace/FastWAM/resources/RMBench/envs/_base_task.py\", line 144, in _init_task_env_",
+      "    raise UnStableError(",
+      "envs.utils.create_actor.UnStableError: Objects is unstable in seed(100013), unstable objects: 013_playingcards",
+      ""
+     ]
+    }
+   },
+   "100058": {
+    "exists": true,
+    "files": [
+     "ERROR.json",
+     "job.json",
+     "simulator.log",
+     "simulator_progress",
+     "simulator_result.json"
+    ],
+    "error": {
+     "error": "RuntimeError('[backend] pid=186573 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=186573 module=__main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\n============= Config =============\\n\\n\\x1b[95mMessy Table:\\x1b[0m False\\n\\x1b[95mRandom Background:\\x1b[0m False\\n\\x1b[95mRandom Light:\\x1b[0m False\\n\\x1b[95mRandom Table Height:\\x1b[0m 0\\n\\x1b[95mRandom Head Camera Distance:\\x1b[0m 0\\n\\x1b[94mHead Camera Config:\\x1b[0m LargeView, True\\n\\x1b[94mWrist Camera Config:\\x1b[0m LargeView, True\\n\\x1b[94mEmbodiment Config:\\x1b[0m aloha-agilex\\n\\n==================================\\n[episode_setup] running task=observe_and_pickup seed=100058 job_id=joint9_e30_s0off:on:observe_and_pickup:100058 scene_number=59 scene_total=1\\n[backend] pid=186643 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=186643 module=__mp_main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\n[backend] pid=186642 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=186642 module=__mp_main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\nWarp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.\\nWarp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.\\n[planner_warmup] waiting batch=1\\n[planner_warmup] running batch=1 wait_seconds=4.797079600393772e-05\\n[planner_warmup] waiting batch=1\\n[planner_warmup] complete batch=1 seconds=5.179233166156337\\n[planner_warmup] running batch=1 wait_seconds=5.1984651810489595\\n[fused verified] pid=186643 optimizers=5 captures=10 replays=284\\n[planner_warmup] waiting batch=10\\n[planner_warmup] complete batch=1 seconds=5.116604421054944\\n[planner_warmup] running batch=10 wait_seconds=4.786352508002892\\n[fused verified] pid=186642 optimizers=5 captures=10 replays=284\\n[planner_warmup] waiting batch=10\\n[planner_warmup] complete batch=10 seconds=3.9106746069155633\\n[planner_warmup] running batch=10 wait_seconds=3.5099871149286628\\n[fused verified] pid=186643 optimizers=10 captures=20 replays=599\\n[planner_warmup] complete batch=10 seconds=4.093603211920708\\n[fused verified] pid=186642 optimizers=10 captures=20 replays=599\\n[episode] error task=observe_and_pickup seed=100058 job_id=joint9_e30_s0off:on:observe_and_pickup:100058 scene_number=59 scene_total=1 seconds=30.84133973182179 timings=None\\n[episode] observe_and_pickup seed=100058 status=error seconds=30.8\\nTraceback (most recent call last):\\n  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_worker.py\", line 25, in <module>\\n    main()\\n  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_adapter.py\", line 448, in main\\n    sim_eval.run_episode(run_args, official)\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 292, in run_episode\\n    official.main({\"task_name\": scene[\"task\"], \"task_config\": \"demo_clean\", \"ckpt_setting\": episode_tag,\\n  File \"/workspace/FastWAM/resources/RMBench/scripts/eval_policy.py\", line 172, in main\\n    st_seed, suc_num, task_total_reward = eval_policy(task_name,\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 268, in evaluate\\n    return single_episode(task, environment, config, model, start, **unused)\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 256, in single_episode\\n    raise RuntimeError(value[\"error\"])\\nRuntimeError: Traceback (most recent call last):\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 179, in single_episode\\n    environment.setup_demo(now_ep_num=scene[\"ordinal\"], seed=scene[\"seed\"], is_test=True, **config)\\n  File \"/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py\", line 10, in setup_demo\\n    super()._init_task_env_(**kwags)\\n  File \"/workspace/FastWAM/resources/RMBench/envs/_base_task.py\", line 144, in _init_task_env_\\n    raise UnStableError(\\nenvs.utils.create_actor.UnStableError: Objects is unstable in seed(100058), unstable objects: 010_mouse\\n\\n')",
+     "time": "2026-12-16 21:01:39"
+    },
+    "log_tails": {
+     "simulator.log": [
+      "[fused verified] pid=186642 optimizers=10 captures=20 replays=599",
+      "[episode] error task=observe_and_pickup seed=100058 job_id=joint9_e30_s0off:on:observe_and_pickup:100058 scene_number=59 scene_total=1 seconds=30.84133973182179 timings=None",
+      "[episode] observe_and_pickup seed=100058 status=error seconds=30.8",
+      "Traceback (most recent call last):",
+      "  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_worker.py\", line 25, in <module>",
+      "    main()",
+      "  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_adapter.py\", line 448, in main",
+      "    sim_eval.run_episode(run_args, official)",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 292, in run_episode",
+      "    official.main({\"task_name\": scene[\"task\"], \"task_config\": \"demo_clean\", \"ckpt_setting\": episode_tag,",
+      "  File \"/workspace/FastWAM/resources/RMBench/scripts/eval_policy.py\", line 172, in main",
+      "    st_seed, suc_num, task_total_reward = eval_policy(task_name,",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 268, in evaluate",
+      "    return single_episode(task, environment, config, model, start, **unused)",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 256, in single_episode",
+      "    raise RuntimeError(value[\"error\"])",
+      "RuntimeError: Traceback (most recent call last):",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 179, in single_episode",
+      "    environment.setup_demo(now_ep_num=scene[\"ordinal\"], seed=scene[\"seed\"], is_test=True, **config)",
+      "  File \"/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py\", line 10, in setup_demo",
+      "    super()._init_task_env_(**kwags)",
+      "  File \"/workspace/FastWAM/resources/RMBench/envs/_base_task.py\", line 144, in _init_task_env_",
+      "    raise UnStableError(",
+      "envs.utils.create_actor.UnStableError: Objects is unstable in seed(100058), unstable objects: 010_mouse",
+      ""
+     ]
+    }
+   },
+   "100083": {
+    "exists": true,
+    "files": [
+     "ERROR.json",
+     "job.json",
+     "simulator.log",
+     "simulator_progress",
+     "simulator_result.json"
+    ],
+    "error": {
+     "error": "RuntimeError('[backend] pid=186774 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=186774 module=__main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\n============= Config =============\\n\\n\\x1b[95mMessy Table:\\x1b[0m False\\n\\x1b[95mRandom Background:\\x1b[0m False\\n\\x1b[95mRandom Light:\\x1b[0m False\\n\\x1b[95mRandom Table Height:\\x1b[0m 0\\n\\x1b[95mRandom Head Camera Distance:\\x1b[0m 0\\n\\x1b[94mHead Camera Config:\\x1b[0m LargeView, True\\n\\x1b[94mWrist Camera Config:\\x1b[0m LargeView, True\\n\\x1b[94mEmbodiment Config:\\x1b[0m aloha-agilex\\n\\n==================================\\n[episode_setup] running task=observe_and_pickup seed=100083 job_id=joint9_e30_s0off:on:observe_and_pickup:100083 scene_number=84 scene_total=1\\n[backend] pid=186844 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=186844 module=__mp_main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\n[backend] pid=186843 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=186843 module=__mp_main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\nWarp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.\\nWarp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.\\n[planner_warmup] waiting batch=1\\n[planner_warmup] running batch=1 wait_seconds=4.8340996727347374e-05\\n[planner_warmup] waiting batch=1\\n[planner_warmup] complete batch=1 seconds=5.374350373167545\\n[planner_warmup] running batch=1 wait_seconds=5.1188424930442125\\n[fused verified] pid=186844 optimizers=5 captures=10 replays=284\\n[planner_warmup] waiting batch=10\\n[planner_warmup] complete batch=1 seconds=4.927672951947898\\n[planner_warmup] running batch=10 wait_seconds=4.587652310961857\\n[fused verified] pid=186843 optimizers=5 captures=10 replays=284\\n[planner_warmup] waiting batch=10\\n[planner_warmup] complete batch=10 seconds=3.9026609279680997\\n[planner_warmup] running batch=10 wait_seconds=3.5160136150661856\\n[fused verified] pid=186844 optimizers=10 captures=20 replays=599\\n[planner_warmup] complete batch=10 seconds=3.879939484875649\\n[fused verified] pid=186843 optimizers=10 captures=20 replays=599\\n[episode] error task=observe_and_pickup seed=100083 job_id=joint9_e30_s0off:on:observe_and_pickup:100083 scene_number=84 scene_total=1 seconds=30.236270416062325 timings=None\\n[episode] observe_and_pickup seed=100083 status=error seconds=30.2\\nTraceback (most recent call last):\\n  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_worker.py\", line 25, in <module>\\n    main()\\n  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_adapter.py\", line 448, in main\\n    sim_eval.run_episode(run_args, official)\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 292, in run_episode\\n    official.main({\"task_name\": scene[\"task\"], \"task_config\": \"demo_clean\", \"ckpt_setting\": episode_tag,\\n  File \"/workspace/FastWAM/resources/RMBench/scripts/eval_policy.py\", line 172, in main\\n    st_seed, suc_num, task_total_reward = eval_policy(task_name,\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 268, in evaluate\\n    return single_episode(task, environment, config, model, start, **unused)\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 256, in single_episode\\n    raise RuntimeError(value[\"error\"])\\nRuntimeError: Traceback (most recent call last):\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 179, in single_episode\\n    environment.setup_demo(now_ep_num=scene[\"ordinal\"], seed=scene[\"seed\"], is_test=True, **config)\\n  File \"/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py\", line 10, in setup_demo\\n    super()._init_task_env_(**kwags)\\n  File \"/workspace/FastWAM/resources/RMBench/envs/_base_task.py\", line 144, in _init_task_env_\\n    raise UnStableError(\\nenvs.utils.create_actor.UnStableError: Objects is unstable in seed(100083), unstable objects: 010_mouse, 009_toycar\\n\\n')",
+     "time": "2026-12-16 21:02:19"
+    },
+    "log_tails": {
+     "simulator.log": [
+      "[fused verified] pid=186843 optimizers=10 captures=20 replays=599",
+      "[episode] error task=observe_and_pickup seed=100083 job_id=joint9_e30_s0off:on:observe_and_pickup:100083 scene_number=84 scene_total=1 seconds=30.236270416062325 timings=None",
+      "[episode] observe_and_pickup seed=100083 status=error seconds=30.2",
+      "Traceback (most recent call last):",
+      "  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_worker.py\", line 25, in <module>",
+      "    main()",
+      "  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_adapter.py\", line 448, in main",
+      "    sim_eval.run_episode(run_args, official)",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 292, in run_episode",
+      "    official.main({\"task_name\": scene[\"task\"], \"task_config\": \"demo_clean\", \"ckpt_setting\": episode_tag,",
+      "  File \"/workspace/FastWAM/resources/RMBench/scripts/eval_policy.py\", line 172, in main",
+      "    st_seed, suc_num, task_total_reward = eval_policy(task_name,",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 268, in evaluate",
+      "    return single_episode(task, environment, config, model, start, **unused)",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 256, in single_episode",
+      "    raise RuntimeError(value[\"error\"])",
+      "RuntimeError: Traceback (most recent call last):",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 179, in single_episode",
+      "    environment.setup_demo(now_ep_num=scene[\"ordinal\"], seed=scene[\"seed\"], is_test=True, **config)",
+      "  File \"/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py\", line 10, in setup_demo",
+      "    super()._init_task_env_(**kwags)",
+      "  File \"/workspace/FastWAM/resources/RMBench/envs/_base_task.py\", line 144, in _init_task_env_",
+      "    raise UnStableError(",
+      "envs.utils.create_actor.UnStableError: Objects is unstable in seed(100083), unstable objects: 010_mouse, 009_toycar",
+      ""
+     ]
+    }
+   },
+   "100099": {
+    "exists": true,
+    "files": [
+     "ERROR.json",
+     "job.json",
+     "simulator.log",
+     "simulator_progress",
+     "simulator_result.json"
+    ],
+    "error": {
+     "error": "RuntimeError('[backend] pid=186987 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=186987 module=__main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\n============= Config =============\\n\\n\\x1b[95mMessy Table:\\x1b[0m False\\n\\x1b[95mRandom Background:\\x1b[0m False\\n\\x1b[95mRandom Light:\\x1b[0m False\\n\\x1b[95mRandom Table Height:\\x1b[0m 0\\n\\x1b[95mRandom Head Camera Distance:\\x1b[0m 0\\n\\x1b[94mHead Camera Config:\\x1b[0m LargeView, True\\n\\x1b[94mWrist Camera Config:\\x1b[0m LargeView, True\\n\\x1b[94mEmbodiment Config:\\x1b[0m aloha-agilex\\n\\n==================================\\n[episode_setup] running task=observe_and_pickup seed=100099 job_id=joint9_e30_s0off:on:observe_and_pickup:100099 scene_number=98 scene_total=1\\n[backend] pid=187057 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=187057 module=__mp_main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\n[backend] pid=187058 fused_graph_v1; native guards retained; launch_blocking unset\\n[backend bootstrap] pid=187058 module=__mp_main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\\nWarp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.\\n[planner_warmup] waiting batch=1\\n[planner_warmup] running batch=1 wait_seconds=5.0415052101016045e-05\\nWarp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.\\n[planner_warmup] waiting batch=1\\n[planner_warmup] complete batch=1 seconds=5.044831696897745\\n[planner_warmup] running batch=1 wait_seconds=3.7063395550940186\\n[fused verified] pid=187057 optimizers=5 captures=10 replays=284\\n[planner_warmup] waiting batch=10\\n[planner_warmup] complete batch=1 seconds=5.048666026908904\\n[planner_warmup] running batch=10 wait_seconds=4.715034085093066\\n[fused verified] pid=187058 optimizers=5 captures=10 replays=284\\n[planner_warmup] waiting batch=10\\n[planner_warmup] complete batch=10 seconds=3.895834723021835\\n[planner_warmup] running batch=10 wait_seconds=3.4995285840705037\\n[fused verified] pid=187057 optimizers=10 captures=20 replays=599\\n[planner_warmup] complete batch=10 seconds=3.9830859939102083\\n[fused verified] pid=187058 optimizers=10 captures=20 replays=599\\n[episode] error task=observe_and_pickup seed=100099 job_id=joint9_e30_s0off:on:observe_and_pickup:100099 scene_number=98 scene_total=1 seconds=29.77160529908724 timings=None\\n[episode] observe_and_pickup seed=100099 status=error seconds=29.8\\nTraceback (most recent call last):\\n  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_worker.py\", line 25, in <module>\\n    main()\\n  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_adapter.py\", line 448, in main\\n    sim_eval.run_episode(run_args, official)\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 292, in run_episode\\n    official.main({\"task_name\": scene[\"task\"], \"task_config\": \"demo_clean\", \"ckpt_setting\": episode_tag,\\n  File \"/workspace/FastWAM/resources/RMBench/scripts/eval_policy.py\", line 172, in main\\n    st_seed, suc_num, task_total_reward = eval_policy(task_name,\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 268, in evaluate\\n    return single_episode(task, environment, config, model, start, **unused)\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 256, in single_episode\\n    raise RuntimeError(value[\"error\"])\\nRuntimeError: Traceback (most recent call last):\\n  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 179, in single_episode\\n    environment.setup_demo(now_ep_num=scene[\"ordinal\"], seed=scene[\"seed\"], is_test=True, **config)\\n  File \"/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py\", line 10, in setup_demo\\n    super()._init_task_env_(**kwags)\\n  File \"/workspace/FastWAM/resources/RMBench/envs/_base_task.py\", line 144, in _init_task_env_\\n    raise UnStableError(\\nenvs.utils.create_actor.UnStableError: Objects is unstable in seed(100099), unstable objects: 009_toycar\\n\\n')",
+     "time": "2026-12-16 21:02:59"
+    },
+    "log_tails": {
+     "simulator.log": [
+      "[fused verified] pid=187058 optimizers=10 captures=20 replays=599",
+      "[episode] error task=observe_and_pickup seed=100099 job_id=joint9_e30_s0off:on:observe_and_pickup:100099 scene_number=98 scene_total=1 seconds=29.77160529908724 timings=None",
+      "[episode] observe_and_pickup seed=100099 status=error seconds=29.8",
+      "Traceback (most recent call last):",
+      "  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_worker.py\", line 25, in <module>",
+      "    main()",
+      "  File \"/workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_adapter.py\", line 448, in main",
+      "    sim_eval.run_episode(run_args, official)",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 292, in run_episode",
+      "    official.main({\"task_name\": scene[\"task\"], \"task_config\": \"demo_clean\", \"ckpt_setting\": episode_tag,",
+      "  File \"/workspace/FastWAM/resources/RMBench/scripts/eval_policy.py\", line 172, in main",
+      "    st_seed, suc_num, task_total_reward = eval_policy(task_name,",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 268, in evaluate",
+      "    return single_episode(task, environment, config, model, start, **unused)",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 256, in single_episode",
+      "    raise RuntimeError(value[\"error\"])",
+      "RuntimeError: Traceback (most recent call last):",
+      "  File \"/workspace/FastWAM/scripts/memory_s1/sim_eval.py\", line 179, in single_episode",
+      "    environment.setup_demo(now_ep_num=scene[\"ordinal\"], seed=scene[\"seed\"], is_test=True, **config)",
+      "  File \"/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py\", line 10, in setup_demo",
+      "    super()._init_task_env_(**kwags)",
+      "  File \"/workspace/FastWAM/resources/RMBench/envs/_base_task.py\", line 144, in _init_task_env_",
+      "    raise UnStableError(",
+      "envs.utils.create_actor.UnStableError: Objects is unstable in seed(100099), unstable objects: 009_toycar",
+      ""
+     ]
+    }
+   }
+  }
+ }
+}

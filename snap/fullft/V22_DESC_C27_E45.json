@@ -1,0 +1,35 @@
+{
+ "run": "plan v22 described: v22:rearr_pw_long_s18_e45 / v22:rearr_pw_long_e45 beside v21:rearr_pw_s18_e30 (rearrange_blocks)",
+ "reference": "v21:rearr_pw_s18_e30",
+ "reference_success": 61,
+ "items": {
+  "v22:rearr_pw_long_s18_e45": {
+   "finished": 100,
+   "success": 87,
+   "against_reference": {
+    "scenes": 100,
+    "new": 87,
+    "ref": 61,
+    "D": 0.26,
+    "ci95": [
+     0.15,
+     0.38
+    ],
+    "only_new": 34,
+    "only_ref": 8
+   },
+   "classes": {
+    "stage 1, second step never started (block2 never lifted)": 2,
+    "success": 87,
+    "never pressed: block1 placed on the empty mat": 5,
+    "stage 1, then moved block1 again (which-block error)": 5,
+    "stage 1, block2 not placed in the middle": 1
+   }
+  },
+  "v22:rearr_pw_long_e45": {
+   "finished": 0,
+   "success": 0
+  }
+ },
+ "verdict": "PARTIAL"
+}

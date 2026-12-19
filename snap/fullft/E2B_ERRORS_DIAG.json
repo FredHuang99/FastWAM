@@ -1,0 +1,153 @@
+{
+ "queue_dir": "/workspace/FastWAM-memory2/outputs/memory_v2/queue5",
+ "tasks": {
+  "A40-E2b-arprop-PickXtimes-pauseH": {
+   "/workspace/FastWAM-memory2/outputs/memory_v2/queue5/tasks/A40-E2b-arprop-PickXtimes-pauseH-r2.log": "\n[queue5] 2026-12-16 16:28:02 $ bash -c cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=PickXtimes LABEL=robomme_r2_arprop_e20_PickXtimes_pauseH_r2 NOISE_SALT=r2 LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": false}' bash scripts/robomme/robomme_eval_5090.sh\n[robomme-eval] 2026-12-16 16:28:02 checkout 4319cfd robomme_e2_verdict.py: describe the clock arm as tra; GPU 7\n[robomme-eval] 2026-12-16 16:28:32 the resident RoboMME client is not up (no ping on port 47614 in 30 s): the user starts it on the host (Status 13.7)\n\n[queue5] 2026-12-16 16:56:02 $ bash -c cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=PickXtimes LABEL=robomme_r2_arprop_e20_PickXtimes_pauseH_r2 NOISE_SALT=r2 LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": false}' bash scripts/robomme/robomme_eval_5090.sh\n[robomme-eval] 2026-12-16 16:56:02 checkout 4319cfd robomme_e2_verdict.py: describe the clock arm as tra; GPU 7\n[robomme-eval] 2026-12-16 16:56:02 the resident RoboMME client is not up (no ping on port 47614 in 30 s): the user starts it on the host (Status 13.7)\n\n[queue5] 2026-12-16 17:14:41 $ bash -c cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=PickXtimes LABEL=robomme_r2_arprop_e20_PickXtimes_pauseH_r2 NOISE_SALT=r2 LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": false}' bash scripts/robomme/robomme_eval_5090.sh\n[robomme-eval] 2026-12-16 17:14:41 checkout 4319cfd robomme_e2_verdict.py: describe the clock arm as tra; GPU 7\n[robomme-eval] 2026-12-16 17:15:11 the resident RoboMME client is not up (no ping on port 47614 in 30 s): the user starts it on the host (Status 13.7)\n",
+   "/workspace/FastWAM-memory2/outputs/memory_v2/queue5/tasks/A40-E2b-arprop-PickXtimes-pauseH.log": "\n[queue5] 2026-12-16 16:03:23 $ bash -c cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=PickXtimes LABEL=robomme_r2_arprop_e20_PickXtimes_pauseH LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": false}' bash scripts/robomme/robomme_eval_5090.sh\n[robomme-eval] 2026-12-16 16:03:23 checkout 4319cfd robomme_e2_verdict.py: describe the clock arm as tra; GPU 7\n[robomme-eval] 2026-12-16 16:03:53 the resident RoboMME client is not up (no ping on port 47614 in 30 s): the user starts it on the host (Status 13.7)\n\n[queue5] 2026-12-16 16:14:42 $ bash -c cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=PickXtimes LABEL=robomme_r2_arprop_e20_PickXtimes_pauseH LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": false}' bash scripts/robomme/robomme_eval_5090.sh\n[robomme-eval] 2026-12-16 16:14:42 checkout 4319cfd robomme_e2_verdict.py: describe the clock arm as tra; GPU 7\n[robomme-eval] 2026-12-16 16:14:42 the resident RoboMME client is not up (no ping on port 47614 in 30 s): the user starts it on the host (Status 13.7)\n\n[queue5] 2026-12-16 16:25:21 $ bash -c cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=PickXtimes LABEL=robomme_r2_arprop_e20_PickXtimes_pauseH LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": false}' bash scripts/robomme/robomme_eval_5090.sh\n[robomme-eval] 2026-12-16 16:25:22 checkout 4319cfd robomme_e2_verdict.py: describe the clock arm as tra; GPU 7\n[robomme-eval] 2026-12-16 16:25:52 the resident RoboMME client is not up (no ping on port 47614 in 30 s): the user starts it on the host (Status 13.7)\n"
+  },
+  "A40-E2b-arprop-PickXtimes-pauseH-r2": {
+   "/workspace/FastWAM-memory2/outputs/memory_v2/queue5/tasks/A40-E2b-arprop-PickXtimes-pauseH-r2.log": "\n[queue5] 2026-12-16 16:28:02 $ bash -c cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=PickXtimes LABEL=robomme_r2_arprop_e20_PickXtimes_pauseH_r2 NOISE_SALT=r2 LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": false}' bash scripts/robomme/robomme_eval_5090.sh\n[robomme-eval] 2026-12-16 16:28:02 checkout 4319cfd robomme_e2_verdict.py: describe the clock arm as tra; GPU 7\n[robomme-eval] 2026-12-16 16:28:32 the resident RoboMME client is not up (no ping on port 47614 in 30 s): the user starts it on the host (Status 13.7)\n\n[queue5] 2026-12-16 16:56:02 $ bash -c cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=PickXtimes LABEL=robomme_r2_arprop_e20_PickXtimes_pauseH_r2 NOISE_SALT=r2 LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": false}' bash scripts/robomme/robomme_eval_5090.sh\n[robomme-eval] 2026-12-16 16:56:02 checkout 4319cfd robomme_e2_verdict.py: describe the clock arm as tra; GPU 7\n[robomme-eval] 2026-12-16 16:56:02 the resident RoboMME client is not up (no ping on port 47614 in 30 s): the user starts it on the host (Status 13.7)\n\n[queue5] 2026-12-16 17:14:41 $ bash -c cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=PickXtimes LABEL=robomme_r2_arprop_e20_PickXtimes_pauseH_r2 NOISE_SALT=r2 LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": false}' bash scripts/robomme/robomme_eval_5090.sh\n[robomme-eval] 2026-12-16 17:14:41 checkout 4319cfd robomme_e2_verdict.py: describe the clock arm as tra; GPU 7\n[robomme-eval] 2026-12-16 17:15:11 the resident RoboMME client is not up (no ping on port 47614 in 30 s): the user starts it on the host (Status 13.7)\n"
+  },
+  "A40-E2b-arprop-PickXtimes-pauseV-r2": {
+   "/workspace/FastWAM-memory2/outputs/memory_v2/queue5/tasks/A40-E2b-arprop-PickXtimes-pauseV-r2.log": "\n[queue5] 2026-12-16 15:39:23 $ bash -c cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=PickXtimes LABEL=robomme_r2_arprop_e20_PickXtimes_pauseV_r2 NOISE_SALT=r2 LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": true}' bash scripts/robomme/robomme_eval_5090.sh\n[robomme-eval] 2026-12-16 15:39:23 checkout 4319cfd robomme_e2_verdict.py: describe the clock arm as tra; GPU 7\n[robomme-eval] 2026-12-16 15:39:23 the resident RoboMME client is not up (no ping on port 47614 in 30 s): the user starts it on the host (Status 13.7)\n\n[queue5] 2026-12-16 15:50:03 $ bash -c cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=PickXtimes LABEL=robomme_r2_arprop_e20_PickXtimes_pauseV_r2 NOISE_SALT=r2 LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": true}' bash scripts/robomme/robomme_eval_5090.sh\n[robomme-eval] 2026-12-16 15:50:03 checkout 4319cfd robomme_e2_verdict.py: describe the clock arm as tra; GPU 1\n[robomme-eval] 2026-12-16 15:50:03 the resident RoboMME client is not up (no ping on port 47614 in 30 s): the user starts it on the host (Status 13.7)\n\n[queue5] 2026-12-16 16:00:43 $ bash -c cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=PickXtimes LABEL=robomme_r2_arprop_e20_PickXtimes_pauseV_r2 NOISE_SALT=r2 LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": true}' bash scripts/robomme/robomme_eval_5090.sh\n[robomme-eval] 2026-12-16 16:00:44 checkout 4319cfd robomme_e2_verdict.py: describe the clock arm as tra; GPU 7\n[robomme-eval] 2026-12-16 16:01:14 the resident RoboMME client is not up (no ping on port 47614 in 30 s): the user starts it on the host (Status 13.7)\n"
+  },
+  "A40-E2b-ar-PickXtimes-pauseH-r2": {
+   "/workspace/FastWAM-memory2/outputs/memory_v2/queue5/tasks/A40-E2b-ar-PickXtimes-pauseH-r2.log": "\n[queue5] 2026-12-16 19:02:39 $ bash -c cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_ar TAG=e20 TASK=PickXtimes LABEL=robomme_r2_ar_e20_PickXtimes_pauseH_r2 NOISE_SALT=r2 LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": false}' bash scripts/robomme/robomme_eval_5090.sh\n[robomme-eval] 2026-12-16 19:02:39 checkout 4319cfd robomme_e2_verdict.py: describe the clock arm as tra; GPU 1\n[robomme-eval] 2026-12-16 19:02:39 the resident RoboMME client is not up (no ping on port 47614 in 30 s): the user starts it on the host (Status 13.7)\n\n[queue5] 2026-12-16 19:13:19 $ bash -c cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_ar TAG=e20 TASK=PickXtimes LABEL=robomme_r2_ar_e20_PickXtimes_pauseH_r2 NOISE_SALT=r2 LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": false}' bash scripts/robomme/robomme_eval_5090.sh\n[robomme-eval] 2026-12-16 19:13:19 checkout 4319cfd robomme_e2_verdict.py: describe the clock arm as tra; GPU 1\n[robomme-eval] 2026-12-16 19:13:49 the resident RoboMME client is not up (no ping on port 47614 in 30 s): the user starts it on the host (Status 13.7)\n\n[queue5] 2026-12-16 19:24:38 $ bash -c cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_ar TAG=e20 TASK=PickXtimes LABEL=robomme_r2_ar_e20_PickXtimes_pauseH_r2 NOISE_SALT=r2 LOW_PRIORITY=1 NULL_EVENT='{\"kind\": \"pause\", \"at\": [48, 160], \"steps\": 100, \"visible\": false}' bash scripts/robomme/robomme_eval_5090.sh\n[robomme-eval] 2026-12-16 19:24:38 checkout 4319cfd robomme_e2_verdict.py: describe the clock arm as tra; GPU 0\n[robomme-eval] 2026-12-16 19:25:08 the resident RoboMME client is not up (no ping on port 47614 in 30 s): the user starts it on the host (Status 13.7)\n"
+  }
+ },
+ "labels": {
+  "robomme_r2_arprop_e20_PickXtimes_pauseH": {
+   "outputs/robomme/closed_loop/robomme_r2_arprop_e20_PickXtimes_pauseH_r2_void0": {
+    "files": [
+     "SUMMARY.json",
+     "decisions.jsonl",
+     "policy.log"
+    ],
+    "summary": {
+     "task": "PickXtimes",
+     "dataset": "test",
+     "episodes": 0,
+     "success": 0,
+     "errors": 0,
+     "status": {},
+     "max_steps": 1300,
+     "label": "robomme_r2_arprop_e20_PickXtimes_pauseH_r2"
+    },
+    "policy_log_tail": [
+     "[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: '/workspace/FastWAM-memory2/outputs/robomme/convert/RECORDS.json'); T5 for every goal",
+     "[robomme-policy] /workspace/FastWAM-memory2/outputs/fullft/exports/robomme_r2_arprop_e20/export_e20.pt: history arprop, action dim 7, steps 10, execute 8, norm e791b810e9af4ab1",
+     "[robomme-policy] 2026-12-15 11:03:53 listening on 127.0.0.1:47613",
+     "[robomme-policy] 2026-12-15 11:04:03 client connected",
+     "[robomme-policy] SUMMARY {\"task\": \"PickXtimes\", \"dataset\": \"test\", \"episodes\": 0, \"success\": 0, \"errors\": 0, \"status\": {}, \"max_steps\": 1300, \"label\": \"robomme_r2_arprop_e20_PickXtimes_pauseH_r2\"}",
+     "[robomme-policy] 2026-12-15 11:04:03 close"
+    ]
+   },
+   "outputs/robomme/closed_loop/robomme_r2_arprop_e20_PickXtimes_pauseH_void0": {
+    "files": [
+     "SUMMARY.json",
+     "decisions.jsonl",
+     "policy.log"
+    ],
+    "summary": {
+     "task": "PickXtimes",
+     "dataset": "test",
+     "episodes": 0,
+     "success": 0,
+     "errors": 0,
+     "status": {},
+     "max_steps": 1300,
+     "label": "robomme_r2_arprop_e20_PickXtimes_pauseH"
+    },
+    "policy_log_tail": [
+     "[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: '/workspace/FastWAM-memory2/outputs/robomme/convert/RECORDS.json'); T5 for every goal",
+     "[robomme-policy] /workspace/FastWAM-memory2/outputs/fullft/exports/robomme_r2_arprop_e20/export_e20.pt: history arprop, action dim 7, steps 10, execute 8, norm e791b810e9af4ab1",
+     "[robomme-policy] 2026-12-15 11:01:13 listening on 127.0.0.1:47613",
+     "[robomme-policy] 2026-12-15 11:01:22 client connected",
+     "[robomme-policy] SUMMARY {\"task\": \"PickXtimes\", \"dataset\": \"test\", \"episodes\": 0, \"success\": 0, \"errors\": 0, \"status\": {}, \"max_steps\": 1300, \"label\": \"robomme_r2_arprop_e20_PickXtimes_pauseH\"}",
+     "[robomme-policy] 2026-12-15 11:01:23 close"
+    ]
+   }
+  },
+  "robomme_r2_arprop_e20_PickXtimes_pauseH_r2": {
+   "outputs/robomme/closed_loop/robomme_r2_arprop_e20_PickXtimes_pauseH_r2_void0": {
+    "files": [
+     "SUMMARY.json",
+     "decisions.jsonl",
+     "policy.log"
+    ],
+    "summary": {
+     "task": "PickXtimes",
+     "dataset": "test",
+     "episodes": 0,
+     "success": 0,
+     "errors": 0,
+     "status": {},
+     "max_steps": 1300,
+     "label": "robomme_r2_arprop_e20_PickXtimes_pauseH_r2"
+    },
+    "policy_log_tail": [
+     "[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: '/workspace/FastWAM-memory2/outputs/robomme/convert/RECORDS.json'); T5 for every goal",
+     "[robomme-policy] /workspace/FastWAM-memory2/outputs/fullft/exports/robomme_r2_arprop_e20/export_e20.pt: history arprop, action dim 7, steps 10, execute 8, norm e791b810e9af4ab1",
+     "[robomme-policy] 2026-12-15 11:03:53 listening on 127.0.0.1:47613",
+     "[robomme-policy] 2026-12-15 11:04:03 client connected",
+     "[robomme-policy] SUMMARY {\"task\": \"PickXtimes\", \"dataset\": \"test\", \"episodes\": 0, \"success\": 0, \"errors\": 0, \"status\": {}, \"max_steps\": 1300, \"label\": \"robomme_r2_arprop_e20_PickXtimes_pauseH_r2\"}",
+     "[robomme-policy] 2026-12-15 11:04:03 close"
+    ]
+   }
+  },
+  "robomme_r2_arprop_e20_PickXtimes_pauseV_r2": {
+   "outputs/robomme/closed_loop/robomme_r2_arprop_e20_PickXtimes_pauseV_r2_void0": {
+    "files": [
+     "SUMMARY.json",
+     "decisions.jsonl",
+     "policy.log"
+    ],
+    "summary": {
+     "task": "PickXtimes",
+     "dataset": "test",
+     "episodes": 0,
+     "success": 0,
+     "errors": 0,
+     "status": {},
+     "max_steps": 1300,
+     "label": "robomme_r2_arprop_e20_PickXtimes_pauseV_r2"
+    },
+    "policy_log_tail": [
+     "[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: '/workspace/FastWAM-memory2/outputs/robomme/convert/RECORDS.json'); T5 for every goal",
+     "[robomme-policy] /workspace/FastWAM-memory2/outputs/fullft/exports/robomme_r2_arprop_e20/export_e20.pt: history arprop, action dim 7, steps 10, execute 8, norm e791b810e9af4ab1",
+     "[robomme-policy] 2026-12-15 10:58:33 listening on 127.0.0.1:47613",
+     "[robomme-policy] 2026-12-15 10:58:42 client connected",
+     "[robomme-policy] SUMMARY {\"task\": \"PickXtimes\", \"dataset\": \"test\", \"episodes\": 0, \"success\": 0, \"errors\": 0, \"status\": {}, \"max_steps\": 1300, \"label\": \"robomme_r2_arprop_e20_PickXtimes_pauseV_r2\"}",
+     "[robomme-policy] 2026-12-15 10:58:42 close"
+    ]
+   }
+  },
+  "robomme_r2_ar_e20_PickXtimes_pauseH_r2": {
+   "outputs/robomme/closed_loop/robomme_r2_ar_e20_PickXtimes_pauseH_r2_void0": {
+    "files": [
+     "SUMMARY.json",
+     "decisions.jsonl",
+     "policy.log"
+    ],
+    "summary": {
+     "task": "PickXtimes",
+     "dataset": "test",
+     "episodes": 0,
+     "success": 0,
+     "errors": 0,
+     "status": {},
+     "max_steps": 1300,
+     "label": "robomme_r2_ar_e20_PickXtimes_pauseH_r2"
+    },
+    "policy_log_tail": [
+     "[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: '/workspace/FastWAM-memory2/outputs/robomme/convert/RECORDS.json'); T5 for every goal",
+     "[robomme-policy] /workspace/FastWAM-memory2/outputs/fullft/exports/robomme_r2_ar_e20/export_e20.pt: history ar, action dim 7, steps 10, execute 8, norm e791b810e9af4ab1",
+     "[robomme-policy] 2026-12-15 11:13:52 listening on 127.0.0.1:47613",
+     "[robomme-policy] 2026-12-15 11:13:54 client connected",
+     "[robomme-policy] SUMMARY {\"task\": \"PickXtimes\", \"dataset\": \"test\", \"episodes\": 0, \"success\": 0, \"errors\": 0, \"status\": {}, \"max_steps\": 1300, \"label\": \"robomme_r2_ar_e20_PickXtimes_pauseH_r2\"}",
+     "[robomme-policy] 2026-12-15 11:13:54 close"
+    ]
+   }
+  }
+ }
+}

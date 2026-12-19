@@ -1,0 +1,31 @@
+{
+ "host": "GPU18",
+ "copies": [
+  {
+   "root": "/workspace/FastWAM/resources/RMBench",
+   "files": {
+    "envs/_base_task.py": "c42ccd3bdb14a2476eb7d698d10cfd8793e182c3f46e34c264841e84f0661d94",
+    "envs/put_back_block.py": "c9b3a84566b434c6f73189d9ea7354851d3be48004569ad60675c11cc452d18d",
+    "envs/swap_blocks.py": "8dfad4b95df971e8cc75aff4035f2921e5ad2daec39a3ca30e686921de04cf64",
+    "envs/battery_try.py": "5f2b1b66eb86f90ab43256905da98caf6ea8c645e4f40fa8787c30df389409eb",
+    "envs/cover_blocks.py": "db265b55c14e3d4fcac55f8de2717c23d6fefcbd57a1a87a8ed732aabb7addb8",
+    "envs/rearrange_blocks.py": "28747cbe2b36581bdf92643b6fa1283c80ddad7d988860071f03bcbaa83b3a5b",
+    "envs/blocks_ranking_try.py": "c736397b499877ab62f80894b3ee56179ffaffe94f4215f205352077b30bbf82",
+    "envs/swap_T.py": "99d2ffced05298153a76d3bbe6a8f31c183e7c06b3eb91662f91a4c65877c866",
+    "envs/observe_and_pickup.py": "b9fa7e0c37ed404bcd168b22d507f21e50f9368bd4e5ea9b532b1f8fb1da2b86",
+    "envs/press_button.py": "c3cd5ad5369b7973cdf593ddddace58df97a4da1bdafc07dbb38f46adad35b09",
+    "envs/utils/transforms.py": "b8ec2a27275868dc476ca1e2c2c8264fdc2f8a907278ed531b53d13e82b338ca",
+    "envs/robot/robot.py": "c0a89268d2deb4ce6cae62977a9f5c798deea23ffd75c4a29821b7f8a397776e"
+   },
+   "matches": {
+    "7d1cdfc": "12/12",
+    "5d8601c": "5/12",
+    "25b56cf": "5/12",
+    "d3be26a": "11/12"
+   },
+   "git_head": null,
+   "best": "7d1cdfc",
+   "differs_from_best": []
+  }
+ ]
+}

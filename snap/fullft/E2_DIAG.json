@@ -1,0 +1,97 @@
+{
+ "dirs": {
+  "robomme_r2_clock_e20_PickXtimes_r3": {
+   "exists": false
+  },
+  "robomme_r2_arprop_e20_PickXtimes_pauseV": {
+   "exists": true,
+   "files": {
+    "SUMMARY.json": 179,
+    "decisions.jsonl": 0,
+    "policy.log": 726
+   },
+   "policy_log_tail": [
+    "[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: '/workspace/FastWAM-memory2/outputs/robomme/convert/RECORDS.json'); T5 for every goal",
+    "[robomme-policy] /workspace/FastWAM-memory2/outputs/fullft/exports/robomme_r2_arprop_e20/export_e20.pt: history arprop, action dim 7, steps 10, execute 8, norm e791b810e9af4ab1",
+    "[robomme-policy] 2026-12-15 10:56:06 listening on 127.0.0.1:47613",
+    "[robomme-policy] 2026-12-15 10:56:12 client connected",
+    "[robomme-policy] SUMMARY {\"task\": \"PickXtimes\", \"dataset\": \"test\", \"episodes\": 0, \"success\": 0, \"errors\": 0, \"status\": {}, \"max_steps\": 1300, \"label\": \"robomme_r2_arprop_e20_PickXtimes_pauseV\"}",
+    "[robomme-policy] 2026-12-15 10:56:12 close"
+   ]
+  },
+  "robomme_r2_ar_e20_PickXtimes_pauseV": {
+   "exists": true,
+   "files": {
+    "SUMMARY.json": 175,
+    "decisions.jsonl": 0,
+    "policy.log": 714
+   },
+   "policy_log_tail": [
+    "[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: '/workspace/FastWAM-memory2/outputs/robomme/convert/RECORDS.json'); T5 for every goal",
+    "[robomme-policy] /workspace/FastWAM-memory2/outputs/fullft/exports/robomme_r2_ar_e20/export_e20.pt: history ar, action dim 7, steps 10, execute 8, norm e791b810e9af4ab1",
+    "[robomme-policy] 2026-12-15 11:07:28 listening on 127.0.0.1:47613",
+    "[robomme-policy] 2026-12-15 11:07:33 client connected",
+    "[robomme-policy] SUMMARY {\"task\": \"PickXtimes\", \"dataset\": \"test\", \"episodes\": 0, \"success\": 0, \"errors\": 0, \"status\": {}, \"max_steps\": 1300, \"label\": \"robomme_r2_ar_e20_PickXtimes_pauseV\"}",
+    "[robomme-policy] 2026-12-15 11:07:33 close"
+   ]
+  },
+  "robomme_r2_clock_e20_PickXtimes_r2": {
+   "exists": true,
+   "files": {
+    "SUMMARY.json": 208,
+    "episodes.jsonl": 11624,
+    "decisions.jsonl": 8687670,
+    "policy.log": 7070
+   },
+   "policy_log_tail": [
+    "[robomme-policy] text for 'pick up the red cube and place it on the target, then press the button to stop': t5",
+    "[robomme-policy] 2026-12-07 18:22:34 PickXtimes episode 16: success after 270 steps (39.5 s)",
+    "[robomme-policy] 2026-12-07 18:23:32 PickXtimes episode 17: fail after 471 steps (57.5 s)",
+    "[robomme-policy] 2026-12-07 18:24:25 PickXtimes episode 18: success after 421 steps (53.0 s)",
+    "[robomme-policy] 2026-12-07 18:25:50 PickXtimes episode 19: success after 829 steps (83.2 s)",
+    "[robomme-policy] 2026-12-07 18:26:30 PickXtimes episode 20: success after 463 steps (39.5 s)",
+    "[robomme-policy] 2026-12-07 18:26:44 PickXtimes episode 21: fail after 173 steps (14.6 s)",
+    "[robomme-policy] text for 'pick up the blue cube and place it on the target, repeating this action three times, then press the button to stop': t5",
+    "[robomme-policy] 2026-12-07 18:27:03 PickXtimes episode 22: fail after 94 steps (17.9 s)",
+    "[robomme-policy] text for 'pick up the blue cube and place it on the target, repeating this action five times, then press the button to stop': t5",
+    "[robomme-policy] 2026-12-07 18:27:24 PickXtimes episode 23: fail after 104 steps (21.1 s)",
+    "[robomme-policy] 2026-12-07 18:28:09 PickXtimes episode 24: fail after 454 steps (44.6 s)",
+    "[robomme-policy] 2026-12-07 18:28:49 PickXtimes episode 25: fail after 322 steps (38.7 s)",
+    "[robomme-policy] 2026-12-07 18:30:11 PickXtimes episode 26: success after 559 steps (81.9 s)",
+    "[robomme-policy] 2026-12-07 18:30:25 PickXtimes episode 27: fail after 112 steps (13.0 s)",
+    "[robomme-policy] 2026-12-07 18:31:20 PickXtimes episode 28: success after 452 steps (54.6 s)",
+    "[robomme-policy] 2026-12-07 18:31:56 PickXtimes episode 29: success after 288 steps (35.9 s)",
+    "[robomme-policy] 2026-12-07 18:32:10 PickXtimes episode 30: fail after 104 steps (13.5 s)",
+    "[robomme-policy] 2026-12-07 18:32:25 PickXtimes episode 31: fail after 119 steps (14.9 s)",
+    "[robomme-policy] text for 'pick up the red cube and place it on the target, repeating this action three times, then press the button to stop': t5",
+    "[robomme-policy] 2026-12-07 18:33:07 PickXtimes episode 32: fail after 289 steps (41.8 s)",
+    "[robomme-policy] 2026-12-07 18:33:49 PickXtimes episode 33: success after 272 steps (42.1 s)",
+    "[robomme-policy] 2026-12-07 18:34:14 PickXtimes episode 34: fail after 109 steps (23.8 s)",
+    "[robomme-policy] 2026-12-07 18:34:28 PickXtimes episode 35: fail after 100 steps (13.9 s)",
+    "[robomme-policy] 2026-12-07 18:35:08 PickXtimes episode 36: success after 333 steps (39.4 s)",
+    "[robomme-policy] 2026-12-07 18:36:03 PickXtimes episode 37: fail after 457 steps (55.4 s)",
+    "[robomme-policy] 2026-12-07 18:36:17 PickXtimes episode 38: fail after 101 steps (13.1 s)",
+    "[robomme-policy] 2026-12-07 18:36:32 PickXtimes episode 39: fail after 118 steps (15.3 s)",
+    "[robomme-policy] 2026-12-07 18:37:30 PickXtimes episode 40: fail after 406 steps (57.5 s)",
+    "[robomme-policy] 2026-12-07 18:37:55 PickXtimes episode 41: success after 274 steps (24.4 s)",
+    "[robomme-policy] 2026-12-07 18:38:29 PickXtimes episode 42: fail after 270 steps (34.0 s)",
+    "[robomme-policy] 2026-12-07 18:40:02 PickXtimes episode 43: fail after 735 steps (92.9 s)",
+    "[robomme-policy] 2026-12-07 18:40:38 PickXtimes episode 44: fail after 236 steps (35.3 s)",
+    "[robomme-policy] 2026-12-07 18:40:59 PickXtimes episode 45: fail after 194 steps (20.8 s)",
+    "[robomme-policy] 2026-12-07 18:41:51 PickXtimes episode 46: fail after 430 steps (51.7 s)",
+    "[robomme-policy] 2026-12-07 18:43:27 PickXtimes episode 47: fail after 739 steps (95.8 s)",
+    "[robomme-policy] 2026-12-07 18:44:24 PickXtimes episode 48: fail after 459 steps (56.3 s)",
+    "[robomme-policy] 2026-12-07 18:44:43 PickXtimes episode 49: fail after 150 steps (18.2 s)",
+    "[robomme-policy] SUMMARY {\"task\": \"PickXtimes\", \"dataset\": \"test\", \"episodes\": 50, \"success\": 13, \"errors\": 0, \"status\": {\"fail\": 37, \"success\": 13}, \"max_steps\": 1300, \"label\": \"robomme_r2_clock_e20_PickXtimes_r2\"}",
+    "[robomme-policy] 2026-12-07 18:44:43 close"
+   ]
+  }
+ },
+ "relay": {
+  "cache/dense_observe_and_pickup_gen155_v1": [],
+  "cache/dense_observe_and_pickup_gen600_v1": [],
+  "cache/dense_observe_and_pickup_gen800b_v1": [],
+  "cache/dense_swap_T_g400_v1": [],
+  "cache/dense_press_button_g360_v1": []
+ }
+}

@@ -1,0 +1,4 @@
+
+[queue5] 2026-11-30 05:36:19 $ bash -c cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v22_verdict.py c36b
+{"run": "card 36b swapT_ar_ow (three frames + release weighting) against swapT_ar (H100 class)", "sesoi": 0.15, "finished": {"swapT_ar_ow_e30": 100, "swapT_ar_e30": 100}, "main": {"scenes": 100, "new": 30, "ref": 51, "D": -0.21, "ci95": [-0.3, -0.12], "only_new": 3, "only_ref": 24}, "verdict": "NO HELP"}
+V22 C36B: NO HELP

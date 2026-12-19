@@ -1,0 +1,36 @@
+{
+ "run": "card 27b rearrange training length (two seeds pooled)",
+ "sesoi": 0.1,
+ "seeds": {
+  "18": {
+   "e30": {
+    "cell": "v22:rearr_pw_h100_s18_e30",
+    "finished": 100,
+    "success": 81,
+    "classes": {
+     "success": 81,
+     "stage 1, then moved block1 again (which-block error)": 11,
+     "never pressed: block1 placed on the empty mat": 3,
+     "stage 1, second step never started (block2 never lifted)": 1,
+     "pressed twice or more (after step 1 was complete)": 4
+    }
+   }
+  },
+  "17": {
+   "e30": {
+    "cell": "v22:rearr_pw_h100_e30",
+    "finished": 100,
+    "success": 76,
+    "classes": {
+     "success": 76,
+     "never pressed: block1 placed on the empty mat": 15,
+     "stage 1, then moved block1 again (which-block error)": 9
+    }
+   }
+  }
+ },
+ "verdict": "WAIT (s18 e30 100, s18 e60 0, s17 e30 100, s17 e60 0)",
+ "seed_gap_s17_minus_s18": {
+  "e30": -5
+ }
+}

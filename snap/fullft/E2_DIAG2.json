@@ -1,0 +1,72 @@
+{
+ "robomme_e2fix_arprop_none_ep0": {
+  "rows": [
+   {
+    "task": "PickXtimes",
+    "episode": -1,
+    "goal": "",
+    "success": false,
+    "status": "error",
+    "steps": 0,
+    "seconds": 0.0,
+    "error": "/python3.11/site-packages/gymnasium/envs/registration.py\", line 802, in make\n    env = env_creator(**env_spec_kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.11/site-packages/mani_skill/utils/registration.py\", line 182, in make\n    env = env_spec.make(**kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.11/site-packages/mani_skill/utils/registration.py\", line 79, in make\n    return self.cls(**_kwargs)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/robomme/robomme_env/PickXtimes.py\", line 151, in __init__\n    super().__init__(*args, robot_uids=robot_uids, **kwargs)\n  File \"/app/.venv/lib/python3.11/site-packages/mani_skill/envs/sapien_env.py\", line 327, in __init__\n    obs, _ = self.reset(seed=[2022 + i for i in range(self.num_envs)], options=dict(reconfigure=True))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.11/site-packages/mani_skill/envs/sapien_env.py\", line 909, in reset\n    self._reconfigure(options)\n  File \"/app/.venv/lib/python3.11/site-packages/mani_skill/envs/sapien_env.py\", line 739, in _reconfigure\n    self._setup_scene()\n  File \"/app/.venv/lib/python3.11/site-packages/mani_skill/envs/sapien_env.py\", line 1208, in _setup_scene\n    systems.append(sapien.render.RenderSystem(self._render_device))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: vk::createInstanceUnique: ErrorIncompatibleDriver\n"
+   }
+  ],
+  "summary": {
+   "task": "PickXtimes",
+   "dataset": "test",
+   "episodes": 1,
+   "success": 0,
+   "errors": 1,
+   "status": {
+    "error": 1
+   },
+   "max_steps": 1300,
+   "label": "robomme_e2fix_arprop_none_ep0"
+  },
+  "policy_log_tail": [
+   "[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: '/workspace/FastWAM-memory2/outputs/robomme/convert/RECORDS.json'); T5 for every goal",
+   "[robomme-policy] /workspace/FastWAM-memory2/outputs/fullft/exports/robomme_r2_arprop_e20/export_e20.pt: history arprop, action dim 7, steps 10, execute 8, norm e791b810e9af4ab1",
+   "[robomme-policy] 2026-12-15 23:44:25 listening on 127.0.0.1:47613",
+   "[robomme-policy] 2026-12-15 23:44:32 client connected",
+   "[robomme-policy] 2026-12-15 23:44:32 PickXtimes episode -1: error after 0 steps (0.0 s)",
+   "[robomme-policy] SUMMARY {\"task\": \"PickXtimes\", \"dataset\": \"test\", \"episodes\": 1, \"success\": 0, \"errors\": 1, \"status\": {\"error\": 1}, \"max_steps\": 1300, \"label\": \"robomme_e2fix_arprop_none_ep0\"}",
+   "[robomme-policy] 2026-12-15 23:44:32 close"
+  ]
+ },
+ "robomme_e2fix_arprop_pauseV_ep01": {
+  "rows": [
+   {
+    "task": "PickXtimes",
+    "episode": -1,
+    "goal": "",
+    "success": false,
+    "status": "error",
+    "steps": 0,
+    "seconds": 0.0,
+    "error": "/python3.11/site-packages/gymnasium/envs/registration.py\", line 802, in make\n    env = env_creator(**env_spec_kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.11/site-packages/mani_skill/utils/registration.py\", line 182, in make\n    env = env_spec.make(**kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.11/site-packages/mani_skill/utils/registration.py\", line 79, in make\n    return self.cls(**_kwargs)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/robomme/robomme_env/PickXtimes.py\", line 151, in __init__\n    super().__init__(*args, robot_uids=robot_uids, **kwargs)\n  File \"/app/.venv/lib/python3.11/site-packages/mani_skill/envs/sapien_env.py\", line 327, in __init__\n    obs, _ = self.reset(seed=[2022 + i for i in range(self.num_envs)], options=dict(reconfigure=True))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.11/site-packages/mani_skill/envs/sapien_env.py\", line 909, in reset\n    self._reconfigure(options)\n  File \"/app/.venv/lib/python3.11/site-packages/mani_skill/envs/sapien_env.py\", line 739, in _reconfigure\n    self._setup_scene()\n  File \"/app/.venv/lib/python3.11/site-packages/mani_skill/envs/sapien_env.py\", line 1208, in _setup_scene\n    systems.append(sapien.render.RenderSystem(self._render_device))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: vk::createInstanceUnique: ErrorIncompatibleDriver\n"
+   }
+  ],
+  "summary": {
+   "task": "PickXtimes",
+   "dataset": "test",
+   "episodes": 1,
+   "success": 0,
+   "errors": 1,
+   "status": {
+    "error": 1
+   },
+   "max_steps": 1300,
+   "label": "robomme_e2fix_arprop_pauseV_ep01"
+  },
+  "policy_log_tail": [
+   "[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: '/workspace/FastWAM-memory2/outputs/robomme/convert/RECORDS.json'); T5 for every goal",
+   "[robomme-policy] /workspace/FastWAM-memory2/outputs/fullft/exports/robomme_r2_arprop_e20/export_e20.pt: history arprop, action dim 7, steps 10, execute 8, norm e791b810e9af4ab1",
+   "[robomme-policy] 2026-12-15 23:33:47 listening on 127.0.0.1:47613",
+   "[robomme-policy] 2026-12-15 23:33:51 client connected",
+   "[robomme-policy] 2026-12-15 23:33:52 PickXtimes episode -1: error after 0 steps (0.0 s)",
+   "[robomme-policy] SUMMARY {\"task\": \"PickXtimes\", \"dataset\": \"test\", \"episodes\": 1, \"success\": 0, \"errors\": 1, \"status\": {\"error\": 1}, \"max_steps\": 1300, \"label\": \"robomme_e2fix_arprop_pauseV_ep01\"}",
+   "[robomme-policy] 2026-12-15 23:33:52 close"
+  ]
+ }
+}

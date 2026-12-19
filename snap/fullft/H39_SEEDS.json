@@ -1,0 +1,223 @@
+{
+ "run": "H-39 step one: our evaluation-seed-0 banks against the official Mem-0 evaluation's scene seeds",
+ "at": "2026-12-16 17:12:16",
+ "tasks": {
+  "put_back_block": {
+   "ours_seed0": {
+    "count": 100,
+    "first": 100000,
+    "last": 100099,
+    "instructions": 1
+   },
+   "vs_official": "IDENTICAL",
+   "other_banks": {
+    "scenes_seed18_n8_put_back_block": {
+     "count": 8,
+     "first": 1900000,
+     "last": 1900007
+    },
+    "scenes_seed19_n8_put_back_block": {
+     "count": 8,
+     "first": 2000000,
+     "last": 2000007
+    },
+    "scenes_seed20_n8_put_back_block": {
+     "count": 8,
+     "first": 2100000,
+     "last": 2100007
+    },
+    "scenes_seed21_n8_put_back_block": {
+     "count": 8,
+     "first": 2200000,
+     "last": 2200007
+    },
+    "scenes_seed22_n8_put_back_block": {
+     "count": 8,
+     "first": 2300000,
+     "last": 2300007
+    },
+    "scenes_seed42_n100_put_back_block": {
+     "count": 100,
+     "first": 4300000,
+     "last": 4300099
+    },
+    "scenes_seed42_n30_put_back_block": {
+     "count": 30,
+     "first": 4300000,
+     "last": 4300029
+    }
+   }
+  },
+  "swap_blocks": {
+   "ours_seed0": {
+    "count": 100,
+    "first": 100001,
+    "last": 100187,
+    "instructions": 1
+   },
+   "vs_official": "DIFFERENT",
+   "first_difference": {
+    "position": 16,
+    "ours": 100033,
+    "official": 100038
+   },
+   "shared_seeds": 97,
+   "other_banks": {
+    "scenes_seed18_n8_swap_blocks": {
+     "count": 8,
+     "first": 1900001,
+     "last": 1900018
+    },
+    "scenes_seed19_n8_swap_blocks": {
+     "count": 8,
+     "first": 2000000,
+     "last": 2000018
+    },
+    "scenes_seed20_n8_swap_blocks": {
+     "count": 8,
+     "first": 2100000,
+     "last": 2100013
+    },
+    "scenes_seed42_n100_swap_blocks": {
+     "count": 100,
+     "first": 4300000,
+     "last": 4300226
+    },
+    "scenes_seed42_n20_swap_blocks": {
+     "count": 20,
+     "first": 4300000,
+     "last": 4300033
+    }
+   }
+  },
+  "rearrange_blocks": {
+   "ours_seed0": {
+    "count": 100,
+    "first": 100000,
+    "last": 100099,
+    "instructions": 1
+   },
+   "vs_official": "IDENTICAL",
+   "other_banks": {
+    "scenes_seed42_n100_rearrange_blocks": {
+     "count": 100,
+     "first": 4300000,
+     "last": 4300099
+    }
+   }
+  },
+  "press_button": {
+   "ours_seed0": {
+    "count": 100,
+    "first": 100000,
+    "last": 100099,
+    "instructions": 1
+   },
+   "vs_official": "no official log for this task",
+   "other_banks": {
+    "scenes_seed17_n10_press_button": {
+     "count": 10,
+     "first": 1800000,
+     "last": 1800009
+    },
+    "scenes_seed42_n100_press_button": {
+     "count": 100,
+     "first": 4300000,
+     "last": 4300099
+    }
+   }
+  },
+  "blocks_ranking_try": {
+   "ours_seed0": {
+    "count": 100,
+    "first": 100000,
+    "last": 100099,
+    "instructions": 1
+   },
+   "vs_official": "no official log for this task",
+   "other_banks": {
+    "scenes_seed42_n100_blocks_ranking_try": {
+     "count": 100,
+     "first": 4300000,
+     "last": 4300100
+    }
+   }
+  },
+  "cover_blocks": {
+   "ours_seed0": {
+    "count": 100,
+    "first": 100000,
+    "last": 100099,
+    "instructions": 1
+   },
+   "vs_official": "no official log for this task",
+   "other_banks": {
+    "scenes_seed42_n100_cover_blocks": {
+     "count": 100,
+     "first": 4300000,
+     "last": 4300099
+    }
+   }
+  },
+  "battery_try": {
+   "ours_seed0": {
+    "count": 100,
+    "first": 100000,
+    "last": 100102,
+    "instructions": 1
+   },
+   "vs_official": "no official log for this task",
+   "other_banks": {
+    "scenes_seed42_n100_battery_try": {
+     "count": 100,
+     "first": 4300000,
+     "last": 4300100
+    }
+   }
+  },
+  "swap_T": {
+   "ours_seed0": {
+    "count": 100,
+    "first": 100000,
+    "last": 100107,
+    "instructions": 1
+   },
+   "vs_official": "DIFFERENT",
+   "first_difference": {
+    "position": 13,
+    "ours": 100014,
+    "official": 100013
+   },
+   "shared_seeds": 92,
+   "other_banks": {
+    "scenes_seed42_n100_swap_T": {
+     "count": 100,
+     "first": 4300000,
+     "last": 4300107
+    }
+   }
+  },
+  "observe_and_pickup": {
+   "ours_seed0": {
+    "count": 100,
+    "first": 100000,
+    "last": 100105,
+    "instructions": 1
+   },
+   "vs_official": "DIFFERENT",
+   "first_difference": {
+    "position": 13,
+    "ours": 100014,
+    "official": 100013
+   },
+   "shared_seeds": 94,
+   "other_banks": {
+    "scenes_seed42_n100_observe_and_pickup": {
+     "count": 100,
+     "first": 4300000,
+     "last": 4300101
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,150 @@
+{
+ "run": "W-05 report (registered 9f967c9): chosen on seed 42, reported on seed 0",
+ "candidates": {
+  "press_g1600_e5": {
+   "task": "press_button",
+   "seed42": {
+    "success": 36,
+    "finished": 100
+   },
+   "seed0": {
+    "success": 30,
+    "finished": 89
+   },
+   "current": {
+    "model": "press_g400_s18_e10",
+    "s42": 51,
+    "s0": 51
+   },
+   "choice": "KEEP press_g400_s18_e10 (seed 42 36 <= 51; a tie keeps the current model)"
+  },
+  "press_g1600_e3": {
+   "task": "press_button",
+   "seed42": {
+    "success": 34,
+    "finished": 100
+   },
+   "seed0": {
+    "success": 0,
+    "finished": 0
+   },
+   "current": {
+    "model": "press_g400_s18_e10",
+    "s42": 51,
+    "s0": 51
+   },
+   "choice": "KEEP press_g400_s18_e10 (seed 42 34 <= 51; a tie keeps the current model)"
+  },
+  "obs_s1600_s18_e10": {
+   "task": "observe_and_pickup",
+   "seed42": {
+    "success": 0,
+    "finished": 0
+   },
+   "seed0": {
+    "success": 0,
+    "finished": 0
+   },
+   "current": {
+    "model": "obs_s1600_e10",
+    "s42": 89,
+    "s0": 87
+   },
+   "choice": "pending (seed 42 not finished)"
+  },
+  "joint9g_s17_e5": {
+   "kind": "new row (nine tasks, one model, generated scenes)",
+   "seed42": {
+    "put_back_block": {
+     "success": 0,
+     "finished": 0
+    },
+    "swap_blocks": {
+     "success": 0,
+     "finished": 0
+    },
+    "battery_try": {
+     "success": 0,
+     "finished": 0
+    },
+    "cover_blocks": {
+     "success": 0,
+     "finished": 0
+    },
+    "rearrange_blocks": {
+     "success": 0,
+     "finished": 0
+    },
+    "blocks_ranking_try": {
+     "success": 0,
+     "finished": 0
+    },
+    "swap_T": {
+     "success": 0,
+     "finished": 0
+    },
+    "observe_and_pickup": {
+     "success": 0,
+     "finished": 0
+    },
+    "press_button": {
+     "success": 0,
+     "finished": 0
+    }
+   },
+   "seed0": {
+    "put_back_block": {
+     "success": 0,
+     "finished": 0
+    },
+    "swap_blocks": {
+     "success": 0,
+     "finished": 0
+    },
+    "battery_try": {
+     "success": 0,
+     "finished": 0
+    },
+    "cover_blocks": {
+     "success": 0,
+     "finished": 0
+    },
+    "rearrange_blocks": {
+     "success": 0,
+     "finished": 0
+    },
+    "blocks_ranking_try": {
+     "success": 0,
+     "finished": 0
+    },
+    "swap_T": {
+     "success": 0,
+     "finished": 0
+    },
+    "observe_and_pickup": {
+     "success": 0,
+     "finished": 0
+    },
+    "press_button": {
+     "success": 0,
+     "finished": 0
+    }
+   },
+   "avg_seed42": null,
+   "avg_seed0": null,
+   "row2_joint9_e30": {
+    "avg_seed42": 76.67,
+    "avg_seed0": 78.22
+   },
+   "other_lines": {
+    "85.22": "self-reported one-model line",
+    "86.67": "self-reported one-model line"
+   },
+   "choice": "report only (registered H-12 reading); its seed-0 row goes to the table, seed 42 to the appendix"
+  }
+ },
+ "cell_choice": {
+  "press_button": "keep press_g400_s18_e10",
+  "observe_and_pickup": "keep obs_s1600_e10"
+ }
+}

@@ -1,0 +1,23 @@
+
+[queue5] 2026-12-15 22:12:28 $ bash -c cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/h17_verdict.py
+{
+ "finished": {
+  "hold_1_50": 50,
+  "hold_51_100": 0,
+  "default_1_100": 100
+ },
+ "dev": {
+  "scenes": 50,
+  "new": 28,
+  "ref": 26,
+  "D": 0.04,
+  "ci95": [
+   -0.16,
+   0.24
+  ],
+  "only_new": 13,
+  "only_ref": 11,
+  "net": 2
+ },
+ "verdict": "NOT PASSED: the extra presses are not caused by re-deciding during a press (this line stops; press waits for H-09 on 12-18)"
+}

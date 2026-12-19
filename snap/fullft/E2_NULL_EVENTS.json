@@ -1,0 +1,1456 @@
+{
+ "what": "paper prep E2: null events on card 43's three RoboMME arms (registered 12-15)",
+ "sesoi": 0.1,
+ "PickXtimes_MAIN": {
+  "ar_pause": {
+   "visible_vs_none_100": {
+    "pairs": 100,
+    "a": 12,
+    "b": 15,
+    "D": -0.03,
+    "ci95": [
+     -0.08,
+     0.01
+    ]
+   },
+   "verdict": "ROBUST",
+   "extension_due": false,
+   "hidden_vs_none_100": {
+    "pairs": 100,
+    "a": 13,
+    "b": 15,
+    "D": -0.02,
+    "ci95": [
+     -0.05,
+     0.0
+    ]
+   },
+   "hidden_vs_visible_100": {
+    "pairs": 100,
+    "a": 13,
+    "b": 12,
+    "D": 0.01,
+    "ci95": [
+     -0.02,
+     0.05
+    ]
+   },
+   "final": "ROBUST",
+   "described": {
+    "none": {
+     "finished": 50,
+     "success": 7,
+     "status": {
+      "fail": 43,
+      "success": 7
+     },
+     "asked_x_done": {
+      "failures_early": 31,
+      "failures_extra": 0,
+      "failures_exact_count": 3
+     },
+     "events": 0,
+     "eef_moved_max_m": null,
+     "grip_changed": 0
+    },
+    "none_r2": {
+     "finished": 50,
+     "success": 8,
+     "status": {
+      "fail": 42,
+      "success": 8
+     },
+     "asked_x_done": {
+      "failures_early": 27,
+      "failures_extra": 1,
+      "failures_exact_count": 4
+     },
+     "events": 0,
+     "eef_moved_max_m": null,
+     "grip_changed": 0
+    },
+    "none_r3": {
+     "finished": 50,
+     "success": 7,
+     "status": {
+      "fail": 43,
+      "success": 7
+     },
+     "asked_x_done": {
+      "failures_early": 30,
+      "failures_extra": 0,
+      "failures_exact_count": 4
+     },
+     "events": 0,
+     "eef_moved_max_m": null,
+     "grip_changed": 0
+    },
+    "pauseV": {
+     "finished": 50,
+     "success": 6,
+     "status": {
+      "fail": 43,
+      "success": 6,
+      "max_steps": 1
+     },
+     "asked_x_done": {
+      "failures_early": 29,
+      "failures_extra": 0,
+      "failures_exact_count": 5
+     },
+     "events": 87,
+     "eef_moved_max_m": 0.0193,
+     "grip_changed": 82
+    },
+    "pauseV_r2": {
+     "finished": 50,
+     "success": 6,
+     "status": {
+      "fail": 44,
+      "success": 6
+     },
+     "asked_x_done": {
+      "failures_early": 30,
+      "failures_extra": 0,
+      "failures_exact_count": 3
+     },
+     "events": 88,
+     "eef_moved_max_m": 0.0206,
+     "grip_changed": 79
+    },
+    "pauseH": {
+     "finished": 50,
+     "success": 7,
+     "status": {
+      "fail": 42,
+      "success": 7,
+      "max_steps": 1
+     },
+     "asked_x_done": {
+      "failures_early": 30,
+      "failures_extra": 1,
+      "failures_exact_count": 3
+     },
+     "events": 87,
+     "eef_moved_max_m": 0.0221,
+     "grip_changed": 85
+    },
+    "pauseH_r2": {
+     "finished": 50,
+     "success": 6,
+     "status": {
+      "fail": 44,
+      "success": 6
+     },
+     "asked_x_done": {
+      "failures_early": 31,
+      "failures_extra": 1,
+      "failures_exact_count": 2
+     },
+     "events": 84,
+     "eef_moved_max_m": 0.0238,
+     "grip_changed": 81
+    }
+   }
+  },
+  "ar_fidget": {
+   "visible_vs_none_100": {
+    "pairs": 100,
+    "a": 13,
+    "b": 15,
+    "D": -0.02,
+    "ci95": [
+     -0.06,
+     0.02
+    ]
+   },
+   "verdict": "ROBUST",
+   "extension_due": false,
+   "hidden_vs_none_100": {
+    "pairs": 100,
+    "a": 13,
+    "b": 15,
+    "D": -0.02,
+    "ci95": [
+     -0.05,
+     0.0
+    ]
+   },
+   "hidden_vs_visible_100": {
+    "pairs": 100,
+    "a": 13,
+    "b": 13,
+    "D": 0.0,
+    "ci95": [
+     -0.04,
+     0.04
+    ]
+   },
+   "final": "ROBUST",
+   "described": {
+    "none": {
+     "finished": 50,
+     "success": 7,
+     "status": {
+      "fail": 43,
+      "success": 7
+     },
+     "asked_x_done": {
+      "failures_early": 31,
+      "failures_extra": 0,
+      "failures_exact_count": 3
+     },
+     "events": 0,
+     "eef_moved_max_m": null,
+     "grip_changed": 0
+    },
+    "none_r2": {
+     "finished": 50,
+     "success": 8,
+     "status": {
+      "fail": 42,
+      "success": 8
+     },
+     "asked_x_done": {
+      "failures_early": 27,
+      "failures_extra": 1,
+      "failures_exact_count": 4
+     },
+     "events": 0,
+     "eef_moved_max_m": null,
+     "grip_changed": 0
+    },
+    "none_r3": {
+     "finished": 50,
+     "success": 7,
+     "status": {
+      "fail": 43,
+      "success": 7
+     },
+     "asked_x_done": {
+      "failures_early": 30,
+      "failures_extra": 0,
+      "failures_exact_count": 4
+     },
+     "events": 0,
+     "eef_moved_max_m": null,
+     "grip_changed": 0
+    },
+    "fidgetV": {
+     "finished": 50,
+     "success": 8,
+     "status": {
+      "fail": 41,
+      "success": 8,
+      "max_steps": 1
+     },
+     "asked_x_done": {
+      "failures_early": 30,
+      "failures_extra": 1,
+      "failures_exact_count": 2
+     },
+     "events": 89,
+     "eef_moved_max_m": 0.0209,
+     "grip_changed": 82
+    },
+    "fidgetV_r2": {
+     "finished": 50,
+     "success": 5,
+     "status": {
+      "fail": 44,
+      "success": 5,
+      "max_steps": 1
+     },
+     "asked_x_done": {
+      "failures_early": 29,
+      "failures_extra": 2,
+      "failures_exact_count": 3
+     },
+     "events": 86,
+     "eef_moved_max_m": 0.0191,
+     "grip_changed": 78
+    },
+    "fidgetH": {
+     "finished": 50,
+     "success": 6,
+     "status": {
+      "fail": 42,
+      "success": 6,
+      "max_steps": 2
+     },
+     "asked_x_done": {
+      "failures_early": 29,
+      "failures_extra": 1,
+      "failures_exact_count": 4
+     },
+     "events": 87,
+     "eef_moved_max_m": 0.0241,
+     "grip_changed": 85
+    },
+    "fidgetH_r2": {
+     "finished": 50,
+     "success": 7,
+     "status": {
+      "fail": 43,
+      "success": 7
+     },
+     "asked_x_done": {
+      "failures_early": 28,
+      "failures_extra": 1,
+      "failures_exact_count": 4
+     },
+     "events": 85,
+     "eef_moved_max_m": 0.0229,
+     "grip_changed": 81
+    }
+   }
+  },
+  "arprop_pause": {
+   "visible_vs_none_100": {
+    "pairs": 100,
+    "a": 23,
+    "b": 26,
+    "D": -0.03,
+    "ci95": [
+     -0.12,
+     0.06
+    ]
+   },
+   "extension_due": false,
+   "visible_vs_none_150": {
+    "pairs": 150,
+    "a": 35,
+    "b": 39,
+    "D": -0.0267,
+    "ci95": [
+     -0.1,
+     0.0467
+    ]
+   },
+   "verdict": "UNCERTAIN at 100 pairs -> UNCERTAIN at 150 pairs (pre-set extension)",
+   "hidden_vs_none_100": {
+    "pairs": 100,
+    "a": 27,
+    "b": 26,
+    "D": 0.01,
+    "ci95": [
+     -0.05,
+     0.07
+    ]
+   },
+   "hidden_vs_visible_100": {
+    "pairs": 100,
+    "a": 27,
+    "b": 23,
+    "D": 0.04,
+    "ci95": [
+     -0.04,
+     0.12
+    ]
+   },
+   "final": "UNCERTAIN",
+   "described": {
+    "none": {
+     "finished": 50,
+     "success": 15,
+     "status": {
+      "success": 15,
+      "fail": 35
+     },
+     "asked_x_done": {
+      "failures_early": 20,
+      "failures_extra": 2,
+      "failures_exact_count": 4
+     },
+     "events": 0,
+     "eef_moved_max_m": null,
+     "grip_changed": 0
+    },
+    "none_r2": {
+     "finished": 50,
+     "success": 11,
+     "status": {
+      "fail": 39,
+      "success": 11
+     },
+     "asked_x_done": {
+      "failures_early": 21,
+      "failures_extra": 2,
+      "failures_exact_count": 6
+     },
+     "events": 0,
+     "eef_moved_max_m": null,
+     "grip_changed": 0
+    },
+    "none_r3": {
+     "finished": 50,
+     "success": 13,
+     "status": {
+      "success": 13,
+      "fail": 37
+     },
+     "asked_x_done": {
+      "failures_early": 22,
+      "failures_extra": 0,
+      "failures_exact_count": 6
+     },
+     "events": 0,
+     "eef_moved_max_m": null,
+     "grip_changed": 0
+    },
+    "pauseV": {
+     "finished": 50,
+     "success": 11,
+     "status": {
+      "fail": 39,
+      "success": 11
+     },
+     "asked_x_done": {
+      "failures_early": 24,
+      "failures_extra": 1,
+      "failures_exact_count": 4
+     },
+     "events": 92,
+     "eef_moved_max_m": 0.0208,
+     "grip_changed": 90
+    },
+    "pauseV_r2": {
+     "finished": 50,
+     "success": 12,
+     "status": {
+      "fail": 38,
+      "success": 12
+     },
+     "asked_x_done": {
+      "failures_early": 21,
+      "failures_extra": 0,
+      "failures_exact_count": 7
+     },
+     "events": 92,
+     "eef_moved_max_m": 0.0196,
+     "grip_changed": 86
+    },
+    "pauseV_r3": {
+     "finished": 50,
+     "success": 12,
+     "status": {
+      "fail": 38,
+      "success": 12
+     },
+     "asked_x_done": {
+      "failures_early": 24,
+      "failures_extra": 0,
+      "failures_exact_count": 5
+     },
+     "events": 92,
+     "eef_moved_max_m": 0.0201,
+     "grip_changed": 88
+    },
+    "pauseH": {
+     "finished": 50,
+     "success": 14,
+     "status": {
+      "success": 14,
+      "fail": 36
+     },
+     "asked_x_done": {
+      "failures_early": 22,
+      "failures_extra": 2,
+      "failures_exact_count": 3
+     },
+     "events": 93,
+     "eef_moved_max_m": 0.0249,
+     "grip_changed": 91
+    },
+    "pauseH_r2": {
+     "finished": 50,
+     "success": 13,
+     "status": {
+      "fail": 37,
+      "success": 13
+     },
+     "asked_x_done": {
+      "failures_early": 24,
+      "failures_extra": 1,
+      "failures_exact_count": 3
+     },
+     "events": 92,
+     "eef_moved_max_m": 0.0247,
+     "grip_changed": 88
+    }
+   }
+  },
+  "arprop_fidget": {
+   "visible_vs_none_100": {
+    "pairs": 100,
+    "a": 21,
+    "b": 26,
+    "D": -0.05,
+    "ci95": [
+     -0.13,
+     0.03
+    ]
+   },
+   "extension_due": false,
+   "visible_vs_none_150": {
+    "pairs": 150,
+    "a": 37,
+    "b": 39,
+    "D": -0.0133,
+    "ci95": [
+     -0.08,
+     0.0533
+    ]
+   },
+   "verdict": "UNCERTAIN at 100 pairs -> ROBUST at 150 pairs (pre-set extension)",
+   "hidden_vs_none_100": {
+    "pairs": 100,
+    "a": 29,
+    "b": 26,
+    "D": 0.03,
+    "ci95": [
+     -0.04,
+     0.1
+    ]
+   },
+   "hidden_vs_visible_100": {
+    "pairs": 100,
+    "a": 29,
+    "b": 21,
+    "D": 0.08,
+    "ci95": [
+     -0.01,
+     0.16
+    ]
+   },
+   "final": "ROBUST",
+   "described": {
+    "none": {
+     "finished": 50,
+     "success": 15,
+     "status": {
+      "success": 15,
+      "fail": 35
+     },
+     "asked_x_done": {
+      "failures_early": 20,
+      "failures_extra": 2,
+      "failures_exact_count": 4
+     },
+     "events": 0,
+     "eef_moved_max_m": null,
+     "grip_changed": 0
+    },
+    "none_r2": {
+     "finished": 50,
+     "success": 11,
+     "status": {
+      "fail": 39,
+      "success": 11
+     },
+     "asked_x_done": {
+      "failures_early": 21,
+      "failures_extra": 2,
+      "failures_exact_count": 6
+     },
+     "events": 0,
+     "eef_moved_max_m": null,
+     "grip_changed": 0
+    },
+    "none_r3": {
+     "finished": 50,
+     "success": 13,
+     "status": {
+      "success": 13,
+      "fail": 37
+     },
+     "asked_x_done": {
+      "failures_early": 22,
+      "failures_extra": 0,
+      "failures_exact_count": 6
+     },
+     "events": 0,
+     "eef_moved_max_m": null,
+     "grip_changed": 0
+    },
+    "fidgetV": {
+     "finished": 50,
+     "success": 12,
+     "status": {
+      "success": 12,
+      "fail": 38
+     },
+     "asked_x_done": {
+      "failures_early": 21,
+      "failures_extra": 1,
+      "failures_exact_count": 7
+     },
+     "events": 92,
+     "eef_moved_max_m": 0.0206,
+     "grip_changed": 89
+    },
+    "fidgetV_r2": {
+     "finished": 50,
+     "success": 9,
+     "status": {
+      "fail": 41,
+      "success": 9
+     },
+     "asked_x_done": {
+      "failures_early": 25,
+      "failures_extra": 2,
+      "failures_exact_count": 3
+     },
+     "events": 91,
+     "eef_moved_max_m": 0.0213,
+     "grip_changed": 89
+    },
+    "fidgetV_r3": {
+     "finished": 50,
+     "success": 16,
+     "status": {
+      "success": 16,
+      "fail": 34
+     },
+     "asked_x_done": {
+      "failures_early": 20,
+      "failures_extra": 1,
+      "failures_exact_count": 5
+     },
+     "events": 92,
+     "eef_moved_max_m": 0.0201,
+     "grip_changed": 90
+    },
+    "fidgetH": {
+     "finished": 50,
+     "success": 13,
+     "status": {
+      "fail": 37,
+      "success": 13
+     },
+     "asked_x_done": {
+      "failures_early": 20,
+      "failures_extra": 0,
+      "failures_exact_count": 9
+     },
+     "events": 92,
+     "eef_moved_max_m": 0.0234,
+     "grip_changed": 90
+    },
+    "fidgetH_r2": {
+     "finished": 50,
+     "success": 16,
+     "status": {
+      "success": 16,
+      "fail": 34
+     },
+     "asked_x_done": {
+      "failures_early": 22,
+      "failures_extra": 1,
+      "failures_exact_count": 2
+     },
+     "events": 93,
+     "eef_moved_max_m": 0.0255,
+     "grip_changed": 91
+    }
+   }
+  },
+  "clock_pause": {
+   "visible_vs_none_100": {
+    "pairs": 100,
+    "a": 16,
+    "b": 30,
+    "D": -0.14,
+    "ci95": [
+     -0.22,
+     -0.06
+    ]
+   },
+   "verdict": "HURT",
+   "extension_due": false,
+   "hidden_vs_none_100": {
+    "pairs": 100,
+    "a": 35,
+    "b": 30,
+    "D": 0.05,
+    "ci95": [
+     -0.01,
+     0.11
+    ]
+   },
+   "hidden_vs_visible_100": {
+    "pairs": 100,
+    "a": 35,
+    "b": 16,
+    "D": 0.19,
+    "ci95": [
+     0.1,
+     0.28
+    ]
+   },
+   "through_memory": true,
+   "final": "HURT",
+   "described": {
+    "none": {
+     "finished": 50,
+     "success": 17,
+     "status": {
+      "fail": 33,
+      "success": 17
+     },
+     "asked_x_done": {
+      "failures_early": 22,
+      "failures_extra": 0,
+      "failures_exact_count": 2
+     },
+     "events": 0,
+     "eef_moved_max_m": null,
+     "grip_changed": 0
+    },
+    "none_r2": {
+     "finished": 50,
+     "success": 13,
+     "status": {
+      "fail": 37,
+      "success": 13
+     },
+     "asked_x_done": {
+      "failures_early": 26,
+      "failures_extra": 0,
+      "failures_exact_count": 2
+     },
+     "events": 0,
+     "eef_moved_max_m": null,
+     "grip_changed": 0
+    },
+    "pauseV": {
+     "finished": 50,
+     "success": 8,
+     "status": {
+      "fail": 42,
+      "success": 8
+     },
+     "asked_x_done": {
+      "failures_early": 32,
+      "failures_extra": 1,
+      "failures_exact_count": 0
+     },
+     "events": 89,
+     "eef_moved_max_m": 0.0175,
+     "grip_changed": 83
+    },
+    "pauseV_r2": {
+     "finished": 50,
+     "success": 8,
+     "status": {
+      "fail": 42,
+      "success": 8
+     },
+     "asked_x_done": {
+      "failures_early": 32,
+      "failures_extra": 1,
+      "failures_exact_count": 1
+     },
+     "events": 86,
+     "eef_moved_max_m": 0.0274,
+     "grip_changed": 83
+    },
+    "pauseH": {
+     "finished": 50,
+     "success": 17,
+     "status": {
+      "fail": 33,
+      "success": 17
+     },
+     "asked_x_done": {
+      "failures_early": 23,
+      "failures_extra": 0,
+      "failures_exact_count": 1
+     },
+     "events": 84,
+     "eef_moved_max_m": 0.0202,
+     "grip_changed": 83
+    },
+    "pauseH_r2": {
+     "finished": 50,
+     "success": 18,
+     "status": {
+      "fail": 32,
+      "success": 18
+     },
+     "asked_x_done": {
+      "failures_early": 21,
+      "failures_extra": 0,
+      "failures_exact_count": 3
+     },
+     "events": 83,
+     "eef_moved_max_m": 0.0209,
+     "grip_changed": 82
+    }
+   }
+  },
+  "clock_fidget": {
+   "visible_vs_none_100": {
+    "pairs": 100,
+    "a": 14,
+    "b": 30,
+    "D": -0.16,
+    "ci95": [
+     -0.24,
+     -0.09
+    ]
+   },
+   "verdict": "HURT",
+   "extension_due": false,
+   "hidden_vs_none_100": {
+    "pairs": 100,
+    "a": 32,
+    "b": 30,
+    "D": 0.02,
+    "ci95": [
+     -0.03,
+     0.08
+    ]
+   },
+   "hidden_vs_visible_100": {
+    "pairs": 100,
+    "a": 32,
+    "b": 14,
+    "D": 0.18,
+    "ci95": [
+     0.11,
+     0.26
+    ]
+   },
+   "through_memory": true,
+   "final": "HURT",
+   "described": {
+    "none": {
+     "finished": 50,
+     "success": 17,
+     "status": {
+      "fail": 33,
+      "success": 17
+     },
+     "asked_x_done": {
+      "failures_early": 22,
+      "failures_extra": 0,
+      "failures_exact_count": 2
+     },
+     "events": 0,
+     "eef_moved_max_m": null,
+     "grip_changed": 0
+    },
+    "none_r2": {
+     "finished": 50,
+     "success": 13,
+     "status": {
+      "fail": 37,
+      "success": 13
+     },
+     "asked_x_done": {
+      "failures_early": 26,
+      "failures_extra": 0,
+      "failures_exact_count": 2
+     },
+     "events": 0,
+     "eef_moved_max_m": null,
+     "grip_changed": 0
+    },
+    "fidgetV": {
+     "finished": 50,
+     "success": 7,
+     "status": {
+      "fail": 43,
+      "success": 7
+     },
+     "asked_x_done": {
+      "failures_early": 34,
+      "failures_extra": 0,
+      "failures_exact_count": 0
+     },
+     "events": 89,
+     "eef_moved_max_m": 0.0177,
+     "grip_changed": 83
+    },
+    "fidgetV_r2": {
+     "finished": 50,
+     "success": 7,
+     "status": {
+      "fail": 43,
+      "success": 7
+     },
+     "asked_x_done": {
+      "failures_early": 32,
+      "failures_extra": 1,
+      "failures_exact_count": 1
+     },
+     "events": 86,
+     "eef_moved_max_m": 0.0199,
+     "grip_changed": 82
+    },
+    "fidgetH": {
+     "finished": 50,
+     "success": 16,
+     "status": {
+      "fail": 34,
+      "success": 16
+     },
+     "asked_x_done": {
+      "failures_early": 24,
+      "failures_extra": 0,
+      "failures_exact_count": 2
+     },
+     "events": 85,
+     "eef_moved_max_m": 0.0196,
+     "grip_changed": 85
+    },
+    "fidgetH_r2": {
+     "finished": 50,
+     "success": 16,
+     "status": {
+      "fail": 34,
+      "success": 16
+     },
+     "asked_x_done": {
+      "failures_early": 22,
+      "failures_extra": 1,
+      "failures_exact_count": 3
+     },
+     "events": 83,
+     "eef_moved_max_m": 0.0208,
+     "grip_changed": 82
+    }
+   }
+  }
+ },
+ "BinFill_described": {
+  "ar_pause": {
+   "visible_vs_none_100": {
+    "pairs": 50,
+    "a": 5,
+    "b": 8,
+    "D": -0.06,
+    "ci95": [
+     -0.14,
+     0.0
+    ]
+   },
+   "verdict": "WAIT (50 / 100 pairs)",
+   "extension_due": false,
+   "hidden_vs_none_100": {
+    "pairs": 50,
+    "a": 6,
+    "b": 8,
+    "D": -0.04,
+    "ci95": [
+     -0.1,
+     0.0
+    ]
+   },
+   "hidden_vs_visible_100": {
+    "pairs": 50,
+    "a": 6,
+    "b": 5,
+    "D": 0.02,
+    "ci95": [
+     0.0,
+     0.06
+    ]
+   },
+   "final": null,
+   "described": {
+    "none": {
+     "finished": 50,
+     "success": 8,
+     "status": {
+      "success": 8,
+      "fail": 42
+     },
+     "asked_x_done": {
+      "failures_early": 27,
+      "failures_extra": 4,
+      "failures_exact_count": 11
+     },
+     "events": 0,
+     "eef_moved_max_m": null,
+     "grip_changed": 0
+    },
+    "none_r2": {
+     "finished": 50,
+     "success": 7,
+     "status": {
+      "success": 7,
+      "fail": 42,
+      "max_steps": 1
+     },
+     "asked_x_done": {
+      "failures_early": 25,
+      "failures_extra": 10,
+      "failures_exact_count": 8
+     },
+     "events": 0,
+     "eef_moved_max_m": null,
+     "grip_changed": 0
+    },
+    "pauseV": {
+     "finished": 50,
+     "success": 5,
+     "status": {
+      "success": 5,
+      "fail": 44,
+      "max_steps": 1
+     },
+     "asked_x_done": {
+      "failures_early": 29,
+      "failures_extra": 7,
+      "failures_exact_count": 9
+     },
+     "events": 97,
+     "eef_moved_max_m": 0.0249,
+     "grip_changed": 91
+    },
+    "pauseH": {
+     "finished": 50,
+     "success": 6,
+     "status": {
+      "success": 6,
+      "fail": 44
+     },
+     "asked_x_done": {
+      "failures_early": 26,
+      "failures_extra": 6,
+      "failures_exact_count": 12
+     },
+     "events": 99,
+     "eef_moved_max_m": 0.027,
+     "grip_changed": 98
+    }
+   }
+  },
+  "ar_fidget": {
+   "visible_vs_none_100": {
+    "pairs": 50,
+    "a": 4,
+    "b": 8,
+    "D": -0.08,
+    "ci95": [
+     -0.16,
+     -0.02
+    ]
+   },
+   "verdict": "WAIT (50 / 100 pairs)",
+   "extension_due": false,
+   "hidden_vs_none_100": {
+    "pairs": 0
+   },
+   "hidden_vs_visible_100": {
+    "pairs": 0
+   },
+   "final": null,
+   "described": {
+    "none": {
+     "finished": 50,
+     "success": 8,
+     "status": {
+      "success": 8,
+      "fail": 42
+     },
+     "asked_x_done": {
+      "failures_early": 27,
+      "failures_extra": 4,
+      "failures_exact_count": 11
+     },
+     "events": 0,
+     "eef_moved_max_m": null,
+     "grip_changed": 0
+    },
+    "none_r2": {
+     "finished": 50,
+     "success": 7,
+     "status": {
+      "success": 7,
+      "fail": 42,
+      "max_steps": 1
+     },
+     "asked_x_done": {
+      "failures_early": 25,
+      "failures_extra": 10,
+      "failures_exact_count": 8
+     },
+     "events": 0,
+     "eef_moved_max_m": null,
+     "grip_changed": 0
+    },
+    "fidgetV": {
+     "finished": 50,
+     "success": 4,
+     "status": {
+      "success": 4,
+      "fail": 45,
+      "max_steps": 1
+     },
+     "asked_x_done": {
+      "failures_early": 28,
+      "failures_extra": 7,
+      "failures_exact_count": 11
+     },
+     "events": 96,
+     "eef_moved_max_m": 0.0244,
+     "grip_changed": 92
+    }
+   }
+  },
+  "arprop_pause": {
+   "visible_vs_none_100": {
+    "pairs": 50,
+    "a": 9,
+    "b": 12,
+    "D": -0.06,
+    "ci95": [
+     -0.14,
+     0.02
+    ]
+   },
+   "verdict": "WAIT (50 / 100 pairs)",
+   "extension_due": false,
+   "hidden_vs_none_100": {
+    "pairs": 50,
+    "a": 12,
+    "b": 12,
+    "D": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "hidden_vs_visible_100": {
+    "pairs": 50,
+    "a": 12,
+    "b": 9,
+    "D": 0.06,
+    "ci95": [
+     -0.02,
+     0.14
+    ]
+   },
+   "final": null,
+   "described": {
+    "none": {
+     "finished": 50,
+     "success": 12,
+     "status": {
+      "success": 12,
+      "fail": 38
+     },
+     "asked_x_done": {
+      "failures_early": 20,
+      "failures_extra": 13,
+      "failures_exact_count": 5
+     },
+     "events": 0,
+     "eef_moved_max_m": null,
+     "grip_changed": 0
+    },
+    "none_r2": {
+     "finished": 50,
+     "success": 8,
+     "status": {
+      "success": 8,
+      "fail": 42
+     },
+     "asked_x_done": {
+      "failures_early": 19,
+      "failures_extra": 13,
+      "failures_exact_count": 10
+     },
+     "events": 0,
+     "eef_moved_max_m": null,
+     "grip_changed": 0
+    },
+    "pauseV": {
+     "finished": 50,
+     "success": 9,
+     "status": {
+      "success": 9,
+      "fail": 40,
+      "max_steps": 1
+     },
+     "asked_x_done": {
+      "failures_early": 17,
+      "failures_extra": 19,
+      "failures_exact_count": 5
+     },
+     "events": 99,
+     "eef_moved_max_m": 0.0246,
+     "grip_changed": 97
+    },
+    "pauseH": {
+     "finished": 50,
+     "success": 12,
+     "status": {
+      "success": 12,
+      "fail": 38
+     },
+     "asked_x_done": {
+      "failures_early": 18,
+      "failures_extra": 16,
+      "failures_exact_count": 4
+     },
+     "events": 99,
+     "eef_moved_max_m": 0.0295,
+     "grip_changed": 99
+    }
+   }
+  },
+  "arprop_fidget": {
+   "visible_vs_none_100": {
+    "pairs": 50,
+    "a": 10,
+    "b": 12,
+    "D": -0.04,
+    "ci95": [
+     -0.14,
+     0.06
+    ]
+   },
+   "verdict": "WAIT (50 / 100 pairs)",
+   "extension_due": false,
+   "hidden_vs_none_100": {
+    "pairs": 0
+   },
+   "hidden_vs_visible_100": {
+    "pairs": 0
+   },
+   "final": null,
+   "described": {
+    "none": {
+     "finished": 50,
+     "success": 12,
+     "status": {
+      "success": 12,
+      "fail": 38
+     },
+     "asked_x_done": {
+      "failures_early": 20,
+      "failures_extra": 13,
+      "failures_exact_count": 5
+     },
+     "events": 0,
+     "eef_moved_max_m": null,
+     "grip_changed": 0
+    },
+    "none_r2": {
+     "finished": 50,
+     "success": 8,
+     "status": {
+      "success": 8,
+      "fail": 42
+     },
+     "asked_x_done": {
+      "failures_early": 19,
+      "failures_extra": 13,
+      "failures_exact_count": 10
+     },
+     "events": 0,
+     "eef_moved_max_m": null,
+     "grip_changed": 0
+    },
+    "fidgetV": {
+     "finished": 50,
+     "success": 10,
+     "status": {
+      "success": 10,
+      "fail": 40
+     },
+     "asked_x_done": {
+      "failures_early": 16,
+      "failures_extra": 15,
+      "failures_exact_count": 9
+     },
+     "events": 99,
+     "eef_moved_max_m": 0.0246,
+     "grip_changed": 96
+    }
+   }
+  },
+  "clock_pause": {
+   "visible_vs_none_100": {
+    "pairs": 50,
+    "a": 6,
+    "b": 13,
+    "D": -0.14,
+    "ci95": [
+     -0.24,
+     -0.06
+    ]
+   },
+   "verdict": "WAIT (50 / 100 pairs)",
+   "extension_due": false,
+   "hidden_vs_none_100": {
+    "pairs": 50,
+    "a": 10,
+    "b": 13,
+    "D": -0.06,
+    "ci95": [
+     -0.14,
+     0.02
+    ]
+   },
+   "hidden_vs_visible_100": {
+    "pairs": 50,
+    "a": 10,
+    "b": 6,
+    "D": 0.08,
+    "ci95": [
+     0.0,
+     0.18
+    ]
+   },
+   "final": null,
+   "described": {
+    "none": {
+     "finished": 50,
+     "success": 13,
+     "status": {
+      "success": 13,
+      "fail": 37
+     },
+     "asked_x_done": {
+      "failures_early": 17,
+      "failures_extra": 12,
+      "failures_exact_count": 8
+     },
+     "events": 0,
+     "eef_moved_max_m": null,
+     "grip_changed": 0
+    },
+    "none_r2": {
+     "finished": 50,
+     "success": 11,
+     "status": {
+      "success": 11,
+      "fail": 38,
+      "max_steps": 1
+     },
+     "asked_x_done": {
+      "failures_early": 20,
+      "failures_extra": 13,
+      "failures_exact_count": 6
+     },
+     "events": 0,
+     "eef_moved_max_m": null,
+     "grip_changed": 0
+    },
+    "pauseV": {
+     "finished": 50,
+     "success": 6,
+     "status": {
+      "success": 6,
+      "fail": 43,
+      "max_steps": 1
+     },
+     "asked_x_done": {
+      "failures_early": 22,
+      "failures_extra": 10,
+      "failures_exact_count": 12
+     },
+     "events": 99,
+     "eef_moved_max_m": 0.0296,
+     "grip_changed": 97
+    },
+    "pauseH": {
+     "finished": 50,
+     "success": 10,
+     "status": {
+      "success": 10,
+      "fail": 39,
+      "max_steps": 1
+     },
+     "asked_x_done": {
+      "failures_early": 18,
+      "failures_extra": 14,
+      "failures_exact_count": 8
+     },
+     "events": 99,
+     "eef_moved_max_m": 0.0266,
+     "grip_changed": 99
+    }
+   }
+  },
+  "clock_fidget": {
+   "visible_vs_none_100": {
+    "pairs": 50,
+    "a": 7,
+    "b": 13,
+    "D": -0.12,
+    "ci95": [
+     -0.22,
+     -0.04
+    ]
+   },
+   "verdict": "WAIT (50 / 100 pairs)",
+   "extension_due": false,
+   "hidden_vs_none_100": {
+    "pairs": 0
+   },
+   "hidden_vs_visible_100": {
+    "pairs": 0
+   },
+   "final": null,
+   "described": {
+    "none": {
+     "finished": 50,
+     "success": 13,
+     "status": {
+      "success": 13,
+      "fail": 37
+     },
+     "asked_x_done": {
+      "failures_early": 17,
+      "failures_extra": 12,
+      "failures_exact_count": 8
+     },
+     "events": 0,
+     "eef_moved_max_m": null,
+     "grip_changed": 0
+    },
+    "none_r2": {
+     "finished": 50,
+     "success": 11,
+     "status": {
+      "success": 11,
+      "fail": 38,
+      "max_steps": 1
+     },
+     "asked_x_done": {
+      "failures_early": 20,
+      "failures_extra": 13,
+      "failures_exact_count": 6
+     },
+     "events": 0,
+     "eef_moved_max_m": null,
+     "grip_changed": 0
+    },
+    "fidgetV": {
+     "finished": 50,
+     "success": 7,
+     "status": {
+      "success": 7,
+      "fail": 42,
+      "max_steps": 1
+     },
+     "asked_x_done": {
+      "failures_early": 20,
+      "failures_extra": 10,
+      "failures_exact_count": 13
+     },
+     "events": 98,
+     "eef_moved_max_m": 0.0272,
+     "grip_changed": 96
+    }
+   }
+  }
+ },
+ "paper": "AS MEASURED (arprop pause UNCERTAIN, clock pause HURT)"
+}

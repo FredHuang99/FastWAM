@@ -1,0 +1,69 @@
+{
+ "run": "H-39 step two bank (registered ed8957c)",
+ "tasks": {
+  "swap_blocks": {
+   "official": 100,
+   "ours": 100,
+   "shared": 97,
+   "missing_official_seeds": [
+    100097,
+    100190,
+    100194
+   ],
+   "dropped_our_seeds": [
+    100033,
+    100068,
+    100149
+   ],
+   "instruction": "There are three traies on the table, and two blocks are placed in two different traies. You may move only one block at a time, and each tray can hold at most one block. Swap the positions of the two blocks. Finally press the button."
+  },
+  "swap_T": {
+   "official": 100,
+   "ours": 100,
+   "shared": 92,
+   "missing_official_seeds": [
+    100013,
+    100015,
+    100019,
+    100039,
+    100064,
+    100072,
+    100083,
+    100108
+   ],
+   "dropped_our_seeds": [
+    100020,
+    100030,
+    100045,
+    100062,
+    100063,
+    100068,
+    100085,
+    100100
+   ],
+   "instruction": "Swap the poses of the two T-blocks, including both position and orientation."
+  },
+  "observe_and_pickup": {
+   "official": 100,
+   "ours": 100,
+   "shared": 94,
+   "missing_official_seeds": [
+    100013,
+    100018,
+    100058,
+    100065,
+    100083,
+    100099
+   ],
+   "dropped_our_seeds": [
+    100090,
+    100093,
+    100102,
+    100103,
+    100104,
+    100105
+   ],
+   "instruction": "Initially, there is one target object on the shelf and five random objects on the table. Then, a screen obscures the target object. Pick up the corresponding target object from the table and lift it up."
+  }
+ }
+}

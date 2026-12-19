@@ -1,0 +1,74 @@
+{
+ "run": "H-17 press: no new decision during a press (zero training), press_g400_s18 e10",
+ "finished": {
+  "hold_1_50": 50,
+  "hold_51_100": 0,
+  "default_1_100": 100
+ },
+ "dev": {
+  "scenes": 50,
+  "new": 28,
+  "ref": 26,
+  "D": 0.04,
+  "ci95": [
+   -0.16,
+   0.24
+  ],
+  "only_new": 13,
+  "only_ref": 11,
+  "net": 2
+ },
+ "dev_pass": false,
+ "described_dev": {
+  "hold": {
+   "n1_error": {
+    "over": 2,
+    "right": 43,
+    "under": 5
+   },
+   "n2_error": {
+    "over": 7,
+    "right": 32,
+    "under": 11
+   },
+   "success": 28
+  },
+  "default": {
+   "n1_error": {
+    "over": 4,
+    "right": 46,
+    "under": 0
+   },
+   "n2_error": {
+    "over": 17,
+    "right": 29,
+    "under": 4
+   },
+   "success": 26
+  },
+  "holds": {
+   "holds": 644,
+   "ended": {
+    "confirmed": 389,
+    "cap": 255
+   },
+   "mean_extra_targets": 10.53
+  }
+ },
+ "verdict": "NOT PASSED: the extra presses are not caused by re-deciding during a press (this line stops; press waits for H-09 on 12-18)",
+ "described_seed0": {
+  "default_success": 51,
+  "default_n": 100,
+  "hold": null
+ },
+ "described_off_check_1_10": {
+  "n": 10,
+  "same_outcome": 10,
+  "why": "one target per call + decisions every 8 should reproduce the default"
+ },
+ "described_x16_r2_A40_1_50": {
+  "success": 32,
+  "n": 50,
+  "before": "A40 default noise 25/50, A100 38/50 (DIAG_V22_DIAG8 g400_x16)"
+ }
+}

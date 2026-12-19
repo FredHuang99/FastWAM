@@ -1,0 +1,706 @@
+{
+ "what": "H-02 RoboMME successes by the count K in the instruction (no null events)",
+ "runs": {
+  "robomme_g400_arprop_e3_BinFill": 50,
+  "robomme_g400_arprop_e3_PickXtimes": 50,
+  "robomme_g400_arprop_e5_BinFill": 50,
+  "robomme_g400_arprop_e5_BinFill_r2": 50,
+  "robomme_g400_arprop_e5_PickXtimes": 50,
+  "robomme_g400_arprop_e5_PickXtimes_r2": 50,
+  "robomme_r2_ar_e20_BinFill": 50,
+  "robomme_r2_ar_e20_BinFill_r2": 50,
+  "robomme_r2_ar_e20_PickXtimes": 50,
+  "robomme_r2_ar_e20_PickXtimes_r2": 50,
+  "robomme_r2_ar_e20_PickXtimes_r3": 50,
+  "robomme_r2_arprop_e20_BinFill": 50,
+  "robomme_r2_arprop_e20_BinFill_r2": 50,
+  "robomme_r2_arprop_e20_PickXtimes": 50,
+  "robomme_r2_arprop_e20_PickXtimes_r2": 50,
+  "robomme_r2_arprop_e20_PickXtimes_r3": 50,
+  "robomme_r2_clock_e20_BinFill": 50,
+  "robomme_r2_clock_e20_BinFill_r2": 50,
+  "robomme_r2_clock_e20_PickXtimes": 50,
+  "robomme_r2_clock_e20_PickXtimes_r2": 50
+ },
+ "issues": [],
+ "table": {
+  "robomme_g400_arprop_e3|BinFill|default": {
+   "1": {
+    "episodes": 10,
+    "success": 10
+   },
+   "2": {
+    "episodes": 10,
+    "success": 2
+   },
+   "3": {
+    "episodes": 16,
+    "success": 2
+   },
+   "4": {
+    "episodes": 8,
+    "success": 0
+   },
+   "5": {
+    "episodes": 6,
+    "success": 0
+   }
+  },
+  "robomme_g400_arprop_e3|BinFill|pairs100": {
+   "1": {
+    "episodes": 10,
+    "success": 10
+   },
+   "2": {
+    "episodes": 10,
+    "success": 2
+   },
+   "3": {
+    "episodes": 16,
+    "success": 2
+   },
+   "4": {
+    "episodes": 8,
+    "success": 0
+   },
+   "5": {
+    "episodes": 6,
+    "success": 0
+   }
+  },
+  "robomme_g400_arprop_e3|PickXtimes|default": {
+   "1": {
+    "episodes": 16,
+    "success": 16
+   },
+   "2": {
+    "episodes": 10,
+    "success": 6
+   },
+   "3": {
+    "episodes": 12,
+    "success": 7
+   },
+   "4": {
+    "episodes": 6,
+    "success": 2
+   },
+   "5": {
+    "episodes": 6,
+    "success": 0
+   }
+  },
+  "robomme_g400_arprop_e3|PickXtimes|pairs100": {
+   "1": {
+    "episodes": 16,
+    "success": 16
+   },
+   "2": {
+    "episodes": 10,
+    "success": 6
+   },
+   "3": {
+    "episodes": 12,
+    "success": 7
+   },
+   "4": {
+    "episodes": 6,
+    "success": 2
+   },
+   "5": {
+    "episodes": 6,
+    "success": 0
+   }
+  },
+  "robomme_g400_arprop_e5|BinFill|default": {
+   "1": {
+    "episodes": 10,
+    "success": 9
+   },
+   "2": {
+    "episodes": 10,
+    "success": 9
+   },
+   "3": {
+    "episodes": 16,
+    "success": 4
+   },
+   "4": {
+    "episodes": 8,
+    "success": 0
+   },
+   "5": {
+    "episodes": 6,
+    "success": 0
+   }
+  },
+  "robomme_g400_arprop_e5|BinFill|pairs100": {
+   "1": {
+    "episodes": 20,
+    "success": 18
+   },
+   "2": {
+    "episodes": 20,
+    "success": 18
+   },
+   "3": {
+    "episodes": 32,
+    "success": 9
+   },
+   "4": {
+    "episodes": 16,
+    "success": 0
+   },
+   "5": {
+    "episodes": 12,
+    "success": 0
+   }
+  },
+  "robomme_g400_arprop_e5|BinFill|r2": {
+   "1": {
+    "episodes": 10,
+    "success": 9
+   },
+   "2": {
+    "episodes": 10,
+    "success": 9
+   },
+   "3": {
+    "episodes": 16,
+    "success": 5
+   },
+   "4": {
+    "episodes": 8,
+    "success": 0
+   },
+   "5": {
+    "episodes": 6,
+    "success": 0
+   }
+  },
+  "robomme_g400_arprop_e5|PickXtimes|default": {
+   "1": {
+    "episodes": 16,
+    "success": 15
+   },
+   "2": {
+    "episodes": 10,
+    "success": 9
+   },
+   "3": {
+    "episodes": 12,
+    "success": 12
+   },
+   "4": {
+    "episodes": 6,
+    "success": 3
+   },
+   "5": {
+    "episodes": 6,
+    "success": 2
+   }
+  },
+  "robomme_g400_arprop_e5|PickXtimes|pairs100": {
+   "1": {
+    "episodes": 32,
+    "success": 29
+   },
+   "2": {
+    "episodes": 20,
+    "success": 19
+   },
+   "3": {
+    "episodes": 24,
+    "success": 24
+   },
+   "4": {
+    "episodes": 12,
+    "success": 7
+   },
+   "5": {
+    "episodes": 12,
+    "success": 4
+   }
+  },
+  "robomme_g400_arprop_e5|PickXtimes|r2": {
+   "1": {
+    "episodes": 16,
+    "success": 14
+   },
+   "2": {
+    "episodes": 10,
+    "success": 10
+   },
+   "3": {
+    "episodes": 12,
+    "success": 12
+   },
+   "4": {
+    "episodes": 6,
+    "success": 4
+   },
+   "5": {
+    "episodes": 6,
+    "success": 2
+   }
+  },
+  "ar|BinFill|default": {
+   "1": {
+    "episodes": 10,
+    "success": 8
+   },
+   "2": {
+    "episodes": 10,
+    "success": 0
+   },
+   "3": {
+    "episodes": 16,
+    "success": 0
+   },
+   "4": {
+    "episodes": 8,
+    "success": 0
+   },
+   "5": {
+    "episodes": 6,
+    "success": 0
+   }
+  },
+  "ar|BinFill|pairs100": {
+   "1": {
+    "episodes": 20,
+    "success": 14
+   },
+   "2": {
+    "episodes": 20,
+    "success": 1
+   },
+   "3": {
+    "episodes": 32,
+    "success": 0
+   },
+   "4": {
+    "episodes": 16,
+    "success": 0
+   },
+   "5": {
+    "episodes": 12,
+    "success": 0
+   }
+  },
+  "ar|BinFill|r2": {
+   "1": {
+    "episodes": 10,
+    "success": 6
+   },
+   "2": {
+    "episodes": 10,
+    "success": 1
+   },
+   "3": {
+    "episodes": 16,
+    "success": 0
+   },
+   "4": {
+    "episodes": 8,
+    "success": 0
+   },
+   "5": {
+    "episodes": 6,
+    "success": 0
+   }
+  },
+  "ar|PickXtimes|default": {
+   "1": {
+    "episodes": 16,
+    "success": 7
+   },
+   "2": {
+    "episodes": 10,
+    "success": 0
+   },
+   "3": {
+    "episodes": 12,
+    "success": 0
+   },
+   "4": {
+    "episodes": 6,
+    "success": 0
+   },
+   "5": {
+    "episodes": 6,
+    "success": 0
+   }
+  },
+  "ar|PickXtimes|pairs100": {
+   "1": {
+    "episodes": 32,
+    "success": 13
+   },
+   "2": {
+    "episodes": 20,
+    "success": 1
+   },
+   "3": {
+    "episodes": 24,
+    "success": 0
+   },
+   "4": {
+    "episodes": 12,
+    "success": 0
+   },
+   "5": {
+    "episodes": 12,
+    "success": 1
+   }
+  },
+  "ar|PickXtimes|r2": {
+   "1": {
+    "episodes": 16,
+    "success": 6
+   },
+   "2": {
+    "episodes": 10,
+    "success": 1
+   },
+   "3": {
+    "episodes": 12,
+    "success": 0
+   },
+   "4": {
+    "episodes": 6,
+    "success": 0
+   },
+   "5": {
+    "episodes": 6,
+    "success": 1
+   }
+  },
+  "ar|PickXtimes|r3": {
+   "1": {
+    "episodes": 16,
+    "success": 7
+   },
+   "2": {
+    "episodes": 10,
+    "success": 0
+   },
+   "3": {
+    "episodes": 12,
+    "success": 0
+   },
+   "4": {
+    "episodes": 6,
+    "success": 0
+   },
+   "5": {
+    "episodes": 6,
+    "success": 0
+   }
+  },
+  "arprop|BinFill|default": {
+   "1": {
+    "episodes": 10,
+    "success": 9
+   },
+   "2": {
+    "episodes": 10,
+    "success": 2
+   },
+   "3": {
+    "episodes": 16,
+    "success": 1
+   },
+   "4": {
+    "episodes": 8,
+    "success": 0
+   },
+   "5": {
+    "episodes": 6,
+    "success": 0
+   }
+  },
+  "arprop|BinFill|pairs100": {
+   "1": {
+    "episodes": 20,
+    "success": 15
+   },
+   "2": {
+    "episodes": 20,
+    "success": 4
+   },
+   "3": {
+    "episodes": 32,
+    "success": 1
+   },
+   "4": {
+    "episodes": 16,
+    "success": 0
+   },
+   "5": {
+    "episodes": 12,
+    "success": 0
+   }
+  },
+  "arprop|BinFill|r2": {
+   "1": {
+    "episodes": 10,
+    "success": 6
+   },
+   "2": {
+    "episodes": 10,
+    "success": 2
+   },
+   "3": {
+    "episodes": 16,
+    "success": 0
+   },
+   "4": {
+    "episodes": 8,
+    "success": 0
+   },
+   "5": {
+    "episodes": 6,
+    "success": 0
+   }
+  },
+  "arprop|PickXtimes|default": {
+   "1": {
+    "episodes": 16,
+    "success": 7
+   },
+   "2": {
+    "episodes": 10,
+    "success": 5
+   },
+   "3": {
+    "episodes": 12,
+    "success": 3
+   },
+   "4": {
+    "episodes": 6,
+    "success": 0
+   },
+   "5": {
+    "episodes": 6,
+    "success": 0
+   }
+  },
+  "arprop|PickXtimes|pairs100": {
+   "1": {
+    "episodes": 32,
+    "success": 13
+   },
+   "2": {
+    "episodes": 20,
+    "success": 7
+   },
+   "3": {
+    "episodes": 24,
+    "success": 6
+   },
+   "4": {
+    "episodes": 12,
+    "success": 0
+   },
+   "5": {
+    "episodes": 12,
+    "success": 0
+   }
+  },
+  "arprop|PickXtimes|r2": {
+   "1": {
+    "episodes": 16,
+    "success": 6
+   },
+   "2": {
+    "episodes": 10,
+    "success": 2
+   },
+   "3": {
+    "episodes": 12,
+    "success": 3
+   },
+   "4": {
+    "episodes": 6,
+    "success": 0
+   },
+   "5": {
+    "episodes": 6,
+    "success": 0
+   }
+  },
+  "arprop|PickXtimes|r3": {
+   "1": {
+    "episodes": 16,
+    "success": 7
+   },
+   "2": {
+    "episodes": 10,
+    "success": 3
+   },
+   "3": {
+    "episodes": 12,
+    "success": 3
+   },
+   "4": {
+    "episodes": 6,
+    "success": 0
+   },
+   "5": {
+    "episodes": 6,
+    "success": 0
+   }
+  },
+  "clock|BinFill|default": {
+   "1": {
+    "episodes": 10,
+    "success": 8
+   },
+   "2": {
+    "episodes": 10,
+    "success": 4
+   },
+   "3": {
+    "episodes": 16,
+    "success": 1
+   },
+   "4": {
+    "episodes": 8,
+    "success": 0
+   },
+   "5": {
+    "episodes": 6,
+    "success": 0
+   }
+  },
+  "clock|BinFill|pairs100": {
+   "1": {
+    "episodes": 20,
+    "success": 15
+   },
+   "2": {
+    "episodes": 20,
+    "success": 8
+   },
+   "3": {
+    "episodes": 32,
+    "success": 1
+   },
+   "4": {
+    "episodes": 16,
+    "success": 0
+   },
+   "5": {
+    "episodes": 12,
+    "success": 0
+   }
+  },
+  "clock|BinFill|r2": {
+   "1": {
+    "episodes": 10,
+    "success": 7
+   },
+   "2": {
+    "episodes": 10,
+    "success": 4
+   },
+   "3": {
+    "episodes": 16,
+    "success": 0
+   },
+   "4": {
+    "episodes": 8,
+    "success": 0
+   },
+   "5": {
+    "episodes": 6,
+    "success": 0
+   }
+  },
+  "clock|PickXtimes|default": {
+   "1": {
+    "episodes": 16,
+    "success": 7
+   },
+   "2": {
+    "episodes": 10,
+    "success": 6
+   },
+   "3": {
+    "episodes": 12,
+    "success": 3
+   },
+   "4": {
+    "episodes": 6,
+    "success": 0
+   },
+   "5": {
+    "episodes": 6,
+    "success": 1
+   }
+  },
+  "clock|PickXtimes|pairs100": {
+   "1": {
+    "episodes": 32,
+    "success": 14
+   },
+   "2": {
+    "episodes": 20,
+    "success": 10
+   },
+   "3": {
+    "episodes": 24,
+    "success": 4
+   },
+   "4": {
+    "episodes": 12,
+    "success": 0
+   },
+   "5": {
+    "episodes": 12,
+    "success": 2
+   }
+  },
+  "clock|PickXtimes|r2": {
+   "1": {
+    "episodes": 16,
+    "success": 7
+   },
+   "2": {
+    "episodes": 10,
+    "success": 4
+   },
+   "3": {
+    "episodes": 12,
+    "success": 1
+   },
+   "4": {
+    "episodes": 6,
+    "success": 0
+   },
+   "5": {
+    "episodes": 6,
+    "success": 1
+   }
+  }
+ },
+ "verdict": {
+  "ar": {
+   "K1_success": 13,
+   "K2plus_success": 2,
+   "word": "BASICALLY DOES IT ONCE (E2 described only)"
+  },
+  "arprop": {
+   "K1_success": 13,
+   "K2plus_success": 13,
+   "word": "COUNTS BEYOND ONE"
+  },
+  "clock": {
+   "K1_success": 14,
+   "K2plus_success": 16,
+   "word": "COUNTS BEYOND ONE"
+  }
+ },
+ "paper": "arms that basically do it once: ['ar']"
+}
