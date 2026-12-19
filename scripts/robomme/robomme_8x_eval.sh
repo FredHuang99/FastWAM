@@ -24,9 +24,12 @@ LABEL=${LABEL:-$(basename "$(dirname "$CK")")_${TASK}_${DATASET}}
 CW=/workspace/FastWAM-memory2
 IN=outputs/robomme/closed_loop_8x/$LABEL
 H=$R/$IN
-mkdir -p $H
 say() { echo "[8x-eval] $(date '+%F %T') $*"; }
 fail() { say "FAILED: $*"; exit 1; }
+# 12-19 13:0x: outputs/ belongs to root on this machine (our containers made it; the 10:1x runs failed at mkdir), so the
+# run folder is made inside the policy image and handed to this user; the containers still write in it as root
+mkdir -p $H 2>/dev/null || docker run --rm -v $R:/r $PIMG bash -c "mkdir -p /r/$IN && chown $(id -u):$(id -g) /r/$IN" \
+  || fail "cannot make $H"
 [ -f $R/$CK ] || fail "no export $R/$CK"
 [ -s $R/$ROOT/NORM_STATS.json ] && [ -s $R/$ROOT/IDENTITY.json ] || fail "no NORM_STATS.json / IDENTITY.json in $R/$ROOT"
 docker image inspect $PIMG > /dev/null 2>&1 || fail "no image $PIMG (robomme_setup_8x5090_b.sh)"
