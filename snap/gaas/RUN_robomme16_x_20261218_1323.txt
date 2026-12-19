@@ -1,0 +1,17 @@
+[run] 2026-12-18 13:23:33 run robomme16_x; host hpc-gaas-g10; job 129282.gaas; cores 12; CUDA_VISIBLE_DEVICES=GPU-8f3f8d99-e165-42e1-7a4c-c3beec481807
+GPU 0: NVIDIA H200 (UUID: GPU-8f3f8d99-e165-42e1-7a4c-c3beec481807)
+[run] 2026-12-18 13:23:34 code 786912ba H-26 robomme16_x registered before training (RoboMME decision
+[run] 2026-12-18 13:23:34 sets: seed=17 data.roots=[/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_BinFill_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_PickXtimes_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_SwingXtimes_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_StopCube_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_VideoUnmask_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_VideoUnmaskSwap_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_ButtonUnmask_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_ButtonUnmaskSwap_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_PickHighlight_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_VideoRepick_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_VideoPlaceButton_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_VideoPlaceOrder_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_MoveCube_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_InsertPeg_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_PatternLock_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_RouteStick_v1] data.tasks=[BinFill,PickXtimes,SwingXtimes,StopCube,VideoUnmask,VideoUnmaskSwap,ButtonUnmask,ButtonUnmaskSwap,PickHighlight,VideoRepick,VideoPlaceButton,VideoPlaceOrder,MoveCube,InsertPeg,PatternLock,RouteStick] data.shown=drop model.base=/workspace/FastWAM/resources/base/libero_optional_idm_2cam224.pt model.stats= history.variant=ar schedule.max_updates=60000 schedule.export_at_epochs=[] schedule.export_at_updates=[48000,60000]
+[run] 2026-12-18 13:23:34 apptainer: module apptainer/1.4.1 (apptainer version 1.4.1)
+[run] 2026-12-18 13:23:34 1 container, environment, unit tests
+[run] 2026-12-18 13:23:34 node hpc-gaas-g10: /tmp 670G free; home 335G free
+[run] 2.10.0a0+b558c986e8.nv25.11 NVIDIA H200 SMs 132
+[W1218 13:23:59.826557285 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+137 passed, 1 warning in 8.09s
+[W1218 13:24:08.179965821 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-18 13:24:08 2 data checks
+[run] 2026-12-18 13:24:08 two-task cache verified (8.3G)
+[run] 2026-12-18 13:24:08 home 335 GB free
+[run] 2026-12-18 13:24:08 3 condition and training
+[run] 2026-12-18 13:24:08 relay backlog started in this job (scripts/gaas/relay_backlog.txt)
+[run] 2026-12-18 13:24:08 robomme16_x attempt 1

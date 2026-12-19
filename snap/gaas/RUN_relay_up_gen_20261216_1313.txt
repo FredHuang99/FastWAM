@@ -1,0 +1,23 @@
+[run] 2026-12-16 13:13:53 run relay_up_gen; host hpc-gaas-g08; job 127983.gaas; cores 12; CUDA_VISIBLE_DEVICES=GPU-eba6ae52-39f5-6360-0865-876d20206d62
+GPU 0: NVIDIA H200 (UUID: GPU-eba6ae52-39f5-6360-0865-876d20206d62)
+[run] 2026-12-16 13:13:54 code f171f99a E2 fix step 2: root cause = the resident RoboMME client's con
+[run] 2026-12-16 13:13:54 sets: 
+[run] 2026-12-16 13:13:54 apptainer: module apptainer/1.4.1 (apptainer version 1.4.1)
+[run] 2026-12-16 13:13:54 1 container, environment, unit tests
+[run] 2026-12-16 13:13:54 node hpc-gaas-g08: /tmp 739G free; home 297G free
+[run] 2.10.0a0+b558c986e8.nv25.11 NVIDIA H200 SMs 132
+[W1216 13:14:25.880036177 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+121 passed, 1 warning in 5.78s
+[W1216 13:14:32.960886684 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-16 13:14:32 script run: scripts/gaas/script/relay_up_gen (# machine on the cache relay (sha256 manifest, uploaded last), so the old H200 can train obs_s1600_s18 (and later the # nine-task + generated second seed): find)
+[relay-up] dense_observe_and_pickup_gen155_v1: no local folder
+[relay-up] dense_observe_and_pickup_gen600_v1: no local folder
+[relay-up] dense_observe_and_pickup_gen800b_v1: no local folder
+[relay-up] 2026-12-16 13:14:37 dense_swap_T_g400_v1: put (24G)
+[cache] dense_swap_T_g400_v1: uploaded in 26 s (attempt 1)
+[cache] PUT DONE dense_swap_T_g400_v1 -> hhyfred/memwam-caches/dense_swap_T_g400_v1
+[relay-up] 2026-12-16 13:15:43 dense_press_button_g360_v1: put (31G)
+[cache] dense_press_button_g360_v1: uploaded in 32 s (attempt 1)
+[cache] PUT DONE dense_press_button_g360_v1 -> hhyfred/memwam-caches/dense_press_button_g360_v1
+[relay-up] done
+[run] 2026-12-16 13:16:51 script run relay_up_gen done

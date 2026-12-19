@@ -1,0 +1,32 @@
+[run] 2026-12-17 03:24:19 run attn_bench3; host hpc-gaas-g06; job 128355.gaas; cores 12; CUDA_VISIBLE_DEVICES=GPU-194700d9-71d5-a488-75e8-9e5b46f5c717
+GPU 0: NVIDIA H200 (UUID: GPU-194700d9-71d5-a488-75e8-9e5b46f5c717)
+[run] 2026-12-17 03:24:21 code 1465326b attn_bench3: no default-argument reference to the first model
+[run] 2026-12-17 03:24:21 sets: 
+[run] 2026-12-17 03:24:21 apptainer: module apptainer/1.4.1 (apptainer version 1.4.1)
+[run] 2026-12-17 03:24:21 1 container, environment, unit tests
+[run] 2026-12-17 03:24:21 node hpc-gaas-g06: /tmp 616G free; home 238G free
+[run] 2.10.0a0+b558c986e8.nv25.11 NVIDIA H200 SMs 132
+[W1217 03:24:51.428460585 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+131 passed, 1 warning in 6.57s
+[W1217 03:24:59.361583941 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-17 03:24:59 script run: scripts/gaas/script/attn_bench3 (# separate vs batched (prefetch) history prefill, on this H200. Descriptive; reading in scripts/fullft/attn_bench3.py. set -o pipefail )
+[bench3] none_steps10: {'median_ms': 303.195, 'min_ms': 299.308, 'p90_ms': 314.123, 'peak_mem_gb': 11.34} (43 s)
+[bench3] separate_f1_steps10: {'median_ms': 358.099, 'min_ms': 356.155, 'p90_ms': 371.003, 'peak_mem_gb': 11.42} (57 s)
+[bench3] prefetch_f1_steps10: {'median_ms': 359.493, 'min_ms': 356.083, 'p90_ms': 369.622, 'peak_mem_gb': 11.42} (70 s)
+[bench3] separate_f3_steps10: {'median_ms': 388.997, 'min_ms': 386.19, 'p90_ms': 406.439, 'peak_mem_gb': 11.79} (84 s)
+[bench3] prefetch_f3_steps10: {'median_ms': 363.267, 'min_ms': 360.654, 'p90_ms': 373.312, 'peak_mem_gb': 12.27} (97 s)
+[bench3] separate_f8_steps10: {'median_ms': 387.891, 'min_ms': 385.904, 'p90_ms': 401.584, 'peak_mem_gb': 12.33} (111 s)
+[bench3] prefetch_f8_steps10: {'median_ms': 367.576, 'min_ms': 364.029, 'p90_ms': 375.948, 'peak_mem_gb': 13.39} (125 s)
+[bench3] separate_f16_steps10: {'median_ms': 393.391, 'min_ms': 386.466, 'p90_ms': 408.911, 'peak_mem_gb': 13.33} (139 s)
+[bench3] prefetch_f16_steps10: {'median_ms': 366.337, 'min_ms': 363.837, 'p90_ms': 376.353, 'peak_mem_gb': 15.39} (153 s)
+[bench3] separate_f32_steps10: {'median_ms': 396.319, 'min_ms': 386.817, 'p90_ms': 405.341, 'peak_mem_gb': 15.33} (167 s)
+[bench3] prefetch_f32_steps10: {'median_ms': 368.216, 'min_ms': 365.336, 'p90_ms': 377.903, 'peak_mem_gb': 19.39} (181 s)
+[bench3] none_steps5: {'median_ms': 163.569, 'min_ms': 162.532, 'p90_ms': 165.425, 'peak_mem_gb': 11.34} (187 s)
+[bench3] separate_f3_steps5: {'median_ms': 227.36, 'min_ms': 224.989, 'p90_ms': 235.185, 'peak_mem_gb': 11.79} (195 s)
+[bench3] prefetch_f3_steps5: {'median_ms': 203.167, 'min_ms': 200.789, 'p90_ms': 211.943, 'peak_mem_gb': 12.27} (203 s)
+[bench3] separate_f3_record32_steps10: {'median_ms': 385.503, 'min_ms': 383.259, 'p90_ms': 393.634, 'peak_mem_gb': 11.79} (245 s)
+[bench3] prefetch_f3_record32_steps10: {'median_ms': 359.445, 'min_ms': 357.122, 'p90_ms': 365.318, 'peak_mem_gb': 12.27} (258 s)
+[bench3] share over none: {'separate_f1_steps10': 18.11, 'prefetch_f1_steps10': 18.57, 'separate_f3_steps10': 28.3, 'prefetch_f3_steps10': 19.81, 'separate_f8_steps10': 27.93, 'prefetch_f8_steps10': 21.23, 'separate_f16_steps10': 29.75, 'prefetch_f16_steps10': 20.83, 'separate_f32_steps10': 30.71, 'prefetch_f32_steps10': 21.45, 'separate_f3_steps5': 39.0, 'prefetch_f3_steps5': 24.21, 'separate_f3_record32_steps10': 27.15, 'prefetch_f3_record32_steps10': 18.55}
+[bench3] wrote outputs/fullft/ATTN_BENCH3_h200n.json in 258 s
+[W1217 03:29:19.810183478 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-17 03:29:20 script run attn_bench3 done

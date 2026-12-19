@@ -1,0 +1,29 @@
+[run] 2026-12-19 03:12:52 run robomme16_y0; host hpc-gaas-g13; job 129909.gaas; cores 24; CUDA_VISIBLE_DEVICES=GPU-008985de-3239-04db-2603-f867deb51992,GPU-9ca4cd47-02fd-5da5-83ab-fa616110f394
+GPU 0: NVIDIA H200 (UUID: GPU-9ca4cd47-02fd-5da5-83ab-fa616110f394)
+GPU 1: NVIDIA H200 (UUID: GPU-008985de-3239-04db-2603-f867deb51992)
+[run] 2026-12-19 03:12:52 code ebfaf4a0 robomme16_y0 queue line (H-25, the official-data model Y0): e
+[run] 2026-12-19 03:12:52 sets: seed=17 data.roots=[/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_BinFill_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_PickXtimes_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_SwingXtimes_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_StopCube_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_VideoUnmask_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_VideoUnmaskSwap_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_ButtonUnmask_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_ButtonUnmaskSwap_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_PickHighlight_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_VideoRepick_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_VideoPlaceButton_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_VideoPlaceOrder_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_MoveCube_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_InsertPeg_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_PatternLock_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_RouteStick_v1] data.tasks=[BinFill,PickXtimes,SwingXtimes,StopCube,VideoUnmask,VideoUnmaskSwap,ButtonUnmask,ButtonUnmaskSwap,PickHighlight,VideoRepick,VideoPlaceButton,VideoPlaceOrder,MoveCube,InsertPeg,PatternLock,RouteStick] data.shown=keep data.events_rule=v41_cum40 model.base=/workspace/FastWAM/resources/base/libero_optional_idm_2cam224.pt model.stats= history.variant=arprop history.event_max=64 history.lag=0 history.kinds=robomme_v41 history.source_bit=true history.overflow=registered history.align=end history.anchor_row=16 schedule.max_updates=60000 schedule.export_at_epochs=[] schedule.export_at_updates=[48000,60000]
+[run] 2026-12-19 03:12:53 apptainer: module apptainer/1.4.1 (apptainer version 1.4.1)
+[run] 2026-12-19 03:12:53 1 container, environment, unit tests
+[run] 2026-12-19 03:12:53 node hpc-gaas-g13: /tmp 716G free; home 244G free
+[run] 2.10.0a0+b558c986e8.nv25.11 NVIDIA H200 SMs 132
+[W1219 03:13:17.595619717 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+157 passed, 1 warning in 8.50s
+[W1219 03:13:27.457439145 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-19 03:13:27 2 data checks
+[run] 2026-12-19 03:13:27 two-task cache verified (8.3G)
+[run] 2026-12-19 03:13:27 home has 244 GB free (< 256 GB: 72 x (2 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-19 03:23:27 home 311 GB free
+[ready] 3 PatternLock       100 eps  events max/p99 13/13.0  same;  over 64: 0; with shown rows: 100
+[ready] 3 RouteStick        100 eps  events max/p99 43/41.02  same;  over 64: 0; with shown rows: 100
+[ready] 1 proprio_raw and is_video_demo: every episode (1600)
+[ready] 2 record text positions are padding (align 'end'): 1600 / 1600 []
+[ready] 3 events per episode (max / p99) = the audit's second version in 16 / 16 tasks (reported, not a condition)
+[ready] 4 records over 64 (registered deletion): 0 episodes; tasks with shown rows (episodes): VideoUnmask:100, VideoUnmaskSwap:100, VideoRepick:100, VideoPlaceButton:100, VideoPlaceOrder:100, MoveCube:100, InsertPeg:100, PatternLock:100, RouteStick:100
+[ready] READY -> /workspace/FastWAM-memory2/outputs/fullft/READY_arprop_robomme16_y0
+[W1219 03:23:54.427675172 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-19 03:23:54 READY_arprop_robomme16_y0 (rule v41_cum40, 1600 episodes, text positions ok, audit-equal tasks 16/16)
+[run] 2026-12-19 03:23:54 3 condition and training
+[run] 2026-12-19 03:23:54 relay backlog started in this job (scripts/gaas/relay_backlog.txt)
+[run] 2026-12-19 03:23:54 data parallel: 2 GPUs, torchrun (dist.py)
+[run] 2026-12-19 03:23:54 robomme16_y0 attempt 1

@@ -1,0 +1,37 @@
+[run] 2026-12-18 02:31:42 run press_g1600; host hpc-gaas-g06; job 126806.gaas; cores 12; CUDA_VISIBLE_DEVICES=GPU-41bf784e-edaa-3d9e-6358-356372dfc7de
+GPU 0: NVIDIA H200 (UUID: GPU-41bf784e-edaa-3d9e-6358-356372dfc7de)
+[run] 2026-12-18 02:31:42 code f2e1cad7 RoboMME 16-task roots H100 -> relay -> new H200 (user 12-18 0
+[run] 2026-12-18 02:31:42 sets: data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_g360_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_g1260_v1] data.tasks=[press_button] history.variant=arprop history.event_max=32 history.lag=0 history.event_rule_from=/workspace/FastWAM-memory2/outputs/fullft/PRESS_FAST_RULE.json data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast_g360.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_fast_g1260.json] schedule.frame_epochs=5 schedule.export_at_epochs=[3,5]
+[run] 2026-12-18 02:31:43 apptainer: module apptainer/1.4.1 (apptainer version 1.4.1)
+[run] 2026-12-18 02:31:43 1 container, environment, unit tests
+[run] 2026-12-18 02:31:43 node hpc-gaas-g06: /tmp 669G free; home 339G free
+[run] 2.10.0a0+b558c986e8.nv25.11 NVIDIA H200 SMs 132
+[W1218 02:32:10.475365444 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+135 passed, 1 warning in 8.05s
+[W1218 02:32:19.946200269 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-18 02:32:19 2 data checks
+[run] 2026-12-18 02:32:19 two-task cache verified (8.3G)
+[run] 2026-12-18 02:32:19 cache dense_press_button_v1 verified before
+[run] 2026-12-18 02:32:19 cache dense_press_button_g360_v1 verified before
+[run] 2026-12-18 02:32:19 cache dense_press_button_g1260_v1 verified before
+[run] 2026-12-18 02:32:20 home 339 GB free
+[run] 2026-12-18 02:32:20 READY_arprop_press_g1600 ({"tasks": ["press_button"]})
+[run] 2026-12-18 02:32:20 3 condition and training
+[run] 2026-12-18 02:32:20 relay backlog started in this job (scripts/gaas/relay_backlog.txt)
+[run] 2026-12-18 02:32:20 press_g1600 attempt 1
+[run] 2026-12-18 09:34:35 trainer exit code 0; [fullft] 12-18 09:32:26 u 64440/64442 ep 5.000 lr 1.00e-05 video 0.0292 action 0.0002 gn 0.03 11.3 samples/s peak 93.8 GiB gate 0.4953 ETA 0.0 h
+[run] 2026-12-18 09:34:35 press_g1600 finished: {
+ "status": "complete",
+ "updates": 64442,
+ "epochs": 5.000155178788999,
+ "samples_per_s": 11.267528021150191,
+ "peak_gib": 93.8463397026062,
+ "final_eval": {
+  "val_video": 0.028598667171536363,
+  "val_action": 0.00024482109748665454,
+  "val_arm_rmse": 0.002284375710587483,
+  "val_arm_rmse_8": 0.0
+[run] 2026-12-18 09:44:35 export watcher: .relayed_e3 .relayed_e5 
+[run] 2026-12-18 09:44:36 AUTO_CLEAN: removed press_g1600/resume.pt (68G)
+[run] 2026-12-18 09:44:36 AUTO_CLEAN: removed press_g1600/export_final.pt (12G)
+[run] 2026-12-18 09:44:36 done
