@@ -26,9 +26,13 @@ case "$RUN" in *_wa[0-9][0-9]) [ -z "$TAGS" ] && TAGS="e30"
 esac
 if [ -z "$TAGS" ]; then
   i=0; until [ -f $OUT/$RUN/run_config.json ] || [ $i -ge 60 ]; do sleep 60; i=$((i + 1)); done
+  # 12-20 19:4x: also schedule.export_at_updates (export_e<updates>.pt, train.py 12-18). Before this, Y0 / X (exports at
+  # updates 48000 / 60000, no epoch exports) were watched for the default e10 e20 e30 and e48000 never went up.
   TAGS=$(/opt/mwam/bin/python -c 'import json, sys
-e = json.load(open(sys.argv[1]))["schedule"]["export_at_epochs"]
-print(" ".join("e%d" % float(x) if float(x) == int(float(x)) else "e%s" % x for x in e))' $OUT/$RUN/run_config.json 2>/dev/null)
+s = json.load(open(sys.argv[1]))["schedule"]
+e = s.get("export_at_epochs") or []
+t = ["e%d" % float(x) if float(x) == int(float(x)) else "e%s" % x for x in e] + ["e%d" % int(n) for n in s.get("export_at_updates") or []]
+print(" ".join(t))' $OUT/$RUN/run_config.json 2>/dev/null)
   TAGS=${TAGS:-"e10 e20 e30"}
 fi
 echo "[watch] $(date '+%F %T') run $RUN, tags $TAGS"

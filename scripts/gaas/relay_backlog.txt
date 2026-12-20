@@ -1,3 +1,7 @@
 # RUN TAG ... : exports that missed the HF relay while its storage was full (11-20 ~22:45 ->; relay_backlog.sh)
 press_clock e10 e20 e30
 ranking_ar e30
+# 12-20 19:4x: exports at update counts that the old export_watch.sh never watched (it took only export_at_epochs, so
+# it waited for e10 e20 e30). Picked up by the next job that starts on the new H200 (joint9g's own re-submission ~22:35).
+robomme16_y0 e48000 e60000
+robomme16_x e48000 e60000
