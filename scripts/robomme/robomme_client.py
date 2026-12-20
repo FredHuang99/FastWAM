@@ -81,6 +81,12 @@ def frame_of(obs: dict, k: int) -> tuple:
     return {"frame": k, "eef": eef.tolist(), "grip": grip.tolist(), "shape": list(front.shape)}, front, wrist
 
 
+class PolicyError(RuntimeError):
+    """12-21: the policy server answered not-ok. RoboMME's SceneGenerationError is a RuntimeError too, so the episode
+    loops tell the two apart by this class: a policy error (and a lost connection: OSError / EOFError) ends the run, any
+    other exception (the environment's) ends that episode only, as an error row."""
+
+
 class Remote:
     def __init__(self, conn):
         self.conn = conn
@@ -89,7 +95,7 @@ class Remote:
         self.conn.send_bytes(pack(header, payload))
         reply, _ = unpack(self.conn.recv_bytes())
         if not reply.get("ok"):
-            raise RuntimeError(f"policy error: {reply.get('error')}")
+            raise PolicyError(f"policy error: {reply.get('error')}")
         return reply
 
     def decide(self, pending):
@@ -227,17 +233,19 @@ def run_job(conn, job: dict) -> dict:
         return {"episodes": 0, "success": 0}
     try:
         for ep in episodes:
-            env = builder.make_env_for_episode(int(ep))
+            env = None
             try:
                 try:
+                    env = builder.make_env_for_episode(int(ep))             # 12-21: inside (scene generation can fail here)
                     row = run_episode(env, remote, task, int(ep), max_steps, null)
-                except RuntimeError:
+                except (PolicyError, OSError, EOFError):
                     raise
                 except Exception as e:                                      # noqa: BLE001 (a simulator error ends this episode only)
                     row = {"task": task, "episode": int(ep), "goal": "", "success": False, "status": "error",
                            "steps": 0, "seconds": 0.0, "error": f"client: {type(e).__name__}: {e}"[:300]}
             finally:
-                env.close()
+                if env is not None:
+                    env.close()
             remote.call({"cmd": "result", "row": row})
             n += 1
             ok += bool(row["success"])
@@ -280,11 +288,25 @@ def main():
         remote = Remote(conn)
         try:
             for ep in episodes:
-                env = builder.make_env_for_episode(ep)
+                # 12-21 02:3x: as run_job above (12-16), an environment error ends this episode only and is recorded as
+                # an error row (H-25 release condition 1 counts these: < 2%). Before, VideoPlaceButton val episode 15
+                # (SceneGenerationError "Target 4 sampling failed", in the env's _load_scene) ended the whole client
+                # and 35 episodes stayed missing on the 8x (12-21 02:00). A policy error or a lost connection still ends it.
+                env = None
                 try:
+                    env = builder.make_env_for_episode(ep)
                     row = run_episode(env, remote, a.task, ep, a.max_steps)
+                except (PolicyError, OSError, EOFError):
+                    raise
+                except Exception as e:                                      # noqa: BLE001
+                    row = {"task": a.task, "episode": int(ep), "goal": "", "success": False, "status": "error",
+                           "steps": 0, "seconds": 0.0, "error": f"client: {type(e).__name__}: {e}"[:300]}
                 finally:
-                    env.close()
+                    if env is not None:
+                        try:
+                            env.close()
+                        except Exception:                                   # noqa: BLE001
+                            pass
                 rows.append(row)
                 with (out / "episodes.jsonl").open("a") as f:
                     f.write(json.dumps(row) + "\n")
