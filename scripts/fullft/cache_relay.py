@@ -38,6 +38,7 @@ from pathlib import Path
 REPO = "hhyfred/memwam-caches"
 MANIFEST = "RELAY_MANIFEST.json"
 RM_PREFIXES = ("dense_robomme_off_", "dense_robomme_g16_")
+FILE_LIMIT = 20000          # the Hub's per-repo file count (commit refused above it; 12-20)
 
 
 def sha256(path: Path, chunk: int = 1 << 24) -> str:
@@ -188,6 +189,19 @@ def main():
                   f"the receiver ({args.known}); uploading {len(allow)} "
                   f"({sum(manifest['files'][r]['size'] for r in allow) / 2 ** 30:.2f} GiB)", flush=True)
         api.create_repo(args.repo, repo_type="model", private=True, exist_ok=True)
+        # 12-20 08:0x: the Hub refuses a commit that would leave the repo over 20000 files (VideoRepick / InsertPeg rests,
+        # 12-20 03:48-07:30: "would contain 20136 files ... over the limit of 20000"), after the whole upload. Count first;
+        # with no room, wait 10 min (so a caller that retries at once does not spin) and exit 3. Room comes back when the
+        # receiver fetches, verifies and rm's its roots.
+        if allow:
+            have = sum(1 for _ in api.list_repo_files(args.repo, repo_type="model"))
+            need = len(allow) + 1
+            if have + need > FILE_LIMIT:
+                print(f"[cache] {name}: NO ROOM: {args.repo} has {have} files, this put adds {need}, the Hub's limit is "
+                      f"{FILE_LIMIT}; waiting for the receiver to fetch and delete (sleep 600 s, exit 3)", flush=True)
+                time.sleep(600)
+                raise SystemExit(3)
+            print(f"[cache] {name}: room ok ({have} + {need} <= {FILE_LIMIT} files)", flush=True)
         for attempt in range(1, args.tries + 1):
             if allow == []:
                 break
