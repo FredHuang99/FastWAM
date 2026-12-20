@@ -113844,3 +113844,344 @@ tasks:
   hypothesis: "digest of the H-25 validation run of RouteStick (rows, frame0 fingerprints, record lengths) for the snapshot"
   command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_RouteStick_val outputs/fullft/ROBOMME_D_robomme16_y0_e48000_RouteStick_val.json"
   pass_if: "m['rc'] == 0"
+
+# 12-21 05:4x (Opus): the 12-20 23:39 H-25 validation runs of Y0 e48000 are void: the A40's resident RoboMME client
+# (container mwam_robomme_a40) failed every episode with 'vk::createInstanceUnique: ErrorIncompatibleDriver' (the
+# renderer); after f1824b64 the client wrote those as 50 error rows per task and the tasks passed. The 12-21 05:4x client fix reverts that
+# (only SceneGenerationError ends just one episode). These -b runs use new labels (_val_b) so nothing resumes from the
+# error rows; robomme_eval_5090.sh waits for the resident client until it works (the user restarts the container).
+- id: A40-H25-robomme16_y0-e48000-BinFill-val-b
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e48000, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  requires_pass: [A40-fetch-robomme16_y0-e48000, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-25 release check (re-run, the 12-20 run was void: renderer broken): Y0 at 48,000 updates on BinFill, RoboMME validation set (50 episodes), one seed, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme16_y0 TAG=e48000 TASK=BinFill DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e48000_BinFill_val_b bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-robomme16_y0-e48000-PickXtimes-val-b
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e48000, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  requires_pass: [A40-fetch-robomme16_y0-e48000, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-25 release check (re-run, the 12-20 run was void: renderer broken): Y0 at 48,000 updates on PickXtimes, RoboMME validation set (50 episodes), one seed, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme16_y0 TAG=e48000 TASK=PickXtimes DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e48000_PickXtimes_val_b bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-robomme16_y0-e48000-ButtonUnmask-val-b
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e48000, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  requires_pass: [A40-fetch-robomme16_y0-e48000, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-25 release check (re-run, the 12-20 run was void: renderer broken): Y0 at 48,000 updates on ButtonUnmask, RoboMME validation set (50 episodes), one seed, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme16_y0 TAG=e48000 TASK=ButtonUnmask DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e48000_ButtonUnmask_val_b bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-robomme16_y0-e48000-ButtonUnmaskSwap-val-b
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e48000, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  requires_pass: [A40-fetch-robomme16_y0-e48000, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-25 release check (re-run, the 12-20 run was void: renderer broken): Y0 at 48,000 updates on ButtonUnmaskSwap, RoboMME validation set (50 episodes), one seed, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme16_y0 TAG=e48000 TASK=ButtonUnmaskSwap DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e48000_ButtonUnmaskSwap_val_b bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-robomme16_y0-e48000-InsertPeg-val-b
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e48000, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  requires_pass: [A40-fetch-robomme16_y0-e48000, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-25 release check (re-run, the 12-20 run was void: renderer broken): Y0 at 48,000 updates on InsertPeg, RoboMME validation set (50 episodes), one seed, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme16_y0 TAG=e48000 TASK=InsertPeg DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e48000_InsertPeg_val_b bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-robomme16_y0-e48000-MoveCube-val-b
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e48000, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  requires_pass: [A40-fetch-robomme16_y0-e48000, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-25 release check (re-run, the 12-20 run was void: renderer broken): Y0 at 48,000 updates on MoveCube, RoboMME validation set (50 episodes), one seed, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme16_y0 TAG=e48000 TASK=MoveCube DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e48000_MoveCube_val_b bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-robomme16_y0-e48000-PatternLock-val-b
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e48000, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  requires_pass: [A40-fetch-robomme16_y0-e48000, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-25 release check (re-run, the 12-20 run was void: renderer broken): Y0 at 48,000 updates on PatternLock, RoboMME validation set (50 episodes), one seed, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme16_y0 TAG=e48000 TASK=PatternLock DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e48000_PatternLock_val_b bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-robomme16_y0-e48000-PickHighlight-val-b
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e48000, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  requires_pass: [A40-fetch-robomme16_y0-e48000, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-25 release check (re-run, the 12-20 run was void: renderer broken): Y0 at 48,000 updates on PickHighlight, RoboMME validation set (50 episodes), one seed, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme16_y0 TAG=e48000 TASK=PickHighlight DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e48000_PickHighlight_val_b bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-robomme16_y0-e48000-RouteStick-val-b
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e48000, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  requires_pass: [A40-fetch-robomme16_y0-e48000, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-25 release check (re-run, the 12-20 run was void: renderer broken): Y0 at 48,000 updates on RouteStick, RoboMME validation set (50 episodes), one seed, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme16_y0 TAG=e48000 TASK=RouteStick DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e48000_RouteStick_val_b bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-robomme16_y0-e48000-StopCube-val-b
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e48000, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  requires_pass: [A40-fetch-robomme16_y0-e48000, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-25 release check (re-run, the 12-20 run was void: renderer broken): Y0 at 48,000 updates on StopCube, RoboMME validation set (50 episodes), one seed, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme16_y0 TAG=e48000 TASK=StopCube DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e48000_StopCube_val_b bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-robomme16_y0-e48000-SwingXtimes-val-b
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e48000, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  requires_pass: [A40-fetch-robomme16_y0-e48000, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-25 release check (re-run, the 12-20 run was void: renderer broken): Y0 at 48,000 updates on SwingXtimes, RoboMME validation set (50 episodes), one seed, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme16_y0 TAG=e48000 TASK=SwingXtimes DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e48000_SwingXtimes_val_b bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-robomme16_y0-e48000-VideoPlaceButton-val-b
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e48000, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  requires_pass: [A40-fetch-robomme16_y0-e48000, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-25 release check (re-run, the 12-20 run was void: renderer broken): Y0 at 48,000 updates on VideoPlaceButton, RoboMME validation set (50 episodes), one seed, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme16_y0 TAG=e48000 TASK=VideoPlaceButton DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e48000_VideoPlaceButton_val_b bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-robomme16_y0-e48000-VideoPlaceOrder-val-b
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e48000, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  requires_pass: [A40-fetch-robomme16_y0-e48000, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-25 release check (re-run, the 12-20 run was void: renderer broken): Y0 at 48,000 updates on VideoPlaceOrder, RoboMME validation set (50 episodes), one seed, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme16_y0 TAG=e48000 TASK=VideoPlaceOrder DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e48000_VideoPlaceOrder_val_b bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-robomme16_y0-e48000-VideoRepick-val-b
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e48000, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  requires_pass: [A40-fetch-robomme16_y0-e48000, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-25 release check (re-run, the 12-20 run was void: renderer broken): Y0 at 48,000 updates on VideoRepick, RoboMME validation set (50 episodes), one seed, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme16_y0 TAG=e48000 TASK=VideoRepick DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e48000_VideoRepick_val_b bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-robomme16_y0-e48000-VideoUnmask-val-b
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e48000, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  requires_pass: [A40-fetch-robomme16_y0-e48000, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-25 release check (re-run, the 12-20 run was void: renderer broken): Y0 at 48,000 updates on VideoUnmask, RoboMME validation set (50 episodes), one seed, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme16_y0 TAG=e48000 TASK=VideoUnmask DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e48000_VideoUnmask_val_b bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-robomme16_y0-e48000-VideoUnmaskSwap-val-b
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e48000, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  requires_pass: [A40-fetch-robomme16_y0-e48000, A40-robomme-eval-prep, A40-H25-y0-lite-check]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-25 release check (re-run, the 12-20 run was void: renderer broken): Y0 at 48,000 updates on VideoUnmaskSwap, RoboMME validation set (50 episodes), one seed, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme16_y0 TAG=e48000 TASK=VideoUnmaskSwap DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e48000_VideoUnmaskSwap_val_b bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-digest-BinFill-b
+  lane: a40cpu
+  kind: shell
+  after: [A40-H25-robomme16_y0-e48000-BinFill-val-b]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "digest of the H-25 validation re-run of BinFill (rows, frame0 fingerprints, record lengths) for the snapshot"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_BinFill_val_b outputs/fullft/ROBOMME_D_robomme16_y0_e48000_BinFill_val_b.json"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-digest-PickXtimes-b
+  lane: a40cpu
+  kind: shell
+  after: [A40-H25-robomme16_y0-e48000-PickXtimes-val-b]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "digest of the H-25 validation re-run of PickXtimes (rows, frame0 fingerprints, record lengths) for the snapshot"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_PickXtimes_val_b outputs/fullft/ROBOMME_D_robomme16_y0_e48000_PickXtimes_val_b.json"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-digest-ButtonUnmask-b
+  lane: a40cpu
+  kind: shell
+  after: [A40-H25-robomme16_y0-e48000-ButtonUnmask-val-b]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "digest of the H-25 validation re-run of ButtonUnmask (rows, frame0 fingerprints, record lengths) for the snapshot"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_ButtonUnmask_val_b outputs/fullft/ROBOMME_D_robomme16_y0_e48000_ButtonUnmask_val_b.json"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-digest-ButtonUnmaskSwap-b
+  lane: a40cpu
+  kind: shell
+  after: [A40-H25-robomme16_y0-e48000-ButtonUnmaskSwap-val-b]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "digest of the H-25 validation re-run of ButtonUnmaskSwap (rows, frame0 fingerprints, record lengths) for the snapshot"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_ButtonUnmaskSwap_val_b outputs/fullft/ROBOMME_D_robomme16_y0_e48000_ButtonUnmaskSwap_val_b.json"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-digest-InsertPeg-b
+  lane: a40cpu
+  kind: shell
+  after: [A40-H25-robomme16_y0-e48000-InsertPeg-val-b]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "digest of the H-25 validation re-run of InsertPeg (rows, frame0 fingerprints, record lengths) for the snapshot"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_InsertPeg_val_b outputs/fullft/ROBOMME_D_robomme16_y0_e48000_InsertPeg_val_b.json"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-digest-MoveCube-b
+  lane: a40cpu
+  kind: shell
+  after: [A40-H25-robomme16_y0-e48000-MoveCube-val-b]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "digest of the H-25 validation re-run of MoveCube (rows, frame0 fingerprints, record lengths) for the snapshot"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_MoveCube_val_b outputs/fullft/ROBOMME_D_robomme16_y0_e48000_MoveCube_val_b.json"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-digest-PatternLock-b
+  lane: a40cpu
+  kind: shell
+  after: [A40-H25-robomme16_y0-e48000-PatternLock-val-b]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "digest of the H-25 validation re-run of PatternLock (rows, frame0 fingerprints, record lengths) for the snapshot"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_PatternLock_val_b outputs/fullft/ROBOMME_D_robomme16_y0_e48000_PatternLock_val_b.json"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-digest-PickHighlight-b
+  lane: a40cpu
+  kind: shell
+  after: [A40-H25-robomme16_y0-e48000-PickHighlight-val-b]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "digest of the H-25 validation re-run of PickHighlight (rows, frame0 fingerprints, record lengths) for the snapshot"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_PickHighlight_val_b outputs/fullft/ROBOMME_D_robomme16_y0_e48000_PickHighlight_val_b.json"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-digest-RouteStick-b
+  lane: a40cpu
+  kind: shell
+  after: [A40-H25-robomme16_y0-e48000-RouteStick-val-b]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "digest of the H-25 validation re-run of RouteStick (rows, frame0 fingerprints, record lengths) for the snapshot"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_RouteStick_val_b outputs/fullft/ROBOMME_D_robomme16_y0_e48000_RouteStick_val_b.json"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-digest-StopCube-b
+  lane: a40cpu
+  kind: shell
+  after: [A40-H25-robomme16_y0-e48000-StopCube-val-b]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "digest of the H-25 validation re-run of StopCube (rows, frame0 fingerprints, record lengths) for the snapshot"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_StopCube_val_b outputs/fullft/ROBOMME_D_robomme16_y0_e48000_StopCube_val_b.json"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-digest-SwingXtimes-b
+  lane: a40cpu
+  kind: shell
+  after: [A40-H25-robomme16_y0-e48000-SwingXtimes-val-b]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "digest of the H-25 validation re-run of SwingXtimes (rows, frame0 fingerprints, record lengths) for the snapshot"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_SwingXtimes_val_b outputs/fullft/ROBOMME_D_robomme16_y0_e48000_SwingXtimes_val_b.json"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-digest-VideoPlaceButton-b
+  lane: a40cpu
+  kind: shell
+  after: [A40-H25-robomme16_y0-e48000-VideoPlaceButton-val-b]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "digest of the H-25 validation re-run of VideoPlaceButton (rows, frame0 fingerprints, record lengths) for the snapshot"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_VideoPlaceButton_val_b outputs/fullft/ROBOMME_D_robomme16_y0_e48000_VideoPlaceButton_val_b.json"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-digest-VideoPlaceOrder-b
+  lane: a40cpu
+  kind: shell
+  after: [A40-H25-robomme16_y0-e48000-VideoPlaceOrder-val-b]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "digest of the H-25 validation re-run of VideoPlaceOrder (rows, frame0 fingerprints, record lengths) for the snapshot"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_VideoPlaceOrder_val_b outputs/fullft/ROBOMME_D_robomme16_y0_e48000_VideoPlaceOrder_val_b.json"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-digest-VideoRepick-b
+  lane: a40cpu
+  kind: shell
+  after: [A40-H25-robomme16_y0-e48000-VideoRepick-val-b]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "digest of the H-25 validation re-run of VideoRepick (rows, frame0 fingerprints, record lengths) for the snapshot"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_VideoRepick_val_b outputs/fullft/ROBOMME_D_robomme16_y0_e48000_VideoRepick_val_b.json"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-digest-VideoUnmask-b
+  lane: a40cpu
+  kind: shell
+  after: [A40-H25-robomme16_y0-e48000-VideoUnmask-val-b]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "digest of the H-25 validation re-run of VideoUnmask (rows, frame0 fingerprints, record lengths) for the snapshot"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_VideoUnmask_val_b outputs/fullft/ROBOMME_D_robomme16_y0_e48000_VideoUnmask_val_b.json"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H25-digest-VideoUnmaskSwap-b
+  lane: a40cpu
+  kind: shell
+  after: [A40-H25-robomme16_y0-e48000-VideoUnmaskSwap-val-b]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "digest of the H-25 validation re-run of VideoUnmaskSwap (rows, frame0 fingerprints, record lengths) for the snapshot"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_VideoUnmaskSwap_val_b outputs/fullft/ROBOMME_D_robomme16_y0_e48000_VideoUnmaskSwap_val_b.json"
+  pass_if: "m['rc'] == 0"

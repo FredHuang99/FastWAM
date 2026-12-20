@@ -81,10 +81,19 @@ def frame_of(obs: dict, k: int) -> tuple:
     return {"frame": k, "eef": eef.tolist(), "grip": grip.tolist(), "shape": list(front.shape)}, front, wrist
 
 
+def same_error_thrice(recent: list, row: dict) -> None:
+    """12-21 05:4x: an environment-wide breakage that does not raise RuntimeError would otherwise turn every episode
+    into an error row and the run would look complete; three episodes in a row ending with the same error end the run
+    instead (scene-generation failures are per seed and differ)."""
+    recent.append(row.get("error", "") if row.get("status") == "error" and row.get("steps", 0) == 0 else None)
+    del recent[:-3]
+    if len(recent) == 3 and recent[0] and recent[0] == recent[1] == recent[2]:
+        raise RuntimeError(f"the same error ended 3 episodes in a row: {recent[0]}")
+
+
 class PolicyError(RuntimeError):
-    """12-21: the policy server answered not-ok. RoboMME's SceneGenerationError is a RuntimeError too, so the episode
-    loops tell the two apart by this class: a policy error (and a lost connection: OSError / EOFError) ends the run, any
-    other exception (the environment's) ends that episode only, as an error row."""
+    """12-21: the policy server answered not-ok; ends the run (as does a lost connection: OSError / EOFError, and any
+    RuntimeError but RoboMME's SceneGenerationError, which ends that episode only, as an error row)."""
 
 
 class Remote:
@@ -231,6 +240,7 @@ def run_job(conn, job: dict) -> dict:
         report("before the first episode: " + traceback.format_exc())
         remote.call({"cmd": "close"})
         return {"episodes": 0, "success": 0}
+    recent: list = []
     try:
         for ep in episodes:
             env = None
@@ -240,6 +250,15 @@ def run_job(conn, job: dict) -> dict:
                     row = run_episode(env, remote, task, int(ep), max_steps, null)
                 except (PolicyError, OSError, EOFError):
                     raise
+                except RuntimeError as e:
+                    # 12-21 05:4x: only RoboMME's SceneGenerationError ends just this episode. Any other RuntimeError
+                    # (A40 12-21: "vk::createInstanceUnique: ErrorIncompatibleDriver" -- the renderer is broken) ends
+                    # the run as before 12-21, so the eval script sees a CLIENT FAILURE and waits for the fix instead of
+                    # writing 50 error rows and calling the task done (f1824b64 did that to all 16 A40 tasks).
+                    if type(e).__name__ != "SceneGenerationError":
+                        raise
+                    row = {"task": task, "episode": int(ep), "goal": "", "success": False, "status": "error",
+                           "steps": 0, "seconds": 0.0, "error": f"client: {type(e).__name__}: {e}"[:300]}
                 except Exception as e:                                      # noqa: BLE001 (a simulator error ends this episode only)
                     row = {"task": task, "episode": int(ep), "goal": "", "success": False, "status": "error",
                            "steps": 0, "seconds": 0.0, "error": f"client: {type(e).__name__}: {e}"[:300]}
@@ -247,6 +266,7 @@ def run_job(conn, job: dict) -> dict:
                 if env is not None:
                     env.close()
             remote.call({"cmd": "result", "row": row})
+            same_error_thrice(recent, row)
             n += 1
             ok += bool(row["success"])
             print(f"[robomme-client] {time.strftime('%F %T')} {task} episode {ep}: {row['status']} after {row['steps']} "
@@ -283,7 +303,7 @@ def main():
     host, sep, port = a.socket.rpartition(":")
     address, family = (((host or "127.0.0.1"), int(port)), "AF_INET") if sep and port.isdigit() and "/" not in a.socket \
         else (a.socket, "AF_UNIX")
-    rows = []
+    rows, recent = [], []
     with Client(address, family=family, authkey=key) as conn:
         remote = Remote(conn)
         try:
@@ -298,6 +318,11 @@ def main():
                     row = run_episode(env, remote, a.task, ep, a.max_steps)
                 except (PolicyError, OSError, EOFError):
                     raise
+                except RuntimeError as e:                                   # 12-21 05:4x: see run_job
+                    if type(e).__name__ != "SceneGenerationError":
+                        raise
+                    row = {"task": a.task, "episode": int(ep), "goal": "", "success": False, "status": "error",
+                           "steps": 0, "seconds": 0.0, "error": f"client: {type(e).__name__}: {e}"[:300]}
                 except Exception as e:                                      # noqa: BLE001
                     row = {"task": a.task, "episode": int(ep), "goal": "", "success": False, "status": "error",
                            "steps": 0, "seconds": 0.0, "error": f"client: {type(e).__name__}: {e}"[:300]}
@@ -310,6 +335,7 @@ def main():
                 rows.append(row)
                 with (out / "episodes.jsonl").open("a") as f:
                     f.write(json.dumps(row) + "\n")
+                same_error_thrice(recent, row)
                 print(f"[robomme-client] {time.strftime('%F %T')} {a.task} episode {ep}: {row['status']} "
                       f"after {row['steps']} steps ({row['seconds']} s){' ' + row['error'] if row['error'] else ''}",
                       flush=True)
