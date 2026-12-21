@@ -32,7 +32,9 @@ say() {
   docker exec $C bash -c "echo '$m' >> $IN" > /dev/null 2>&1 || true
 }
 exec 9> $HOME/.a40_client_watchdog.lock
-flock -n 9 || { echo "another watchdog is running"; exit 0; }
+# 12-21 11:3x: wait for the lock (up to 7 min) instead of giving up: when the user replaced v1 with pkill, v1's
+# `sleep 300` lived on as an orphan holding the lock, and v2 exited at once ("another watchdog is running").
+flock -w 420 9 || { echo "another watchdog is running"; exit 0; }
 say "up (pid $$, $(md5sum < $SELF | cut -c1-8)): $(docker exec $C cat $REPO/scripts/robomme/a40_clients.txt 2>/dev/null | grep -vc '^#') client(s) listed"
 touch $STATE
 started_at() { docker inspect -f '{{.State.StartedAt}}' $1 2>/dev/null | xargs -I{} date -d {} +%s 2>/dev/null || echo 0; }
@@ -87,5 +89,5 @@ while :; do
   for name in $(docker ps --format '{{.Names}}' | grep '^mwam_robomme_a40_'); do
     echo "$LIST" | awk '{print $1}' | grep -qx $name || { docker stop $name > /dev/null 2>&1; say "$name: not listed any more: stopped"; }
   done
-  sleep 300
+  sleep 300 9>&-                 # the sleep must not hold the lock (see above)
 done
