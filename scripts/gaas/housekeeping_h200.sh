@@ -43,4 +43,40 @@ for d in $OUT/*/; do
   done
 done
 [ $n -gt 0 ] && say "home $before GB free before, $(free_gb) GB after"
+# 12-21 17:5x (Opus; user 11:07 mandate; the RoboMME dagger run needs the 7 remaining generated parts and ~112 GB to
+# train, the home had 209 GB at 16:13): when the home is short (< CACHE_FREE_BELOW GB, default 450), RMBench training
+# caches under outputs/memory_v2/press/ are deleted if ALL hold: the cache relay lists the same name (a copy to fetch
+# again: recoverable); no line of the training queues (gaas_queue.txt, h200_queue.txt, h100_queue.txt) whose run has
+# no SUMMARY.json here names it; it is not an official RMBench task cache (dense_<task>_v1 of the nine tasks); it is
+# not a RoboMME cache. Largest first, until the home has CACHE_FREE_BELOW GB. (Nothing prunes RMBench caches from the
+# relay by itself: hf_prune_auto.py only touches exports in memwam-fullft; the fetch job removes only RoboMME roots.)
+CFB=${CACHE_FREE_BELOW:-450}
+PRESS=$R/outputs/memory_v2/press
+OFFICIAL='^dense_(put_back_block|swap_blocks|rearrange_blocks|press_button|blocks_ranking_try|cover_blocks|battery_try|swap_T|observe_and_pickup)_v1$'
+if [ "$(free_gb)" -lt $CFB ] && [ -d $PRESS ]; then
+  HFPY=${HFPY:-$HOME/mwam/envs/hf-tools/bin/python}
+  ONRELAY=$(cd $R && timeout 300 $HFPY scripts/fullft/cache_relay.py ls 2>/dev/null)
+  if [ -z "$ONRELAY" ]; then say "cache relay listing failed: no cache deleted"; else
+    NEEDED=$(cd $R && for q in scripts/gaas/gaas_queue.txt scripts/fullft/h200_queue.txt scripts/fullft/h100_queue.txt; do
+      grep -v '^[[:space:]]*#' $q 2>/dev/null | while IFS='|' read -r run rest; do
+        run=$(echo "$run" | xargs); [ -n "$run" ] || continue
+        [ -f $OUT/$run/SUMMARY.json ] && continue
+        echo "$rest" | grep -o 'memory_v2/press/dense_[A-Za-z0-9_]*' | sed 's#.*/##'
+      done; done | sort -u)
+    for d in $(du -s $PRESS/dense_* 2>/dev/null | sort -rn | awk '{print $2}'); do
+      [ "$(free_gb)" -ge $CFB ] && break
+      c=$(basename $d)
+      echo "$c" | grep -qE "$OFFICIAL|robomme" && continue
+      echo "$ONRELAY" | grep -qx "$c" || continue
+      echo "$NEEDED" | grep -qx "$c" && continue
+      gb=$(( $(du -sk $d | cut -f1) / 1000000 ))
+      if [ $DRY = 1 ]; then say "would delete cache $c ($gb GB; on the relay; no unfinished queue line needs it)"; continue; fi
+      rm -rf "$d" && say "deleted cache $c ($gb GB; on the relay; no unfinished queue line needs it)"
+    done
+    say "home $(free_gb) GB free after the cache step (threshold $CFB)"
+  fi
+fi
+# what fills the home (read-only; for the patrol): the 12 largest entries under outputs/
+du -s $R/outputs/memory_v2/press/* $R/outputs/robomme16/* $OUT/* 2>/dev/null | sort -rn | head -n 12 | \
+  awk '{printf "%.0f GB %s\n", $1/1000000, $2}' | sed "s#$R/##" | while read -r l; do say "du $l"; done
 exit 0
