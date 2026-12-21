@@ -57,19 +57,19 @@ for name, (base, seeds) in src.items():
     for s in seeds:
         if s in have:
             train.append(s); origin[s] = name; links.append((s, have[s]))
-new = {p: episodes(G / p) for p in ("A", "B")}
+new = {p: episodes(G / p) for p in ("A2", "B2")}   # 12-21 20:5x: the parts that run on one card (A / B died at once)
 probe30 = [s for s in listed(F / "gen_cf800/GROUPS.json", "probe") if s in (episodes(F / "gen_cf800/cf") if (F / "gen_cf800/cf").exists() else {})]
 need = 311 - len(train)
-newseeds = sorted(new["A"]) + sorted(new["B"])
+newseeds = sorted(new["A2"]) + sorted(new["B2"])
 probe_new = []
 if len(probe30) < 2:                       # the last 2 of part B are the probe groups
-    probe_new = sorted(new["B"])[-2:]
+    probe_new = sorted(new["B2"])[-2:]
     newseeds = [s for s in newseeds if s not in probe_new]
 take = newseeds[:need]
 if len(take) < need:
     print(f"only {len(take)} new groups for {need} missing"); sys.exit(1)
 for s in take:
-    part = "A" if s in new["A"] else "B"
+    part = "A2" if s in new["A2"] else "B2"
     train.append(s); origin[s] = part; links.append((s, new[part][s]))
 probe = probe30[:2] if len(probe30) >= 2 else probe_new
 # seed checks: new seeds >= 40,000,000; reused ones as their cards checked them; all disjoint from the evaluation banks
@@ -77,7 +77,7 @@ probe = probe30[:2] if len(probe30) >= 2 else probe_new
 bad = [s for s in train + probe if 4_300_000 <= s < 10_000_000 or 100_000 <= s < 4_300_000 or s < 100_000]
 fresh_low = [s for s in take + probe_new if s < 40_000_000]
 dup = len(set(train + probe)) != len(train + probe)
-rep = {"train_groups": len(train), "scenes": 5 * len(train), "from": {k: sum(1 for v in origin.values() if v == k) for k in ("c25", "c30", "A", "B")},
+rep = {"train_groups": len(train), "scenes": 5 * len(train), "from": {k: sum(1 for v in origin.values() if v == k) for k in ("c25", "c30", "A2", "B2")},
        "probe": probe, "probe_from": "c30" if len(probe30) >= 2 else "B", "seed_check": {"in_eval_ranges": bad, "new_below_40M": fresh_low, "duplicates": dup},
        "train": " ".join(map(str, train))}
 json.dump(rep, open(G / "GROUPS.json", "w"), indent=1)
@@ -86,7 +86,7 @@ with open(G / "links.tsv", "w") as f:
         for k in range(5):
             f.write(f"{s}\t{k}\t{eps[k][0]}\t{eps[k][1]}\n")
 with open(G / "probe_links.tsv", "w") as f:
-    pe = episodes(F / "gen_cf800/cf") if len(probe30) >= 2 else new["B"]
+    pe = episodes(F / "gen_cf800/cf") if len(probe30) >= 2 else new["B2"]
     for s in probe:
         for k in range(5):
             f.write(f"{s}\t{k}\t{pe[s][k][0]}\t{pe[s][k][1]}\n")
@@ -108,7 +108,7 @@ if [ ! -f $G/render/demo_clean/$T/aloha_agilex/data/episode_0000002.hdf5 ]; then
 fi
 $PY scripts/fullft/gen_check.py --gen $G/render/demo_clean/$T/aloha_agilex/data --official $OFF/data --n 3 \
   --gate background --out $G/GEN_CHECK_RENDER.json; say "card 8's render gate (background): exit $?"
-for p in A B; do
+for p in A2 B2; do
   [ -d $G/$p/t0 ] || continue
   $PY scripts/fullft/card25_check.py --base $G/$p --render $G/GEN_CHECK_RENDER.json --out $G/FS1555_CHECK_$p.json --gate8 --max-seeds 40
   $PY -c "import json,sys; sys.exit(0 if json.load(open('$G/FS1555_CHECK_$p.json'))['pass'] is True else 1)" \

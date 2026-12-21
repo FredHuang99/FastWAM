@@ -39,6 +39,14 @@ declare -A FREE
 resting() { local f=$QD/gpu$1.rest_until; [ -f $f ] && [ "$(date +%s)" -lt "$(cat $f 2>/dev/null || echo 0)" ]; }
 gpu_free() {    # looked at once per round; a GPU just given to a task is not free any more this round
   if [ -z "${FREE[$1]:-}" ]; then if resting $1; then FREE[$1]=0; else probe $1 && FREE[$1]=1 || FREE[$1]=0; fi; fi
+  # 12-21 20:5x (Opus): the user's 12-03 rule "only one card at a time" (both cards at full load trip the power: GPU0
+  # fell off the bus again at ~17:23 with fs1555-gen-a / -b running at once) -- a GPU is free only while the other
+  # card runs nothing of ours and holds < 2000 MiB. ONE_CARD=0 turns this off.
+  if [ "${ONE_CARD:-1}" = 1 ] && [ "${FREE[$1]}" = 1 ]; then
+    local o=$((1 - $1)) uo
+    uo=$(used $o)
+    if ours_on $o || { [[ "$uo" =~ ^[0-9]+$ ]] && [ $uo -ge 2000 ]; } || [ "${TAKEN:-}" = 1 ]; then FREE[$1]=0; fi
+  fi
   [ "${FREE[$1]}" = 1 ]
 }
 
@@ -56,7 +64,7 @@ launch() {      # id where gpu command
 
 round() {
   local line id where cond cmd g state
-  FREE=()
+  FREE=(); TAKEN=0
   : > $OUT/Q5090_STATE.tmp
   while IFS= read -r line; do
     [[ "$line" =~ ^[[:space:]]*# ]] && continue
@@ -78,7 +86,7 @@ round() {
           cpu) [ $(n_cpu) -lt 2 ] && g=cpu;;
         esac
         if [ "$where" = cpu ] && [ "$g" = cpu ]; then launch "$id" cpu "" "$cmd"; state="started (cpu)"
-        elif [ -n "$g" ] && [ "$g" != cpu ]; then launch "$id" "$where" "$g" "$cmd"; FREE[$g]=0; state="started (GPU $g)"
+        elif [ -n "$g" ] && [ "$g" != cpu ]; then launch "$id" "$where" "$g" "$cmd"; FREE[$g]=0; TAKEN=1; state="started (GPU $g)"
         else state="waiting ($where busy$(for x in 0 1; do resting $x && printf '; GPU%s resting' $x; done))"; fi
       fi
     fi

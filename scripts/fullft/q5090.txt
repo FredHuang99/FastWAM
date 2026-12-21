@@ -371,8 +371,14 @@ findsame-inventory | cpu | - | bash scripts/fullft/findsame_inventory.sh
 # 12-21 17:1x (Opus; Fable v35 B1, approved; registered in h200_queue.txt obs_cf1600): 1,555 counterfactual find-same scenes, two GPUs at once, then one build
 fs1555-gen-a | gpu | - | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); bash scripts/fullft/fs_cf_gen_5090.sh A
 fs1555-gen-b | gpu | - | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); bash scripts/fullft/fs_cf_gen_5090.sh B
-fs1555-build | gpu | test -f outputs/fullft/gen_cf1555/A/DONE && test -f outputs/fullft/gen_cf1555/B/DONE | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); bash scripts/fullft/fs_cf1555_build_5090.sh
+# 12-21 20:5x retired (parts A / B died at once; A2 / B2 below): fs1555-build | gpu | test -f outputs/fullft/gen_cf1555/A/DONE && test -f outputs/fullft/gen_cf1555/B/DONE | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); bash scripts/fullft/fs_cf1555_build_5090.sh
 # 12-21 17:3x (Opus; Fable v35 A1 = E-24 / H-04): the decision-count table; definitions committed in the script before this runs
 decision-count | cpu | - | PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/decision_count.py
 # 12-21 19:5x (Opus): fs1555-gen-a/-b failed at once (exit 1 on every target); read-only diagnosis
 fs1555-diag | cpu | - | bash scripts/fullft/fs1555_diag_5090.sh
+# 12-21 20:5x (Opus): fs1555-gen-a / -b died at once (GPU0 fell off the bus ~17:23 with both cards at full load --
+# against the user's 12-03 one-card rule; q5090.sh now enforces ONE_CARD). Fresh parts A2 / B2 one after the other on
+# GPU1, after the reboot (both cards listed again), then the build on GPU1.
+fs1555-gen-a2 | gpu1 | bash scripts/fullft/two_gpus_5090.sh | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); bash scripts/fullft/fs_cf_gen_5090.sh A2
+fs1555-gen-b2 | gpu1 | bash scripts/fullft/two_gpus_5090.sh | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); bash scripts/fullft/fs_cf_gen_5090.sh B2
+fs1555-build2 | gpu1 | test -f outputs/fullft/gen_cf1555/A2/DONE && test -f outputs/fullft/gen_cf1555/B2/DONE | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); bash scripts/fullft/fs_cf1555_build_5090.sh

@@ -30,7 +30,10 @@ PY=/opt/mwam/bin/python
 T=observe_and_pickup
 GPU=${GPU:-0}
 TOTAL=311; BATCH=60; REST=300
-case $PART in A) START=40000000;; B) START=41000000;; *) echo "part A or B"; exit 2;; esac
+# 12-21 20:5x: parts A2 / B2 (seeds 42,000,000+ / 43,000,000+, fresh folders) replace A / B, which died at once when
+# GPU0 fell off the bus (both cards at full load, against the user's 12-03 one-card rule); they run one after the
+# other on one card now (q5090.sh ONE_CARD).
+case $PART in A) START=40000000;; B) START=41000000;; A2) START=42000000;; B2) START=43000000;; *) echo "part A, B, A2 or B2"; exit 2;; esac
 say() { echo "[fs1555-$PART] $(TZ=Asia/Shanghai date '+%F %T') $*"; }
 say "checkout $(git -c safe.directory='*' log --oneline -1 | cut -c1-60); GPU $GPU"
 # complete groups under a base (card 25's rule: all 5 targets saved, and the planned table holds 5 candidates)
@@ -66,7 +69,7 @@ P30=$(intact $F/gen_cf800/GROUPS.json probe $F/gen_cf800/cf | wc -l)
 MISS=$((TOTAL - R25 - R30)); [ $MISS -lt 0 ] && MISS=0
 EXTRA_PROBE=$([ $P30 -ge 2 ] && echo 0 || echo 2)
 NA=$(( (MISS + 1) / 2 )); NB=$(( MISS - NA + EXTRA_PROBE ))
-NEED=$([ $PART = A ] && echo $NA || echo $NB)
+NEED=$(case $PART in A*) echo $NA;; *) echo $NB;; esac)
 say "reused intact groups: card 25 $R25, card 30 $R30 (probe $P30); missing $MISS + probe $EXTRA_PROBE -> part A $NA, part B $NB; this part needs $NEED"
 echo "{\"part\": \"$PART\", \"need\": $NEED, \"reused_c25\": $R25, \"reused_c30\": $R30, \"probe_c30\": $P30, \"start\": $START}" > $B/PLAN.json
 [ $NEED -eq 0 ] && { say "nothing to generate"; echo $NEED > $B/DONE; exit 0; }
