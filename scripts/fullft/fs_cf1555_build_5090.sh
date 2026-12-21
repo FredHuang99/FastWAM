@@ -125,9 +125,33 @@ official() {    # the official demos where the render gate reads them (RMBench a
   OFF=$(official_dir) || { say "no official $T demos after fetch.py: stop (report)"; exit 1; }
   say "official demos: $OFF ($(ls $OFF/data | wc -l) hdf5, $(wc -w < $OFF/seed.txt) seeds)"
 }
+identity() {    # 12-22 02:5x: the official cache's IDENTITY.json (reader config): local, else from the cache relay (manifest
+                # sha256 checked), as press_gen_more_a40.sh does -- the A40 has no local official observe_and_pickup cache
+  IDN=$P/dense_${T}_v1/IDENTITY.json
+  [ -f $IDN ] && return 0
+  IDN=$G/official_IDENTITY.json
+  [ -s $IDN ] || $HFPY - "dense_${T}_v1" "$IDN" <<'PYEOF'
+import hashlib, json, shutil, sys, tempfile
+from pathlib import Path
+from huggingface_hub import hf_hub_download
+name, out = sys.argv[1], Path(sys.argv[2])
+tmp = tempfile.mkdtemp()
+kw = dict(repo_id="hhyfred/memwam-caches", repo_type="model", local_dir=tmp)
+ident = Path(hf_hub_download(filename=f"{name}/IDENTITY.json", **kw))
+man = json.loads(Path(hf_hub_download(filename=f"{name}/RELAY_MANIFEST.json", **kw)).read_text())
+want = man["files"]["IDENTITY.json"]["sha256"]
+got = hashlib.sha256(ident.read_bytes()).hexdigest()
+if got != want:
+    raise SystemExit(f"[fs1555] {name}/IDENTITY.json sha256 {got[:12]} != manifest {want[:12]}")
+out.parent.mkdir(parents=True, exist_ok=True); shutil.copy(ident, out)
+print(f"[fs1555] {name}/IDENTITY.json fetched from the cache relay, sha256 {got[:12]} as in its manifest -> {out}")
+PYEOF
+  [ -s $IDN ] || { say "no IDENTITY.json for dense_${T}_v1 (local or relay): stop (report)"; exit 1; }
+}
 render_gate() { # check 4: card 8's render gate on the official seeds 0-2 re-generated with the current code
   OFF=$(official_dir) || { say "no official seed.txt: the render gate cannot be re-run; stop (report)"; exit 1; }
-  RS=$(cat $OFF/seed.txt | tr -s ' \n' ' ' | xargs -n1 | head -n 3 | tr '\n' ' ')
+  identity
+  RS=$(tr -s ' \n' '\n' < $OFF/seed.txt | grep -v '^$' | head -n 3 | tr '\n' ' ')
   if [ ! -f $G/render/demo_clean/$T/aloha_agilex/data/episode_0000002.hdf5 ]; then
     mkdir -p $G/render
     C=$(duty_turn)
@@ -135,13 +159,14 @@ render_gate() { # check 4: card 8's render gate on the official seeds 0-2 re-gen
     say "render seeds $RS: gen exit $? (card $(duty_card $C))"; duty_rest
   fi
   $PY scripts/fullft/gen_check.py --gen $G/render/demo_clean/$T/aloha_agilex/data --official $OFF/data --n 3 \
-    --gate background --out $G/GEN_CHECK_RENDER.json; say "card 8's render gate (background): exit $?"
+    --gate background --identity $IDN --out $G/GEN_CHECK_RENDER.json; say "card 8's render gate (background): exit $?"
 }
 part_checks() { # checks 1-3 (+ 4 read from the render gate's file) on each NEW part that holds groups
   local p
+  identity
   for p in $PARTS; do
     [ -d $G/$p/t0 ] || continue
-    $PY scripts/fullft/card25_check.py --base $G/$p --render $G/GEN_CHECK_RENDER.json --out $G/FS1555_CHECK_$p.json --gate8 --max-seeds 40
+    $PY scripts/fullft/card25_check.py --base $G/$p --render $G/GEN_CHECK_RENDER.json --out $G/FS1555_CHECK_$p.json --gate8 --max-seeds 40 --identity $IDN
     $PY -c "import json,sys; sys.exit(0 if json.load(open('$G/FS1555_CHECK_$p.json'))['pass'] is True else 1)" \
       || { say "FS1555 CHECK $p FAIL: nothing cached or uploaded (report)"; exit 1; }
     say "FS1555 CHECK $p PASS"

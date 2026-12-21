@@ -51,6 +51,8 @@ def main():
     ap.add_argument("--out", default="/workspace/FastWAM-memory2/outputs/fullft/gen_cf/CARD25_CHECK.json")
     ap.add_argument("--gate8", action="store_true")
     ap.add_argument("--max-seeds", type=int, default=0)
+    # 12-22 (Opus; B1 on the A40): the official cache's IDENTITY.json (reader config); default = the local official cache
+    ap.add_argument("--identity", default="")
     a = ap.parse_args()
     rep = {"base": a.base, "checks": {}}
     # 1 + 3
@@ -75,7 +77,7 @@ def main():
     # 2
     import build_dense as bd
     common, data_path = bd.setup()
-    cfg = json.loads((Path("/workspace/FastWAM-memory2/outputs/memory_v2/press") / f"dense_{TASK}_v1" / "IDENTITY.json").read_text())["config"]
+    cfg = json.loads((Path(a.identity) if a.identity else Path("/workspace/FastWAM-memory2/outputs/memory_v2/press") / f"dense_{TASK}_v1" / "IDENTITY.json").read_text())["config"]
     maps = [seed_to_episode(tdir(a.base, k)) for k in range(a.targets)]
     seeds = sorted(set(maps[0]).intersection(*[set(m) for m in maps[1:]]))
     if a.max_seeds:

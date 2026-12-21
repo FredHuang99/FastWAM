@@ -47004,7 +47004,11 @@ tasks:
   command: "cd /workspace/FastWAM-memory2 && bash scripts/fullft/fs_cf1555_build_5090.sh official"
   pass_if: "m['rc'] == 0"
 
-- id: A40-B1-fs-render
+# 12-22 02:5x: the first render task (A40-B1-fs-render) stopped in 3 s: gen_check.py / card25_check.py read the official
+# cache's IDENTITY.json, which the A40 does not have locally -> fetched from the cache relay (sha256 vs its manifest),
+# as card 53 did; everything after official renamed A40-B1-fs2-* (the old ids are done: ERROR / SKIPPED).
+
+- id: A40-B1-fs2-render
   lane: a40
   kind: shell
   after: [A40-B1-fs-official]
@@ -47015,121 +47019,121 @@ tasks:
   command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES PARTS='W0 W1 W2 W3' bash scripts/fullft/fs_cf1555_build_5090.sh render"
   pass_if: "m['rc'] == 0"
 
-- id: A40-B1-fs-gen-w0
+- id: A40-B1-fs2-gen-w0
   lane: a40
   kind: shell
-  after: [A40-B1-fs-render]
-  requires_pass: [A40-B1-fs-render]
+  after: [A40-B1-fs2-render]
+  requires_pass: [A40-B1-fs2-render]
   need_mib: 30000
   timeout_h: 48
   hypothesis: "B1 (Fable v35 item B1, user approved 12-21 16:57; registered reading: the obs_cf1600 line of scripts/fullft/h200_queue.txt): find-same counterfactual groups at obs_s1600 scale (45 official + 311 tables x 5 = 1,555 scenes), moved from the dual 5090 to the A40 on 12-21 23:xx (both 5090 cards fell off ~6-7 min into the first generation call, 17:23 and 22:41): part W0, 78 complete groups (5 targets each, 5 candidates) from seed 44000000"
   command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES NPARTS=4 REST=0 DUTY=0 bash scripts/fullft/fs_cf_gen_5090.sh W0"
   pass_if: "m['rc'] == 0"
 
-- id: A40-B1-fs-gen-w1
+- id: A40-B1-fs2-gen-w1
   lane: a40
   kind: shell
-  after: [A40-B1-fs-render]
-  requires_pass: [A40-B1-fs-render]
+  after: [A40-B1-fs2-render]
+  requires_pass: [A40-B1-fs2-render]
   need_mib: 30000
   timeout_h: 48
   hypothesis: "B1 (Fable v35 item B1, user approved 12-21 16:57; registered reading: the obs_cf1600 line of scripts/fullft/h200_queue.txt): find-same counterfactual groups at obs_s1600 scale (45 official + 311 tables x 5 = 1,555 scenes), moved from the dual 5090 to the A40 on 12-21 23:xx (both 5090 cards fell off ~6-7 min into the first generation call, 17:23 and 22:41): part W1, 78 complete groups (5 targets each, 5 candidates) from seed 45000000"
   command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES NPARTS=4 REST=0 DUTY=0 bash scripts/fullft/fs_cf_gen_5090.sh W1"
   pass_if: "m['rc'] == 0"
 
-- id: A40-B1-fs-gen-w2
+- id: A40-B1-fs2-gen-w2
   lane: a40
   kind: shell
-  after: [A40-B1-fs-render]
-  requires_pass: [A40-B1-fs-render]
+  after: [A40-B1-fs2-render]
+  requires_pass: [A40-B1-fs2-render]
   need_mib: 30000
   timeout_h: 48
   hypothesis: "B1 (Fable v35 item B1, user approved 12-21 16:57; registered reading: the obs_cf1600 line of scripts/fullft/h200_queue.txt): find-same counterfactual groups at obs_s1600 scale (45 official + 311 tables x 5 = 1,555 scenes), moved from the dual 5090 to the A40 on 12-21 23:xx (both 5090 cards fell off ~6-7 min into the first generation call, 17:23 and 22:41): part W2, 78 complete groups (5 targets each, 5 candidates) from seed 46000000"
   command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES NPARTS=4 REST=0 DUTY=0 bash scripts/fullft/fs_cf_gen_5090.sh W2"
   pass_if: "m['rc'] == 0"
 
-- id: A40-B1-fs-gen-w3
+- id: A40-B1-fs2-gen-w3
   lane: a40
   kind: shell
-  after: [A40-B1-fs-render]
-  requires_pass: [A40-B1-fs-render]
+  after: [A40-B1-fs2-render]
+  requires_pass: [A40-B1-fs2-render]
   need_mib: 30000
   timeout_h: 48
   hypothesis: "B1 (Fable v35 item B1, user approved 12-21 16:57; registered reading: the obs_cf1600 line of scripts/fullft/h200_queue.txt): find-same counterfactual groups at obs_s1600 scale (45 official + 311 tables x 5 = 1,555 scenes), moved from the dual 5090 to the A40 on 12-21 23:xx (both 5090 cards fell off ~6-7 min into the first generation call, 17:23 and 22:41): part W3, 79 complete groups (5 targets each, 5 candidates) from seed 47000000 (the last 2 are the never-trained probe groups)"
   command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES NPARTS=4 REST=0 DUTY=0 bash scripts/fullft/fs_cf_gen_5090.sh W3"
   pass_if: "m['rc'] == 0"
 
-- id: A40-B1-fs-select
+- id: A40-B1-fs2-select
   lane: a40cpu
   kind: shell
-  after: [A40-B1-fs-gen-w0, A40-B1-fs-gen-w1, A40-B1-fs-gen-w2, A40-B1-fs-gen-w3]
-  requires_pass: [A40-B1-fs-gen-w0, A40-B1-fs-gen-w1, A40-B1-fs-gen-w2, A40-B1-fs-gen-w3]
+  after: [A40-B1-fs2-gen-w0, A40-B1-fs2-gen-w1, A40-B1-fs2-gen-w2, A40-B1-fs2-gen-w3]
+  requires_pass: [A40-B1-fs2-gen-w0, A40-B1-fs2-gen-w1, A40-B1-fs2-gen-w2, A40-B1-fs2-gen-w3]
   need_mib: 0
   timeout_h: 6
   hypothesis: "B1 (Fable v35 item B1, user approved 12-21 16:57; registered reading: the obs_cf1600 line of scripts/fullft/h200_queue.txt): find-same counterfactual groups at obs_s1600 scale (45 official + 311 tables x 5 = 1,555 scenes), moved from the dual 5090 to the A40 on 12-21 23:xx (both 5090 cards fell off ~6-7 min into the first generation call, 17:23 and 22:41): the 311 training groups and 2 probe groups (seed order W0..W3; the last 2 of W3 are the probes), the seed checks, cards 25 / 30's checks 1-4 on every part (FAIL -> nothing cached or uploaded)"
   command: "cd /workspace/FastWAM-memory2 && PARTS='W0 W1 W2 W3' bash scripts/fullft/fs_cf1555_build_5090.sh select"
   pass_if: "m['rc'] == 0"
 
-- id: A40-B1-fs-prep
+- id: A40-B1-fs2-prep
   lane: a40cpu
   kind: shell
-  after: [A40-B1-fs-select]
-  requires_pass: [A40-B1-fs-select]
+  after: [A40-B1-fs2-select]
+  requires_pass: [A40-B1-fs2-select]
   need_mib: 0
   timeout_h: 6
   hypothesis: "B1 (Fable v35 item B1, user approved 12-21 16:57; registered reading: the obs_cf1600 line of scripts/fullft/h200_queue.txt): find-same counterfactual groups at obs_s1600 scale (45 official + 311 tables x 5 = 1,555 scenes), moved from the dual 5090 to the A40 on 12-21 23:xx (both 5090 cards fell off ~6-7 min into the first generation call, 17:23 and 22:41): links and build_dense's prepare step (IDENTITY / RECORDS / WINDOWS / PREPARED, val 0) for dense_observe_and_pickup_cf1555_v1, once, before the 4 encoding shards"
   command: "cd /workspace/FastWAM-memory2 && PARTS='W0 W1 W2 W3' DUTY=0 bash scripts/fullft/fs_cf1555_build_5090.sh prep"
   pass_if: "m['rc'] == 0"
 
-- id: A40-B1-fs-shard0
+- id: A40-B1-fs2-shard0
   lane: a40
   kind: shell
-  after: [A40-B1-fs-prep]
-  requires_pass: [A40-B1-fs-prep]
+  after: [A40-B1-fs2-prep]
+  requires_pass: [A40-B1-fs2-prep]
   need_mib: 20000
   timeout_h: 24
   hypothesis: "B1 (Fable v35 item B1, user approved 12-21 16:57; registered reading: the obs_cf1600 line of scripts/fullft/h200_queue.txt): find-same counterfactual groups at obs_s1600 scale (45 official + 311 tables x 5 = 1,555 scenes), moved from the dual 5090 to the A40 on 12-21 23:xx (both 5090 cards fell off ~6-7 min into the first generation call, 17:23 and 22:41): encoding shard 0 of 4 of dense_observe_and_pickup_cf1555_v1 (episodes i % 4 == 0; one COMPLETE.json per episode)"
   command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES PARTS='W0 W1 W2 W3' DUTY=0 bash scripts/fullft/fs_cf1555_build_5090.sh shard 0 4"
   pass_if: "m['rc'] == 0"
 
-- id: A40-B1-fs-shard1
+- id: A40-B1-fs2-shard1
   lane: a40
   kind: shell
-  after: [A40-B1-fs-prep]
-  requires_pass: [A40-B1-fs-prep]
+  after: [A40-B1-fs2-prep]
+  requires_pass: [A40-B1-fs2-prep]
   need_mib: 20000
   timeout_h: 24
   hypothesis: "B1 (Fable v35 item B1, user approved 12-21 16:57; registered reading: the obs_cf1600 line of scripts/fullft/h200_queue.txt): find-same counterfactual groups at obs_s1600 scale (45 official + 311 tables x 5 = 1,555 scenes), moved from the dual 5090 to the A40 on 12-21 23:xx (both 5090 cards fell off ~6-7 min into the first generation call, 17:23 and 22:41): encoding shard 1 of 4 of dense_observe_and_pickup_cf1555_v1 (episodes i % 4 == 1; one COMPLETE.json per episode)"
   command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES PARTS='W0 W1 W2 W3' DUTY=0 bash scripts/fullft/fs_cf1555_build_5090.sh shard 1 4"
   pass_if: "m['rc'] == 0"
 
-- id: A40-B1-fs-shard2
+- id: A40-B1-fs2-shard2
   lane: a40
   kind: shell
-  after: [A40-B1-fs-prep]
-  requires_pass: [A40-B1-fs-prep]
+  after: [A40-B1-fs2-prep]
+  requires_pass: [A40-B1-fs2-prep]
   need_mib: 20000
   timeout_h: 24
   hypothesis: "B1 (Fable v35 item B1, user approved 12-21 16:57; registered reading: the obs_cf1600 line of scripts/fullft/h200_queue.txt): find-same counterfactual groups at obs_s1600 scale (45 official + 311 tables x 5 = 1,555 scenes), moved from the dual 5090 to the A40 on 12-21 23:xx (both 5090 cards fell off ~6-7 min into the first generation call, 17:23 and 22:41): encoding shard 2 of 4 of dense_observe_and_pickup_cf1555_v1 (episodes i % 4 == 2; one COMPLETE.json per episode)"
   command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES PARTS='W0 W1 W2 W3' DUTY=0 bash scripts/fullft/fs_cf1555_build_5090.sh shard 2 4"
   pass_if: "m['rc'] == 0"
 
-- id: A40-B1-fs-shard3
+- id: A40-B1-fs2-shard3
   lane: a40
   kind: shell
-  after: [A40-B1-fs-prep]
-  requires_pass: [A40-B1-fs-prep]
+  after: [A40-B1-fs2-prep]
+  requires_pass: [A40-B1-fs2-prep]
   need_mib: 20000
   timeout_h: 24
   hypothesis: "B1 (Fable v35 item B1, user approved 12-21 16:57; registered reading: the obs_cf1600 line of scripts/fullft/h200_queue.txt): find-same counterfactual groups at obs_s1600 scale (45 official + 311 tables x 5 = 1,555 scenes), moved from the dual 5090 to the A40 on 12-21 23:xx (both 5090 cards fell off ~6-7 min into the first generation call, 17:23 and 22:41): encoding shard 3 of 4 of dense_observe_and_pickup_cf1555_v1 (episodes i % 4 == 3; one COMPLETE.json per episode)"
   command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES PARTS='W0 W1 W2 W3' DUTY=0 bash scripts/fullft/fs_cf1555_build_5090.sh shard 3 4"
   pass_if: "m['rc'] == 0"
 
-- id: A40-B1-fs-finish
+- id: A40-B1-fs2-finish
   lane: a40
   kind: shell
-  after: [A40-B1-fs-shard0, A40-B1-fs-shard1, A40-B1-fs-shard2, A40-B1-fs-shard3]
-  requires_pass: [A40-B1-fs-shard0, A40-B1-fs-shard1, A40-B1-fs-shard2, A40-B1-fs-shard3]
+  after: [A40-B1-fs2-shard0, A40-B1-fs2-shard1, A40-B1-fs2-shard2, A40-B1-fs2-shard3]
+  requires_pass: [A40-B1-fs2-shard0, A40-B1-fs2-shard1, A40-B1-fs2-shard2, A40-B1-fs2-shard3]
   need_mib: 20000
   timeout_h: 24
   hypothesis: "B1 (Fable v35 item B1, user approved 12-21 16:57; registered reading: the obs_cf1600 line of scripts/fullft/h200_queue.txt): find-same counterfactual groups at obs_s1600 scale (45 official + 311 tables x 5 = 1,555 scenes), moved from the dual 5090 to the A40 on 12-21 23:xx (both 5090 cards fell off ~6-7 min into the first generation call, 17:23 and 22:41): build_dense without shards (verifies every episode, encodes any missing, writes CACHE.json), the cache relay (dense_observe_and_pickup_cf1555_v1; NO ROOM -> retries up to 6 h), the probe cache dense_observe_and_pickup_cf1555probe2_v1 here"
