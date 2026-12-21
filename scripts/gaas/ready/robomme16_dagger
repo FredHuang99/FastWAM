@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# 12-21 20:2x (Opus; H-33 † run): readiness of robomme16_dagger on this machine's data, CPU, as robomme16_y0's, but on
+# the effective line this job wrote (outputs/fullft/robomme16_dagger/QUEUE_LINE.txt: only the roots verified here).
+cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme16_y0_ready.py robomme16_dagger --queue outputs/fullft/robomme16_dagger/QUEUE_LINE.txt

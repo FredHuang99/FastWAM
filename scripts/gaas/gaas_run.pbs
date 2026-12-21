@@ -254,6 +254,33 @@ fi
 SETS=$(echo "$LINE" | cut -d'|' -f2 | xargs)
 COND=$(echo "$LINE" | cut -d'|' -f3- | xargs)
 read -r -a SETA <<< "$SETS"                      # no glob expansion of values like [45,60]
+# 12-21 20:0x (Opus; FableAnswer v34 2.4 "生成数据到多少用多少"; first user: robomme16_dagger): a line whose sets hold
+# gaas.roots_as_available=1 drops, at this job's start, every RoboMME root under outputs/robomme16/ that has no
+# .verified here (the fetch job's mark) from data.roots and data.shift_roots; the token is removed. The roots used and
+# dropped go to <run>/ROOTS_USED.txt, the effective line to <run>/QUEUE_LINE.txt (the readiness hook reads that one).
+if echo " $SETS " | grep -q ' gaas.roots_as_available=1 '; then
+  SETS=$(echo " $SETS " | sed 's/ gaas.roots_as_available=1 / /' | xargs)
+  keep=""; drop=""
+  for root in $(echo "$SETS" | grep -o 'data.roots=\[[^]]*\]' | sed 's/data.roots=\[//; s/\]//' | tr ',' ' '); do
+    case "$root" in
+      /workspace/FastWAM-memory2/outputs/robomme16/*) [ -f $R/${root#/workspace/FastWAM-memory2/}/.verified ] || { drop="$drop $(basename $root)"; continue; } ;;
+    esac
+    keep="$keep,$root"
+  done
+  keep=${keep#,}
+  SETS=$(echo "$SETS" | sed "s#data.roots=\[[^]]*\]#data.roots=[$keep]#")
+  sh=$(echo "$SETS" | grep -o 'data.shift_roots=\[[^]]*\]' | sed 's/data.shift_roots=\[//; s/\]//' | tr ',' ' ')
+  if [ -n "$sh" ]; then
+    k2=""; for x in $sh; do echo ",$keep," | grep -q ",$x," && k2="$k2,$x"; done
+    SETS=$(echo "$SETS" | sed "s#data.shift_roots=\[[^]]*\]#data.shift_roots=[${k2#,}]#")
+  fi
+  mkdir -p $F/$RUN
+  { echo "$(date '+%F %T') job ${PBS_JOBID:-none}: $(echo "$keep" | tr ',' '\n' | grep -c .) roots used"
+    echo "$keep" | tr ',' '\n' | sed 's#.*/#  used #'; echo "  dropped (no .verified here):$drop"; } > $F/$RUN/ROOTS_USED.txt
+  echo "$RUN | $SETS | $COND" > $F/$RUN/QUEUE_LINE.txt
+  step "roots as available: $(echo "$keep" | tr ',' '\n' | grep -c .) used; dropped:${drop:- none}"
+  read -r -a SETA <<< "$SETS"
+fi
 A=(--set "name=$RUN"); for s in "${SETA[@]}"; do A+=(--set "$s"); done
 step "sets: $SETS"
 # 11-21 15:10: the cluster no longer has the module apptainer/1.4.1 ("Unable to locate a modulefile", login node and
@@ -520,7 +547,10 @@ if [ -f $F/$RUN/STOP ] && [ ! -f $F/$RUN/SUMMARY.json ]; then
   step "stopped before the walltime; $(grep -a 'resume checkpoint saved' $F/QUEUE_$RUN.log | tail -n 1 | cut -c1-120)"
   if [ "${NO_RESUBMIT:-0}" = 1 ]; then         # 11-22: chained jobs (submit_chains.sh) never add a job of their own
     step "chained job (NO_RESUBMIT): not resubmitted; the chain's next job starts now; resume $RUN later from resume.pt"
-  elif command -v qsub > /dev/null && J=$(cd $W && qsub -v RUN=$RUN $R/scripts/gaas/gaas_run.pbs); then
+  # 12-21 (Opus; the 4-GPU † run): a job submitted with GAAS_NG=N (N GPUs) resubmits itself with the same N GPUs
+  elif command -v qsub > /dev/null && J=$(cd $W && if [ "${GAAS_NG:-1}" -gt 1 ]; then
+         qsub -l select=1:ncpus=$((12 * GAAS_NG)):ngpus=$GAAS_NG:mem=$((225 * GAAS_NG))gb -v RUN=$RUN,GAAS_NG=$GAAS_NG $R/scripts/gaas/gaas_run.pbs
+       else qsub -v RUN=$RUN $R/scripts/gaas/gaas_run.pbs; fi); then
     echo "$J" > $F/$RUN/GAAS_JOB; step "resubmitted: job $J (resumes from resume.pt)"
   else
     step "could not resubmit from here: on the login node run  cd ~/mwam && qsub -v RUN=$RUN FastWAM-memory2/scripts/gaas/gaas_run.pbs"
