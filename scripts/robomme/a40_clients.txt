@@ -1,0 +1,9 @@
+# A40 resident RoboMME clients: "<container> <port> <render GPU (host index)>" per line. The A40 host watchdog
+# (a40_client_watchdog.sh) creates / starts / restarts these; robomme_eval_5090.sh takes any free one, so N lines =
+# up to N A40 RoboMME evaluations at once. 12-21 11:3x: 4 (user 11:16: run them in parallel). The first is the one
+# robomme_setup_a40.sh made on 12-07 (it renders on host GPU 7, nvidia-smi 12-21 11:06); the others share that GPU
+# (one client used 586 MiB and 5% of it). More lines later if the A40 host's CPUs keep up.
+mwam_robomme_a40 47613 7
+mwam_robomme_a40_2 47623 7
+mwam_robomme_a40_3 47633 7
+mwam_robomme_a40_4 47643 7

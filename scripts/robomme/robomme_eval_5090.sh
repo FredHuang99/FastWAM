@@ -69,31 +69,40 @@ say "job $JOB; export $CK"
 # the port's lock with a line every 5 min (the queue stops tasks silent for 120 min)
 # 12-15 18:4x: registered verdicts first -- a LOW_PRIORITY=1 evaluation (paper prep E2) also waits while any other
 # evaluation has announced that it is waiting (a .want file), so card 54's chain is not starved by E2's long chain
-exec 9> /tmp/robomme_eval_$PORT.lock
-WANT=/tmp/robomme_eval_$PORT.want.$$
+# 12-21 11:3x (user 11:16, A40 in parallel): a POOL of resident clients, one port each, from scripts/robomme/
+# a40_clients.txt ("<container> <port> <render GPU>"; the A40 host watchdog keeps those containers). The evaluation
+# takes the first port whose lock is free AND whose client pings (presence, inside that lock as before); none ->
+# wait 5 min and look again. PORTS (env) overrides; with no list it is PORT alone, as before.
+PORTS=${PORTS:-$(grep -v '^#' scripts/robomme/a40_clients.txt 2>/dev/null | awk 'NF >= 3 {print $2}' | tr '\n' ' ')}
+PORTS=${PORTS:-$PORT}
+WANT=/tmp/robomme_eval_pool.want.$$
 T0=$(date +%s); try=1
 while :; do
   [ "${LOW_PRIORITY:-0}" = 1 ] || touch $WANT
   while :; do
-    if [ "${LOW_PRIORITY:-0}" = 1 ] && ls /tmp/robomme_eval_$PORT.want.* > /dev/null 2>&1; then
-      say "low priority: a registered evaluation is waiting for port $PORT"
-    elif flock -n 9; then
-      break
+    got=""; down=""
+    if [ "${LOW_PRIORITY:-0}" = 1 ] && ls /tmp/robomme_eval_*.want.* > /dev/null 2>&1; then
+      say "low priority: a registered evaluation is waiting for a client"
     else
-      say "waiting for the RoboMME client (another evaluation holds port $PORT)"
+      for p in $PORTS; do
+        exec 9> /tmp/robomme_eval_$p.lock
+        flock -n 9 || continue
+        # the client is idle (no other evaluation holds this port): it pings every 10 s; none within 60 s = down
+        if $PY scripts/robomme/robomme_presence.py --port $((p + 1)) --wait 60; then got=$p; break; fi
+        flock -u 9; down="$down $p"
+      done
+    fi
+    [ -n "$got" ] && break
+    if [ -n "$down" ]; then
+      say "no free client up (down:$down; the A40 host watchdog restarts clients); waiting 5 min"
+      [ $(( $(date +%s) - T0 )) -ge $(( WAIT_CLIENT_H * 3600 )) ] && { say "no client after $WAIT_CLIENT_H h: stop"; rm -f $WANT; exit 1; }
+    else
+      say "waiting for a RoboMME client (every port of: $PORTS is busy)"
     fi
     sleep 300
   done
   rm -f $WANT
-  # the client is idle now (no other evaluation holds the port): it pings every 10 s; none within 60 s = it is down ->
-  # release the port, wait 15 min, retry (within WAIT_CLIENT_H), as for a client-level failure
-  if ! $PY scripts/robomme/robomme_presence.py --port $((PORT + 1)) --wait 60; then
-    flock -u 9
-    say "the resident RoboMME client is not up (no ping on port $((PORT + 1)) in 60 s while the port is free; on the A40 host: docker restart mwam_robomme_a40)"
-    [ $(( $(date +%s) - T0 )) -ge $(( WAIT_CLIENT_H * 3600 )) ] && { say "no client after $WAIT_CLIENT_H h: stop"; exit 1; }
-    for k in 1 2 3; do sleep 300; say "waiting 15 min for the resident client (try $try)"; done
-    try=$((try + 1)); continue
-  fi
+  PORT=$got
   say "resident client is up"
   env ${NOISE_SALT:+MWAM_NOISE_SALT=$NOISE_SALT} MWAM_RPC_KEY=mwam-robomme-resident CUDA_VISIBLE_DEVICES=${GPU:-1} PYTHONPATH=src \
     PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True $PY -m fastwam.fullft.robomme_policy --checkpoint "$CK" \
@@ -105,7 +114,7 @@ while :; do
   client_failed $IN || break
   void_run
   [ $(( $(date +%s) - T0 )) -ge $(( WAIT_CLIENT_H * 3600 )) ] && { say "the resident client still fails after $WAIT_CLIENT_H h (try $try): stop"; exit 1; }
-  for k in 1 2 3; do sleep 300; say "waiting 15 min for the resident client to be fixed (try $try failed; on the A40 host: docker restart mwam_robomme_a40)"; done
+  for k in 1 2 3; do sleep 300; say "waiting 15 min for the resident client to be fixed (try $try failed on port $PORT; the A40 host watchdog restarts it)"; done
   try=$((try + 1))
 done
 cp $IN/SUMMARY.json $F/ROBOMME_${LABEL}.json      # the results snapshot carries outputs/fullft/*.json
