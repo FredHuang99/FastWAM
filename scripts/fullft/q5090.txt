@@ -368,3 +368,7 @@ text-slots-v3c | cpu | test -s outputs/fullft/events/events_cover_blocks_v3c.jso
 rmb-version | cpu | - | /opt/mwam/bin/python scripts/fullft/rmbench_version_check.py || python3 scripts/fullft/rmbench_version_check.py
 # 12-21 17:0x (Opus; Fable v35 items A2 / A3 / B1): read-only inventory of the find-same generated scenes and probe records
 findsame-inventory | cpu | - | bash scripts/fullft/findsame_inventory.sh
+# 12-21 17:1x (Opus; Fable v35 B1, approved; registered in h200_queue.txt obs_cf1600): 1,555 counterfactual find-same scenes, two GPUs at once, then one build
+fs1555-gen-a | gpu | - | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); bash scripts/fullft/fs_cf_gen_5090.sh A
+fs1555-gen-b | gpu | - | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); bash scripts/fullft/fs_cf_gen_5090.sh B
+fs1555-build | gpu | test -f outputs/fullft/gen_cf1555/A/DONE && test -f outputs/fullft/gen_cf1555/B/DONE | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); bash scripts/fullft/fs_cf1555_build_5090.sh

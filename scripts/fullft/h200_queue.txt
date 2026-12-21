@@ -314,3 +314,34 @@ press_evframes | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/
 # user gets mean and best. Described only (no verdict): A40 1-100 at e10, paired with obs_s1600 e10. About 37.5k updates
 # at about 520 / h here = about 3 days. Condition: obs_s1600_s18_ready.sh (GO file, the four caches via cache_ready.sh).
 obs_s1600_s18 | seed=18 data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_gen155_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_gen600_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_gen800b_v1] data.tasks=[observe_and_pickup] schedule.frame_epochs=10 schedule.export_at_epochs=[5,10] | bash scripts/fullft/obs_s1600_s18_ready.sh
+# ======================================================================================================================
+# 12-21 17:1x (Opus; Fable v35 section 1.2 block 1 / user 16:57 item B1, approved; 17:05 "按照让我们整体流程最快的方式
+# 来决定"). REGISTERED HERE BEFORE ANY SCENE OF THIS RUN EXISTS (the commit time counts).
+# obs_cf1600 = find-same at the main cell's scale with counterfactual pairing: the 45 official demos + 311 table layouts
+#   x 5 targets = 1,555 counterfactual scenes (the number of generated scenes of obs_s1600). Card 25's 31 and card 30's
+#   151 layouts are reused where their raw episodes are intact on the 5090, the rest generated there from seed
+#   40,000,000 (fs_cf_gen_5090.sh, fs_cf1555_build_5090.sh: cards 25 / 30's checks before any cache; seeds checked
+#   against both evaluation banks). Training identical to obs_s1600 e10 (same start, recipe, 10 frame-epochs, exports 5 /
+#   10, training seed 17, one GPU: the single-GPU path obs_s1600 took); only the data differs. Old H200 GPU0.
+# Evaluation: A40 only; seed 42 bank scenes 1-100 and the seed 0 official list (the first 100 expert-feasible seeds).
+#   Settings and selection as already registered: a new model is selected on seed 42 and reported on seed 0; the
+#   execution steps chosen by the find-same rule (8 steps on 1-100; 16 steps on 1-50; 16 is used only if it reaches
+#   that rule's line on 1-50, then 51-100 too) -- no new rule. Denoising 10 steps. Lowest A40 priority (after RoboMME).
+# Reading (1), the main table: obs_cf1600 e10 on seed 42 (scenes 1-100, at its selected step count) STRICTLY above
+#   obs_s1600 e10's 89 -> the find-same cell becomes obs_cf1600 and reports its seed 0 number; equal or lower -> the
+#   main table is unchanged.
+# Reading (2), non-inferiority at the same settings: both models at 8 execution steps and 10 denoising steps on the
+#   same 100 seed-42 scenes, paired by scene; D = success(obs_cf1600 e10) - success(obs_s1600 e10) (counterfactual -
+#   independent), paired bootstrap 95 % CI (10,000, seed 0): CI lower > -0.10 -> "PAIRING NOT WORSE AT EQUAL SCALE";
+#   CI upper < -0.10 -> "WORSE"; otherwise UNCERTAIN -> pre-set extension once to 200 pairs (both again with
+#   MWAM_NOISE_SALT=r2 on the same scenes, same rule), final word after it.
+# Described (no verdict): the first-frame swap probe (5090: card 30's probe groups never trained on, and the official
+#   validation demos; windows and the 2 % line as card 30's); the share of first gripper closings whose nearest
+#   candidate is the target (official 1-50, 8 steps); the 16-step result.
+# Uses (to the writer as soon as out): replaced in the main table -> that cell comes from paired data; not replaced and
+#   (2) not worse -> scale curves, two curves of three points each; (2) WORSE -> written as is ("with enough scenes,
+#   diversity matters more than pairing"), also on the scale curves.
+# Deadline: if the seed 42 and seed 0 evaluations are not both out before 01-06, this cell does not enter the main
+#   table (scale curves / appendix only; experiments freeze 01-08). Single training (R7).
+# Verdict: scripts/fullft/fs1600_verdict.py (written before any evaluation of this run). Condition: obs_cf1600_ready.sh.
+obs_cf1600 | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_cf1555_v1] data.tasks=[observe_and_pickup] schedule.frame_epochs=10 schedule.export_at_epochs=[5,10] | bash scripts/fullft/obs_cf1600_ready.sh
