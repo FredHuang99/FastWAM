@@ -106,7 +106,10 @@ prepare_data() {
     X=$R/${ini#/workspace/FastWAM-memory2/}; XD=$(dirname $X); xt=$(basename $X .pt); xt=${xt#export_}; xr=$(basename $XD)
     if [ ! -s $X ] || ! (cd $XD && sha256sum -c $(basename $X).sha256 > /dev/null 2>&1); then
       mkdir -p $XD
-      (cd $R && HF_HUB_DOWNLOAD_TIMEOUT=60 $HFPY scripts/memory_v2/migrate/relay.py get --prefix exports/$xr --repo hhyfred/memwam-fullft --out $XD 2>&1 | grep "\[relay\]" | tail -n 2)
+      # 12-21 (the † run): an init export kept in its run folder (outputs/fullft/<run>/export_<tag>.pt, keep_h200.txt)
+      # is on the relay as exports/<run>_<tag>; the exports/<run>_<tag>/ layout keeps its own folder name
+      case "$xr" in *_$xt) pfx=exports/$xr ;; *) pfx=exports/${xr}_$xt ;; esac
+      (cd $R && HF_HUB_DOWNLOAD_TIMEOUT=60 $HFPY scripts/memory_v2/migrate/relay.py get --prefix $pfx --repo hhyfred/memwam-fullft --out $XD 2>&1 | grep "\[relay\]" | tail -n 2)
       (cd $XD && sha256sum -c $(basename $X).sha256 > /dev/null 2>&1) || { echo "[prep] $run: init export $xr not fetched / sha256"; return 1; }
       echo "[prep] $run: init export $xr fetched ($(stat -c %s $X) bytes)"
     fi
