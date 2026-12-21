@@ -1,0 +1,350 @@
+{
+ "run": "H-25 release check (robomme16_y0 e48000, validation, A40 -val-b)",
+ "missing": [],
+ "condition_1": {
+  "pass": true,
+  "rows": 800,
+  "pipeline_errors": 0,
+  "share": 0.0
+ },
+ "condition_2": {
+  "pass": true,
+  "tasks_at_least_20pct": [
+   "PickXtimes",
+   "SwingXtimes",
+   "VideoUnmask",
+   "VideoUnmaskSwap",
+   "ButtonUnmask",
+   "PickHighlight",
+   "VideoPlaceButton",
+   "VideoPlaceOrder",
+   "MoveCube"
+  ]
+ },
+ "condition_3": {
+  "pass": true,
+  "records_over_cap": 0,
+  "judged_tasks": [
+   "BinFill",
+   "PickXtimes",
+   "SwingXtimes",
+   "StopCube",
+   "VideoUnmask",
+   "VideoUnmaskSwap",
+   "ButtonUnmask",
+   "ButtonUnmaskSwap",
+   "PickHighlight",
+   "VideoPlaceButton",
+   "VideoPlaceOrder",
+   "MoveCube"
+  ],
+  "failing_tasks": []
+ },
+ "per_task": {
+  "BinFill": {
+   "rows": 50,
+   "success": 7,
+   "errors_pipeline": 0,
+   "ik_failures_counted_as_fail": 0,
+   "record_last_len_success": {
+    "n": 7,
+    "median": 9,
+    "max": 19
+   },
+   "record_last_len_failed": {
+    "n": 43,
+    "median": 15,
+    "max": 31
+   },
+   "record_max_len": 31,
+   "train_max": 44,
+   "c3_task": true
+  },
+  "PickXtimes": {
+   "rows": 50,
+   "success": 13,
+   "errors_pipeline": 0,
+   "ik_failures_counted_as_fail": 0,
+   "record_last_len_success": {
+    "n": 13,
+    "median": 14,
+    "max": 28
+   },
+   "record_last_len_failed": {
+    "n": 37,
+    "median": 16,
+    "max": 35
+   },
+   "record_max_len": 35,
+   "train_max": 44,
+   "c3_task": true
+  },
+  "SwingXtimes": {
+   "rows": 50,
+   "success": 23,
+   "errors_pipeline": 0,
+   "ik_failures_counted_as_fail": 0,
+   "record_last_len_success": {
+    "n": 23,
+    "median": 15,
+    "max": 22
+   },
+   "record_last_len_failed": {
+    "n": 27,
+    "median": 10,
+    "max": 23
+   },
+   "record_max_len": 23,
+   "train_max": 23,
+   "c3_task": true
+  },
+  "StopCube": {
+   "rows": 50,
+   "success": 3,
+   "errors_pipeline": 0,
+   "ik_failures_counted_as_fail": 0,
+   "record_last_len_success": {
+    "n": 3,
+    "median": 1,
+    "max": 2
+   },
+   "record_last_len_failed": {
+    "n": 47,
+    "median": 2,
+    "max": 20
+   },
+   "record_max_len": 20,
+   "train_max": 4,
+   "c3_task": true
+  },
+  "VideoUnmask": {
+   "rows": 50,
+   "success": 15,
+   "errors_pipeline": 0,
+   "ik_failures_counted_as_fail": 0,
+   "record_last_len_success": {
+    "n": 15,
+    "median": 4,
+    "max": 11
+   },
+   "record_last_len_failed": {
+    "n": 35,
+    "median": 4,
+    "max": 40
+   },
+   "record_max_len": 40,
+   "train_max": 16,
+   "c3_task": true
+  },
+  "VideoUnmaskSwap": {
+   "rows": 50,
+   "success": 10,
+   "errors_pipeline": 0,
+   "ik_failures_counted_as_fail": 0,
+   "record_last_len_success": {
+    "n": 10,
+    "median": 4.0,
+    "max": 21
+   },
+   "record_last_len_failed": {
+    "n": 40,
+    "median": 4.0,
+    "max": 19
+   },
+   "record_max_len": 21,
+   "train_max": 18,
+   "c3_task": true
+  },
+  "ButtonUnmask": {
+   "rows": 50,
+   "success": 17,
+   "errors_pipeline": 0,
+   "ik_failures_counted_as_fail": 0,
+   "record_last_len_success": {
+    "n": 17,
+    "median": 9,
+    "max": 19
+   },
+   "record_last_len_failed": {
+    "n": 33,
+    "median": 8,
+    "max": 17
+   },
+   "record_max_len": 19,
+   "train_max": 18,
+   "c3_task": true
+  },
+  "ButtonUnmaskSwap": {
+   "rows": 50,
+   "success": 9,
+   "errors_pipeline": 0,
+   "ik_failures_counted_as_fail": 0,
+   "record_last_len_success": {
+    "n": 9,
+    "median": 13,
+    "max": 20
+   },
+   "record_last_len_failed": {
+    "n": 41,
+    "median": 12,
+    "max": 28
+   },
+   "record_max_len": 28,
+   "train_max": 27,
+   "c3_task": true
+  },
+  "PickHighlight": {
+   "rows": 50,
+   "success": 16,
+   "errors_pipeline": 0,
+   "ik_failures_counted_as_fail": 0,
+   "record_last_len_success": {
+    "n": 16,
+    "median": 9.5,
+    "max": 26
+   },
+   "record_last_len_failed": {
+    "n": 34,
+    "median": 9.5,
+    "max": 64
+   },
+   "record_max_len": 64,
+   "train_max": 31,
+   "c3_task": true
+  },
+  "VideoRepick": {
+   "rows": 50,
+   "success": 2,
+   "errors_pipeline": 0,
+   "ik_failures_counted_as_fail": 0,
+   "record_last_len_success": {
+    "n": 2,
+    "median": 24.0,
+    "max": 32
+   },
+   "record_last_len_failed": {
+    "n": 48,
+    "median": 13.0,
+    "max": 27
+   },
+   "record_max_len": 32,
+   "train_max": 37,
+   "c3_task": null
+  },
+  "VideoPlaceButton": {
+   "rows": 50,
+   "success": 14,
+   "errors_pipeline": 0,
+   "ik_failures_counted_as_fail": 0,
+   "record_last_len_success": {
+    "n": 14,
+    "median": 37.0,
+    "max": 46
+   },
+   "record_last_len_failed": {
+    "n": 36,
+    "median": 38.0,
+    "max": 64
+   },
+   "record_max_len": 64,
+   "train_max": 47,
+   "c3_task": true
+  },
+  "VideoPlaceOrder": {
+   "rows": 50,
+   "success": 18,
+   "errors_pipeline": 0,
+   "ik_failures_counted_as_fail": 0,
+   "record_last_len_success": {
+    "n": 18,
+    "median": 45.0,
+    "max": 55
+   },
+   "record_last_len_failed": {
+    "n": 32,
+    "median": 46.0,
+    "max": 64
+   },
+   "record_max_len": 64,
+   "train_max": 61,
+   "c3_task": true
+  },
+  "MoveCube": {
+   "rows": 50,
+   "success": 12,
+   "errors_pipeline": 0,
+   "ik_failures_counted_as_fail": 0,
+   "record_last_len_success": {
+    "n": 12,
+    "median": 12.0,
+    "max": 30
+   },
+   "record_last_len_failed": {
+    "n": 38,
+    "median": 12.5,
+    "max": 64
+   },
+   "record_max_len": 64,
+   "train_max": 21,
+   "c3_task": true
+  },
+  "InsertPeg": {
+   "rows": 50,
+   "success": 1,
+   "errors_pipeline": 0,
+   "ik_failures_counted_as_fail": 1,
+   "record_last_len_success": {
+    "n": 1,
+    "median": 16,
+    "max": 16
+   },
+   "record_last_len_failed": {
+    "n": 49,
+    "median": 14,
+    "max": 64
+   },
+   "record_max_len": 64,
+   "train_max": 24,
+   "c3_task": null
+  },
+  "PatternLock": {
+   "rows": 50,
+   "success": 2,
+   "errors_pipeline": 0,
+   "ik_failures_counted_as_fail": 30,
+   "record_last_len_success": {
+    "n": 2,
+    "median": 6.5,
+    "max": 11
+   },
+   "record_last_len_failed": {
+    "n": 48,
+    "median": 15.5,
+    "max": 64
+   },
+   "record_max_len": 64,
+   "train_max": 13,
+   "c3_task": null
+  },
+  "RouteStick": {
+   "rows": 50,
+   "success": 2,
+   "errors_pipeline": 0,
+   "ik_failures_counted_as_fail": 33,
+   "record_last_len_success": {
+    "n": 2,
+    "median": 41.5,
+    "max": 64
+   },
+   "record_last_len_failed": {
+    "n": 48,
+    "median": 33.0,
+    "max": 64
+   },
+   "record_max_len": 64,
+   "train_max": 43,
+   "c3_task": null
+  }
+ },
+ "verdict": "RELEASED"
+}

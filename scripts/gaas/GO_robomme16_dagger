@@ -1,0 +1,5 @@
+12-21 20:4x (Opus): H-25 RELEASED -- scripts/robomme/h25_release.py (reading committed 6221e244 before the comparison)
+on the A40 '-val-b' runs of robomme16_y0 e48000 (16 tasks x 50, A40 snapshot 20:25): condition 1 pass (800 rows, 0
+pipeline errors; IK failures counted as failures, D-1221-1); condition 2 pass (9 tasks >= 10/50); condition 3 pass (no
+record over 64; 12 judged tasks within the training maximum). Result: scripts/robomme/h25_release_result.json.
+The † run (robomme16_dagger) may start: scripts/gaas/dagger_submit.sh submits it once from the fetch job.
