@@ -116852,3 +116852,1908 @@ tasks:
   hypothesis: "digest of the H-25 validation run of RouteStick (rows, frame0 fingerprints, record lengths) for the snapshot"
   command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_RouteStick_val outputs/fullft/ROBOMME_D_robomme16_y0_e48000_RouteStick_val.json"
   pass_if: "m['rc'] == 0"
+
+# ======================================================================================================================
+# 12-22 06:xx (Opus): B1 = obs_cf1600 on the A40, written before the run has trained (its cache is still being
+# generated). Lowest A40 priority (after RoboMME), as registered. Readings and how they are computed:
+# scripts/fullft/fs1600_verdict.py. The 16-step / 8-step seed-0 sets each run only if that step count is selected;
+# the r2 runs only if reading (2) is UNCERTAIN on 100 pairs.
+- id: A40-fetch-obs_cf1600-e10
+  lane: a40cpu
+  kind: shell
+  after: []
+  need_mib: 0
+  timeout_h: 240
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): fetch obs_cf1600_e10 from the relay (sha256 checked; waits until it is there)'
+  command: RUN=obs_cf1600 TAG=e10 bash /workspace/FastWAM-memory2/scripts/fullft/export_fetch.sh
+  pass_if: m['rc'] == 0
+- id: A40-B1-refetch-obs_s1600-e10
+  lane: a40cpu
+  kind: shell
+  after: []
+  need_mib: 0
+  timeout_h: 24
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): make sure obs_s1600_e10 is here (only needed if reading (2) extends to 200 pairs)'
+  command: RUN=obs_s1600 TAG=e10 bash /workspace/FastWAM-memory2/scripts/fullft/export_fetch.sh
+  pass_if: m['rc'] == 0
+- id: A40-B1-cf1600-x8-s0
+  lane: a40
+  kind: closed_loop
+  after: &id001
+  - A40-fetch-obs_cf1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id001
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10, execute 8, seed-42 bank 1-100; shard 0 of 10 (readings 1 and 2)'
+  label: obs_cf1600_e10
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 0/10
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-x8-s1
+  lane: a40
+  kind: closed_loop
+  after: *id001
+  requires_pass: *id001
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10, execute 8, seed-42 bank 1-100; shard 1 of 10 (readings 1 and 2)'
+  label: obs_cf1600_e10
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 1/10
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-x8-s2
+  lane: a40
+  kind: closed_loop
+  after: *id001
+  requires_pass: *id001
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10, execute 8, seed-42 bank 1-100; shard 2 of 10 (readings 1 and 2)'
+  label: obs_cf1600_e10
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 2/10
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-x8-s3
+  lane: a40
+  kind: closed_loop
+  after: *id001
+  requires_pass: *id001
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10, execute 8, seed-42 bank 1-100; shard 3 of 10 (readings 1 and 2)'
+  label: obs_cf1600_e10
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 3/10
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-x8-s4
+  lane: a40
+  kind: closed_loop
+  after: *id001
+  requires_pass: *id001
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10, execute 8, seed-42 bank 1-100; shard 4 of 10 (readings 1 and 2)'
+  label: obs_cf1600_e10
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 4/10
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-x8-s5
+  lane: a40
+  kind: closed_loop
+  after: *id001
+  requires_pass: *id001
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10, execute 8, seed-42 bank 1-100; shard 5 of 10 (readings 1 and 2)'
+  label: obs_cf1600_e10
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 5/10
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-x8-s6
+  lane: a40
+  kind: closed_loop
+  after: *id001
+  requires_pass: *id001
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10, execute 8, seed-42 bank 1-100; shard 6 of 10 (readings 1 and 2)'
+  label: obs_cf1600_e10
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 6/10
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-x8-s7
+  lane: a40
+  kind: closed_loop
+  after: *id001
+  requires_pass: *id001
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10, execute 8, seed-42 bank 1-100; shard 7 of 10 (readings 1 and 2)'
+  label: obs_cf1600_e10
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 7/10
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-x8-s8
+  lane: a40
+  kind: closed_loop
+  after: *id001
+  requires_pass: *id001
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10, execute 8, seed-42 bank 1-100; shard 8 of 10 (readings 1 and 2)'
+  label: obs_cf1600_e10
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 8/10
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-x8-s9
+  lane: a40
+  kind: closed_loop
+  after: *id001
+  requires_pass: *id001
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10, execute 8, seed-42 bank 1-100; shard 9 of 10 (readings 1 and 2)'
+  label: obs_cf1600_e10
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 9/10
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-x16-a0
+  lane: a40
+  kind: closed_loop
+  after: *id001
+  requires_pass: *id001
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10, execute 16, scenes 1-50 (the find-same step rule); shard 0 of 5'
+  label: obs_cf1600_e10_x16
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '16'
+  - --limit
+  - '50'
+  - --shard
+  - 0/5
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-x16-a1
+  lane: a40
+  kind: closed_loop
+  after: *id001
+  requires_pass: *id001
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10, execute 16, scenes 1-50 (the find-same step rule); shard 1 of 5'
+  label: obs_cf1600_e10_x16
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '16'
+  - --limit
+  - '50'
+  - --shard
+  - 1/5
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-x16-a2
+  lane: a40
+  kind: closed_loop
+  after: *id001
+  requires_pass: *id001
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10, execute 16, scenes 1-50 (the find-same step rule); shard 2 of 5'
+  label: obs_cf1600_e10_x16
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '16'
+  - --limit
+  - '50'
+  - --shard
+  - 2/5
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-x16-a3
+  lane: a40
+  kind: closed_loop
+  after: *id001
+  requires_pass: *id001
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10, execute 16, scenes 1-50 (the find-same step rule); shard 3 of 5'
+  label: obs_cf1600_e10_x16
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '16'
+  - --limit
+  - '50'
+  - --shard
+  - 3/5
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-x16-a4
+  lane: a40
+  kind: closed_loop
+  after: *id001
+  requires_pass: *id001
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10, execute 16, scenes 1-50 (the find-same step rule); shard 4 of 5'
+  label: obs_cf1600_e10_x16
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '16'
+  - --limit
+  - '50'
+  - --shard
+  - 4/5
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-gate16
+  lane: a40cpu
+  kind: shell
+  after:
+  - A40-B1-cf1600-x8-s0
+  - A40-B1-cf1600-x8-s1
+  - A40-B1-cf1600-x8-s2
+  - A40-B1-cf1600-x8-s3
+  - A40-B1-cf1600-x8-s4
+  - A40-B1-cf1600-x8-s5
+  - A40-B1-cf1600-x8-s6
+  - A40-B1-cf1600-x8-s7
+  - A40-B1-cf1600-x8-s8
+  - A40-B1-cf1600-x8-s9
+  - A40-B1-cf1600-x16-a0
+  - A40-B1-cf1600-x16-a1
+  - A40-B1-cf1600-x16-a2
+  - A40-B1-cf1600-x16-a3
+  - A40-B1-cf1600-x16-a4
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): execute 16 gained >= 8 on scenes 1-50 over execute 8 -> 16 is the selected step count (51-100 at 16, seed 0 at 16)'
+  command: cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/fs1600_verdict.py gate16
+  pass_if: m['rc'] == 0
+- id: A40-B1-cf1600-gate-below16
+  lane: a40cpu
+  kind: shell
+  after:
+  - A40-B1-cf1600-x8-s0
+  - A40-B1-cf1600-x8-s1
+  - A40-B1-cf1600-x8-s2
+  - A40-B1-cf1600-x8-s3
+  - A40-B1-cf1600-x8-s4
+  - A40-B1-cf1600-x8-s5
+  - A40-B1-cf1600-x8-s6
+  - A40-B1-cf1600-x8-s7
+  - A40-B1-cf1600-x8-s8
+  - A40-B1-cf1600-x8-s9
+  - A40-B1-cf1600-x16-a0
+  - A40-B1-cf1600-x16-a1
+  - A40-B1-cf1600-x16-a2
+  - A40-B1-cf1600-x16-a3
+  - A40-B1-cf1600-x16-a4
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): the 16-step gate finished and not passed -> 8 is the selected step count (seed 0 at 8)'
+  command: cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/fs1600_verdict.py below16
+  pass_if: m['rc'] == 0
+- id: A40-B1-cf1600-x16-b0
+  lane: a40
+  kind: closed_loop
+  after:
+  - A40-B1-cf1600-gate16
+  requires_pass:
+  - A40-B1-cf1600-gate16
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10, execute 16, scenes 51-100 (released by the 16-step gate); shard 0 of 5'
+  label: obs_cf1600_e10_x16
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '16'
+  - --from-scene
+  - '51'
+  - --limit
+  - '50'
+  - --shard
+  - 0/5
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-x16-b1
+  lane: a40
+  kind: closed_loop
+  after:
+  - A40-B1-cf1600-gate16
+  requires_pass:
+  - A40-B1-cf1600-gate16
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10, execute 16, scenes 51-100 (released by the 16-step gate); shard 1 of 5'
+  label: obs_cf1600_e10_x16
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '16'
+  - --from-scene
+  - '51'
+  - --limit
+  - '50'
+  - --shard
+  - 1/5
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-x16-b2
+  lane: a40
+  kind: closed_loop
+  after:
+  - A40-B1-cf1600-gate16
+  requires_pass:
+  - A40-B1-cf1600-gate16
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10, execute 16, scenes 51-100 (released by the 16-step gate); shard 2 of 5'
+  label: obs_cf1600_e10_x16
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '16'
+  - --from-scene
+  - '51'
+  - --limit
+  - '50'
+  - --shard
+  - 2/5
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-x16-b3
+  lane: a40
+  kind: closed_loop
+  after:
+  - A40-B1-cf1600-gate16
+  requires_pass:
+  - A40-B1-cf1600-gate16
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10, execute 16, scenes 51-100 (released by the 16-step gate); shard 3 of 5'
+  label: obs_cf1600_e10_x16
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '16'
+  - --from-scene
+  - '51'
+  - --limit
+  - '50'
+  - --shard
+  - 3/5
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-x16-b4
+  lane: a40
+  kind: closed_loop
+  after:
+  - A40-B1-cf1600-gate16
+  requires_pass:
+  - A40-B1-cf1600-gate16
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10, execute 16, scenes 51-100 (released by the 16-step gate); shard 4 of 5'
+  label: obs_cf1600_e10_x16
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '16'
+  - --from-scene
+  - '51'
+  - --limit
+  - '50'
+  - --shard
+  - 4/5
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-s0-x8-s0
+  lane: a40
+  kind: closed_loop
+  after: &id002
+  - A40-B1-cf1600-gate-below16
+  - A40-W05-officialbank
+  - A40-fetch-obs_cf1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id002
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10 on the seed-0 official list at the selected step count (8; runs only if that count was selected); shard 0 of 10'
+  label: obs_cf1600_e10_s0
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 0/10
+  output: closed_loop/b1s0
+  scenes:
+  - closed_loop/scenes_seed0_official_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-s0-x8-s1
+  lane: a40
+  kind: closed_loop
+  after: &id003
+  - A40-B1-cf1600-gate-below16
+  - A40-W05-officialbank
+  - A40-fetch-obs_cf1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id003
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10 on the seed-0 official list at the selected step count (8; runs only if that count was selected); shard 1 of 10'
+  label: obs_cf1600_e10_s0
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 1/10
+  output: closed_loop/b1s0
+  scenes:
+  - closed_loop/scenes_seed0_official_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-s0-x8-s2
+  lane: a40
+  kind: closed_loop
+  after: &id004
+  - A40-B1-cf1600-gate-below16
+  - A40-W05-officialbank
+  - A40-fetch-obs_cf1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id004
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10 on the seed-0 official list at the selected step count (8; runs only if that count was selected); shard 2 of 10'
+  label: obs_cf1600_e10_s0
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 2/10
+  output: closed_loop/b1s0
+  scenes:
+  - closed_loop/scenes_seed0_official_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-s0-x8-s3
+  lane: a40
+  kind: closed_loop
+  after: &id005
+  - A40-B1-cf1600-gate-below16
+  - A40-W05-officialbank
+  - A40-fetch-obs_cf1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id005
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10 on the seed-0 official list at the selected step count (8; runs only if that count was selected); shard 3 of 10'
+  label: obs_cf1600_e10_s0
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 3/10
+  output: closed_loop/b1s0
+  scenes:
+  - closed_loop/scenes_seed0_official_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-s0-x8-s4
+  lane: a40
+  kind: closed_loop
+  after: &id006
+  - A40-B1-cf1600-gate-below16
+  - A40-W05-officialbank
+  - A40-fetch-obs_cf1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id006
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10 on the seed-0 official list at the selected step count (8; runs only if that count was selected); shard 4 of 10'
+  label: obs_cf1600_e10_s0
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 4/10
+  output: closed_loop/b1s0
+  scenes:
+  - closed_loop/scenes_seed0_official_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-s0-x8-s5
+  lane: a40
+  kind: closed_loop
+  after: &id007
+  - A40-B1-cf1600-gate-below16
+  - A40-W05-officialbank
+  - A40-fetch-obs_cf1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id007
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10 on the seed-0 official list at the selected step count (8; runs only if that count was selected); shard 5 of 10'
+  label: obs_cf1600_e10_s0
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 5/10
+  output: closed_loop/b1s0
+  scenes:
+  - closed_loop/scenes_seed0_official_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-s0-x8-s6
+  lane: a40
+  kind: closed_loop
+  after: &id008
+  - A40-B1-cf1600-gate-below16
+  - A40-W05-officialbank
+  - A40-fetch-obs_cf1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id008
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10 on the seed-0 official list at the selected step count (8; runs only if that count was selected); shard 6 of 10'
+  label: obs_cf1600_e10_s0
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 6/10
+  output: closed_loop/b1s0
+  scenes:
+  - closed_loop/scenes_seed0_official_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-s0-x8-s7
+  lane: a40
+  kind: closed_loop
+  after: &id009
+  - A40-B1-cf1600-gate-below16
+  - A40-W05-officialbank
+  - A40-fetch-obs_cf1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id009
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10 on the seed-0 official list at the selected step count (8; runs only if that count was selected); shard 7 of 10'
+  label: obs_cf1600_e10_s0
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 7/10
+  output: closed_loop/b1s0
+  scenes:
+  - closed_loop/scenes_seed0_official_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-s0-x8-s8
+  lane: a40
+  kind: closed_loop
+  after: &id010
+  - A40-B1-cf1600-gate-below16
+  - A40-W05-officialbank
+  - A40-fetch-obs_cf1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id010
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10 on the seed-0 official list at the selected step count (8; runs only if that count was selected); shard 8 of 10'
+  label: obs_cf1600_e10_s0
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 8/10
+  output: closed_loop/b1s0
+  scenes:
+  - closed_loop/scenes_seed0_official_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-s0-x8-s9
+  lane: a40
+  kind: closed_loop
+  after: &id011
+  - A40-B1-cf1600-gate-below16
+  - A40-W05-officialbank
+  - A40-fetch-obs_cf1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id011
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10 on the seed-0 official list at the selected step count (8; runs only if that count was selected); shard 9 of 10'
+  label: obs_cf1600_e10_s0
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 9/10
+  output: closed_loop/b1s0
+  scenes:
+  - closed_loop/scenes_seed0_official_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-s0-x16-s0
+  lane: a40
+  kind: closed_loop
+  after: &id012
+  - A40-B1-cf1600-gate16
+  - A40-W05-officialbank
+  - A40-fetch-obs_cf1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id012
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10 on the seed-0 official list at the selected step count (16; runs only if that count was selected); shard 0 of 10'
+  label: obs_cf1600_e10_x16_s0
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '16'
+  - --limit
+  - '100'
+  - --shard
+  - 0/10
+  output: closed_loop/b1s0
+  scenes:
+  - closed_loop/scenes_seed0_official_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-s0-x16-s1
+  lane: a40
+  kind: closed_loop
+  after: &id013
+  - A40-B1-cf1600-gate16
+  - A40-W05-officialbank
+  - A40-fetch-obs_cf1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id013
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10 on the seed-0 official list at the selected step count (16; runs only if that count was selected); shard 1 of 10'
+  label: obs_cf1600_e10_x16_s0
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '16'
+  - --limit
+  - '100'
+  - --shard
+  - 1/10
+  output: closed_loop/b1s0
+  scenes:
+  - closed_loop/scenes_seed0_official_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-s0-x16-s2
+  lane: a40
+  kind: closed_loop
+  after: &id014
+  - A40-B1-cf1600-gate16
+  - A40-W05-officialbank
+  - A40-fetch-obs_cf1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id014
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10 on the seed-0 official list at the selected step count (16; runs only if that count was selected); shard 2 of 10'
+  label: obs_cf1600_e10_x16_s0
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '16'
+  - --limit
+  - '100'
+  - --shard
+  - 2/10
+  output: closed_loop/b1s0
+  scenes:
+  - closed_loop/scenes_seed0_official_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-s0-x16-s3
+  lane: a40
+  kind: closed_loop
+  after: &id015
+  - A40-B1-cf1600-gate16
+  - A40-W05-officialbank
+  - A40-fetch-obs_cf1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id015
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10 on the seed-0 official list at the selected step count (16; runs only if that count was selected); shard 3 of 10'
+  label: obs_cf1600_e10_x16_s0
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '16'
+  - --limit
+  - '100'
+  - --shard
+  - 3/10
+  output: closed_loop/b1s0
+  scenes:
+  - closed_loop/scenes_seed0_official_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-s0-x16-s4
+  lane: a40
+  kind: closed_loop
+  after: &id016
+  - A40-B1-cf1600-gate16
+  - A40-W05-officialbank
+  - A40-fetch-obs_cf1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id016
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10 on the seed-0 official list at the selected step count (16; runs only if that count was selected); shard 4 of 10'
+  label: obs_cf1600_e10_x16_s0
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '16'
+  - --limit
+  - '100'
+  - --shard
+  - 4/10
+  output: closed_loop/b1s0
+  scenes:
+  - closed_loop/scenes_seed0_official_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-s0-x16-s5
+  lane: a40
+  kind: closed_loop
+  after: &id017
+  - A40-B1-cf1600-gate16
+  - A40-W05-officialbank
+  - A40-fetch-obs_cf1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id017
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10 on the seed-0 official list at the selected step count (16; runs only if that count was selected); shard 5 of 10'
+  label: obs_cf1600_e10_x16_s0
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '16'
+  - --limit
+  - '100'
+  - --shard
+  - 5/10
+  output: closed_loop/b1s0
+  scenes:
+  - closed_loop/scenes_seed0_official_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-s0-x16-s6
+  lane: a40
+  kind: closed_loop
+  after: &id018
+  - A40-B1-cf1600-gate16
+  - A40-W05-officialbank
+  - A40-fetch-obs_cf1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id018
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10 on the seed-0 official list at the selected step count (16; runs only if that count was selected); shard 6 of 10'
+  label: obs_cf1600_e10_x16_s0
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '16'
+  - --limit
+  - '100'
+  - --shard
+  - 6/10
+  output: closed_loop/b1s0
+  scenes:
+  - closed_loop/scenes_seed0_official_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-s0-x16-s7
+  lane: a40
+  kind: closed_loop
+  after: &id019
+  - A40-B1-cf1600-gate16
+  - A40-W05-officialbank
+  - A40-fetch-obs_cf1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id019
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10 on the seed-0 official list at the selected step count (16; runs only if that count was selected); shard 7 of 10'
+  label: obs_cf1600_e10_x16_s0
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '16'
+  - --limit
+  - '100'
+  - --shard
+  - 7/10
+  output: closed_loop/b1s0
+  scenes:
+  - closed_loop/scenes_seed0_official_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-s0-x16-s8
+  lane: a40
+  kind: closed_loop
+  after: &id020
+  - A40-B1-cf1600-gate16
+  - A40-W05-officialbank
+  - A40-fetch-obs_cf1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id020
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10 on the seed-0 official list at the selected step count (16; runs only if that count was selected); shard 8 of 10'
+  label: obs_cf1600_e10_x16_s0
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '16'
+  - --limit
+  - '100'
+  - --shard
+  - 8/10
+  output: closed_loop/b1s0
+  scenes:
+  - closed_loop/scenes_seed0_official_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-s0-x16-s9
+  lane: a40
+  kind: closed_loop
+  after: &id021
+  - A40-B1-cf1600-gate16
+  - A40-W05-officialbank
+  - A40-fetch-obs_cf1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id021
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): obs_cf1600_e10 on the seed-0 official list at the selected step count (16; runs only if that count was selected); shard 9 of 10'
+  label: obs_cf1600_e10_x16_s0
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '16'
+  - --limit
+  - '100'
+  - --shard
+  - 9/10
+  output: closed_loop/b1s0
+  scenes:
+  - closed_loop/scenes_seed0_official_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-gate-extend
+  lane: a40cpu
+  kind: shell
+  after:
+  - A40-B1-cf1600-x8-s0
+  - A40-B1-cf1600-x8-s1
+  - A40-B1-cf1600-x8-s2
+  - A40-B1-cf1600-x8-s3
+  - A40-B1-cf1600-x8-s4
+  - A40-B1-cf1600-x8-s5
+  - A40-B1-cf1600-x8-s6
+  - A40-B1-cf1600-x8-s7
+  - A40-B1-cf1600-x8-s8
+  - A40-B1-cf1600-x8-s9
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): reading (2) on 100 pairs is UNCERTAIN -> once both models again with MWAM_NOISE_SALT=r2 (200 pairs)'
+  command: cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/fs1600_verdict.py extend
+  pass_if: m['rc'] == 0
+- id: A40-B1-cf1600-r2-s0
+  lane: a40
+  kind: closed_loop
+  after: &id022
+  - A40-B1-cf1600-gate-extend
+  - A40-fetch-obs_cf1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id022
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+    MWAM_NOISE_SALT: r2
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): reading (2) extension, obs_cf1600_e10 execute 8 with MWAM_NOISE_SALT=r2, seed-42 bank 1-100; shard 0 of 10'
+  label: obs_cf1600_e10_r2
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 0/10
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-r2-s1
+  lane: a40
+  kind: closed_loop
+  after: &id023
+  - A40-B1-cf1600-gate-extend
+  - A40-fetch-obs_cf1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id023
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+    MWAM_NOISE_SALT: r2
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): reading (2) extension, obs_cf1600_e10 execute 8 with MWAM_NOISE_SALT=r2, seed-42 bank 1-100; shard 1 of 10'
+  label: obs_cf1600_e10_r2
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 1/10
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-r2-s2
+  lane: a40
+  kind: closed_loop
+  after: &id024
+  - A40-B1-cf1600-gate-extend
+  - A40-fetch-obs_cf1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id024
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+    MWAM_NOISE_SALT: r2
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): reading (2) extension, obs_cf1600_e10 execute 8 with MWAM_NOISE_SALT=r2, seed-42 bank 1-100; shard 2 of 10'
+  label: obs_cf1600_e10_r2
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 2/10
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-r2-s3
+  lane: a40
+  kind: closed_loop
+  after: &id025
+  - A40-B1-cf1600-gate-extend
+  - A40-fetch-obs_cf1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id025
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+    MWAM_NOISE_SALT: r2
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): reading (2) extension, obs_cf1600_e10 execute 8 with MWAM_NOISE_SALT=r2, seed-42 bank 1-100; shard 3 of 10'
+  label: obs_cf1600_e10_r2
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 3/10
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-r2-s4
+  lane: a40
+  kind: closed_loop
+  after: &id026
+  - A40-B1-cf1600-gate-extend
+  - A40-fetch-obs_cf1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id026
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+    MWAM_NOISE_SALT: r2
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): reading (2) extension, obs_cf1600_e10 execute 8 with MWAM_NOISE_SALT=r2, seed-42 bank 1-100; shard 4 of 10'
+  label: obs_cf1600_e10_r2
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 4/10
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-r2-s5
+  lane: a40
+  kind: closed_loop
+  after: &id027
+  - A40-B1-cf1600-gate-extend
+  - A40-fetch-obs_cf1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id027
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+    MWAM_NOISE_SALT: r2
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): reading (2) extension, obs_cf1600_e10 execute 8 with MWAM_NOISE_SALT=r2, seed-42 bank 1-100; shard 5 of 10'
+  label: obs_cf1600_e10_r2
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 5/10
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-r2-s6
+  lane: a40
+  kind: closed_loop
+  after: &id028
+  - A40-B1-cf1600-gate-extend
+  - A40-fetch-obs_cf1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id028
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+    MWAM_NOISE_SALT: r2
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): reading (2) extension, obs_cf1600_e10 execute 8 with MWAM_NOISE_SALT=r2, seed-42 bank 1-100; shard 6 of 10'
+  label: obs_cf1600_e10_r2
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 6/10
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-r2-s7
+  lane: a40
+  kind: closed_loop
+  after: &id029
+  - A40-B1-cf1600-gate-extend
+  - A40-fetch-obs_cf1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id029
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+    MWAM_NOISE_SALT: r2
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): reading (2) extension, obs_cf1600_e10 execute 8 with MWAM_NOISE_SALT=r2, seed-42 bank 1-100; shard 7 of 10'
+  label: obs_cf1600_e10_r2
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 7/10
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-r2-s8
+  lane: a40
+  kind: closed_loop
+  after: &id030
+  - A40-B1-cf1600-gate-extend
+  - A40-fetch-obs_cf1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id030
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+    MWAM_NOISE_SALT: r2
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): reading (2) extension, obs_cf1600_e10 execute 8 with MWAM_NOISE_SALT=r2, seed-42 bank 1-100; shard 8 of 10'
+  label: obs_cf1600_e10_r2
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 8/10
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-cf1600-r2-s9
+  lane: a40
+  kind: closed_loop
+  after: &id031
+  - A40-B1-cf1600-gate-extend
+  - A40-fetch-obs_cf1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id031
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+    MWAM_NOISE_SALT: r2
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): reading (2) extension, obs_cf1600_e10 execute 8 with MWAM_NOISE_SALT=r2, seed-42 bank 1-100; shard 9 of 10'
+  label: obs_cf1600_e10_r2
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 9/10
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-s1600-r2-s0
+  lane: a40
+  kind: closed_loop
+  after: &id032
+  - A40-B1-cf1600-gate-extend
+  - A40-B1-refetch-obs_s1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id032
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+    MWAM_NOISE_SALT: r2
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): reading (2) extension, obs_s1600_e10 execute 8 with MWAM_NOISE_SALT=r2, seed-42 bank 1-100; shard 0 of 10'
+  label: obs_s1600_e10_r2
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 0/10
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-s1600-r2-s1
+  lane: a40
+  kind: closed_loop
+  after: &id033
+  - A40-B1-cf1600-gate-extend
+  - A40-B1-refetch-obs_s1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id033
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+    MWAM_NOISE_SALT: r2
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): reading (2) extension, obs_s1600_e10 execute 8 with MWAM_NOISE_SALT=r2, seed-42 bank 1-100; shard 1 of 10'
+  label: obs_s1600_e10_r2
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 1/10
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-s1600-r2-s2
+  lane: a40
+  kind: closed_loop
+  after: &id034
+  - A40-B1-cf1600-gate-extend
+  - A40-B1-refetch-obs_s1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id034
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+    MWAM_NOISE_SALT: r2
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): reading (2) extension, obs_s1600_e10 execute 8 with MWAM_NOISE_SALT=r2, seed-42 bank 1-100; shard 2 of 10'
+  label: obs_s1600_e10_r2
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 2/10
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-s1600-r2-s3
+  lane: a40
+  kind: closed_loop
+  after: &id035
+  - A40-B1-cf1600-gate-extend
+  - A40-B1-refetch-obs_s1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id035
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+    MWAM_NOISE_SALT: r2
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): reading (2) extension, obs_s1600_e10 execute 8 with MWAM_NOISE_SALT=r2, seed-42 bank 1-100; shard 3 of 10'
+  label: obs_s1600_e10_r2
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 3/10
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-s1600-r2-s4
+  lane: a40
+  kind: closed_loop
+  after: &id036
+  - A40-B1-cf1600-gate-extend
+  - A40-B1-refetch-obs_s1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id036
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+    MWAM_NOISE_SALT: r2
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): reading (2) extension, obs_s1600_e10 execute 8 with MWAM_NOISE_SALT=r2, seed-42 bank 1-100; shard 4 of 10'
+  label: obs_s1600_e10_r2
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 4/10
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-s1600-r2-s5
+  lane: a40
+  kind: closed_loop
+  after: &id037
+  - A40-B1-cf1600-gate-extend
+  - A40-B1-refetch-obs_s1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id037
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+    MWAM_NOISE_SALT: r2
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): reading (2) extension, obs_s1600_e10 execute 8 with MWAM_NOISE_SALT=r2, seed-42 bank 1-100; shard 5 of 10'
+  label: obs_s1600_e10_r2
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 5/10
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-s1600-r2-s6
+  lane: a40
+  kind: closed_loop
+  after: &id038
+  - A40-B1-cf1600-gate-extend
+  - A40-B1-refetch-obs_s1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id038
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+    MWAM_NOISE_SALT: r2
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): reading (2) extension, obs_s1600_e10 execute 8 with MWAM_NOISE_SALT=r2, seed-42 bank 1-100; shard 6 of 10'
+  label: obs_s1600_e10_r2
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 6/10
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-s1600-r2-s7
+  lane: a40
+  kind: closed_loop
+  after: &id039
+  - A40-B1-cf1600-gate-extend
+  - A40-B1-refetch-obs_s1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id039
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+    MWAM_NOISE_SALT: r2
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): reading (2) extension, obs_s1600_e10 execute 8 with MWAM_NOISE_SALT=r2, seed-42 bank 1-100; shard 7 of 10'
+  label: obs_s1600_e10_r2
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 7/10
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-s1600-r2-s8
+  lane: a40
+  kind: closed_loop
+  after: &id040
+  - A40-B1-cf1600-gate-extend
+  - A40-B1-refetch-obs_s1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id040
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+    MWAM_NOISE_SALT: r2
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): reading (2) extension, obs_s1600_e10 execute 8 with MWAM_NOISE_SALT=r2, seed-42 bank 1-100; shard 8 of 10'
+  label: obs_s1600_e10_r2
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 8/10
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-s1600-r2-s9
+  lane: a40
+  kind: closed_loop
+  after: &id041
+  - A40-B1-cf1600-gate-extend
+  - A40-B1-refetch-obs_s1600-e10
+  - A40-prep2-observe_and_pickup
+  requires_pass: *id041
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10/export_e10.pt
+  env:
+    MWAM_TEXT_SOURCE: cache
+    MWAM_NOISE_SALT: r2
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): reading (2) extension, obs_s1600_e10 execute 8 with MWAM_NOISE_SALT=r2, seed-42 bank 1-100; shard 9 of 10'
+  label: obs_s1600_e10_r2
+  modes:
+  - 'on'
+  need_mib: 30000
+  online_args:
+  - --execute
+  - '8'
+  - --limit
+  - '100'
+  - --shard
+  - 9/10
+  output: closed_loop/b1
+  scenes:
+  - closed_loop/scenes_seed42_n100_observe_and_pickup
+  tasks:
+  - observe_and_pickup
+  timeout_h: 12
+- id: A40-B1-report
+  lane: a40cpu
+  kind: shell
+  after:
+  - A40-B1-cf1600-x8-s0
+  - A40-B1-cf1600-x8-s1
+  - A40-B1-cf1600-x8-s2
+  - A40-B1-cf1600-x8-s3
+  - A40-B1-cf1600-x8-s4
+  - A40-B1-cf1600-x8-s5
+  - A40-B1-cf1600-x8-s6
+  - A40-B1-cf1600-x8-s7
+  - A40-B1-cf1600-x8-s8
+  - A40-B1-cf1600-x8-s9
+  - A40-B1-cf1600-x16-a0
+  - A40-B1-cf1600-x16-a1
+  - A40-B1-cf1600-x16-a2
+  - A40-B1-cf1600-x16-a3
+  - A40-B1-cf1600-x16-a4
+  - A40-B1-cf1600-x16-b0
+  - A40-B1-cf1600-x16-b1
+  - A40-B1-cf1600-x16-b2
+  - A40-B1-cf1600-x16-b3
+  - A40-B1-cf1600-x16-b4
+  - A40-B1-cf1600-s0-x8-s0
+  - A40-B1-cf1600-s0-x8-s1
+  - A40-B1-cf1600-s0-x8-s2
+  - A40-B1-cf1600-s0-x8-s3
+  - A40-B1-cf1600-s0-x8-s4
+  - A40-B1-cf1600-s0-x8-s5
+  - A40-B1-cf1600-s0-x8-s6
+  - A40-B1-cf1600-s0-x8-s7
+  - A40-B1-cf1600-s0-x8-s8
+  - A40-B1-cf1600-s0-x8-s9
+  - A40-B1-cf1600-s0-x16-s0
+  - A40-B1-cf1600-s0-x16-s1
+  - A40-B1-cf1600-s0-x16-s2
+  - A40-B1-cf1600-s0-x16-s3
+  - A40-B1-cf1600-s0-x16-s4
+  - A40-B1-cf1600-s0-x16-s5
+  - A40-B1-cf1600-s0-x16-s6
+  - A40-B1-cf1600-s0-x16-s7
+  - A40-B1-cf1600-s0-x16-s8
+  - A40-B1-cf1600-s0-x16-s9
+  - A40-B1-cf1600-r2-s0
+  - A40-B1-cf1600-r2-s1
+  - A40-B1-cf1600-r2-s2
+  - A40-B1-cf1600-r2-s3
+  - A40-B1-cf1600-r2-s4
+  - A40-B1-cf1600-r2-s5
+  - A40-B1-cf1600-r2-s6
+  - A40-B1-cf1600-r2-s7
+  - A40-B1-cf1600-r2-s8
+  - A40-B1-cf1600-r2-s9
+  - A40-B1-s1600-r2-s0
+  - A40-B1-s1600-r2-s1
+  - A40-B1-s1600-r2-s2
+  - A40-B1-s1600-r2-s3
+  - A40-B1-s1600-r2-s4
+  - A40-B1-s1600-r2-s5
+  - A40-B1-s1600-r2-s6
+  - A40-B1-s1600-r2-s7
+  - A40-B1-s1600-r2-s8
+  - A40-B1-s1600-r2-s9
+  - A40-B1-cf1600-gate16
+  - A40-B1-cf1600-gate-below16
+  - A40-B1-cf1600-gate-extend
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): readings (1) and (2) -> outputs/fullft/FS1600_VERDICT.json'
+  command: cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/fs1600_verdict.py report
+  pass_if: m['rc'] == 0
