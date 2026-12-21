@@ -372,3 +372,5 @@ findsame-inventory | cpu | - | bash scripts/fullft/findsame_inventory.sh
 fs1555-gen-a | gpu | - | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); bash scripts/fullft/fs_cf_gen_5090.sh A
 fs1555-gen-b | gpu | - | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); bash scripts/fullft/fs_cf_gen_5090.sh B
 fs1555-build | gpu | test -f outputs/fullft/gen_cf1555/A/DONE && test -f outputs/fullft/gen_cf1555/B/DONE | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); bash scripts/fullft/fs_cf1555_build_5090.sh
+# 12-21 17:3x (Opus; Fable v35 A1 = E-24 / H-04): the decision-count table; definitions committed in the script before this runs
+decision-count | cpu | - | PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/decision_count.py
