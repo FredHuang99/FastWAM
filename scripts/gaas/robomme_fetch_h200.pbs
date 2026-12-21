@@ -28,7 +28,7 @@ HFPY=${HFPY:-$W/envs/hf-tools/bin/python}
 MARGIN_GB=${MARGIN_GB:-200}
 IDLE_MIN=${IDLE_MIN:-120}
 AGAIN_H=${AGAIN_H:-3}
-END=${END:-2026-12-21 22:00}
+END=${END:-2026-12-22 03:00}     # 12-21: was 12-21 22:00; X ends ~12-22 03:40, † takes the 4 GPUs after it
 NOFF=${NOFF:-16}
 NGEN=${NGEN:-14}
 mkdir -p $W/logs $P/.stage $R/outputs/fullft
@@ -36,6 +36,9 @@ LOG=$W/logs/ROBOMME16_FETCH_$(date +%Y%m%d_%H%M).txt
 exec > >(tee -a "$LOG") 2>&1
 say() { echo "[rmfetch] $(TZ=Asia/Shanghai date '+%F %T') $*"; }
 cd $R
+# 12-21: pull (so housekeeping and its keep list are current) and housekeep before anything else
+git -c safe.directory='*' pull -q --ff-only origin memory2 > /dev/null 2>&1 || say "git pull skipped"
+[ -f scripts/gaas/housekeeping_h200.sh ] && R=$R bash scripts/gaas/housekeeping_h200.sh 2>&1 | tail -n 12
 say "host $(hostname); job ${PBS_JOBID:-none}; code $(git -c safe.directory='*' log --oneline -1 | cut -c1-50); into $P; home $(df -h $HOME | tail -n 1 | awk '{print $4}') free"
 ENDS=${ENDS:-$(TZ=Asia/Shanghai date -d "$END" +%s)}
 free_gb() { df -BG --output=avail $HOME | tail -n 1 | tr -dc 0-9; }
@@ -76,6 +79,9 @@ while :; do
       fi
     fi
     need=$(relay_size_gb $n); fr=$(free_gb)
+    if [ $(( fr - need )) -lt $MARGIN_GB ]; then
+      R=$R bash scripts/gaas/housekeeping_h200.sh 2>&1 | tail -n 6; fr=$(free_gb)       # 12-21: housekeep, look again
+    fi
     if [ $(( fr - need )) -lt $MARGIN_GB ]; then say "$n: $need GB, home $fr GB free, would leave < $MARGIN_GB GB: later"; continue; fi
     say "$n: fetching $need GB (home $fr GB free)"
     if [ "$n" = "$base" ]; then

@@ -240,6 +240,8 @@ step "run $RUN; host $(hostname); job ${PBS_JOBID:-none}; cores $(nproc); CUDA_V
 nvidia-smi -L
 cd $R
 git pull -q --ff-only origin memory2 || step "git pull skipped (another job pulling?)"
+# 12-21: housekeeping (finished, fully relayed runs lose resume.pt / export_final.pt / relayed exports; keep_h200.txt)
+[ -f scripts/gaas/housekeeping_h200.sh ] && R=$PWD bash scripts/gaas/housekeeping_h200.sh 2>&1 | tail -n 12
 step "code $(git log --oneline -1 | cut -c1-70)"
 echo "${PBS_JOBID:-none}" > $F/$RUN/GAAS_JOB
 [ -f $F/$RUN/SUMMARY.json ] && { step "$RUN has finished already: nothing to do"; exit 0; }
