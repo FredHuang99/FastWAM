@@ -1,0 +1,6 @@
+# 12-22 00:1x (Opus; user 00:06 "以后把这种事情都搞成自动化"): runs of scripts/gaas/gaas_queue.txt that are submitted
+# automatically on the new H200 by scripts/gaas/next_jobs.sh (from compute nodes: the start / end of every gaas_run.pbs
+# job, the fetch job, the keeper job). "run | gpus | condition" (condition: a shell test in the repo root; "-" = none).
+# A run is submitted once (outputs/fullft/<run>/SUBMITTED); its gaas_queue.txt line still holds its settings and its
+# own readiness condition (checked again inside the job).
+robomme16_dagger | 4 | test -f scripts/gaas/GO_robomme16_dagger && test -s outputs/fullft/robomme16_y0/export_e60000.pt

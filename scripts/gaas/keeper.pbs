@@ -1,0 +1,14 @@
+#!/bin/bash
+# 12-22 00:1x (Opus; user 00:06 "以后把这种事情都搞成自动化"): a short job that only runs scripts/gaas/next_jobs.sh
+# (submits the runs of scripts/gaas/autosubmit.txt whose condition now holds; queues the next keeper while some still
+# wait and nothing else of ours will look). Submitted by next_jobs.sh itself (qsub -a <time>), never by hand needed.
+#PBS -N mwam_keep
+#PBS -P gs_ccds_tianwei.zhang
+#PBS -q gpu_as
+#PBS -l select=1:ncpus=2:ngpus=1:mem=16gb
+#PBS -l walltime=00:20:00
+#PBS -j oe
+W=$HOME/mwam; R=$W/FastWAM-memory2
+(cd $R && git -c safe.directory='*' pull -q --ff-only origin memory2) > /dev/null 2>&1
+rm -f $R/outputs/fullft/KEEPER_JOB
+KEEP=1 bash $R/scripts/gaas/next_jobs.sh

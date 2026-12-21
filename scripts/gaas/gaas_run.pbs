@@ -239,6 +239,13 @@ LOG=$W/logs/RUN_${RUN}_$(date +%Y%m%d_%H%M).txt
 exec > >(tee -a "$LOG") 2>&1
 step() { echo "[run] $(date '+%F %T') $*"; }
 fail() { echo "[run] $(date '+%F %T') FAILED: $*"; { echo "$(date '+%F %T') job ${PBS_JOBID:-none}: $*"; } >> $F/$RUN/GAAS_FAILED; exit 1; }
+# 12-22 00:1x (Opus; user 00:06 "以后把这种事情都搞成自动化"): every job looks for runs of scripts/gaas/autosubmit.txt to
+# submit (next_jobs.sh) at its start and, whatever happens (finished, failed, resubmitted at the walltime), at its end.
+NEXT_HOOK='[ -f $R/scripts/gaas/next_jobs.sh ] && EXCLUDE=$RUN bash $R/scripts/gaas/next_jobs.sh > /dev/null 2>&1'
+if [ "${MWAM_NEXT_START:-0}" != 1 ] && [ -f $R/scripts/gaas/next_jobs.sh ]; then
+  export MWAM_NEXT_START=1; bash $R/scripts/gaas/next_jobs.sh > /dev/null 2>&1
+fi
+trap "$NEXT_HOOK" EXIT
 step "run $RUN; host $(hostname); job ${PBS_JOBID:-none}; cores $(nproc); CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-unset}"
 nvidia-smi -L
 cd $R
@@ -310,7 +317,7 @@ unset APPTAINER_HOME SINGULARITY_HOME          # the module's APPTAINER_HOME wou
 step "1 container, environment, unit tests"
 SBXDIR=/tmp/mwam_sbx_${PBS_JOBID:-$$}
 SBX=$SBXDIR
-trap 'rm -rf "$SBXDIR"' EXIT                    # the job's own unpacked image on the node's local disk (never the SIF)
+trap 'rm -rf "$SBXDIR"; '"$NEXT_HOOK" EXIT     # the job's own unpacked image on the node's local disk (never the SIF); 12-22: + next_jobs.sh
 # 11-21 (plan v18): every job started after 11-21 01:49 failed here with the error thrown away. Now: the node's free
 # space and the build's own error go to the log; if the sandbox cannot be built, run the SIF directly (no unpack).
 step "node $(hostname): /tmp $(df -h /tmp 2>/dev/null | tail -n 1 | awk '{print $4}') free; home $(df -h $HOME 2>/dev/null | tail -n 1 | awk '{print $4}') free"
