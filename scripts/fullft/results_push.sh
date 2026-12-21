@@ -69,6 +69,19 @@ common() {      # every machine
     tail -n 30 "$f" | tail -c 20000 > $S/logs/QUEUE_$run.tail
   done
   ls -l --time-style='+%m-%d %H:%M' $OUT/exports/*/export_e*.pt 2>/dev/null | awk '{print $6, $7, $5, $8}' | tail -n 200 > $S/report/EXPORTS.txt
+  # 12-21 (writer's part 17 section 3; read only): for the finished runs named in push_run_summaries.txt, wherever they
+  # are, copy SUMMARY.json, the eval lines of metrics.jsonl, the config line of the first train log and the file list
+  local rn rd
+  [ -f $R/scripts/fullft/push_run_summaries.txt ] && while read -r rn _; do
+    case "$rn" in ''|\#*) continue;; esac
+    rd=$OUT/$rn; [ -d $rd ] || continue
+    mkdir -p $S/fullft/runs/$rn
+    cp -p $rd/SUMMARY.json $S/fullft/runs/$rn/ 2>/dev/null
+    [ -f $rd/metrics.jsonl ] && grep -a '"eval"' $rd/metrics.jsonl | tail -n 80 > $S/fullft/runs/$rn/eval_lines.jsonl
+    f=$(ls -tr $rd/logs/train_*.txt 2>/dev/null | head -n 1)
+    [ -n "$f" ] && grep -a -m 1 "config:" "$f" | cut -c1-12000 > $S/fullft/runs/$rn/config_line.txt
+    ls -l --time-style='+%F %T' $rd > $S/fullft/runs/$rn/ls.txt 2>/dev/null
+  done < $R/scripts/fullft/push_run_summaries.txt
   # health: one line per check; "BAD" marks what needs a look
   {
     echo "machine $MACHINE host $(hostname) at $(TZ=Asia/Shanghai date '+%F %T')"
