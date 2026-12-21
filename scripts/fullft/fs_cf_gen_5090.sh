@@ -13,6 +13,9 @@
 # card 30's; fs_cf1555_build_5090.sh checks this on the final lists.
 #   q5090.txt: fs1555-gen-a | gpu | - | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); bash scripts/fullft/fs_cf_gen_5090.sh A
 # Resumable (batches already generated for all 5 targets are skipped). Rests 5 min between batches (user 12-03 19:32).
+# 12-21 22:5x (user 22:42: one card at a time, alternating, rest now and then): each `online gen` call (one target,
+# 60 seeds) runs on the next card in turn (duty_5090.sh), both cards rest DUTY_GAP (60 s) between calls and REST (5 min)
+# between batches. DUTY=0 -> the old way (all calls on the card q5090 gave, $GPU).
 # Own log: outputs/fullft/FS1555_GEN_<part>_<time>.txt ; generator logs outputs/fullft/gen_cf1555/<part>/t<K>.log
 set -u
 PART=${1:?part A or B}
@@ -27,6 +30,7 @@ trap 'rc=$?; echo "[fs1555-$PART] $(date "+%F %T") finished, exit code $rc; log 
 cd $R
 export PYTHONPATH=$R/src PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True MWAM_OIDN_LIB=/opt/oidn-2.0.1-sass120/lib
 PY=/opt/mwam/bin/python
+. $R/scripts/fullft/duty_5090.sh
 T=observe_and_pickup
 GPU=${GPU:-0}
 TOTAL=311; BATCH=60; REST=300
@@ -88,8 +92,10 @@ while :; do
   say "batch $N: seeds $B0-$((B0 + BATCH - 1)) x 5 targets (complete groups so far $have of $NEED)"
   for K in 0 1 2 3 4; do
     mkdir -p $B/t$K
-    CUDA_VISIBLE_DEVICES=$GPU $PY -m fastwam.memory_v2.online gen --tasks $T --output $B/t$K --gen-seeds $SEEDS --gen-target $K >> $B/t$K.log 2>&1
-    say "  target $K exit $?"
+    [ $K -gt 0 ] && duty_rest
+    C=$(duty_turn)
+    CUDA_VISIBLE_DEVICES=$C $PY -m fastwam.memory_v2.online gen --tasks $T --output $B/t$K --gen-seeds $SEEDS --gen-target $K >> $B/t$K.log 2>&1
+    say "  target $K exit $? (card $(duty_card $C))"
   done
   N=$((N + 1))
   sleep $REST

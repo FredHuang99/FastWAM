@@ -18,6 +18,9 @@
 #   task that ran longer than 3 h (outputs/fullft/q5090/gpu<N>.rest_until; rm it to end a rest early).
 #   12-03 19:34 (user 19:32: "运行一段时间，休息休息，散散热"): REST_MIN 20 -> 30, LONG_REST_MIN 45 -> 60 after a task
 #   longer than 2 h (was 3 h); the generator (task_gen_5090.sh) also rests between chunks of scenes.
+#   12-21 22:5x (user 22:42 after the 22:34 reboot: "让它一直只跑单卡，然后轮转运作，跑一会儿休息一下"): ONE_CARD (below) keeps
+#   our GPU work on one card at a time; GPU scripts that source duty_5090.sh also alternate the card from step to
+#   step and rest between steps (B1: fs_cf_gen_5090.sh, fs_cf1555_build_5090.sh).
 #   docker exec mwam5090 bash /workspace/FastWAM-memory2/scripts/fullft/q5090.sh start | status | stop
 # Own log: outputs/fullft/Q5090.log ; state outputs/fullft/Q5090_STATE.txt (rewritten every round)
 set -u

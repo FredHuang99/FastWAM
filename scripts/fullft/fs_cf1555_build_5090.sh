@@ -21,6 +21,7 @@ cd $R
 export PYTHONPATH=$R/src PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True MWAM_OIDN_LIB=/opt/oidn-2.0.1-sass120/lib
 PY=/opt/mwam/bin/python
 HFPY=/opt/hf-tools/bin/python
+. $R/scripts/fullft/duty_5090.sh   # 12-21 22:5x (user 22:42): one card at a time, alternating, with rests
 T=observe_and_pickup
 GPU=${GPU:-0}
 TRAIN_NAME=dense_${T}_cf1555_v1; PROBE_NAME=dense_${T}_cf10probe2_v1
@@ -103,8 +104,9 @@ done
 RS=$(cat $OFF/seed.txt | tr -s ' \n' ' ' | xargs -n1 | head -n 3 | tr '\n' ' ')
 if [ ! -f $G/render/demo_clean/$T/aloha_agilex/data/episode_0000002.hdf5 ]; then
   mkdir -p $G/render
-  CUDA_VISIBLE_DEVICES=$GPU $PY -m fastwam.memory_v2.online gen --tasks $T --output $G/render --gen-seeds $RS >> $G/render.log 2>&1
-  say "render seeds $RS: gen exit $?"
+  C=$(duty_turn)
+  CUDA_VISIBLE_DEVICES=$C $PY -m fastwam.memory_v2.online gen --tasks $T --output $G/render --gen-seeds $RS >> $G/render.log 2>&1
+  say "render seeds $RS: gen exit $? (card $(duty_card $C))"; duty_rest
 fi
 $PY scripts/fullft/gen_check.py --gen $G/render/demo_clean/$T/aloha_agilex/data --official $OFF/data --n 3 \
   --gate background --out $G/GEN_CHECK_RENDER.json; say "card 8's render gate (background): exit $?"
@@ -122,8 +124,9 @@ build() {   # name, links file
     ln -s $h $L/data/gen_cf_${s}_t$k.hdf5; [ -f "$j" ] && cp $j $L/instruction/gen_cf_${s}_t$k.json
   done < $2
   say "$name: $(ls $L/data | wc -l) episodes -> build_dense (val 0)"
-  CUDA_VISIBLE_DEVICES=$GPU $PY scripts/memory_v2/press/build_dense.py build --task $T --raw $L/data --out $P/$name --val 0 \
-    > $G/build_$name.log 2>&1; say "build exit $? ($(tail -n 1 $G/build_$name.log | cut -c1-160))"
+  # resumes per episode (COMPLETE.json), so it runs in turns of DUTY_WORK s on alternating cards with DUTY_REST between
+  duty_run build_$name $PY scripts/memory_v2/press/build_dense.py build --task $T --raw $L/data --out $P/$name --val 0 \
+    >> $G/build_$name.log 2>&1; say "build exit $? ($(grep -c 'turn .* on card' $G/build_$name.log) turn(s); $(tail -n 1 $G/build_$name.log | cut -c1-160))"
   [ -f $P/$name/CACHE.json ] || { say "$name: no CACHE.json"; return 1; }
 }
 relay() {
