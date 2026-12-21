@@ -48227,6 +48227,1432 @@ tasks:
 # resident client); MAIN = PickXtimes x {pause, fidget} x {visible, hidden} x {default, r2}; then the verdict, the
 # pre-set r3 extension where due, BinFill described (default noise).
 
+
+# ======================================================================================================================
+# 12-22 03:xx (Opus): digests of the H-24 test rows (rows, frame0 fingerprints, record lengths) for the snapshot -- the
+# paired bootstrap of H-24 reads them; one task per (row, seed), after its 16 tasks.
+
+- id: A40-H24-digest-robomme16_y0-e60000-s7
+  lane: a40cpu
+  kind: shell
+  after: [A40-H24-robomme16_y0-e60000-BinFill-test-s7, A40-H24-robomme16_y0-e60000-PickXtimes-test-s7, A40-H24-robomme16_y0-e60000-SwingXtimes-test-s7, A40-H24-robomme16_y0-e60000-StopCube-test-s7, A40-H24-robomme16_y0-e60000-VideoUnmask-test-s7, A40-H24-robomme16_y0-e60000-VideoUnmaskSwap-test-s7, A40-H24-robomme16_y0-e60000-ButtonUnmask-test-s7, A40-H24-robomme16_y0-e60000-ButtonUnmaskSwap-test-s7, A40-H24-robomme16_y0-e60000-PickHighlight-test-s7, A40-H24-robomme16_y0-e60000-VideoRepick-test-s7, A40-H24-robomme16_y0-e60000-VideoPlaceButton-test-s7, A40-H24-robomme16_y0-e60000-VideoPlaceOrder-test-s7, A40-H24-robomme16_y0-e60000-MoveCube-test-s7, A40-H24-robomme16_y0-e60000-InsertPeg-test-s7, A40-H24-robomme16_y0-e60000-PatternLock-test-s7, A40-H24-robomme16_y0-e60000-RouteStick-test-s7]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "digests of the H-24 test row robomme16_y0 e60000, inference seed 7, 16 tasks (for the snapshot; the paired bootstrap reads them)"
+  command: "cd /workspace/FastWAM-memory2 && for t in BinFill PickXtimes SwingXtimes StopCube VideoUnmask VideoUnmaskSwap ButtonUnmask ButtonUnmaskSwap PickHighlight VideoRepick VideoPlaceButton VideoPlaceOrder MoveCube InsertPeg PatternLock RouteStick; do L=robomme16_y0_e60000_${t}_test_s7; python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/$L outputs/fullft/ROBOMME_D_$L.json || exit 1; done"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-digest-robomme16_y0-e60000-s42
+  lane: a40cpu
+  kind: shell
+  after: [A40-H24-robomme16_y0-e60000-BinFill-test-s42, A40-H24-robomme16_y0-e60000-PickXtimes-test-s42, A40-H24-robomme16_y0-e60000-SwingXtimes-test-s42, A40-H24-robomme16_y0-e60000-StopCube-test-s42, A40-H24-robomme16_y0-e60000-VideoUnmask-test-s42, A40-H24-robomme16_y0-e60000-VideoUnmaskSwap-test-s42, A40-H24-robomme16_y0-e60000-ButtonUnmask-test-s42, A40-H24-robomme16_y0-e60000-ButtonUnmaskSwap-test-s42, A40-H24-robomme16_y0-e60000-PickHighlight-test-s42, A40-H24-robomme16_y0-e60000-VideoRepick-test-s42, A40-H24-robomme16_y0-e60000-VideoPlaceButton-test-s42, A40-H24-robomme16_y0-e60000-VideoPlaceOrder-test-s42, A40-H24-robomme16_y0-e60000-MoveCube-test-s42, A40-H24-robomme16_y0-e60000-InsertPeg-test-s42, A40-H24-robomme16_y0-e60000-PatternLock-test-s42, A40-H24-robomme16_y0-e60000-RouteStick-test-s42]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "digests of the H-24 test row robomme16_y0 e60000, inference seed 42, 16 tasks (for the snapshot; the paired bootstrap reads them)"
+  command: "cd /workspace/FastWAM-memory2 && for t in BinFill PickXtimes SwingXtimes StopCube VideoUnmask VideoUnmaskSwap ButtonUnmask ButtonUnmaskSwap PickHighlight VideoRepick VideoPlaceButton VideoPlaceOrder MoveCube InsertPeg PatternLock RouteStick; do L=robomme16_y0_e60000_${t}_test_s42; python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/$L outputs/fullft/ROBOMME_D_$L.json || exit 1; done"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-digest-robomme16_y0-e60000-s0
+  lane: a40cpu
+  kind: shell
+  after: [A40-H24-robomme16_y0-e60000-BinFill-test-s0, A40-H24-robomme16_y0-e60000-PickXtimes-test-s0, A40-H24-robomme16_y0-e60000-SwingXtimes-test-s0, A40-H24-robomme16_y0-e60000-StopCube-test-s0, A40-H24-robomme16_y0-e60000-VideoUnmask-test-s0, A40-H24-robomme16_y0-e60000-VideoUnmaskSwap-test-s0, A40-H24-robomme16_y0-e60000-ButtonUnmask-test-s0, A40-H24-robomme16_y0-e60000-ButtonUnmaskSwap-test-s0, A40-H24-robomme16_y0-e60000-PickHighlight-test-s0, A40-H24-robomme16_y0-e60000-VideoRepick-test-s0, A40-H24-robomme16_y0-e60000-VideoPlaceButton-test-s0, A40-H24-robomme16_y0-e60000-VideoPlaceOrder-test-s0, A40-H24-robomme16_y0-e60000-MoveCube-test-s0, A40-H24-robomme16_y0-e60000-InsertPeg-test-s0, A40-H24-robomme16_y0-e60000-PatternLock-test-s0, A40-H24-robomme16_y0-e60000-RouteStick-test-s0]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "digests of the H-24 test row robomme16_y0 e60000, inference seed 0, 16 tasks (for the snapshot; the paired bootstrap reads them)"
+  command: "cd /workspace/FastWAM-memory2 && for t in BinFill PickXtimes SwingXtimes StopCube VideoUnmask VideoUnmaskSwap ButtonUnmask ButtonUnmaskSwap PickHighlight VideoRepick VideoPlaceButton VideoPlaceOrder MoveCube InsertPeg PatternLock RouteStick; do L=robomme16_y0_e60000_${t}_test_s0; python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/$L outputs/fullft/ROBOMME_D_$L.json || exit 1; done"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-digest-robomme16_x-e60000-s7
+  lane: a40cpu
+  kind: shell
+  after: [A40-H24-robomme16_x-e60000-BinFill-test-s7, A40-H24-robomme16_x-e60000-PickXtimes-test-s7, A40-H24-robomme16_x-e60000-SwingXtimes-test-s7, A40-H24-robomme16_x-e60000-StopCube-test-s7, A40-H24-robomme16_x-e60000-VideoUnmask-test-s7, A40-H24-robomme16_x-e60000-VideoUnmaskSwap-test-s7, A40-H24-robomme16_x-e60000-ButtonUnmask-test-s7, A40-H24-robomme16_x-e60000-ButtonUnmaskSwap-test-s7, A40-H24-robomme16_x-e60000-PickHighlight-test-s7, A40-H24-robomme16_x-e60000-VideoRepick-test-s7, A40-H24-robomme16_x-e60000-VideoPlaceButton-test-s7, A40-H24-robomme16_x-e60000-VideoPlaceOrder-test-s7, A40-H24-robomme16_x-e60000-MoveCube-test-s7, A40-H24-robomme16_x-e60000-InsertPeg-test-s7, A40-H24-robomme16_x-e60000-PatternLock-test-s7, A40-H24-robomme16_x-e60000-RouteStick-test-s7]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "digests of the H-24 test row robomme16_x e60000, inference seed 7, 16 tasks (for the snapshot; the paired bootstrap reads them)"
+  command: "cd /workspace/FastWAM-memory2 && for t in BinFill PickXtimes SwingXtimes StopCube VideoUnmask VideoUnmaskSwap ButtonUnmask ButtonUnmaskSwap PickHighlight VideoRepick VideoPlaceButton VideoPlaceOrder MoveCube InsertPeg PatternLock RouteStick; do L=robomme16_x_e60000_${t}_test_s7; python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/$L outputs/fullft/ROBOMME_D_$L.json || exit 1; done"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-digest-robomme16_x-e60000-s42
+  lane: a40cpu
+  kind: shell
+  after: [A40-H24-robomme16_x-e60000-BinFill-test-s42, A40-H24-robomme16_x-e60000-PickXtimes-test-s42, A40-H24-robomme16_x-e60000-SwingXtimes-test-s42, A40-H24-robomme16_x-e60000-StopCube-test-s42, A40-H24-robomme16_x-e60000-VideoUnmask-test-s42, A40-H24-robomme16_x-e60000-VideoUnmaskSwap-test-s42, A40-H24-robomme16_x-e60000-ButtonUnmask-test-s42, A40-H24-robomme16_x-e60000-ButtonUnmaskSwap-test-s42, A40-H24-robomme16_x-e60000-PickHighlight-test-s42, A40-H24-robomme16_x-e60000-VideoRepick-test-s42, A40-H24-robomme16_x-e60000-VideoPlaceButton-test-s42, A40-H24-robomme16_x-e60000-VideoPlaceOrder-test-s42, A40-H24-robomme16_x-e60000-MoveCube-test-s42, A40-H24-robomme16_x-e60000-InsertPeg-test-s42, A40-H24-robomme16_x-e60000-PatternLock-test-s42, A40-H24-robomme16_x-e60000-RouteStick-test-s42]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "digests of the H-24 test row robomme16_x e60000, inference seed 42, 16 tasks (for the snapshot; the paired bootstrap reads them)"
+  command: "cd /workspace/FastWAM-memory2 && for t in BinFill PickXtimes SwingXtimes StopCube VideoUnmask VideoUnmaskSwap ButtonUnmask ButtonUnmaskSwap PickHighlight VideoRepick VideoPlaceButton VideoPlaceOrder MoveCube InsertPeg PatternLock RouteStick; do L=robomme16_x_e60000_${t}_test_s42; python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/$L outputs/fullft/ROBOMME_D_$L.json || exit 1; done"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-digest-robomme16_x-e60000-s0
+  lane: a40cpu
+  kind: shell
+  after: [A40-H24-robomme16_x-e60000-BinFill-test-s0, A40-H24-robomme16_x-e60000-PickXtimes-test-s0, A40-H24-robomme16_x-e60000-SwingXtimes-test-s0, A40-H24-robomme16_x-e60000-StopCube-test-s0, A40-H24-robomme16_x-e60000-VideoUnmask-test-s0, A40-H24-robomme16_x-e60000-VideoUnmaskSwap-test-s0, A40-H24-robomme16_x-e60000-ButtonUnmask-test-s0, A40-H24-robomme16_x-e60000-ButtonUnmaskSwap-test-s0, A40-H24-robomme16_x-e60000-PickHighlight-test-s0, A40-H24-robomme16_x-e60000-VideoRepick-test-s0, A40-H24-robomme16_x-e60000-VideoPlaceButton-test-s0, A40-H24-robomme16_x-e60000-VideoPlaceOrder-test-s0, A40-H24-robomme16_x-e60000-MoveCube-test-s0, A40-H24-robomme16_x-e60000-InsertPeg-test-s0, A40-H24-robomme16_x-e60000-PatternLock-test-s0, A40-H24-robomme16_x-e60000-RouteStick-test-s0]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "digests of the H-24 test row robomme16_x e60000, inference seed 0, 16 tasks (for the snapshot; the paired bootstrap reads them)"
+  command: "cd /workspace/FastWAM-memory2 && for t in BinFill PickXtimes SwingXtimes StopCube VideoUnmask VideoUnmaskSwap ButtonUnmask ButtonUnmaskSwap PickHighlight VideoRepick VideoPlaceButton VideoPlaceOrder MoveCube InsertPeg PatternLock RouteStick; do L=robomme16_x_e60000_${t}_test_s0; python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/$L outputs/fullft/ROBOMME_D_$L.json || exit 1; done"
+  pass_if: "m['rc'] == 0"
+
+# ======================================================================================================================
+# 12-22 03:xx (Opus; H-33 / H-24, written before † has any number; † starts ~12-22 04:00 on the new H200, job 131577):
+# its 4 epoch exports (e1..e4) are fetched one after the other from the relay (export_fetch.sh waits for each), each is
+# evaluated on the 16-task VALIDATION set (50 episodes, inference seed 7, the lite root, default settings) on the A40;
+# scripts/robomme/h33_select.py chooses the epoch (best validation mean; tie -> earlier; complete epochs only) and
+# writes outputs/fullft/H33_DAGGER_CHOSEN.json; the chosen export then runs the TEST set with seeds 7 / 42 / 0 (H-24),
+# all on the A40 (the 8-GPU 5090 failed acceptance 3(c)). The H-29 probes and the four sensitivity items come later
+# on the chosen epoch (their cards are not written yet). Validation numbers are described only.
+
+- id: A40-fetch-robomme16_dagger-e1
+  lane: a40cpu
+  kind: shell
+  after: []
+  need_mib: 0
+  timeout_h: 240
+  hypothesis: "fetch robomme16_dagger export_e1 (†, end of epoch 1) from the relay; sha256 checked; waits until it is there"
+  command: "RUN=robomme16_dagger TAG=e1 bash /workspace/FastWAM-memory2/scripts/fullft/export_fetch.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-fetch-robomme16_dagger-e2
+  lane: a40cpu
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e1]
+  need_mib: 0
+  timeout_h: 240
+  hypothesis: "fetch robomme16_dagger export_e2 (†, end of epoch 2) from the relay; sha256 checked; waits until it is there"
+  command: "RUN=robomme16_dagger TAG=e2 bash /workspace/FastWAM-memory2/scripts/fullft/export_fetch.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-fetch-robomme16_dagger-e3
+  lane: a40cpu
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e2]
+  need_mib: 0
+  timeout_h: 240
+  hypothesis: "fetch robomme16_dagger export_e3 (†, end of epoch 3) from the relay; sha256 checked; waits until it is there"
+  command: "RUN=robomme16_dagger TAG=e3 bash /workspace/FastWAM-memory2/scripts/fullft/export_fetch.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-fetch-robomme16_dagger-e4
+  lane: a40cpu
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e3]
+  need_mib: 0
+  timeout_h: 240
+  hypothesis: "fetch robomme16_dagger export_e4 (†, end of epoch 4) from the relay; sha256 checked; waits until it is there"
+  command: "RUN=robomme16_dagger TAG=e4 bash /workspace/FastWAM-memory2/scripts/fullft/export_fetch.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e1-BinFill-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e1, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e1, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 1 on BinFill, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e1 TASK=BinFill DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e1_BinFill_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e1-PickXtimes-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e1, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e1, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 1 on PickXtimes, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e1 TASK=PickXtimes DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e1_PickXtimes_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e1-SwingXtimes-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e1, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e1, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 1 on SwingXtimes, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e1 TASK=SwingXtimes DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e1_SwingXtimes_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e1-StopCube-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e1, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e1, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 1 on StopCube, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e1 TASK=StopCube DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e1_StopCube_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e1-VideoUnmask-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e1, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e1, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 1 on VideoUnmask, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e1 TASK=VideoUnmask DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e1_VideoUnmask_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e1-VideoUnmaskSwap-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e1, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e1, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 1 on VideoUnmaskSwap, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e1 TASK=VideoUnmaskSwap DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e1_VideoUnmaskSwap_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e1-ButtonUnmask-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e1, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e1, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 1 on ButtonUnmask, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e1 TASK=ButtonUnmask DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e1_ButtonUnmask_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e1-ButtonUnmaskSwap-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e1, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e1, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 1 on ButtonUnmaskSwap, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e1 TASK=ButtonUnmaskSwap DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e1_ButtonUnmaskSwap_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e1-PickHighlight-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e1, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e1, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 1 on PickHighlight, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e1 TASK=PickHighlight DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e1_PickHighlight_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e1-VideoRepick-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e1, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e1, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 1 on VideoRepick, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e1 TASK=VideoRepick DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e1_VideoRepick_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e1-VideoPlaceButton-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e1, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e1, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 1 on VideoPlaceButton, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e1 TASK=VideoPlaceButton DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e1_VideoPlaceButton_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e1-VideoPlaceOrder-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e1, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e1, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 1 on VideoPlaceOrder, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e1 TASK=VideoPlaceOrder DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e1_VideoPlaceOrder_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e1-MoveCube-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e1, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e1, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 1 on MoveCube, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e1 TASK=MoveCube DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e1_MoveCube_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e1-InsertPeg-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e1, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e1, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 1 on InsertPeg, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e1 TASK=InsertPeg DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e1_InsertPeg_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e1-PatternLock-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e1, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e1, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 1 on PatternLock, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e1 TASK=PatternLock DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e1_PatternLock_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e1-RouteStick-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e1, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e1, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 1 on RouteStick, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e1 TASK=RouteStick DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e1_RouteStick_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-digest-robomme16_dagger-e1
+  lane: a40cpu
+  kind: shell
+  after: [A40-H33-robomme16_dagger-e1-BinFill-val-s7, A40-H33-robomme16_dagger-e1-PickXtimes-val-s7, A40-H33-robomme16_dagger-e1-SwingXtimes-val-s7, A40-H33-robomme16_dagger-e1-StopCube-val-s7, A40-H33-robomme16_dagger-e1-VideoUnmask-val-s7, A40-H33-robomme16_dagger-e1-VideoUnmaskSwap-val-s7, A40-H33-robomme16_dagger-e1-ButtonUnmask-val-s7, A40-H33-robomme16_dagger-e1-ButtonUnmaskSwap-val-s7, A40-H33-robomme16_dagger-e1-PickHighlight-val-s7, A40-H33-robomme16_dagger-e1-VideoRepick-val-s7, A40-H33-robomme16_dagger-e1-VideoPlaceButton-val-s7, A40-H33-robomme16_dagger-e1-VideoPlaceOrder-val-s7, A40-H33-robomme16_dagger-e1-MoveCube-val-s7, A40-H33-robomme16_dagger-e1-InsertPeg-val-s7, A40-H33-robomme16_dagger-e1-PatternLock-val-s7, A40-H33-robomme16_dagger-e1-RouteStick-val-s7]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "digests of † epoch 1 on the 16-task validation set, seed 7 (h33_select.py reads them)"
+  command: "cd /workspace/FastWAM-memory2 && for t in BinFill PickXtimes SwingXtimes StopCube VideoUnmask VideoUnmaskSwap ButtonUnmask ButtonUnmaskSwap PickHighlight VideoRepick VideoPlaceButton VideoPlaceOrder MoveCube InsertPeg PatternLock RouteStick; do L=robomme16_dagger_e1_${t}_val_s7; python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/$L outputs/fullft/ROBOMME_D_$L.json || exit 1; done"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e2-BinFill-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e2, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e2, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 2 on BinFill, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e2 TASK=BinFill DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e2_BinFill_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e2-PickXtimes-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e2, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e2, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 2 on PickXtimes, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e2 TASK=PickXtimes DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e2_PickXtimes_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e2-SwingXtimes-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e2, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e2, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 2 on SwingXtimes, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e2 TASK=SwingXtimes DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e2_SwingXtimes_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e2-StopCube-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e2, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e2, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 2 on StopCube, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e2 TASK=StopCube DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e2_StopCube_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e2-VideoUnmask-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e2, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e2, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 2 on VideoUnmask, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e2 TASK=VideoUnmask DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e2_VideoUnmask_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e2-VideoUnmaskSwap-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e2, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e2, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 2 on VideoUnmaskSwap, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e2 TASK=VideoUnmaskSwap DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e2_VideoUnmaskSwap_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e2-ButtonUnmask-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e2, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e2, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 2 on ButtonUnmask, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e2 TASK=ButtonUnmask DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e2_ButtonUnmask_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e2-ButtonUnmaskSwap-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e2, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e2, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 2 on ButtonUnmaskSwap, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e2 TASK=ButtonUnmaskSwap DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e2_ButtonUnmaskSwap_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e2-PickHighlight-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e2, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e2, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 2 on PickHighlight, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e2 TASK=PickHighlight DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e2_PickHighlight_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e2-VideoRepick-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e2, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e2, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 2 on VideoRepick, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e2 TASK=VideoRepick DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e2_VideoRepick_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e2-VideoPlaceButton-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e2, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e2, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 2 on VideoPlaceButton, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e2 TASK=VideoPlaceButton DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e2_VideoPlaceButton_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e2-VideoPlaceOrder-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e2, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e2, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 2 on VideoPlaceOrder, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e2 TASK=VideoPlaceOrder DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e2_VideoPlaceOrder_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e2-MoveCube-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e2, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e2, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 2 on MoveCube, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e2 TASK=MoveCube DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e2_MoveCube_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e2-InsertPeg-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e2, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e2, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 2 on InsertPeg, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e2 TASK=InsertPeg DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e2_InsertPeg_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e2-PatternLock-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e2, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e2, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 2 on PatternLock, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e2 TASK=PatternLock DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e2_PatternLock_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e2-RouteStick-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e2, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e2, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 2 on RouteStick, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e2 TASK=RouteStick DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e2_RouteStick_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-digest-robomme16_dagger-e2
+  lane: a40cpu
+  kind: shell
+  after: [A40-H33-robomme16_dagger-e2-BinFill-val-s7, A40-H33-robomme16_dagger-e2-PickXtimes-val-s7, A40-H33-robomme16_dagger-e2-SwingXtimes-val-s7, A40-H33-robomme16_dagger-e2-StopCube-val-s7, A40-H33-robomme16_dagger-e2-VideoUnmask-val-s7, A40-H33-robomme16_dagger-e2-VideoUnmaskSwap-val-s7, A40-H33-robomme16_dagger-e2-ButtonUnmask-val-s7, A40-H33-robomme16_dagger-e2-ButtonUnmaskSwap-val-s7, A40-H33-robomme16_dagger-e2-PickHighlight-val-s7, A40-H33-robomme16_dagger-e2-VideoRepick-val-s7, A40-H33-robomme16_dagger-e2-VideoPlaceButton-val-s7, A40-H33-robomme16_dagger-e2-VideoPlaceOrder-val-s7, A40-H33-robomme16_dagger-e2-MoveCube-val-s7, A40-H33-robomme16_dagger-e2-InsertPeg-val-s7, A40-H33-robomme16_dagger-e2-PatternLock-val-s7, A40-H33-robomme16_dagger-e2-RouteStick-val-s7]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "digests of † epoch 2 on the 16-task validation set, seed 7 (h33_select.py reads them)"
+  command: "cd /workspace/FastWAM-memory2 && for t in BinFill PickXtimes SwingXtimes StopCube VideoUnmask VideoUnmaskSwap ButtonUnmask ButtonUnmaskSwap PickHighlight VideoRepick VideoPlaceButton VideoPlaceOrder MoveCube InsertPeg PatternLock RouteStick; do L=robomme16_dagger_e2_${t}_val_s7; python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/$L outputs/fullft/ROBOMME_D_$L.json || exit 1; done"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e3-BinFill-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 3 on BinFill, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e3 TASK=BinFill DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e3_BinFill_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e3-PickXtimes-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 3 on PickXtimes, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e3 TASK=PickXtimes DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e3_PickXtimes_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e3-SwingXtimes-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 3 on SwingXtimes, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e3 TASK=SwingXtimes DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e3_SwingXtimes_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e3-StopCube-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 3 on StopCube, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e3 TASK=StopCube DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e3_StopCube_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e3-VideoUnmask-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 3 on VideoUnmask, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e3 TASK=VideoUnmask DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e3_VideoUnmask_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e3-VideoUnmaskSwap-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 3 on VideoUnmaskSwap, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e3 TASK=VideoUnmaskSwap DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e3_VideoUnmaskSwap_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e3-ButtonUnmask-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 3 on ButtonUnmask, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e3 TASK=ButtonUnmask DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e3_ButtonUnmask_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e3-ButtonUnmaskSwap-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 3 on ButtonUnmaskSwap, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e3 TASK=ButtonUnmaskSwap DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e3_ButtonUnmaskSwap_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e3-PickHighlight-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 3 on PickHighlight, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e3 TASK=PickHighlight DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e3_PickHighlight_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e3-VideoRepick-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 3 on VideoRepick, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e3 TASK=VideoRepick DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e3_VideoRepick_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e3-VideoPlaceButton-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 3 on VideoPlaceButton, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e3 TASK=VideoPlaceButton DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e3_VideoPlaceButton_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e3-VideoPlaceOrder-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 3 on VideoPlaceOrder, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e3 TASK=VideoPlaceOrder DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e3_VideoPlaceOrder_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e3-MoveCube-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 3 on MoveCube, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e3 TASK=MoveCube DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e3_MoveCube_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e3-InsertPeg-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 3 on InsertPeg, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e3 TASK=InsertPeg DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e3_InsertPeg_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e3-PatternLock-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 3 on PatternLock, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e3 TASK=PatternLock DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e3_PatternLock_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e3-RouteStick-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 3 on RouteStick, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e3 TASK=RouteStick DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e3_RouteStick_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-digest-robomme16_dagger-e3
+  lane: a40cpu
+  kind: shell
+  after: [A40-H33-robomme16_dagger-e3-BinFill-val-s7, A40-H33-robomme16_dagger-e3-PickXtimes-val-s7, A40-H33-robomme16_dagger-e3-SwingXtimes-val-s7, A40-H33-robomme16_dagger-e3-StopCube-val-s7, A40-H33-robomme16_dagger-e3-VideoUnmask-val-s7, A40-H33-robomme16_dagger-e3-VideoUnmaskSwap-val-s7, A40-H33-robomme16_dagger-e3-ButtonUnmask-val-s7, A40-H33-robomme16_dagger-e3-ButtonUnmaskSwap-val-s7, A40-H33-robomme16_dagger-e3-PickHighlight-val-s7, A40-H33-robomme16_dagger-e3-VideoRepick-val-s7, A40-H33-robomme16_dagger-e3-VideoPlaceButton-val-s7, A40-H33-robomme16_dagger-e3-VideoPlaceOrder-val-s7, A40-H33-robomme16_dagger-e3-MoveCube-val-s7, A40-H33-robomme16_dagger-e3-InsertPeg-val-s7, A40-H33-robomme16_dagger-e3-PatternLock-val-s7, A40-H33-robomme16_dagger-e3-RouteStick-val-s7]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "digests of † epoch 3 on the 16-task validation set, seed 7 (h33_select.py reads them)"
+  command: "cd /workspace/FastWAM-memory2 && for t in BinFill PickXtimes SwingXtimes StopCube VideoUnmask VideoUnmaskSwap ButtonUnmask ButtonUnmaskSwap PickHighlight VideoRepick VideoPlaceButton VideoPlaceOrder MoveCube InsertPeg PatternLock RouteStick; do L=robomme16_dagger_e3_${t}_val_s7; python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/$L outputs/fullft/ROBOMME_D_$L.json || exit 1; done"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e4-BinFill-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 4 on BinFill, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e4 TASK=BinFill DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e4_BinFill_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e4-PickXtimes-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 4 on PickXtimes, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e4 TASK=PickXtimes DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e4_PickXtimes_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e4-SwingXtimes-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 4 on SwingXtimes, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e4 TASK=SwingXtimes DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e4_SwingXtimes_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e4-StopCube-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 4 on StopCube, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e4 TASK=StopCube DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e4_StopCube_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e4-VideoUnmask-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 4 on VideoUnmask, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e4 TASK=VideoUnmask DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e4_VideoUnmask_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e4-VideoUnmaskSwap-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 4 on VideoUnmaskSwap, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e4 TASK=VideoUnmaskSwap DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e4_VideoUnmaskSwap_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e4-ButtonUnmask-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 4 on ButtonUnmask, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e4 TASK=ButtonUnmask DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e4_ButtonUnmask_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e4-ButtonUnmaskSwap-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 4 on ButtonUnmaskSwap, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e4 TASK=ButtonUnmaskSwap DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e4_ButtonUnmaskSwap_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e4-PickHighlight-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 4 on PickHighlight, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e4 TASK=PickHighlight DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e4_PickHighlight_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e4-VideoRepick-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 4 on VideoRepick, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e4 TASK=VideoRepick DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e4_VideoRepick_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e4-VideoPlaceButton-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 4 on VideoPlaceButton, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e4 TASK=VideoPlaceButton DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e4_VideoPlaceButton_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e4-VideoPlaceOrder-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 4 on VideoPlaceOrder, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e4 TASK=VideoPlaceOrder DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e4_VideoPlaceOrder_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e4-MoveCube-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 4 on MoveCube, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e4 TASK=MoveCube DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e4_MoveCube_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e4-InsertPeg-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 4 on InsertPeg, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e4 TASK=InsertPeg DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e4_InsertPeg_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e4-PatternLock-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 4 on PatternLock, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e4 TASK=PatternLock DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e4_PatternLock_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-robomme16_dagger-e4-RouteStick-val-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 14
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†) at epoch 4 on RouteStick, RoboMME validation set (50 episodes), inference seed 7, the lite root (described only; chooses the epoch)"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=e4 TASK=RouteStick DATASET=val ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_e4_RouteStick_val_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-digest-robomme16_dagger-e4
+  lane: a40cpu
+  kind: shell
+  after: [A40-H33-robomme16_dagger-e4-BinFill-val-s7, A40-H33-robomme16_dagger-e4-PickXtimes-val-s7, A40-H33-robomme16_dagger-e4-SwingXtimes-val-s7, A40-H33-robomme16_dagger-e4-StopCube-val-s7, A40-H33-robomme16_dagger-e4-VideoUnmask-val-s7, A40-H33-robomme16_dagger-e4-VideoUnmaskSwap-val-s7, A40-H33-robomme16_dagger-e4-ButtonUnmask-val-s7, A40-H33-robomme16_dagger-e4-ButtonUnmaskSwap-val-s7, A40-H33-robomme16_dagger-e4-PickHighlight-val-s7, A40-H33-robomme16_dagger-e4-VideoRepick-val-s7, A40-H33-robomme16_dagger-e4-VideoPlaceButton-val-s7, A40-H33-robomme16_dagger-e4-VideoPlaceOrder-val-s7, A40-H33-robomme16_dagger-e4-MoveCube-val-s7, A40-H33-robomme16_dagger-e4-InsertPeg-val-s7, A40-H33-robomme16_dagger-e4-PatternLock-val-s7, A40-H33-robomme16_dagger-e4-RouteStick-val-s7]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "digests of † epoch 4 on the 16-task validation set, seed 7 (h33_select.py reads them)"
+  command: "cd /workspace/FastWAM-memory2 && for t in BinFill PickXtimes SwingXtimes StopCube VideoUnmask VideoUnmaskSwap ButtonUnmask ButtonUnmaskSwap PickHighlight VideoRepick VideoPlaceButton VideoPlaceOrder MoveCube InsertPeg PatternLock RouteStick; do L=robomme16_dagger_e4_${t}_val_s7; python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/$L outputs/fullft/ROBOMME_D_$L.json || exit 1; done"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H33-select-robomme16_dagger
+  lane: a40cpu
+  kind: shell
+  after: [A40-H33-digest-robomme16_dagger-e1, A40-H33-digest-robomme16_dagger-e2, A40-H33-digest-robomme16_dagger-e3, A40-H33-digest-robomme16_dagger-e4]
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "H-33 (registered in the robomme16_dagger block of scripts/gaas/gaas_queue.txt; H24_ROBOMME16_REGISTERED.md): the dagger model (†): the epoch with the best validation mean (scripts/robomme/h33_select.py; rule in its docstring) -> outputs/fullft/H33_DAGGER_CHOSEN.json"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/h33_select.py --digests outputs/fullft --out outputs/fullft/H33_DAGGER_CHOSEN.json"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-BinFill-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on BinFill, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=$TAG TASK=BinFill DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_BinFill_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-PickXtimes-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on PickXtimes, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=$TAG TASK=PickXtimes DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_PickXtimes_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-SwingXtimes-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on SwingXtimes, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=$TAG TASK=SwingXtimes DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_SwingXtimes_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-StopCube-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on StopCube, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=$TAG TASK=StopCube DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_StopCube_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-VideoUnmask-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on VideoUnmask, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=$TAG TASK=VideoUnmask DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_VideoUnmask_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-VideoUnmaskSwap-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on VideoUnmaskSwap, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=$TAG TASK=VideoUnmaskSwap DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_VideoUnmaskSwap_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-ButtonUnmask-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on ButtonUnmask, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=$TAG TASK=ButtonUnmask DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_ButtonUnmask_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-ButtonUnmaskSwap-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on ButtonUnmaskSwap, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=$TAG TASK=ButtonUnmaskSwap DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_ButtonUnmaskSwap_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-PickHighlight-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on PickHighlight, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=$TAG TASK=PickHighlight DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_PickHighlight_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-VideoRepick-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on VideoRepick, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=$TAG TASK=VideoRepick DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_VideoRepick_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-VideoPlaceButton-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on VideoPlaceButton, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=$TAG TASK=VideoPlaceButton DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_VideoPlaceButton_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-VideoPlaceOrder-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on VideoPlaceOrder, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=$TAG TASK=VideoPlaceOrder DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_VideoPlaceOrder_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-MoveCube-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on MoveCube, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=$TAG TASK=MoveCube DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_MoveCube_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-InsertPeg-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on InsertPeg, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=$TAG TASK=InsertPeg DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_InsertPeg_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-PatternLock-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on PatternLock, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=$TAG TASK=PatternLock DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_PatternLock_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-RouteStick-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on RouteStick, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_dagger TAG=$TAG TASK=RouteStick DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_RouteStick_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-digest-robomme16_dagger-chosen-s7
+  lane: a40cpu
+  kind: shell
+  after: [A40-H24-robomme16_dagger-chosen-BinFill-test-s7, A40-H24-robomme16_dagger-chosen-PickXtimes-test-s7, A40-H24-robomme16_dagger-chosen-SwingXtimes-test-s7, A40-H24-robomme16_dagger-chosen-StopCube-test-s7, A40-H24-robomme16_dagger-chosen-VideoUnmask-test-s7, A40-H24-robomme16_dagger-chosen-VideoUnmaskSwap-test-s7, A40-H24-robomme16_dagger-chosen-ButtonUnmask-test-s7, A40-H24-robomme16_dagger-chosen-ButtonUnmaskSwap-test-s7, A40-H24-robomme16_dagger-chosen-PickHighlight-test-s7, A40-H24-robomme16_dagger-chosen-VideoRepick-test-s7, A40-H24-robomme16_dagger-chosen-VideoPlaceButton-test-s7, A40-H24-robomme16_dagger-chosen-VideoPlaceOrder-test-s7, A40-H24-robomme16_dagger-chosen-MoveCube-test-s7, A40-H24-robomme16_dagger-chosen-InsertPeg-test-s7, A40-H24-robomme16_dagger-chosen-PatternLock-test-s7, A40-H24-robomme16_dagger-chosen-RouteStick-test-s7]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "digests of the H-24 test row † (chosen epoch), inference seed 7, 16 tasks"
+  command: "cd /workspace/FastWAM-memory2 && for t in BinFill PickXtimes SwingXtimes StopCube VideoUnmask VideoUnmaskSwap ButtonUnmask ButtonUnmaskSwap PickHighlight VideoRepick VideoPlaceButton VideoPlaceOrder MoveCube InsertPeg PatternLock RouteStick; do L=robomme16_dagger_chosen_${t}_test_s7; python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/$L outputs/fullft/ROBOMME_D_$L.json || exit 1; done"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-BinFill-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on BinFill, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_dagger TAG=$TAG TASK=BinFill DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_BinFill_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-PickXtimes-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on PickXtimes, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_dagger TAG=$TAG TASK=PickXtimes DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_PickXtimes_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-SwingXtimes-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on SwingXtimes, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_dagger TAG=$TAG TASK=SwingXtimes DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_SwingXtimes_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-StopCube-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on StopCube, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_dagger TAG=$TAG TASK=StopCube DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_StopCube_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-VideoUnmask-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on VideoUnmask, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_dagger TAG=$TAG TASK=VideoUnmask DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_VideoUnmask_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-VideoUnmaskSwap-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on VideoUnmaskSwap, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_dagger TAG=$TAG TASK=VideoUnmaskSwap DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_VideoUnmaskSwap_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-ButtonUnmask-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on ButtonUnmask, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_dagger TAG=$TAG TASK=ButtonUnmask DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_ButtonUnmask_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-ButtonUnmaskSwap-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on ButtonUnmaskSwap, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_dagger TAG=$TAG TASK=ButtonUnmaskSwap DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_ButtonUnmaskSwap_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-PickHighlight-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on PickHighlight, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_dagger TAG=$TAG TASK=PickHighlight DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_PickHighlight_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-VideoRepick-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on VideoRepick, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_dagger TAG=$TAG TASK=VideoRepick DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_VideoRepick_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-VideoPlaceButton-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on VideoPlaceButton, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_dagger TAG=$TAG TASK=VideoPlaceButton DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_VideoPlaceButton_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-VideoPlaceOrder-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on VideoPlaceOrder, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_dagger TAG=$TAG TASK=VideoPlaceOrder DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_VideoPlaceOrder_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-MoveCube-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on MoveCube, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_dagger TAG=$TAG TASK=MoveCube DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_MoveCube_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-InsertPeg-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on InsertPeg, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_dagger TAG=$TAG TASK=InsertPeg DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_InsertPeg_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-PatternLock-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on PatternLock, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_dagger TAG=$TAG TASK=PatternLock DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_PatternLock_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-RouteStick-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on RouteStick, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_dagger TAG=$TAG TASK=RouteStick DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_RouteStick_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-digest-robomme16_dagger-chosen-s42
+  lane: a40cpu
+  kind: shell
+  after: [A40-H24-robomme16_dagger-chosen-BinFill-test-s42, A40-H24-robomme16_dagger-chosen-PickXtimes-test-s42, A40-H24-robomme16_dagger-chosen-SwingXtimes-test-s42, A40-H24-robomme16_dagger-chosen-StopCube-test-s42, A40-H24-robomme16_dagger-chosen-VideoUnmask-test-s42, A40-H24-robomme16_dagger-chosen-VideoUnmaskSwap-test-s42, A40-H24-robomme16_dagger-chosen-ButtonUnmask-test-s42, A40-H24-robomme16_dagger-chosen-ButtonUnmaskSwap-test-s42, A40-H24-robomme16_dagger-chosen-PickHighlight-test-s42, A40-H24-robomme16_dagger-chosen-VideoRepick-test-s42, A40-H24-robomme16_dagger-chosen-VideoPlaceButton-test-s42, A40-H24-robomme16_dagger-chosen-VideoPlaceOrder-test-s42, A40-H24-robomme16_dagger-chosen-MoveCube-test-s42, A40-H24-robomme16_dagger-chosen-InsertPeg-test-s42, A40-H24-robomme16_dagger-chosen-PatternLock-test-s42, A40-H24-robomme16_dagger-chosen-RouteStick-test-s42]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "digests of the H-24 test row † (chosen epoch), inference seed 42, 16 tasks"
+  command: "cd /workspace/FastWAM-memory2 && for t in BinFill PickXtimes SwingXtimes StopCube VideoUnmask VideoUnmaskSwap ButtonUnmask ButtonUnmaskSwap PickHighlight VideoRepick VideoPlaceButton VideoPlaceOrder MoveCube InsertPeg PatternLock RouteStick; do L=robomme16_dagger_chosen_${t}_test_s42; python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/$L outputs/fullft/ROBOMME_D_$L.json || exit 1; done"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-BinFill-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on BinFill, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_dagger TAG=$TAG TASK=BinFill DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_BinFill_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-PickXtimes-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on PickXtimes, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_dagger TAG=$TAG TASK=PickXtimes DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_PickXtimes_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-SwingXtimes-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on SwingXtimes, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_dagger TAG=$TAG TASK=SwingXtimes DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_SwingXtimes_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-StopCube-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on StopCube, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_dagger TAG=$TAG TASK=StopCube DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_StopCube_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-VideoUnmask-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on VideoUnmask, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_dagger TAG=$TAG TASK=VideoUnmask DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_VideoUnmask_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-VideoUnmaskSwap-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on VideoUnmaskSwap, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_dagger TAG=$TAG TASK=VideoUnmaskSwap DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_VideoUnmaskSwap_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-ButtonUnmask-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on ButtonUnmask, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_dagger TAG=$TAG TASK=ButtonUnmask DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_ButtonUnmask_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-ButtonUnmaskSwap-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on ButtonUnmaskSwap, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_dagger TAG=$TAG TASK=ButtonUnmaskSwap DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_ButtonUnmaskSwap_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-PickHighlight-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on PickHighlight, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_dagger TAG=$TAG TASK=PickHighlight DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_PickHighlight_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-VideoRepick-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on VideoRepick, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_dagger TAG=$TAG TASK=VideoRepick DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_VideoRepick_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-VideoPlaceButton-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on VideoPlaceButton, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_dagger TAG=$TAG TASK=VideoPlaceButton DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_VideoPlaceButton_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-VideoPlaceOrder-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on VideoPlaceOrder, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_dagger TAG=$TAG TASK=VideoPlaceOrder DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_VideoPlaceOrder_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-MoveCube-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on MoveCube, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_dagger TAG=$TAG TASK=MoveCube DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_MoveCube_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-InsertPeg-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on InsertPeg, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_dagger TAG=$TAG TASK=InsertPeg DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_InsertPeg_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-PatternLock-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on PatternLock, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_dagger TAG=$TAG TASK=PatternLock DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_PatternLock_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_dagger-chosen-RouteStick-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on RouteStick, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && TAG=$(python3 -c \"import json; print(json.load(open('outputs/fullft/H33_DAGGER_CHOSEN.json'))['tag'])\") && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_dagger TAG=$TAG TASK=RouteStick DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_dagger_chosen_RouteStick_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-digest-robomme16_dagger-chosen-s0
+  lane: a40cpu
+  kind: shell
+  after: [A40-H24-robomme16_dagger-chosen-BinFill-test-s0, A40-H24-robomme16_dagger-chosen-PickXtimes-test-s0, A40-H24-robomme16_dagger-chosen-SwingXtimes-test-s0, A40-H24-robomme16_dagger-chosen-StopCube-test-s0, A40-H24-robomme16_dagger-chosen-VideoUnmask-test-s0, A40-H24-robomme16_dagger-chosen-VideoUnmaskSwap-test-s0, A40-H24-robomme16_dagger-chosen-ButtonUnmask-test-s0, A40-H24-robomme16_dagger-chosen-ButtonUnmaskSwap-test-s0, A40-H24-robomme16_dagger-chosen-PickHighlight-test-s0, A40-H24-robomme16_dagger-chosen-VideoRepick-test-s0, A40-H24-robomme16_dagger-chosen-VideoPlaceButton-test-s0, A40-H24-robomme16_dagger-chosen-VideoPlaceOrder-test-s0, A40-H24-robomme16_dagger-chosen-MoveCube-test-s0, A40-H24-robomme16_dagger-chosen-InsertPeg-test-s0, A40-H24-robomme16_dagger-chosen-PatternLock-test-s0, A40-H24-robomme16_dagger-chosen-RouteStick-test-s0]
+  need_mib: 0
+  timeout_h: 2
+  hypothesis: "digests of the H-24 test row † (chosen epoch), inference seed 0, 16 tasks"
+  command: "cd /workspace/FastWAM-memory2 && for t in BinFill PickXtimes SwingXtimes StopCube VideoUnmask VideoUnmaskSwap ButtonUnmask ButtonUnmaskSwap PickHighlight VideoRepick VideoPlaceButton VideoPlaceOrder MoveCube InsertPeg PatternLock RouteStick; do L=robomme16_dagger_chosen_${t}_test_s0; python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/$L outputs/fullft/ROBOMME_D_$L.json || exit 1; done"
+  pass_if: "m['rc'] == 0"
+
 - id: A40-E2b-clock-PickXtimes-pauseV
   lane: a40
   kind: shell
