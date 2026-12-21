@@ -18,7 +18,10 @@
 # between batches. DUTY=0 -> the old way (all calls on the card q5090 gave, $GPU).
 # Own log: outputs/fullft/FS1555_GEN_<part>_<time>.txt ; generator logs outputs/fullft/gen_cf1555/<part>/t<K>.log
 set -u
-PART=${1:?part A or B}
+PART=${1:?part A, B, A2, B2 or W0..W9}
+# 12-21 23:xx (Opus): B1 moved to the A40 (the 5090's GPU1 fell off ~6 min into the first call after the 22:34 reboot,
+# as GPU0 did at 17:23 ~7 min into the first call). On the A40 nothing of cards 25 / 30 is here, so all 311 + 2 probe
+# groups are new: parts W0..W3 (NPARTS=4), seeds 44,000,000 + K x 1,000,000; the last part also makes the 2 probes.
 R=/workspace/FastWAM-memory2
 F=$R/outputs/fullft
 G=$F/gen_cf1555
@@ -28,16 +31,19 @@ mkdir -p $B
 exec > >(tee -a "$LOG") 2>&1
 trap 'rc=$?; echo "[fs1555-$PART] $(date "+%F %T") finished, exit code $rc; log $LOG"' EXIT
 cd $R
-export PYTHONPATH=$R/src PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True MWAM_OIDN_LIB=/opt/oidn-2.0.1-sass120/lib
+export PYTHONPATH=$R/src PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+[ -f /opt/oidn-2.0.1-sass120/lib/libOpenImageDenoise.so.2 ] && export MWAM_OIDN_LIB=/opt/oidn-2.0.1-sass120/lib   # the 5090s only
 PY=/opt/mwam/bin/python
 . $R/scripts/fullft/duty_5090.sh
 T=observe_and_pickup
 GPU=${GPU:-0}
-TOTAL=311; BATCH=60; REST=300
+TOTAL=311; BATCH=60; REST=${REST:-300}   # REST=0 on the A40 (the 5-min rest is the 5090 rule)
 # 12-21 20:5x: parts A2 / B2 (seeds 42,000,000+ / 43,000,000+, fresh folders) replace A / B, which died at once when
 # GPU0 fell off the bus (both cards at full load, against the user's 12-03 one-card rule); they run one after the
 # other on one card now (q5090.sh ONE_CARD).
-case $PART in A) START=40000000;; B) START=41000000;; A2) START=42000000;; B2) START=43000000;; *) echo "part A, B, A2 or B2"; exit 2;; esac
+case $PART in A) START=40000000; IDX=0;; B) START=41000000; IDX=1;; A2) START=42000000; IDX=0;; B2) START=43000000; IDX=1;;
+  W[0-9]) IDX=${PART#W}; START=$((44000000 + IDX * 1000000));; *) echo "part A, B, A2, B2 or W0..W9"; exit 2;; esac
+NP=${NPARTS:-2}
 say() { echo "[fs1555-$PART] $(TZ=Asia/Shanghai date '+%F %T') $*"; }
 say "checkout $(git -c safe.directory='*' log --oneline -1 | cut -c1-60); GPU $GPU"
 # complete groups under a base (card 25's rule: all 5 targets saved, and the planned table holds 5 candidates)
@@ -72,9 +78,11 @@ R30=$(intact $F/gen_cf800/GROUPS.json train $F/gen_cf800/cf | wc -l)
 P30=$(intact $F/gen_cf800/GROUPS.json probe $F/gen_cf800/cf | wc -l)
 MISS=$((TOTAL - R25 - R30)); [ $MISS -lt 0 ] && MISS=0
 EXTRA_PROBE=$([ $P30 -ge 2 ] && echo 0 || echo 2)
-NA=$(( (MISS + 1) / 2 )); NB=$(( MISS - NA + EXTRA_PROBE ))
-NEED=$(case $PART in A*) echo $NA;; *) echo $NB;; esac)
-say "reused intact groups: card 25 $R25, card 30 $R30 (probe $P30); missing $MISS + probe $EXTRA_PROBE -> part A $NA, part B $NB; this part needs $NEED"
+# MISS split over NP parts (the first MISS % NP parts take one more); the last part also makes the probe groups
+NEED=$(( MISS / NP + (IDX < MISS % NP ? 1 : 0) + (IDX == NP - 1 ? EXTRA_PROBE : 0) ))
+say "reused intact groups: card 25 $R25, card 30 $R30 (probe $P30); missing $MISS + probe $EXTRA_PROBE over $NP parts; this part ($PART, index $IDX, from seed $START) needs $NEED"
+( while sleep 600; do say "alive: $(groups $B | wc -w) complete groups of $NEED"; done ) & HB=$!   # the A40 pool's no-output rule
+trap 'rc=$?; kill $HB 2>/dev/null; echo "[fs1555-$PART] $(date "+%F %T") finished, exit code $rc; log $LOG"' EXIT
 echo "{\"part\": \"$PART\", \"need\": $NEED, \"reused_c25\": $R25, \"reused_c30\": $R30, \"probe_c30\": $P30, \"start\": $START}" > $B/PLAN.json
 [ $NEED -eq 0 ] && { say "nothing to generate"; echo $NEED > $B/DONE; exit 0; }
 MAXB=$(( NEED / 15 + 4 ))       # cards 25 / 30 kept about 0.42 complete groups per seed: 60 seeds give about 25

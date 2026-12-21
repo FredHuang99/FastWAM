@@ -382,6 +382,6 @@ fs1555-diag | cpu | - | bash scripts/fullft/fs1555_diag_5090.sh
 # 12-21 22:5x (user 22:42: "让它一直只跑单卡，然后轮转运作，跑一会儿休息一下"): A2 / B2 / build2 take whichever card q5090
 # finds free (one at a time, ONE_CARD); inside, each GPU step runs on the next card in turn with rests between
 # (scripts/fullft/duty_5090.sh), so the card q5090 lists is only where the task is booked.
-fs1555-gen-a2 | gpu | bash scripts/fullft/two_gpus_5090.sh | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); bash scripts/fullft/fs_cf_gen_5090.sh A2
-fs1555-gen-b2 | gpu | bash scripts/fullft/two_gpus_5090.sh | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); bash scripts/fullft/fs_cf_gen_5090.sh B2
-fs1555-build2 | gpu | test -f outputs/fullft/gen_cf1555/A2/DONE && test -f outputs/fullft/gen_cf1555/B2/DONE && bash scripts/fullft/two_gpus_5090.sh | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); bash scripts/fullft/fs_cf1555_build_5090.sh
+# (moved to the A40 12-21 23:xx: GPU1 fell off at 22:41, ~6 min into the first call) fs1555-gen-a2 | gpu | bash scripts/fullft/two_gpus_5090.sh | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); bash scripts/fullft/fs_cf_gen_5090.sh A2
+# (moved to the A40 12-21 23:xx: GPU1 fell off at 22:41, ~6 min into the first call) fs1555-gen-b2 | gpu | bash scripts/fullft/two_gpus_5090.sh | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); bash scripts/fullft/fs_cf_gen_5090.sh B2
+# (moved to the A40 12-21 23:xx: GPU1 fell off at 22:41, ~6 min into the first call) fs1555-build2 | gpu | test -f outputs/fullft/gen_cf1555/A2/DONE && test -f outputs/fullft/gen_cf1555/B2/DONE && bash scripts/fullft/two_gpus_5090.sh | export GPU=$(bash scripts/fullft/cuda_ordinal.sh $GPU); bash scripts/fullft/fs_cf1555_build_5090.sh

@@ -11,10 +11,13 @@
 # CUDA_DEVICE_ORDER=PCI_BUS_ID makes CUDA ordinal k = nvidia-smi index k (nvidia-smi lists by PCI bus).
 export CUDA_DEVICE_ORDER=PCI_BUS_ID
 DUTY_WORK=${DUTY_WORK:-1800}; DUTY_REST=${DUTY_REST:-300}; DUTY_GAP=${DUTY_GAP:-60}
+# rotation only on the dual 5090 (exactly 2 cards listed); elsewhere (the A40's 8 cards, or a 5090 with a card off the
+# bus) every step stays on the card the queue gave ($GPU) and duty_rest does nothing
+[ -n "${DUTY:-}" ] || DUTY=$([ "$(nvidia-smi -L 2>/dev/null | grep -c '^GPU')" = 2 ] && echo 1 || echo 0)
 DUTY_STATE=${DUTY_STATE:-/workspace/FastWAM-memory2/outputs/fullft/q5090/duty_next}
 duty_say() { echo "[duty] $(TZ=Asia/Shanghai date '+%F %T') $*"; }
 duty_turn() {
-  if [ "${DUTY:-1}" = 0 ]; then echo "${GPU:-0}"; return; fi
+  if [ "$DUTY" = 0 ]; then echo "${GPU:-0}"; return; fi
   local n c
   n=$(nvidia-smi -L 2>/dev/null | grep -c '^GPU'); [ "$n" -ge 1 ] 2>/dev/null || n=1
   c=$(cat "$DUTY_STATE" 2>/dev/null); [[ "$c" =~ ^[0-9]+$ ]] || c=0
@@ -23,9 +26,10 @@ duty_turn() {
   echo $c
 }
 duty_card() { nvidia-smi --query-gpu=index,uuid --format=csv,noheader -i "$1" 2>/dev/null | sed 's/, GPU-\(........\).*/ (GPU-\1)/'; }
-duty_rest() { local s=${1:-$DUTY_GAP}; [ "$s" -gt 0 ] 2>/dev/null || return 0; duty_say "rest $s s (both cards idle)"; sleep "$s"; }
+duty_rest() { [ "$DUTY" = 0 ] && return 0; local s=${1:-$DUTY_GAP}; [ "$s" -gt 0 ] 2>/dev/null || return 0; duty_say "rest $s s (both cards idle)"; sleep "$s"; }
 duty_run() {
   local name=$1; shift
+  if [ "$DUTY" = 0 ]; then CUDA_VISIBLE_DEVICES=${GPU:-0} "$@"; return $?; fi    # no turns off the dual 5090
   local turn=0 c rc t0
   while :; do
     turn=$((turn + 1))

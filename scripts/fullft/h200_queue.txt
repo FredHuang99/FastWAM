@@ -344,4 +344,12 @@ obs_s1600_s18 | seed=18 data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2
 # Deadline: if the seed 42 and seed 0 evaluations are not both out before 01-06, this cell does not enter the main
 #   table (scale curves / appendix only; experiments freeze 01-08). Single training (R7).
 # Verdict: scripts/fullft/fs1600_verdict.py (written before any evaluation of this run). Condition: obs_cf1600_ready.sh.
+# 12-21 23:xx DEVIATION D-1221-3 (Opus; how the data is made only -- training, evaluation and both readings unchanged):
+#   the scenes are generated on the A40, not the dual 5090 (both 5090 cards fell off the bus ~6-7 min into the first
+#   generation call, GPU0 17:23, GPU1 22:41 after a reboot; user 17:05 "fastest"). Card 25 / 30's raw episodes exist
+#   only on the 5090, so none are reused: all 311 layouts + the 2 probe layouts are new (parts W0..W3, seeds 44,000,000
+#   + K x 1,000,000; the probes = the last 2 of W3), same generator, same checks (card 8's render gate re-run on the A40
+#   before any scene; cards 25 / 30's checks 1-4 on every part before any cache). Cache name unchanged. Known
+#   difference, written down now: obs_s1600's generated scenes were rendered on the 5090, these on the A40 (different
+#   GPU; the render gate bounds the difference against the official demos). A40 queue: A40-B1-fs-* (before H-24).
 obs_cf1600 | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_cf1555_v1] data.tasks=[observe_and_pickup] schedule.frame_epochs=10 schedule.export_at_epochs=[5,10] | bash scripts/fullft/obs_cf1600_ready.sh

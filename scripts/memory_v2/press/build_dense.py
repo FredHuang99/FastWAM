@@ -132,6 +132,14 @@ def encode(common, data_path, out, limit=None):
     identity = common.identity(out)
     cfg = common.read(out / "IDENTITY.json")["config"]
     records = common.read(out / "RECORDS.json")[:limit]
+    # 12-21 23:xx (Opus; B1 on the A40): MWAM_BUILD_SHARD=k/n encodes only records i with i % n == k and writes no
+    # CACHE.json (several GPUs share one cache; each episode is still written once, with its COMPLETE.json); a run
+    # without it afterwards verifies every episode and writes CACHE.json. Unset: unchanged.
+    shard = os.environ.get("MWAM_BUILD_SHARD", "").strip()
+    if shard:
+        sk, sn = (int(x) for x in shard.split("/"))
+        records = [r for i, r in enumerate(records) if i % sn == sk]
+        log(f"shard {sk}/{sn}: {len(records)} episodes")
     vae, text, tokenizer = load_observation_encoders(cfg, torch.device("cuda:0"))
     norm = ReleaseNormalizer(cfg["paths"]["stats"])
     num = common.read(CODE / "recipe.json")["numerical"]
@@ -198,6 +206,9 @@ def encode(common, data_path, out, limit=None):
             raw.close()
     del vae, text
     torch.cuda.empty_cache()
+    if shard:
+        log(f"shard {shard} done ({len(records)} episodes); no CACHE.json (a run without MWAM_BUILD_SHARD writes it)")
+        return identity
     common.write(out / "CACHE.json", {"passed": True, "episodes": len(records), "frames": total, "identity": identity,
                                       "minutes": round((time.monotonic() - started) / 60, 1)})
     return identity
@@ -292,6 +303,9 @@ def cmd_build(args):
                 raise SystemExit(f"{f} changed since the download (sha256 differs from DOWNLOAD.json)")
         prepare(common, out, records, args.task, f"RMBench demo_clean {args.task}; DOWNLOAD.json {marker}")
         log(f"prepared {out}: {len(records)} episodes ({len(val)} val), {sum(r['length'] for r in records)} frames")
+    if os.environ.get("MWAM_BUILD_PREPARE_ONLY") == "1":      # 12-21 (B1 on the A40): prepare once before the shards
+        log(f"prepare only: {out}")
+        return
     encode(common, data_path, out, args.limit)
     log(f"done: {out}")
 
