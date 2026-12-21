@@ -46161,6 +46161,1086 @@ tasks:
   command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/closed_loop_digest.py outputs/robomme/closed_loop/robomme16_y0_e48000_VideoUnmaskSwap_val_b outputs/fullft/ROBOMME_D_robomme16_y0_e48000_VideoUnmaskSwap_val_b.json"
   pass_if: "m['rc'] == 0"
 
+# 12-21 21:0x (Opus; H-24): the RoboMME TEST SET on the A40. The 8x 5090's acceptance 3(c) did not pass (Y0 e48000
+# validation, same episodes: VideoPlaceOrder A40 18 / 8x 10, discordant 8 / 0, beyond the registered |difference| <= 5),
+# so by H-24 every test-set number comes from the A40. Rows Y0 e60000 and X e60000 now (the dagger and the others
+# when they exist); 16 tasks x 50 episodes x the inference seeds 7 / 42 / 0 (MWAM_INFER_SEED, set in the policy server
+# that draws the noise: torch / numpy / random + the noise key). Seed 7 of every task first, then 42, then 0. RoboMME
+# first (user 16:57): this block sits ahead of the H-12 cards.
+- id: A40-fetch-robomme16_y0-e60000
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 240
+  hypothesis: "fetch robomme16_y0 export_e60000 (Y0 at 60,000 updates, the test-set row) from the relay; sha256 checked; waits until it is there"
+  command: "RUN=robomme16_y0 TAG=e60000 bash /workspace/FastWAM-memory2/scripts/fullft/export_fetch.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-fetch-robomme16_x-e60000
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 240
+  hypothesis: "fetch robomme16_x export_e60000 (X at 60,000 updates, the test-set row; X ends ~12-22 03:40) from the relay; sha256 checked; waits until it is there"
+  command: "RUN=robomme16_x TAG=e60000 bash /workspace/FastWAM-memory2/scripts/fullft/export_fetch.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-BinFill-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on BinFill, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_y0 TAG=e60000 TASK=BinFill DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_BinFill_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-PickXtimes-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on PickXtimes, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_y0 TAG=e60000 TASK=PickXtimes DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_PickXtimes_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-SwingXtimes-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on SwingXtimes, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_y0 TAG=e60000 TASK=SwingXtimes DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_SwingXtimes_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-StopCube-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on StopCube, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_y0 TAG=e60000 TASK=StopCube DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_StopCube_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-VideoUnmask-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on VideoUnmask, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_y0 TAG=e60000 TASK=VideoUnmask DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_VideoUnmask_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-VideoUnmaskSwap-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on VideoUnmaskSwap, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_y0 TAG=e60000 TASK=VideoUnmaskSwap DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_VideoUnmaskSwap_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-ButtonUnmask-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on ButtonUnmask, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_y0 TAG=e60000 TASK=ButtonUnmask DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_ButtonUnmask_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-ButtonUnmaskSwap-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on ButtonUnmaskSwap, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_y0 TAG=e60000 TASK=ButtonUnmaskSwap DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_ButtonUnmaskSwap_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-PickHighlight-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on PickHighlight, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_y0 TAG=e60000 TASK=PickHighlight DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_PickHighlight_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-VideoRepick-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on VideoRepick, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_y0 TAG=e60000 TASK=VideoRepick DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_VideoRepick_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-VideoPlaceButton-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on VideoPlaceButton, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_y0 TAG=e60000 TASK=VideoPlaceButton DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_VideoPlaceButton_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-VideoPlaceOrder-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on VideoPlaceOrder, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_y0 TAG=e60000 TASK=VideoPlaceOrder DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_VideoPlaceOrder_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-MoveCube-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on MoveCube, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_y0 TAG=e60000 TASK=MoveCube DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_MoveCube_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-InsertPeg-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on InsertPeg, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_y0 TAG=e60000 TASK=InsertPeg DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_InsertPeg_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-PatternLock-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on PatternLock, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_y0 TAG=e60000 TASK=PatternLock DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_PatternLock_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-RouteStick-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on RouteStick, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_y0 TAG=e60000 TASK=RouteStick DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_RouteStick_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-BinFill-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on BinFill, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_y0 TAG=e60000 TASK=BinFill DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_BinFill_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-PickXtimes-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on PickXtimes, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_y0 TAG=e60000 TASK=PickXtimes DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_PickXtimes_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-SwingXtimes-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on SwingXtimes, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_y0 TAG=e60000 TASK=SwingXtimes DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_SwingXtimes_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-StopCube-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on StopCube, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_y0 TAG=e60000 TASK=StopCube DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_StopCube_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-VideoUnmask-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on VideoUnmask, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_y0 TAG=e60000 TASK=VideoUnmask DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_VideoUnmask_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-VideoUnmaskSwap-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on VideoUnmaskSwap, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_y0 TAG=e60000 TASK=VideoUnmaskSwap DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_VideoUnmaskSwap_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-ButtonUnmask-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on ButtonUnmask, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_y0 TAG=e60000 TASK=ButtonUnmask DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_ButtonUnmask_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-ButtonUnmaskSwap-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on ButtonUnmaskSwap, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_y0 TAG=e60000 TASK=ButtonUnmaskSwap DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_ButtonUnmaskSwap_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-PickHighlight-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on PickHighlight, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_y0 TAG=e60000 TASK=PickHighlight DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_PickHighlight_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-VideoRepick-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on VideoRepick, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_y0 TAG=e60000 TASK=VideoRepick DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_VideoRepick_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-VideoPlaceButton-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on VideoPlaceButton, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_y0 TAG=e60000 TASK=VideoPlaceButton DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_VideoPlaceButton_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-VideoPlaceOrder-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on VideoPlaceOrder, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_y0 TAG=e60000 TASK=VideoPlaceOrder DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_VideoPlaceOrder_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-MoveCube-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on MoveCube, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_y0 TAG=e60000 TASK=MoveCube DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_MoveCube_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-InsertPeg-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on InsertPeg, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_y0 TAG=e60000 TASK=InsertPeg DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_InsertPeg_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-PatternLock-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on PatternLock, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_y0 TAG=e60000 TASK=PatternLock DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_PatternLock_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-RouteStick-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on RouteStick, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_y0 TAG=e60000 TASK=RouteStick DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_RouteStick_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-BinFill-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on BinFill, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_y0 TAG=e60000 TASK=BinFill DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_BinFill_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-PickXtimes-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on PickXtimes, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_y0 TAG=e60000 TASK=PickXtimes DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_PickXtimes_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-SwingXtimes-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on SwingXtimes, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_y0 TAG=e60000 TASK=SwingXtimes DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_SwingXtimes_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-StopCube-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on StopCube, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_y0 TAG=e60000 TASK=StopCube DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_StopCube_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-VideoUnmask-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on VideoUnmask, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_y0 TAG=e60000 TASK=VideoUnmask DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_VideoUnmask_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-VideoUnmaskSwap-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on VideoUnmaskSwap, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_y0 TAG=e60000 TASK=VideoUnmaskSwap DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_VideoUnmaskSwap_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-ButtonUnmask-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on ButtonUnmask, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_y0 TAG=e60000 TASK=ButtonUnmask DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_ButtonUnmask_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-ButtonUnmaskSwap-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on ButtonUnmaskSwap, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_y0 TAG=e60000 TASK=ButtonUnmaskSwap DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_ButtonUnmaskSwap_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-PickHighlight-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on PickHighlight, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_y0 TAG=e60000 TASK=PickHighlight DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_PickHighlight_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-VideoRepick-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on VideoRepick, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_y0 TAG=e60000 TASK=VideoRepick DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_VideoRepick_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-VideoPlaceButton-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on VideoPlaceButton, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_y0 TAG=e60000 TASK=VideoPlaceButton DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_VideoPlaceButton_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-VideoPlaceOrder-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on VideoPlaceOrder, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_y0 TAG=e60000 TASK=VideoPlaceOrder DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_VideoPlaceOrder_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-MoveCube-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on MoveCube, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_y0 TAG=e60000 TASK=MoveCube DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_MoveCube_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-InsertPeg-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on InsertPeg, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_y0 TAG=e60000 TASK=InsertPeg DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_InsertPeg_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-PatternLock-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on PatternLock, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_y0 TAG=e60000 TASK=PatternLock DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_PatternLock_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_y0-e60000-RouteStick-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_y0-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: Y0 at 60,000 updates on RouteStick, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_y0 TAG=e60000 TASK=RouteStick DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_y0_e60000_RouteStick_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-BinFill-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on BinFill, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_x TAG=e60000 TASK=BinFill DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_BinFill_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-PickXtimes-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on PickXtimes, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_x TAG=e60000 TASK=PickXtimes DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_PickXtimes_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-SwingXtimes-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on SwingXtimes, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_x TAG=e60000 TASK=SwingXtimes DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_SwingXtimes_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-StopCube-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on StopCube, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_x TAG=e60000 TASK=StopCube DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_StopCube_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-VideoUnmask-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on VideoUnmask, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_x TAG=e60000 TASK=VideoUnmask DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_VideoUnmask_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-VideoUnmaskSwap-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on VideoUnmaskSwap, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_x TAG=e60000 TASK=VideoUnmaskSwap DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_VideoUnmaskSwap_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-ButtonUnmask-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on ButtonUnmask, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_x TAG=e60000 TASK=ButtonUnmask DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_ButtonUnmask_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-ButtonUnmaskSwap-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on ButtonUnmaskSwap, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_x TAG=e60000 TASK=ButtonUnmaskSwap DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_ButtonUnmaskSwap_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-PickHighlight-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on PickHighlight, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_x TAG=e60000 TASK=PickHighlight DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_PickHighlight_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-VideoRepick-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on VideoRepick, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_x TAG=e60000 TASK=VideoRepick DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_VideoRepick_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-VideoPlaceButton-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on VideoPlaceButton, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_x TAG=e60000 TASK=VideoPlaceButton DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_VideoPlaceButton_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-VideoPlaceOrder-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on VideoPlaceOrder, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_x TAG=e60000 TASK=VideoPlaceOrder DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_VideoPlaceOrder_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-MoveCube-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on MoveCube, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_x TAG=e60000 TASK=MoveCube DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_MoveCube_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-InsertPeg-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on InsertPeg, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_x TAG=e60000 TASK=InsertPeg DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_InsertPeg_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-PatternLock-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on PatternLock, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_x TAG=e60000 TASK=PatternLock DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_PatternLock_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-RouteStick-test-s7
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on RouteStick, RoboMME test set (50 episodes), inference seed 7, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=7 RUN=robomme16_x TAG=e60000 TASK=RouteStick DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_RouteStick_test_s7 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-BinFill-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on BinFill, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_x TAG=e60000 TASK=BinFill DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_BinFill_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-PickXtimes-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on PickXtimes, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_x TAG=e60000 TASK=PickXtimes DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_PickXtimes_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-SwingXtimes-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on SwingXtimes, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_x TAG=e60000 TASK=SwingXtimes DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_SwingXtimes_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-StopCube-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on StopCube, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_x TAG=e60000 TASK=StopCube DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_StopCube_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-VideoUnmask-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on VideoUnmask, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_x TAG=e60000 TASK=VideoUnmask DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_VideoUnmask_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-VideoUnmaskSwap-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on VideoUnmaskSwap, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_x TAG=e60000 TASK=VideoUnmaskSwap DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_VideoUnmaskSwap_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-ButtonUnmask-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on ButtonUnmask, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_x TAG=e60000 TASK=ButtonUnmask DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_ButtonUnmask_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-ButtonUnmaskSwap-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on ButtonUnmaskSwap, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_x TAG=e60000 TASK=ButtonUnmaskSwap DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_ButtonUnmaskSwap_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-PickHighlight-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on PickHighlight, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_x TAG=e60000 TASK=PickHighlight DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_PickHighlight_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-VideoRepick-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on VideoRepick, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_x TAG=e60000 TASK=VideoRepick DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_VideoRepick_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-VideoPlaceButton-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on VideoPlaceButton, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_x TAG=e60000 TASK=VideoPlaceButton DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_VideoPlaceButton_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-VideoPlaceOrder-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on VideoPlaceOrder, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_x TAG=e60000 TASK=VideoPlaceOrder DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_VideoPlaceOrder_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-MoveCube-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on MoveCube, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_x TAG=e60000 TASK=MoveCube DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_MoveCube_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-InsertPeg-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on InsertPeg, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_x TAG=e60000 TASK=InsertPeg DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_InsertPeg_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-PatternLock-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on PatternLock, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_x TAG=e60000 TASK=PatternLock DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_PatternLock_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-RouteStick-test-s42
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on RouteStick, RoboMME test set (50 episodes), inference seed 42, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=42 RUN=robomme16_x TAG=e60000 TASK=RouteStick DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_RouteStick_test_s42 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-BinFill-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on BinFill, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_x TAG=e60000 TASK=BinFill DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_BinFill_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-PickXtimes-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on PickXtimes, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_x TAG=e60000 TASK=PickXtimes DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_PickXtimes_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-SwingXtimes-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on SwingXtimes, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_x TAG=e60000 TASK=SwingXtimes DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_SwingXtimes_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-StopCube-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on StopCube, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_x TAG=e60000 TASK=StopCube DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_StopCube_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-VideoUnmask-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on VideoUnmask, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_x TAG=e60000 TASK=VideoUnmask DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_VideoUnmask_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-VideoUnmaskSwap-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on VideoUnmaskSwap, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_x TAG=e60000 TASK=VideoUnmaskSwap DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_VideoUnmaskSwap_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-ButtonUnmask-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on ButtonUnmask, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_x TAG=e60000 TASK=ButtonUnmask DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_ButtonUnmask_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-ButtonUnmaskSwap-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on ButtonUnmaskSwap, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_x TAG=e60000 TASK=ButtonUnmaskSwap DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_ButtonUnmaskSwap_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-PickHighlight-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on PickHighlight, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_x TAG=e60000 TASK=PickHighlight DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_PickHighlight_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-VideoRepick-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on VideoRepick, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_x TAG=e60000 TASK=VideoRepick DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_VideoRepick_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-VideoPlaceButton-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on VideoPlaceButton, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_x TAG=e60000 TASK=VideoPlaceButton DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_VideoPlaceButton_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-VideoPlaceOrder-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on VideoPlaceOrder, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_x TAG=e60000 TASK=VideoPlaceOrder DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_VideoPlaceOrder_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-MoveCube-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on MoveCube, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_x TAG=e60000 TASK=MoveCube DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_MoveCube_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-InsertPeg-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on InsertPeg, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_x TAG=e60000 TASK=InsertPeg DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_InsertPeg_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-PatternLock-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on PatternLock, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_x TAG=e60000 TASK=PatternLock DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_PatternLock_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-H24-robomme16_x-e60000-RouteStick-test-s0
+  lane: a40
+  kind: shell
+  after: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  requires_pass: [A40-fetch-robomme16_x-e60000, A40-robomme-eval-prep]
+  need_mib: 30000
+  timeout_h: 20
+  hypothesis: "H-24 test set: X at 60,000 updates on RouteStick, RoboMME test set (50 episodes), inference seed 0, the lite root"
+  command: "cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES MWAM_INFER_SEED=0 RUN=robomme16_x TAG=e60000 TASK=RouteStick DATASET=test ROOT=scripts/robomme/eval_roots/robomme16_lite LABEL=robomme16_x_e60000_RouteStick_test_s0 bash scripts/robomme/robomme_eval_5090.sh"
+  pass_if: "m['rc'] == 0"
+
 # -------------------------------------------------------------------------------------------------------------------
 # 12-16 (Opus; paper skeleton H-12): joint9g_s17 e5 on the A40 (closed_loop/h12).
 

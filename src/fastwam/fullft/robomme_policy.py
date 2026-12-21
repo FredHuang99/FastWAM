@@ -170,6 +170,17 @@ class RoboMMEPolicy:
         self.text_source: Dict[str, str] = {}
         self.cache_goals = self._cache_goals(root)
         self.salt = os.environ.get("MWAM_NOISE_SALT", "").strip()
+        # 12-21 (Opus; H-24, the test set's three inference seeds 7 / 42 / 0 "as the official evaluation script sets
+        # them": torch, numpy and random at the start of the process that draws the sampling noise -- this server):
+        # MWAM_INFER_SEED=N seeds the three here and enters the noise key ("seed<N>"), so seed 7 / 42 / 0 give three
+        # different, reproducible noise streams. Unset -> exactly as before (validation, earlier runs).
+        sd = os.environ.get("MWAM_INFER_SEED", "").strip()
+        self.infer_seed = int(sd) if sd else None
+        if self.infer_seed is not None:
+            import random
+            import numpy as _np
+            random.seed(self.infer_seed); _np.random.seed(self.infer_seed); torch.manual_seed(self.infer_seed)
+            self.salt = (self.salt + "|" if self.salt else "") + f"seed{self.infer_seed}"
         self.reset("", -1, "")
 
     @staticmethod
@@ -455,7 +466,8 @@ def main():
     job = json.loads(a.job) if a.job else None
     policy = RoboMMEPolicy(a.checkpoint, a.root, "cuda", a.steps, a.execute)
     print(f"[robomme-policy] {a.checkpoint}: history {policy.rule.variant}, action dim {policy.action_dim}, "
-          f"steps {policy.steps}, execute {policy.execute}, norm {policy.norm.sha[:16]}", flush=True)
+          f"steps {policy.steps}, execute {policy.execute}, norm {policy.norm.sha[:16]}, "
+          f"inference seed {policy.infer_seed}, noise salt {policy.salt!r}", flush=True)
     key = Path(a.key_file).read_bytes().strip() if a.key_file else os.environ.get("MWAM_RPC_KEY", "").encode()
     if not key:
         raise SystemExit("no key (--key-file or MWAM_RPC_KEY)")
