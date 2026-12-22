@@ -30,6 +30,11 @@ for c in "$@"; do
   if [ -d $CD ]; then
     echo "[cache-ready] $c: copy here without .verified: verifying"
     $HFPY scripts/fullft/cache_relay.py verify $CD 2>&1 | tail -n 4; rc=${PIPESTATUS[0]}
+    if [ "$rc" != 0 ]; then       # 12-22 15:xx: an incomplete earlier get -> get again (it fetches missing files by name)
+      echo "[cache-ready] $c: incomplete copy: fetching again from the cache relay"
+      HF_HUB_DOWNLOAD_TIMEOUT=60 $HFPY scripts/fullft/cache_relay.py get --name $c --dest outputs/memory_v2/press \
+        2>&1 | tail -n 6; rc=${PIPESTATUS[0]}
+    fi
   else
     echo "[cache-ready] $c: fetching from the cache relay"
     HF_HUB_DOWNLOAD_TIMEOUT=60 $HFPY scripts/fullft/cache_relay.py get --name $c --dest outputs/memory_v2/press \

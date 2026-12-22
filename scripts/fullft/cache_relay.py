@@ -255,6 +255,26 @@ def main():
         folder = into
     manifest = json.loads((folder / MANIFEST).read_text())
     problems = verify(folder, manifest)
+    # 12-22 15:xx (Opus): the old H200's first get of dense_observe_and_pickup_cf1555_v1 (13:26) came back without
+    # some files (e.g. cache/observe_and_pickup_gen_cf_45000073_t1/*) although the put was one commit; whatever the
+    # listing did, fetch each missing / wrong file of the manifest by name (hf_hub_download), up to 3 rounds, then verify.
+    if problems and not args.into:
+        from huggingface_hub import hf_hub_download
+        for rnd in range(1, 4):
+            bad = [rel for rel, want in manifest["files"].items()
+                   if not (folder / rel).is_file() or (folder / rel).stat().st_size != want["size"]
+                   or sha256(folder / rel) != want["sha256"]]
+            if not bad:
+                break
+            print(f"[cache] {args.name}: {len(bad)} files missing or wrong after the snapshot: fetching them by name "
+                  f"(round {rnd})", flush=True)
+            for rel in bad:
+                try:
+                    (folder / rel).unlink(missing_ok=True)
+                    hf_hub_download(args.repo, filename=f"{args.name}/{rel}", repo_type="model", local_dir=str(dest))
+                except Exception as e:                   # noqa: BLE001 (reported by verify below)
+                    print(f"[cache]   {rel}: {type(e).__name__}: {e}", flush=True)
+        problems = verify(folder, manifest)
     print(f"[cache] GET {'OK' if not problems else 'FAILED'} {args.name}: {len(manifest['files'])} files, "
           f"{manifest['total_bytes'] / 2 ** 30:.2f} GiB in {folder}", flush=True)
     for line in problems[:20]:
