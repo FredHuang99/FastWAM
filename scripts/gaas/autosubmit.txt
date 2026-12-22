@@ -4,3 +4,4 @@
 # A run is submitted once (outputs/fullft/<run>/SUBMITTED); its gaas_queue.txt line still holds its settings and its
 # own readiness condition (checked again inside the job).
 robomme16_dagger | 4 | test -f scripts/gaas/GO_robomme16_dagger && test -s outputs/fullft/robomme16_y0/export_e60000.pt
+h29_probes | 1 | test -f outputs/fullft/robomme16_dagger/SUMMARY.json

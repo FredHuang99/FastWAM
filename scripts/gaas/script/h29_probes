@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# H-29 probes (12-22 15:xx, Opus; MemWAM_RoboMME_Decision_v2_20261217.md row H-29; described only), run in the image on
+# the new H200 by gaas_run.pbs's script mode (the data -- the official RoboMME caches -- are here): for each export that
+# is here, scripts/robomme/h29_probe.py -> outputs/fullft/H29_<run>_<tag>.json (results push). Y0 e60000, X e60000 and
+# the dagger model's e1..e4. A missing export is reported, not fetched.
+set -u
+cd /workspace/FastWAM-memory2
+F=outputs/fullft
+n=0
+for x in robomme16_y0:e60000 robomme16_x:e60000 robomme16_dagger:e1 robomme16_dagger:e2 robomme16_dagger:e3 robomme16_dagger:e4; do
+  run=${x%%:*}; tag=${x##*:}
+  E=$F/$run/export_$tag.pt
+  O=$F/H29_${run}_$tag.json
+  [ -s $O ] && { echo "[h29] $run $tag: done before ($O)"; continue; }
+  [ -s $E ] || { echo "[h29] $run $tag: no export here ($E): skipped"; continue; }
+  /opt/mwam/bin/python scripts/robomme/h29_probe.py --export $E --out $O --micro 4 --noises 2 || exit 1
+  n=$((n + 1))
+done
+echo "[h29] $n probe report(s) written"
