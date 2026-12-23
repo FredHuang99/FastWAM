@@ -270,6 +270,11 @@ h100_part() {  # 12-02 14:4x: the H100 queue left GPU 2 idle for ~45 min (12-02 
 x8_part() {     # 12-19 05:4x (Opus; the user 05:31 "把这台机器加入巡检"): the 8-GPU RTX 5090 server (host, no container)
   local S=$1 f d H=$HOME/mwam
   mkdir -p $S/q8x $S/x8 $S/closed_loop_8x
+  timeout 120 bash $R/scripts/robomme/x8_fetch_watchdog.sh < /dev/null > /dev/null 2>&1   # 12-24: stalled downloads
+  tail -n 40 $H/q8x/FETCH_WATCHDOG.log > $S/x8/FETCH_WATCHDOG.log 2>/dev/null
+  docker ps --filter ancestor=mwam-policy:latest -q 2>/dev/null | while read -r c; do
+    echo "== $c"; docker top $c -eo pid,etimes,args 2>/dev/null | cut -c1-200; done > $S/x8/docker_top.txt 2>&1
+  du -sb $R/outputs/fullft/exports/*/ 2>/dev/null | tail -n 12 > $S/x8/exports_du.txt
   cp -p $H/q8x/STATUS.txt $S/report/Q8X_STATUS.txt 2>/dev/null
   ls $H/q8x/ 2>/dev/null | grep -v '\.log$' > $S/q8x/MARKERS.txt
   for f in $H/q8x/*.done; do [ -e "$f" ] && echo "$(basename $f .done): $(cat $f)"; done > $S/q8x/DONE.txt 2>/dev/null
