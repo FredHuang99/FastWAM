@@ -77,8 +77,46 @@ say "job $JOB; export $CK"
 PORTS=${PORTS:-$(grep -v '^#' scripts/robomme/a40_clients.txt 2>/dev/null | awk 'NF >= 3 {print $2}' | tr '\n' ' ')}
 PORTS=${PORTS:-$PORT}
 WANT=/tmp/robomme_eval_pool.want.$$
+# 12-23 19:0x (Opus): hold the queue's GPU from the start. On a crowded A40 (12-23: other users' jobs on all 8 cards)
+# the pool starts us on a GPU that has been empty for 180 s, but the GPU then stays empty while we wait for a client and
+# load the model, and another user's job lands on it (e3 BinFill: OOM 2 and 9 min after the start, 2 attempts burnt).
+# A small process holds HOLD_MIB (default 30000, the tasks' need_mib) on our GPU until the policy server starts; the
+# server reserves the same amount first thing (MWAM_GPU_RESERVE_MIB, kept in PyTorch's cache). Memory only: the model,
+# the noise and every number are unchanged. A hold that fails is logged and ignored. HOLD_MIB=0 = off.
+HOLD_MIB=${HOLD_MIB:-30000}
+HOLD_STOP=/tmp/robomme_hold_stop.$$
+HOLD_PID=""
+hold_gpu() {
+  [ "$HOLD_MIB" -gt 0 ] && [ -z "$HOLD_PID" ] || return 0
+  rm -f $HOLD_STOP
+  CUDA_VISIBLE_DEVICES=${GPU:-1} $PY - $HOLD_MIB $HOLD_STOP > /tmp/robomme_hold.$$.log 2>&1 <<'EOF' &
+import os, sys, time
+import torch
+try:
+    x = torch.empty(int(sys.argv[1]) << 20, dtype=torch.uint8, device="cuda")
+except Exception as e:
+    print(f"[gpu-hold] not held: {type(e).__name__}: {str(e)[:200]}", flush=True)
+    sys.exit(0)
+print(f"[gpu-hold] holding {sys.argv[1]} MiB", flush=True)
+t = time.time()
+while not os.path.exists(sys.argv[2]) and time.time() - t < 8 * 3600:
+    time.sleep(1)
+EOF
+  HOLD_PID=$!
+}
+release_gpu() {
+  [ -n "$HOLD_PID" ] || return 0
+  touch $HOLD_STOP
+  for k in $(seq 60); do kill -0 $HOLD_PID 2> /dev/null || break; sleep 1; done
+  wait $HOLD_PID 2> /dev/null
+  HOLD_PID=""
+  rm -f $HOLD_STOP
+  say "$(head -n 1 /tmp/robomme_hold.$$.log 2> /dev/null)"
+}
+trap 'touch $HOLD_STOP' EXIT
 T0=$(date +%s); try=1
 while :; do
+  hold_gpu
   [ "${LOW_PRIORITY:-0}" = 1 ] || touch $WANT
   while :; do
     got=""; down=""
@@ -105,7 +143,8 @@ while :; do
   rm -f $WANT
   PORT=$got
   say "resident client is up"
-  env ${NOISE_SALT:+MWAM_NOISE_SALT=$NOISE_SALT} MWAM_RPC_KEY=mwam-robomme-resident CUDA_VISIBLE_DEVICES=${GPU:-1} PYTHONPATH=src \
+  release_gpu
+  env ${NOISE_SALT:+MWAM_NOISE_SALT=$NOISE_SALT} MWAM_GPU_RESERVE_MIB=$HOLD_MIB MWAM_RPC_KEY=mwam-robomme-resident CUDA_VISIBLE_DEVICES=${GPU:-1} PYTHONPATH=src \
     PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True $PY -m fastwam.fullft.robomme_policy --checkpoint "$CK" \
     ${ROOT:+--root "$ROOT"} --socket 127.0.0.1:$PORT --execute $EXECUTE --log $IN --job "$JOB" --accept-timeout 1200 > $IN/policy.log 2>&1
   rc=$?

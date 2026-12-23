@@ -464,6 +464,17 @@ def main():
     ap.add_argument("--accept-timeout", type=float, default=0, help="12-01: exit 4 if no client connects within S s")
     a = ap.parse_args()
     job = json.loads(a.job) if a.job else None
+    # 12-23 19:0x (Opus): MWAM_GPU_RESERVE_MIB=N reserves N MiB on the GPU before anything is loaded (allocated and freed
+    # at once, so it stays in PyTorch's cache and the model and activations are carved out of it): another user's job
+    # cannot land on our GPU while the model loads (A40 12-23). Memory only; unset or 0 -> exactly as before.
+    reserve = int(os.environ.get("MWAM_GPU_RESERVE_MIB", "0") or 0)
+    if reserve > 0 and torch.cuda.is_available():
+        try:
+            blk = torch.empty(reserve << 20, dtype=torch.uint8, device="cuda")
+            del blk
+            print(f"[robomme-policy] reserved {reserve} MiB on the GPU before loading", flush=True)
+        except RuntimeError as e:   # torch.cuda.OutOfMemoryError is a RuntimeError
+            print(f"[robomme-policy] could not reserve {reserve} MiB ({type(e).__name__}); loading without it", flush=True)
     policy = RoboMMEPolicy(a.checkpoint, a.root, "cuda", a.steps, a.execute)
     print(f"[robomme-policy] {a.checkpoint}: history {policy.rule.variant}, action dim {policy.action_dim}, "
           f"steps {policy.steps}, execute {policy.execute}, norm {policy.norm.sha[:16]}, "
