@@ -50,6 +50,7 @@ EOF
 void_run() {
   local v=${IN}_void$(date +%s)
   mv $IN $v && mkdir -p $IN
+  VOIDED=$v
   say "CLIENT FAILURE in $LABEL ($(grep -h -o 'RuntimeError[^\\]*' $v/episodes.jsonl 2>/dev/null | head -n 1 | cut -c1-120)): moved to $v"
 }
 if [ -s $IN/SUMMARY.json ]; then
@@ -113,6 +114,14 @@ while :; do
   [ $rc -eq 0 ] && [ -s $IN/SUMMARY.json ] || { say "FAILED (server exit $rc; $IN/policy.log)"; tail -n 20 $IN/policy.log; exit 1; }
   client_failed $IN || break
   void_run
+  # 12-23 15:0x (Opus): a CUDA out-of-memory error is not a broken client: another process (another user's job that
+  # started on this GPU right after ours) holds the memory, and waiting here keeps loading our model onto their GPU every
+  # 15 min (A40 12-23: RouteStick on GPU 4, 8 voids 12:42-14:41). So exit non-zero: the pool retries the task on a GPU
+  # that has been empty for free_seconds (the voided folder is kept, as for any void).
+  if grep -qsE 'CUDA out of memory|OutOfMemoryError|reserved by PyTorch but unallocated' $VOIDED/episodes.jsonl $VOIDED/policy.log; then
+    say "CUDA out of memory on GPU ${GPU:-1} (another process holds its memory): leave this GPU; the pool retries on an empty one"
+    exit 1
+  fi
   [ $(( $(date +%s) - T0 )) -ge $(( WAIT_CLIENT_H * 3600 )) ] && { say "the resident client still fails after $WAIT_CLIENT_H h (try $try): stop"; exit 1; }
   for k in 1 2 3; do sleep 300; say "waiting 15 min for the resident client to be fixed (try $try failed on port $PORT; the A40 host watchdog restarts it)"; done
   try=$((try + 1))
