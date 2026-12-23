@@ -154,11 +154,12 @@ for f in sorted(glob.glob("*.json")):
 PY
   )
   # 12-23 09:xx (Opus): progress of the RoboMME closed loops that are running (episodes written so far, the last
-  # episode's seconds and steps), so a slow task can be told from a stuck one without waiting for its end
+  # episode's seconds and steps), so a slow task can be told from a stuck one without waiting for its end; 12-23 12:10:
+  # an error row also carries its error text (first 200 characters), so a voided run's cause shows in the snapshot
   (cd $R/outputs/robomme/closed_loop 2>/dev/null && for d in $(ls -td */ 2>/dev/null | head -n 40); do
      f=$d/episodes.jsonl; [ -f $f ] || continue
      [ $(( $(date +%s) - $(stat -c %Y $f) )) -lt 86400 ] || continue
-     echo -e "${d%/}\t$(wc -l < $f) episodes\tlast $(date -d @$(stat -c %Y $f) '+%F %T')\t$(tail -n 1 $f | /opt/mwam/bin/python -c 'import json,sys; r=json.loads(sys.stdin.read() or "{}"); print(r.get("status"), r.get("steps"), r.get("seconds"))' 2>/dev/null)"
+     echo -e "${d%/}\t$(wc -l < $f) episodes\tlast $(date -d @$(stat -c %Y $f) '+%F %T')\t$(tail -n 1 $f | /opt/mwam/bin/python -c 'import json,sys; r=json.loads(sys.stdin.read() or "{}"); print(r.get("status"), r.get("steps"), r.get("seconds"), " ".join(str(r.get("error") or "").split())[:200] if r.get("status") == "error" else "")' 2>/dev/null)"
    done) > $S/report/ROBOMME_PROGRESS.tsv 2>/dev/null
 }
 
