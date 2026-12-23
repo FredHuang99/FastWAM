@@ -118757,3 +118757,28 @@ tasks:
   hypothesis: 'B1 (obs_cf1600; registered above its line in scripts/fullft/h200_queue.txt; verdict fs1600_verdict.py): readings (1) and (2) -> outputs/fullft/FS1600_VERDICT.json'
   command: cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/fs1600_verdict.py report
   pass_if: m['rc'] == 0
+
+# 12-23 17:0x (Opus; Status 14.151): A40 GPU sharing, prepared and HELD until the user says yes (or ~2 h without a reply,
+# per the user's 12-21 rule). share_mib 16000 / share_free_mib 30000: a GPU that another user occupies with <= 16 GB and
+# that keeps >= 30 GB free (our evaluations declare need_mib 30000) also counts as usable; their processes are never
+# touched; still one task of ours per GPU. The running dispatcher re-reads POOL_CONFIG.json every cycle.
+# share-off puts it back (0 = off, the default); it stays held until the A40 is no longer crowded.
+- id: A40-pool-share-on
+  lane: a40cpu
+  kind: shell
+  hold: true
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "A40 crowded by other users since ~12-23 12:40 (all 8 GPUs 13-40 GB): let our evaluations use lightly occupied GPUs (pool5 share, 11-15 opt-in)"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/memory_v2/pool5.py share --mib 16000 --free 30000"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-pool-share-off
+  lane: a40cpu
+  kind: shell
+  hold: true
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "turn A40 GPU sharing off again (share_mib 0, the default)"
+  command: "cd /workspace/FastWAM-memory2 && python3 scripts/memory_v2/pool5.py share --mib 0 --free 28000"
+  pass_if: "m['rc'] == 0"
