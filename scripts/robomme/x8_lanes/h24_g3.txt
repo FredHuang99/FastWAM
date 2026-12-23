@@ -1,0 +1,21 @@
+# 12-23 20:4x (Opus; D-1223-2, user 20:15 approved; DESCRIPTIVE ONLY, the main table stays on the A40): H-24's test set
+# on the 8-GPU 5090 -- Y0 e60000 and X e60000, then the dagger model's H-33 choice (@CHOSEN, made on this machine),
+# 16 tasks x seeds 7 / 42 / 0, lite root. Format: RUN TAG TASK DATASET SEED LABEL
+robomme16_y0 e60000 StopCube test 7 x8_robomme16_y0_e60000_StopCube_test_s7
+robomme16_y0 e60000 VideoPlaceOrder test 7 x8_robomme16_y0_e60000_VideoPlaceOrder_test_s7
+robomme16_x e60000 StopCube test 7 x8_robomme16_x_e60000_StopCube_test_s7
+robomme16_x e60000 VideoPlaceOrder test 7 x8_robomme16_x_e60000_VideoPlaceOrder_test_s7
+robomme16_y0 e60000 StopCube test 42 x8_robomme16_y0_e60000_StopCube_test_s42
+robomme16_y0 e60000 VideoPlaceOrder test 42 x8_robomme16_y0_e60000_VideoPlaceOrder_test_s42
+robomme16_x e60000 StopCube test 42 x8_robomme16_x_e60000_StopCube_test_s42
+robomme16_x e60000 VideoPlaceOrder test 42 x8_robomme16_x_e60000_VideoPlaceOrder_test_s42
+robomme16_y0 e60000 StopCube test 0 x8_robomme16_y0_e60000_StopCube_test_s0
+robomme16_y0 e60000 VideoPlaceOrder test 0 x8_robomme16_y0_e60000_VideoPlaceOrder_test_s0
+robomme16_x e60000 StopCube test 0 x8_robomme16_x_e60000_StopCube_test_s0
+robomme16_x e60000 VideoPlaceOrder test 0 x8_robomme16_x_e60000_VideoPlaceOrder_test_s0
+robomme16_dagger @CHOSEN StopCube test 7 x8_robomme16_dagger_chosen_StopCube_test_s7
+robomme16_dagger @CHOSEN VideoPlaceOrder test 7 x8_robomme16_dagger_chosen_VideoPlaceOrder_test_s7
+robomme16_dagger @CHOSEN StopCube test 42 x8_robomme16_dagger_chosen_StopCube_test_s42
+robomme16_dagger @CHOSEN VideoPlaceOrder test 42 x8_robomme16_dagger_chosen_VideoPlaceOrder_test_s42
+robomme16_dagger @CHOSEN StopCube test 0 x8_robomme16_dagger_chosen_StopCube_test_s0
+robomme16_dagger @CHOSEN VideoPlaceOrder test 0 x8_robomme16_dagger_chosen_VideoPlaceOrder_test_s0

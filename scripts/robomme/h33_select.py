@@ -16,6 +16,11 @@ How it is read (written now):
     validation set is the separate sensitivity step (H24_ROBOMME16_REGISTERED.md section 4), done on the chosen epoch.
 The validation numbers are described only (section 7); only the choice is used.
 
+12-23 20:3x, D-1223-1 (user 20:15 approved; Status 14.153): the A40 was taken by another user's jobs (all 8 cards, from
+~12:40), so the validation runs and the choice moved to the 8-GPU 5090 -- ALL FOUR epochs there (one machine for the
+comparison, as above): runs x8_robomme16_dagger_e<k>_<Task>_val_s7, --run x8_robomme16_dagger --machine x8. The rule is
+otherwise unchanged; the test set (H-24) stays on the A40. The A40's e1 / e2 validation runs stay, described only.
+
   python3 scripts/robomme/h33_select.py --digests outputs/fullft --out outputs/fullft/H33_DAGGER_CHOSEN.json
 """
 from __future__ import annotations
@@ -36,6 +41,7 @@ def main():
     ap.add_argument("--digests", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--run", default="robomme16_dagger")
+    ap.add_argument("--machine", default="A40", help="12-23 (D-1223-1): where the 64 validation runs ran")
     a = ap.parse_args()
     D = Path(a.digests)
     epochs = {}
@@ -62,7 +68,7 @@ def main():
         return 1
     best = max(m for _, m in full)
     tag = next(k for k, m in sorted(full, key=lambda x: int(x[0][1:])) if abs(m - best) <= 1e-9)
-    out = {"chosen": tag, "tag": tag, "mean": best, "rule": "best validation mean over 16 tasks, seed 7, A40; tie -> earlier",
+    out = {"chosen": tag, "tag": tag, "mean": best, "rule": f"best validation mean over 16 tasks, seed 7, {a.machine}; tie -> earlier", "machine": a.machine,
            "epochs": epochs}
     Path(a.out).write_text(json.dumps(out, indent=1))
     print(json.dumps({"chosen": tag, "means": {k: (round(v["mean"], 4) if v["mean"] is not None else None) for k, v in epochs.items()}}))

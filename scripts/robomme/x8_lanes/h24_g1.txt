@@ -1,0 +1,21 @@
+# 12-23 20:4x (Opus; D-1223-2, user 20:15 approved; DESCRIPTIVE ONLY, the main table stays on the A40): H-24's test set
+# on the 8-GPU 5090 -- Y0 e60000 and X e60000, then the dagger model's H-33 choice (@CHOSEN, made on this machine),
+# 16 tasks x seeds 7 / 42 / 0, lite root. Format: RUN TAG TASK DATASET SEED LABEL
+robomme16_y0 e60000 PickXtimes test 7 x8_robomme16_y0_e60000_PickXtimes_test_s7
+robomme16_y0 e60000 VideoRepick test 7 x8_robomme16_y0_e60000_VideoRepick_test_s7
+robomme16_x e60000 PickXtimes test 7 x8_robomme16_x_e60000_PickXtimes_test_s7
+robomme16_x e60000 VideoRepick test 7 x8_robomme16_x_e60000_VideoRepick_test_s7
+robomme16_y0 e60000 PickXtimes test 42 x8_robomme16_y0_e60000_PickXtimes_test_s42
+robomme16_y0 e60000 VideoRepick test 42 x8_robomme16_y0_e60000_VideoRepick_test_s42
+robomme16_x e60000 PickXtimes test 42 x8_robomme16_x_e60000_PickXtimes_test_s42
+robomme16_x e60000 VideoRepick test 42 x8_robomme16_x_e60000_VideoRepick_test_s42
+robomme16_y0 e60000 PickXtimes test 0 x8_robomme16_y0_e60000_PickXtimes_test_s0
+robomme16_y0 e60000 VideoRepick test 0 x8_robomme16_y0_e60000_VideoRepick_test_s0
+robomme16_x e60000 PickXtimes test 0 x8_robomme16_x_e60000_PickXtimes_test_s0
+robomme16_x e60000 VideoRepick test 0 x8_robomme16_x_e60000_VideoRepick_test_s0
+robomme16_dagger @CHOSEN PickXtimes test 7 x8_robomme16_dagger_chosen_PickXtimes_test_s7
+robomme16_dagger @CHOSEN VideoRepick test 7 x8_robomme16_dagger_chosen_VideoRepick_test_s7
+robomme16_dagger @CHOSEN PickXtimes test 42 x8_robomme16_dagger_chosen_PickXtimes_test_s42
+robomme16_dagger @CHOSEN VideoRepick test 42 x8_robomme16_dagger_chosen_VideoRepick_test_s42
+robomme16_dagger @CHOSEN PickXtimes test 0 x8_robomme16_dagger_chosen_PickXtimes_test_s0
+robomme16_dagger @CHOSEN VideoRepick test 0 x8_robomme16_dagger_chosen_VideoRepick_test_s0

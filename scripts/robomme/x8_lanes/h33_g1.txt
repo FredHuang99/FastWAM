@@ -1,0 +1,10 @@
+# 12-23 20:4x (Opus; D-1223-1, user 20:15 approved): H-33 on the 8-GPU 5090 -- all four epochs of robomme16_dagger on the
+# validation set (seed 7, lite root), one GPU per lane; e4 last (exported ~12-24 01:10). Format: RUN TAG TASK DATASET SEED LABEL
+robomme16_dagger e1 PickXtimes val 7 x8_robomme16_dagger_e1_PickXtimes_val_s7
+robomme16_dagger e1 VideoRepick val 7 x8_robomme16_dagger_e1_VideoRepick_val_s7
+robomme16_dagger e2 PickXtimes val 7 x8_robomme16_dagger_e2_PickXtimes_val_s7
+robomme16_dagger e2 VideoRepick val 7 x8_robomme16_dagger_e2_VideoRepick_val_s7
+robomme16_dagger e3 PickXtimes val 7 x8_robomme16_dagger_e3_PickXtimes_val_s7
+robomme16_dagger e3 VideoRepick val 7 x8_robomme16_dagger_e3_VideoRepick_val_s7
+robomme16_dagger e4 PickXtimes val 7 x8_robomme16_dagger_e4_PickXtimes_val_s7
+robomme16_dagger e4 VideoRepick val 7 x8_robomme16_dagger_e4_VideoRepick_val_s7

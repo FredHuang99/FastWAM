@@ -11,6 +11,8 @@
 #   5 the policy container is stopped if the client left it running; SUMMARY_ALL.json over every row of episodes.jsonl
 # Env: CK (export, repo-relative), ROOT (dense / lite root, repo-relative), TASK, DATASET (test | val), EPISODES (""),
 #      NEP (50), LABEL, NOISE_SALT (opt.), MAXSTEPS (1300), EXECUTE (8), POLICY_IMG (mwam-policy:latest).
+#      MWAM_INFER_SEED (opt.; 12-23, D-1223-1: the H-33 / H-24 inference seed, passed into the policy container as on the A40)
+#      PIN_GPU (opt.; 12-23: only this GPU, for x8_lane.sh -- one lane per GPU, so two lanes never pick the same card)
 # Results: ~/mwam/FastWAM-memory2/outputs/robomme/closed_loop_8x/<LABEL>/ (episodes.jsonl, SUMMARY_ALL.json,
 #          policy.log, decisions.jsonl, client.log). Exit 0 = every requested episode has a row.
 set -u
@@ -44,7 +46,7 @@ say "$LABEL: $(echo $todo | wc -w) episodes to run ($TASK $DATASET; export $CK; 
 idle_gpu() {
   local ok="" cand i
   for i in $(seq 1 18); do
-    cand=$(nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader,nounits | awk -F', ' '$2 + 0 < 1000 && $3 + 0 == 0 {print $1}' | sort)
+    cand=$(nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader,nounits | awk -F', ' -v pin="${PIN_GPU:-}" '$2 + 0 < 1000 && $3 + 0 == 0 && (pin == "" || $1 == pin) {print $1}' | sort)
     if [ $i = 1 ]; then ok="$cand"; else ok=$(comm -12 <(echo "$ok") <(echo "$cand")); fi
     [ -z "$ok" ] && return 1
     sleep 10
@@ -60,6 +62,7 @@ KEY=$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')
 say "GPU $G, port $PORT; code $(git -C $R log --oneline -1 | cut -c1-60)"
 docker run -d --rm --name $PC --gpus "device=$G" --network host --ipc host \
   -v $R:$CW -v $RES:/workspace/FastWAM:ro -e MWAM_RPC_KEY=$KEY ${NOISE_SALT:+-e MWAM_NOISE_SALT=$NOISE_SALT} \
+  ${MWAM_INFER_SEED:+-e MWAM_INFER_SEED=$MWAM_INFER_SEED} \
   -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True -e PYTHONPATH=$CW/src -e HOME=/tmp $PIMG \
   bash -c "cd $CW && exec /opt/mwam/bin/python -m fastwam.fullft.robomme_policy --checkpoint $CK --root $ROOT \
     --socket 127.0.0.1:$PORT --execute $EXECUTE --log $IN --accept-timeout 1200 >> $IN/policy.log 2>&1" > /dev/null \

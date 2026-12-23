@@ -48714,6 +48714,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-robomme16_dagger-e3-BinFill-val-s7
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40
   kind: shell
   after: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
@@ -48725,6 +48726,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-robomme16_dagger-e3-PickXtimes-val-s7
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40
   kind: shell
   after: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
@@ -48736,6 +48738,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-robomme16_dagger-e3-SwingXtimes-val-s7
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40
   kind: shell
   after: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
@@ -48747,6 +48750,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-robomme16_dagger-e3-StopCube-val-s7
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40
   kind: shell
   after: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
@@ -48758,6 +48762,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-robomme16_dagger-e3-VideoUnmask-val-s7
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40
   kind: shell
   after: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
@@ -48769,6 +48774,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-robomme16_dagger-e3-VideoUnmaskSwap-val-s7
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40
   kind: shell
   after: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
@@ -48780,6 +48786,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-robomme16_dagger-e3-ButtonUnmask-val-s7
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40
   kind: shell
   after: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
@@ -48791,6 +48798,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-robomme16_dagger-e3-ButtonUnmaskSwap-val-s7
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40
   kind: shell
   after: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
@@ -48802,6 +48810,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-robomme16_dagger-e3-PickHighlight-val-s7
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40
   kind: shell
   after: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
@@ -48813,6 +48822,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-robomme16_dagger-e3-VideoRepick-val-s7
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40
   kind: shell
   after: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
@@ -48824,6 +48834,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-robomme16_dagger-e3-VideoPlaceButton-val-s7
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40
   kind: shell
   after: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
@@ -48835,6 +48846,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-robomme16_dagger-e3-VideoPlaceOrder-val-s7
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40
   kind: shell
   after: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
@@ -48846,6 +48858,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-robomme16_dagger-e3-MoveCube-val-s7
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40
   kind: shell
   after: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
@@ -48857,6 +48870,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-robomme16_dagger-e3-InsertPeg-val-s7
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40
   kind: shell
   after: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
@@ -48868,6 +48882,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-robomme16_dagger-e3-PatternLock-val-s7
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40
   kind: shell
   after: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
@@ -48879,6 +48894,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-robomme16_dagger-e3-RouteStick-val-s7
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40
   kind: shell
   after: [A40-fetch-robomme16_dagger-e3, A40-robomme-eval-prep]
@@ -48890,6 +48906,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-digest-robomme16_dagger-e3
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40cpu
   kind: shell
   after: [A40-H33-robomme16_dagger-e3-BinFill-val-s7, A40-H33-robomme16_dagger-e3-PickXtimes-val-s7, A40-H33-robomme16_dagger-e3-SwingXtimes-val-s7, A40-H33-robomme16_dagger-e3-StopCube-val-s7, A40-H33-robomme16_dagger-e3-VideoUnmask-val-s7, A40-H33-robomme16_dagger-e3-VideoUnmaskSwap-val-s7, A40-H33-robomme16_dagger-e3-ButtonUnmask-val-s7, A40-H33-robomme16_dagger-e3-ButtonUnmaskSwap-val-s7, A40-H33-robomme16_dagger-e3-PickHighlight-val-s7, A40-H33-robomme16_dagger-e3-VideoRepick-val-s7, A40-H33-robomme16_dagger-e3-VideoPlaceButton-val-s7, A40-H33-robomme16_dagger-e3-VideoPlaceOrder-val-s7, A40-H33-robomme16_dagger-e3-MoveCube-val-s7, A40-H33-robomme16_dagger-e3-InsertPeg-val-s7, A40-H33-robomme16_dagger-e3-PatternLock-val-s7, A40-H33-robomme16_dagger-e3-RouteStick-val-s7]
@@ -48900,6 +48917,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-robomme16_dagger-e4-BinFill-val-s7
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40
   kind: shell
   after: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
@@ -48911,6 +48929,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-robomme16_dagger-e4-PickXtimes-val-s7
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40
   kind: shell
   after: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
@@ -48922,6 +48941,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-robomme16_dagger-e4-SwingXtimes-val-s7
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40
   kind: shell
   after: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
@@ -48933,6 +48953,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-robomme16_dagger-e4-StopCube-val-s7
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40
   kind: shell
   after: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
@@ -48944,6 +48965,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-robomme16_dagger-e4-VideoUnmask-val-s7
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40
   kind: shell
   after: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
@@ -48955,6 +48977,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-robomme16_dagger-e4-VideoUnmaskSwap-val-s7
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40
   kind: shell
   after: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
@@ -48966,6 +48989,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-robomme16_dagger-e4-ButtonUnmask-val-s7
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40
   kind: shell
   after: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
@@ -48977,6 +49001,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-robomme16_dagger-e4-ButtonUnmaskSwap-val-s7
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40
   kind: shell
   after: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
@@ -48988,6 +49013,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-robomme16_dagger-e4-PickHighlight-val-s7
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40
   kind: shell
   after: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
@@ -48999,6 +49025,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-robomme16_dagger-e4-VideoRepick-val-s7
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40
   kind: shell
   after: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
@@ -49010,6 +49037,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-robomme16_dagger-e4-VideoPlaceButton-val-s7
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40
   kind: shell
   after: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
@@ -49021,6 +49049,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-robomme16_dagger-e4-VideoPlaceOrder-val-s7
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40
   kind: shell
   after: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
@@ -49032,6 +49061,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-robomme16_dagger-e4-MoveCube-val-s7
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40
   kind: shell
   after: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
@@ -49043,6 +49073,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-robomme16_dagger-e4-InsertPeg-val-s7
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40
   kind: shell
   after: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
@@ -49054,6 +49085,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-robomme16_dagger-e4-PatternLock-val-s7
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40
   kind: shell
   after: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
@@ -49065,6 +49097,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-robomme16_dagger-e4-RouteStick-val-s7
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40
   kind: shell
   after: [A40-fetch-robomme16_dagger-e4, A40-robomme-eval-prep]
@@ -49076,6 +49109,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-digest-robomme16_dagger-e4
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40cpu
   kind: shell
   after: [A40-H33-robomme16_dagger-e4-BinFill-val-s7, A40-H33-robomme16_dagger-e4-PickXtimes-val-s7, A40-H33-robomme16_dagger-e4-SwingXtimes-val-s7, A40-H33-robomme16_dagger-e4-StopCube-val-s7, A40-H33-robomme16_dagger-e4-VideoUnmask-val-s7, A40-H33-robomme16_dagger-e4-VideoUnmaskSwap-val-s7, A40-H33-robomme16_dagger-e4-ButtonUnmask-val-s7, A40-H33-robomme16_dagger-e4-ButtonUnmaskSwap-val-s7, A40-H33-robomme16_dagger-e4-PickHighlight-val-s7, A40-H33-robomme16_dagger-e4-VideoRepick-val-s7, A40-H33-robomme16_dagger-e4-VideoPlaceButton-val-s7, A40-H33-robomme16_dagger-e4-VideoPlaceOrder-val-s7, A40-H33-robomme16_dagger-e4-MoveCube-val-s7, A40-H33-robomme16_dagger-e4-InsertPeg-val-s7, A40-H33-robomme16_dagger-e4-PatternLock-val-s7, A40-H33-robomme16_dagger-e4-RouteStick-val-s7]
@@ -49086,6 +49120,7 @@ tasks:
   pass_if: "m['rc'] == 0"
 
 - id: A40-H33-select-robomme16_dagger
+  hold: true        # 12-23 20:4x D-1223-1 (user 20:15): H-33 moved to the 8-GPU 5090 (A40 taken by another user)
   lane: a40cpu
   kind: shell
   after: [A40-H33-digest-robomme16_dagger-e1, A40-H33-digest-robomme16_dagger-e2, A40-H33-digest-robomme16_dagger-e3, A40-H33-digest-robomme16_dagger-e4]
@@ -49095,11 +49130,24 @@ tasks:
   command: "cd /workspace/FastWAM-memory2 && python3 scripts/robomme/h33_select.py --digests outputs/fullft --out outputs/fullft/H33_DAGGER_CHOSEN.json"
   pass_if: "m['rc'] == 0"
 
+# 12-23 20:4x (Opus; D-1223-1, user 20:15 "5090上的D-1223-1和D-1223-2都批准"; Status 14.153): the A40 has been taken by another
+# user's jobs since ~12:40 (all 8 cards), so H-33 (validation of all four epochs + the choice, rule unchanged) runs on the
+# 8-GPU 5090 (q8x x8-h33-*); this task copies its choice here; the H-24 test set stays on the A40 as registered.
+- id: A40-H33-chosen-from-x8
+  lane: a40cpu
+  kind: shell
+  after: []
+  need_mib: 0
+  timeout_h: 100
+  hypothesis: "D-1223-1: H-33's choice from the 8-GPU 5090 (snap/x8/H33_DAGGER_CHOSEN_X8.json) -> outputs/fullft/H33_DAGGER_CHOSEN.json for the A40's test tasks"
+  command: "bash /workspace/FastWAM-memory2/scripts/robomme/a40_h33_from_x8.sh"
+  pass_if: "m['rc'] == 0"
+
 - id: A40-H24-robomme16_dagger-chosen-BinFill-test-s7
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on BinFill, RoboMME test set (50 episodes), inference seed 7, the lite root"
@@ -49109,8 +49157,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-PickXtimes-test-s7
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on PickXtimes, RoboMME test set (50 episodes), inference seed 7, the lite root"
@@ -49120,8 +49168,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-SwingXtimes-test-s7
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on SwingXtimes, RoboMME test set (50 episodes), inference seed 7, the lite root"
@@ -49131,8 +49179,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-StopCube-test-s7
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on StopCube, RoboMME test set (50 episodes), inference seed 7, the lite root"
@@ -49142,8 +49190,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-VideoUnmask-test-s7
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on VideoUnmask, RoboMME test set (50 episodes), inference seed 7, the lite root"
@@ -49153,8 +49201,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-VideoUnmaskSwap-test-s7
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on VideoUnmaskSwap, RoboMME test set (50 episodes), inference seed 7, the lite root"
@@ -49164,8 +49212,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-ButtonUnmask-test-s7
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on ButtonUnmask, RoboMME test set (50 episodes), inference seed 7, the lite root"
@@ -49175,8 +49223,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-ButtonUnmaskSwap-test-s7
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on ButtonUnmaskSwap, RoboMME test set (50 episodes), inference seed 7, the lite root"
@@ -49186,8 +49234,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-PickHighlight-test-s7
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on PickHighlight, RoboMME test set (50 episodes), inference seed 7, the lite root"
@@ -49197,8 +49245,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-VideoRepick-test-s7
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on VideoRepick, RoboMME test set (50 episodes), inference seed 7, the lite root"
@@ -49208,8 +49256,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-VideoPlaceButton-test-s7
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on VideoPlaceButton, RoboMME test set (50 episodes), inference seed 7, the lite root"
@@ -49219,8 +49267,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-VideoPlaceOrder-test-s7
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on VideoPlaceOrder, RoboMME test set (50 episodes), inference seed 7, the lite root"
@@ -49230,8 +49278,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-MoveCube-test-s7
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on MoveCube, RoboMME test set (50 episodes), inference seed 7, the lite root"
@@ -49241,8 +49289,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-InsertPeg-test-s7
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on InsertPeg, RoboMME test set (50 episodes), inference seed 7, the lite root"
@@ -49252,8 +49300,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-PatternLock-test-s7
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on PatternLock, RoboMME test set (50 episodes), inference seed 7, the lite root"
@@ -49263,8 +49311,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-RouteStick-test-s7
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on RouteStick, RoboMME test set (50 episodes), inference seed 7, the lite root"
@@ -49284,8 +49332,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-BinFill-test-s42
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on BinFill, RoboMME test set (50 episodes), inference seed 42, the lite root"
@@ -49295,8 +49343,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-PickXtimes-test-s42
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on PickXtimes, RoboMME test set (50 episodes), inference seed 42, the lite root"
@@ -49306,8 +49354,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-SwingXtimes-test-s42
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on SwingXtimes, RoboMME test set (50 episodes), inference seed 42, the lite root"
@@ -49317,8 +49365,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-StopCube-test-s42
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on StopCube, RoboMME test set (50 episodes), inference seed 42, the lite root"
@@ -49328,8 +49376,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-VideoUnmask-test-s42
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on VideoUnmask, RoboMME test set (50 episodes), inference seed 42, the lite root"
@@ -49339,8 +49387,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-VideoUnmaskSwap-test-s42
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on VideoUnmaskSwap, RoboMME test set (50 episodes), inference seed 42, the lite root"
@@ -49350,8 +49398,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-ButtonUnmask-test-s42
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on ButtonUnmask, RoboMME test set (50 episodes), inference seed 42, the lite root"
@@ -49361,8 +49409,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-ButtonUnmaskSwap-test-s42
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on ButtonUnmaskSwap, RoboMME test set (50 episodes), inference seed 42, the lite root"
@@ -49372,8 +49420,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-PickHighlight-test-s42
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on PickHighlight, RoboMME test set (50 episodes), inference seed 42, the lite root"
@@ -49383,8 +49431,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-VideoRepick-test-s42
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on VideoRepick, RoboMME test set (50 episodes), inference seed 42, the lite root"
@@ -49394,8 +49442,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-VideoPlaceButton-test-s42
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on VideoPlaceButton, RoboMME test set (50 episodes), inference seed 42, the lite root"
@@ -49405,8 +49453,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-VideoPlaceOrder-test-s42
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on VideoPlaceOrder, RoboMME test set (50 episodes), inference seed 42, the lite root"
@@ -49416,8 +49464,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-MoveCube-test-s42
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on MoveCube, RoboMME test set (50 episodes), inference seed 42, the lite root"
@@ -49427,8 +49475,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-InsertPeg-test-s42
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on InsertPeg, RoboMME test set (50 episodes), inference seed 42, the lite root"
@@ -49438,8 +49486,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-PatternLock-test-s42
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on PatternLock, RoboMME test set (50 episodes), inference seed 42, the lite root"
@@ -49449,8 +49497,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-RouteStick-test-s42
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on RouteStick, RoboMME test set (50 episodes), inference seed 42, the lite root"
@@ -49470,8 +49518,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-BinFill-test-s0
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on BinFill, RoboMME test set (50 episodes), inference seed 0, the lite root"
@@ -49481,8 +49529,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-PickXtimes-test-s0
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on PickXtimes, RoboMME test set (50 episodes), inference seed 0, the lite root"
@@ -49492,8 +49540,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-SwingXtimes-test-s0
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on SwingXtimes, RoboMME test set (50 episodes), inference seed 0, the lite root"
@@ -49503,8 +49551,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-StopCube-test-s0
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on StopCube, RoboMME test set (50 episodes), inference seed 0, the lite root"
@@ -49514,8 +49562,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-VideoUnmask-test-s0
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on VideoUnmask, RoboMME test set (50 episodes), inference seed 0, the lite root"
@@ -49525,8 +49573,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-VideoUnmaskSwap-test-s0
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on VideoUnmaskSwap, RoboMME test set (50 episodes), inference seed 0, the lite root"
@@ -49536,8 +49584,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-ButtonUnmask-test-s0
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on ButtonUnmask, RoboMME test set (50 episodes), inference seed 0, the lite root"
@@ -49547,8 +49595,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-ButtonUnmaskSwap-test-s0
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on ButtonUnmaskSwap, RoboMME test set (50 episodes), inference seed 0, the lite root"
@@ -49558,8 +49606,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-PickHighlight-test-s0
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on PickHighlight, RoboMME test set (50 episodes), inference seed 0, the lite root"
@@ -49569,8 +49617,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-VideoRepick-test-s0
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on VideoRepick, RoboMME test set (50 episodes), inference seed 0, the lite root"
@@ -49580,8 +49628,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-VideoPlaceButton-test-s0
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on VideoPlaceButton, RoboMME test set (50 episodes), inference seed 0, the lite root"
@@ -49591,8 +49639,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-VideoPlaceOrder-test-s0
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on VideoPlaceOrder, RoboMME test set (50 episodes), inference seed 0, the lite root"
@@ -49602,8 +49650,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-MoveCube-test-s0
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on MoveCube, RoboMME test set (50 episodes), inference seed 0, the lite root"
@@ -49613,8 +49661,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-InsertPeg-test-s0
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on InsertPeg, RoboMME test set (50 episodes), inference seed 0, the lite root"
@@ -49624,8 +49672,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-PatternLock-test-s0
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on PatternLock, RoboMME test set (50 episodes), inference seed 0, the lite root"
@@ -49635,8 +49683,8 @@ tasks:
 - id: A40-H24-robomme16_dagger-chosen-RouteStick-test-s0
   lane: a40
   kind: shell
-  after: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
-  requires_pass: [A40-H33-select-robomme16_dagger, A40-robomme-eval-prep]
+  after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
+  requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   need_mib: 30000
   timeout_h: 20
   hypothesis: "H-24 test set: † at the epoch chosen on the validation set (H-33) on RouteStick, RoboMME test set (50 episodes), inference seed 0, the lite root"

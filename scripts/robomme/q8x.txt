@@ -48,3 +48,31 @@ y0-e48000-MoveCube-val | grep -q '^rc 0' $HOME/mwam/q8x/fetch-y0-e48000.done | C
 y0-e48000-InsertPeg-val | grep -q '^rc 0' $HOME/mwam/q8x/fetch-y0-e48000.done | CK=outputs/fullft/exports/robomme16_y0_e48000/export_e48000.pt ROOT=scripts/robomme/eval_roots/robomme16_lite TASK=InsertPeg DATASET=val LABEL=x8_robomme16_y0_e48000_InsertPeg_val bash scripts/robomme/robomme_8x_eval.sh
 y0-e48000-PatternLock-val | grep -q '^rc 0' $HOME/mwam/q8x/fetch-y0-e48000.done | CK=outputs/fullft/exports/robomme16_y0_e48000/export_e48000.pt ROOT=scripts/robomme/eval_roots/robomme16_lite TASK=PatternLock DATASET=val LABEL=x8_robomme16_y0_e48000_PatternLock_val bash scripts/robomme/robomme_8x_eval.sh
 y0-e48000-RouteStick-val | grep -q '^rc 0' $HOME/mwam/q8x/fetch-y0-e48000.done | CK=outputs/fullft/exports/robomme16_y0_e48000/export_e48000.pt ROOT=scripts/robomme/eval_roots/robomme16_lite TASK=RouteStick DATASET=val LABEL=x8_robomme16_y0_e48000_RouteStick_val bash scripts/robomme/robomme_8x_eval.sh
+#
+# 12-23 20:4x (Opus; user 20:15 "5090上的D-1223-1和D-1223-2都批准"; Status 14.153). The A40 is taken by another user's jobs
+# (all 8 cards from ~12:40), so:
+# D-1223-1: H-33 (the dagger model's epoch choice on the VALIDATION set) runs here -- ALL FOUR epochs, so the comparison is
+#   on one machine; the rule is h33_select.py's, unchanged (--machine x8). 8 lanes, one per GPU (x8_lane.sh; lists in
+#   scripts/robomme/x8_lanes/h33_g<G>.txt: 6 runs of e1-e3, then 2 of e4). x8-h33-select digests the 64 runs and writes
+#   ~/mwam/results/H33_DAGGER_CHOSEN_X8.json (snapshot: snap/x8/); the A40 copies it (A40-H33-chosen-from-x8) and runs
+#   the test set (H-24) there as registered.
+# D-1223-2 (DESCRIPTIVE ONLY): the test set of all three rows (Y0 e60000, X e60000, the dagger choice; 16 tasks x seeds
+#   7 / 42 / 0) also here, a backup in case the A40 stays taken near the freeze; each lane starts when the H-33 lane of
+#   its GPU is done (lists x8_lanes/h24_g<G>.txt).
+x8-h33-lane0 | true | bash scripts/robomme/x8_lane.sh 0 scripts/robomme/x8_lanes/h33_g0.txt
+x8-h33-lane1 | true | bash scripts/robomme/x8_lane.sh 1 scripts/robomme/x8_lanes/h33_g1.txt
+x8-h33-lane2 | true | bash scripts/robomme/x8_lane.sh 2 scripts/robomme/x8_lanes/h33_g2.txt
+x8-h33-lane3 | true | bash scripts/robomme/x8_lane.sh 3 scripts/robomme/x8_lanes/h33_g3.txt
+x8-h33-lane4 | true | bash scripts/robomme/x8_lane.sh 4 scripts/robomme/x8_lanes/h33_g4.txt
+x8-h33-lane5 | true | bash scripts/robomme/x8_lane.sh 5 scripts/robomme/x8_lanes/h33_g5.txt
+x8-h33-lane6 | true | bash scripts/robomme/x8_lane.sh 6 scripts/robomme/x8_lanes/h33_g6.txt
+x8-h33-lane7 | true | bash scripts/robomme/x8_lane.sh 7 scripts/robomme/x8_lanes/h33_g7.txt
+x8-h33-select | bash scripts/robomme/x8_h33.sh ready | bash scripts/robomme/x8_h33.sh select
+x8-h24-lane0 | [ -f $HOME/mwam/q8x/x8-h33-lane0.done ] | bash scripts/robomme/x8_lane.sh 0 scripts/robomme/x8_lanes/h24_g0.txt
+x8-h24-lane1 | [ -f $HOME/mwam/q8x/x8-h33-lane1.done ] | bash scripts/robomme/x8_lane.sh 1 scripts/robomme/x8_lanes/h24_g1.txt
+x8-h24-lane2 | [ -f $HOME/mwam/q8x/x8-h33-lane2.done ] | bash scripts/robomme/x8_lane.sh 2 scripts/robomme/x8_lanes/h24_g2.txt
+x8-h24-lane3 | [ -f $HOME/mwam/q8x/x8-h33-lane3.done ] | bash scripts/robomme/x8_lane.sh 3 scripts/robomme/x8_lanes/h24_g3.txt
+x8-h24-lane4 | [ -f $HOME/mwam/q8x/x8-h33-lane4.done ] | bash scripts/robomme/x8_lane.sh 4 scripts/robomme/x8_lanes/h24_g4.txt
+x8-h24-lane5 | [ -f $HOME/mwam/q8x/x8-h33-lane5.done ] | bash scripts/robomme/x8_lane.sh 5 scripts/robomme/x8_lanes/h24_g5.txt
+x8-h24-lane6 | [ -f $HOME/mwam/q8x/x8-h33-lane6.done ] | bash scripts/robomme/x8_lane.sh 6 scripts/robomme/x8_lanes/h24_g6.txt
+x8-h24-lane7 | [ -f $HOME/mwam/q8x/x8-h33-lane7.done ] | bash scripts/robomme/x8_lane.sh 7 scripts/robomme/x8_lanes/h24_g7.txt
