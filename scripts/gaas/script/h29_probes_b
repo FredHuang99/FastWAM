@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# H-29 probes, second job (12-24, Opus). The first job (h29_probes, 12-24 01:25-01:31) probed only Y0 e60000: the X and
+# dagger exports were no longer on the new H200 (housekeeping_h200.sh had removed them once they were on the relay), and
+# that script skipped what was missing. This job's host step (h29_probes_b.host_pre) first fetches them from the relay;
+# then, in the image, scripts/robomme/h29_probe.py for each export -> outputs/fullft/H29_<run>_<tag>.json (results push;
+# a report already there is kept). An export the host step fetched is deleted after its probe (it stays on the relay;
+# user 11-22: exports on the new H200 may be deleted once relayed). Described only (MemWAM_RoboMME_Decision_v2 row H-29).
+set -u
+cd /workspace/FastWAM-memory2
+F=outputs/fullft
+n=0; miss=0
+for x in robomme16_y0:e60000 robomme16_dagger:e4 robomme16_x:e60000 robomme16_dagger:e1 robomme16_dagger:e2 robomme16_dagger:e3; do
+  run=${x%%:*}; tag=${x##*:}
+  E=$F/$run/export_$tag.pt
+  O=$F/H29_${run}_$tag.json
+  [ -s $O ] && { echo "[h29] $run $tag: done before ($O)"; continue; }
+  [ -s $E ] || { echo "[h29] $run $tag: no export here ($E): MISSING"; miss=$((miss + 1)); continue; }
+  /opt/mwam/bin/python scripts/robomme/h29_probe.py --export $E --out $O --micro 4 --noises 2 || exit 1
+  n=$((n + 1))
+  if [ -f $F/$run/.h29_fetched_$tag ]; then rm -f $E $E.sha256 $F/$run/.h29_fetched_$tag; echo "[h29] $run $tag: fetched copy deleted"; fi
+done
+echo "[h29] $n probe report(s) written; $miss missing"
+[ $miss -eq 0 ]

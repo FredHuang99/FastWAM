@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Host step of scripts/gaas/script/h29_probes_b (12-24, Opus), run by gaas_run.pbs on the compute node before the image
+# step: fetch from the relay (exports/<run>_<tag>, sha256 checked) every export the probes need that is not here and has
+# no report yet, into outputs/fullft/<run>/export_<tag>.pt, and mark it (.h29_fetched_<tag>) so the probe step deletes it
+# afterwards. About 12 GB each; stops when the home has less than 40 GB free.
+set -u
+R=${R:-$HOME/mwam/FastWAM-memory2}; HFPY=${HFPY:-$HOME/mwam/envs/hf-tools/bin/python}
+F=$R/outputs/fullft
+say() { echo "[h29-pre] $(date '+%F %T') $*"; }
+bad=0
+for x in robomme16_dagger:e4 robomme16_x:e60000 robomme16_dagger:e1 robomme16_dagger:e2 robomme16_dagger:e3; do
+  run=${x%%:*}; tag=${x##*:}; D=$F/$run; E=$D/export_$tag.pt
+  [ -s $F/H29_${run}_$tag.json ] && { say "$run $tag: report here already"; continue; }
+  [ -s $E ] && { say "$run $tag: export here already"; continue; }
+  free=$(df -BG --output=avail $HOME | tail -n 1 | tr -dc 0-9)
+  [ "${free:-0}" -ge 40 ] || { say "$run $tag: home has ${free} GB free (< 40): not fetched"; bad=1; continue; }
+  mkdir -p $D
+  t0=$(date +%s); say "$run $tag: fetching exports/${run}_$tag (home ${free} GB free)"
+  (cd $R && HF_HUB_DOWNLOAD_TIMEOUT=60 HF_HUB_DISABLE_XET=1 $HFPY scripts/memory_v2/migrate/relay.py get --prefix exports/${run}_$tag \
+     --repo hhyfred/memwam-fullft --out $D 2>&1 | grep "\[relay\]" | tail -n 2)
+  if [ -s $E ] && [ -s $E.sha256 ] && (cd $D && sha256sum -c --status $(basename $E).sha256); then
+    touch $D/.h29_fetched_$tag; say "$run $tag: OK, $(stat -c %s $E) bytes, $(( $(date +%s) - t0 )) s"
+  else
+    rm -f $E; say "$run $tag: not fetched or sha256 mismatch"; bad=1
+  fi
+done
+exit $bad

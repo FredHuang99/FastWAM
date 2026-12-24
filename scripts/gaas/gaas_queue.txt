@@ -1418,3 +1418,8 @@ robomme16_dagger | seed=17 data.roots=[/workspace/FastWAM-memory2/outputs/robomm
 # (scripts/gaas/script/h29_probes; no training), 1 GPU, after the dagger model has finished (its 4 exports are here and the
 # project's 4 GPUs are free again). Submitted by next_jobs.sh (scripts/gaas/autosubmit.txt).
 h29_probes | | test -f outputs/fullft/robomme16_dagger/SUMMARY.json
+
+# 12-24 (Opus): H-29 probes, second job: the first probed only Y0 (the X and dagger exports had been removed after relaying).
+# scripts/gaas/script/h29_probes_b(.host_pre) fetches them from the relay first. 1 GPU. Submitted by hand (qsub -v
+# RUN=h29_probes_b), since no job of ours is running on the cluster to submit it.
+h29_probes_b | | true

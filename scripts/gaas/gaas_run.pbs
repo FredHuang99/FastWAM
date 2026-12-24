@@ -242,6 +242,9 @@ fail() { echo "[run] $(date '+%F %T') FAILED: $*"; { echo "$(date '+%F %T') job 
 # 12-22 00:1x (Opus; user 00:06 "以后把这种事情都搞成自动化"): every job looks for runs of scripts/gaas/autosubmit.txt to
 # submit (next_jobs.sh) at its start and, whatever happens (finished, failed, resubmitted at the walltime), at its end.
 NEXT_HOOK='[ -f $R/scripts/gaas/next_jobs.sh ] && EXCLUDE=$RUN bash $R/scripts/gaas/next_jobs.sh > /dev/null 2>&1'
+# 12-24 (Opus): a last results push when the job ends. h29_probes (12-24 01:25-01:31) ended before the 25-min pusher came
+# round again, so its report never left the cluster and the user had to read the log by hand.
+NEXT_HOOK="$NEXT_HOOK"'; if [ -s $W/results_push/.git/credentials ]; then for i in 1 2 3 4 5 6; do mkdir $W/results_push.lock 2>/dev/null && { MACHINE=h200n R=$R W=$W/results_push timeout 900 bash $R/scripts/fullft/results_push.sh once > /dev/null 2>&1 && touch $W/results_push/LAST_PUSH; rmdir $W/results_push.lock; break; }; sleep 30; done; fi'
 if [ "${MWAM_NEXT_START:-0}" != 1 ] && [ -f $R/scripts/gaas/next_jobs.sh ]; then
   export MWAM_NEXT_START=1; bash $R/scripts/gaas/next_jobs.sh > /dev/null 2>&1
 fi
@@ -355,6 +358,11 @@ X /opt/mwam/bin/python -m pytest -q -p no:cacheprovider src/fastwam/fullft/tests
 # writes to outputs/fullft/*.json goes out with the results push; SUMMARY.json marks it done (a slot passes it after).
 if [ -f scripts/gaas/script/$RUN ]; then
   step "script run: scripts/gaas/script/$RUN ($(head -n 3 scripts/gaas/script/$RUN | tail -n 2 | tr '\n' ' ' | cut -c1-160))"
+  # 12-24: scripts/gaas/script/<run>.host_pre, when present, runs first on the host (the relay tools live there, not in
+  # the image): e.g. fetching exports that housekeeping_h200.sh removed after they were relayed.
+  if [ -f scripts/gaas/script/$RUN.host_pre ]; then
+    R=$R HFPY=$HFPY bash scripts/gaas/script/$RUN.host_pre || step "scripts/gaas/script/$RUN.host_pre exit $? (going on; the script reports what is missing)"
+  fi
   X bash scripts/gaas/script/$RUN
   rc=$?
   [ $rc -eq 0 ] || fail "script scripts/gaas/script/$RUN exit $rc"
