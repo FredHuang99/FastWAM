@@ -275,6 +275,15 @@ x8_part() {     # 12-19 05:4x (Opus; the user 05:31 "把这台机器加入巡检
   docker ps --filter ancestor=mwam-policy:latest -q 2>/dev/null | while read -r c; do
     echo "== $c"; docker top $c -eo pid,etimes,args 2>/dev/null | cut -c1-200; done > $S/x8/docker_top.txt 2>&1
   du -sb $R/outputs/fullft/exports/*/ 2>/dev/null | tail -n 12 > $S/x8/exports_du.txt
+  # 12-24: one line per closed-loop run (all of them, not only the 40 newest copied below): label, episodes, requested,
+  # success, errors from its SUMMARY_ALL.json -- enough to tabulate the 144 test runs without copying every folder.
+  { printf 'label\tepisodes\trequested\tsuccess\terrors\n'
+    for f in $R/outputs/robomme/closed_loop_8x/*/SUMMARY_ALL.json; do
+      [ -f "$f" ] || continue
+      v=$(tr -d ' \n' < "$f")
+      g() { echo "$v" | grep -o "\"$1\":[0-9]*" | head -n 1 | cut -d: -f2; }
+      printf '%s\t%s\t%s\t%s\t%s\n' "$(basename $(dirname "$f"))" "$(g episodes)" "$(g requested)" "$(g success)" "$(g errors)"
+    done; } > $S/x8/RUNS_8X.tsv 2>/dev/null
   cp -p $H/q8x/STATUS.txt $S/report/Q8X_STATUS.txt 2>/dev/null
   ls $H/q8x/ 2>/dev/null | grep -v '\.log$' > $S/q8x/MARKERS.txt
   for f in $H/q8x/*.done; do [ -e "$f" ] && echo "$(basename $f .done): $(cat $f)"; done > $S/q8x/DONE.txt 2>/dev/null
