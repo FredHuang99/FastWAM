@@ -1,0 +1,25 @@
+[run] 2026-12-15 16:53:01 run attn_bench; host hpc-gaas-g06; job 127637.gaas; cores 12; CUDA_VISIBLE_DEVICES=GPU-194700d9-71d5-a488-75e8-9e5b46f5c717
+GPU 0: NVIDIA H200 (UUID: GPU-194700d9-71d5-a488-75e8-9e5b46f5c717)
+[run] 2026-12-15 16:53:02 code c14daf58 paper prep E2: null events (pause / fidget at policy steps 48
+[run] 2026-12-15 16:53:02 sets: 
+[run] 2026-12-15 16:53:02 apptainer: module apptainer/1.4.1 (apptainer version 1.4.1)
+[run] 2026-12-15 16:53:02 1 container, environment, unit tests
+[run] 2026-12-15 16:53:02 node hpc-gaas-g06: /tmp 634G free; home 297G free
+[run] 2.10.0a0+b558c986e8.nv25.11 NVIDIA H200 SMs 132
+[W1215 16:53:27.509516513 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+116 passed, 1 warning in 5.83s
+[W1215 16:53:34.615024411 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-15 16:53:34 script run: scripts/gaas/script/attn_bench (# old path vs the exact merge (fastattn.py), 0-32 history frames, on this H200. Descriptive; writes ATTN_BENCH_h200n.json. set -o pipefail )
+[bench] part A done 0 s
+[bench] part B done 194 s
+[bench] A prefill: none_old 0.0549 ms, none_fast 0.0377 ms; frames_1: old 0.1661 / merged 0.1594; frames_3: old 0.1652 / merged 0.1651; frames_8: old 0.1815 / merged 0.1626; frames_16: old 0.2262 / merged 0.1648; frames_32: old 0.327 / merged 0.1681
+[bench] A denoise: none_old 0.0544 ms, none_fast 0.0424 ms; frames_1: old 0.1624 / merged 0.1643; frames_3: old 0.1631 / merged 0.1703; frames_8: old 0.1772 / merged 0.17; frames_16: old 0.2266 / merged 0.1697; frames_32: old 0.3221 / merged 0.1699
+[bench] B frames_0: decision old 301.9589 ms / merged 298.8309 ms; actions diff 9.77e-03
+[bench] B frames_1: decision old 353.9948 ms / merged 355.4167 ms; actions diff 6.35e-03
+[bench] B frames_3: decision old 351.6682 ms / merged 357.3601 ms; actions diff 1.12e-02
+[bench] B frames_8: decision old 354.1352 ms / merged 358.1662 ms; actions diff 6.84e-03
+[bench] B frames_16: decision old 350.1731 ms / merged 356.7913 ms; actions diff 3.91e-03
+[bench] B frames_32: decision old 356.4151 ms / merged 362.0481 ms; actions diff 5.37e-03
+[bench] wrote outputs/fullft/ATTN_BENCH_h200n.json
+[W1215 16:56:50.886947908 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-15 16:56:51 script run attn_bench done

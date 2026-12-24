@@ -1,0 +1,30 @@
+[run] 2026-12-15 19:46:44 run attn_bench2; host hpc-gaas-g09; job 127726.gaas; cores 12; CUDA_VISIBLE_DEVICES=GPU-613513ed-ed89-1810-bb69-41c0f4b3a999
+GPU 0: NVIDIA H200 (UUID: GPU-613513ed-ed89-1810-bb69-41c0f4b3a999)
+[run] 2026-12-15 19:46:45 code 34d4ef96 paper skeleton H-11: cache_frames.py (episodes / frames per d
+[run] 2026-12-15 19:46:45 sets: 
+[run] 2026-12-15 19:46:45 apptainer: module apptainer/1.4.1 (apptainer version 1.4.1)
+[run] 2026-12-15 19:46:45 1 container, environment, unit tests
+[run] 2026-12-15 19:46:45 node hpc-gaas-g09: /tmp 710G free; home 297G free
+[run] 2.10.0a0+b558c986e8.nv25.11 NVIDIA H200 SMs 132
+[W1215 19:47:19.239113640 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+121 passed, 1 warning in 5.83s
+[W1215 19:47:26.318310675 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-15 19:47:26 script run: scripts/gaas/script/attn_bench2 (# breakdown, on this H200. Descriptive; reading registered in scripts/fullft/attn_bench2.py; writes ATTN_BENCH2_h200n.json. set -o pipefail )
+[bench2] text length 128 (/workspace/FastWAM/outputs/s1_dense_joint_h100_v1/cache/put_back_block_episode_0000000/encodings.pt)
+[bench2] (1) done 199 s; +17.08 % at 3 frames
+[bench2] (2) done 245 s
+[bench2] (3) done 277 s
+[bench2] (4) done 313 s
+[bench2] L=128 frames 0: decision old 318.1532 ms / merged 315.9701 ms
+[bench2] L=128 frames 1: decision old 372.3409 ms / merged 373.2799 ms (+17.03 %)
+[bench2] L=128 frames 3: decision old 372.489 ms / merged 375.5449 ms (+17.08 %)
+[bench2] L=128 frames 8: decision old 369.1357 ms / merged 375.9803 ms (+16.02 %)
+[bench2] L=128 frames 16: decision old 369.2421 ms / merged 376.0487 ms (+16.06 %)
+[bench2] L=128 frames 32: decision old 371.6209 ms / merged 376.1866 ms (+16.81 %)
+[bench2] 5 steps: 172.1833 / 201.8656 ms (+17.24 %)
+[bench2] batched prefill: {"history_frame_prefill_1": 28.7096, "history_frame_prefill_2_in_one_call": 28.7146, "current_prefill_3frames_batch1": 33.3929, "current_prefill_3frames_batch2": 33.2541, "decision_3frames_plus_separate_new_frame_prefill": 399.7916, "decision_3frames": 373.6475, "added_by_second_row_ms": -0.139}
+[bench2] frames_0: decision 318.4829, prefill 27.9091, step 28.7053, rest 3.521 ms; step kernels 2393, GPU busy 0.129
+[bench2] frames_3: decision 471.5451, prefill 42.1056, step 42.8357, rest 1.082 ms; step kernels 2693, GPU busy 0.134
+[bench2] wrote outputs/fullft/ATTN_BENCH2_h200n.json in 313 s
+[W1215 19:52:41.203601475 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-15 19:52:41 script run attn_bench2 done

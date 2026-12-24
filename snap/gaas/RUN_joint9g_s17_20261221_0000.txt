@@ -1,0 +1,66 @@
+[run] 2026-12-21 00:00:23 run joint9g_s17; host hpc-gaas-g11; job 130921.gaas; cores 12; CUDA_VISIBLE_DEVICES=GPU-42a5637e-2c3e-4b89-4927-a26e173a0198
+GPU 0: NVIDIA H200 (UUID: GPU-42a5637e-2c3e-4b89-4927-a26e173a0198)
+[run] 2026-12-21 00:00:24 code 0e2e67f2 export_watch: watch export_at_updates tags too (Y0/X e48000 n
+[run] 2026-12-21 00:00:24 sets: seed=17 model.init_from=/workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt data.roots=[/workspace/FastWAM/outputs/s1_dense_joint_h100_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_blocks_ranking_try_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_cover_blocks_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_battery_try_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_swap_T_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_gen155_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_gen600_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_gen800b_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_swap_T_g400_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_g360_v1] data.tasks=[put_back_block,swap_blocks,rearrange_blocks,press_button,blocks_ranking_try,cover_blocks,battery_try,swap_T,observe_and_pickup] history.variant=arprop history.event_max=32 history.lag=0 history.event_delta=0.012 history.event_min_path=0.015 history.event_provisional=0.002 history.entries_by_task=[blocks_ranking_try:69,cover_blocks:42,battery_try:40] data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_put_back_block_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_rearrange_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_blocks_ranking_try_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_cover_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_battery_try_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_T_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_observe_and_pickup_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_observe_and_pickup_gen155_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_observe_and_pickup_gen600_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_observe_and_pickup_gen800b_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_T_g400_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_g360_v3c.json] schedule.frame_epochs=5 schedule.export_at_epochs=[3,5]
+[run] 2026-12-21 00:00:24 apptainer: module apptainer/1.4.1 (apptainer version 1.4.1)
+[run] 2026-12-21 00:00:24 1 container, environment, unit tests
+[run] 2026-12-21 00:00:24 node hpc-gaas-g11: /tmp 730G free; home 221G free
+[run] 2.10.0a0+b558c986e8.nv25.11 NVIDIA H200 SMs 132
+[W1221 00:00:48.729464483 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+158 passed, 1 warning in 8.18s
+[W1221 00:00:58.234429669 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-21 00:00:58 2 data checks
+[run] 2026-12-21 00:01:10 two-task cache verified (8.3G)
+[run] 2026-12-21 00:01:10 cache dense_rearrange_blocks_v1 verified before
+[run] 2026-12-21 00:01:10 cache dense_press_button_v1 verified before
+[run] 2026-12-21 00:01:10 cache dense_blocks_ranking_try_v1 verified before
+[run] 2026-12-21 00:01:10 cache dense_cover_blocks_v1 verified before
+[run] 2026-12-21 00:01:10 cache dense_battery_try_v1 verified before
+[run] 2026-12-21 00:01:10 cache dense_swap_T_v1 verified before
+[run] 2026-12-21 00:01:10 cache dense_observe_and_pickup_v1 verified before
+[run] 2026-12-21 00:01:10 cache dense_observe_and_pickup_gen155_v1 verified before
+[run] 2026-12-21 00:01:10 cache dense_observe_and_pickup_gen600_v1 verified before
+[run] 2026-12-21 00:01:10 cache dense_observe_and_pickup_gen800b_v1 verified before
+[run] 2026-12-21 00:01:10 cache dense_swap_T_g400_v1 verified before
+[run] 2026-12-21 00:01:10 cache dense_press_button_g360_v1 verified before
+[run] 2026-12-21 00:01:10 home has 221 GB free (< 256 GB: 72 x (2 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-21 00:11:10 home has 221 GB free (< 256 GB: 72 x (2 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-21 00:21:10 home has 221 GB free (< 256 GB: 72 x (2 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-21 00:31:10 home has 221 GB free (< 256 GB: 72 x (2 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-21 00:41:10 home has 221 GB free (< 256 GB: 72 x (2 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-21 00:51:10 home has 184 GB free (< 256 GB: 72 x (2 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-21 01:01:11 home has 221 GB free (< 256 GB: 72 x (2 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-21 01:11:11 home has 221 GB free (< 256 GB: 72 x (2 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-21 01:21:11 home has 221 GB free (< 256 GB: 72 x (2 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-21 01:31:11 home has 221 GB free (< 256 GB: 72 x (2 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-21 01:41:11 home has 221 GB free (< 256 GB: 72 x (2 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-21 01:51:11 home has 221 GB free (< 256 GB: 72 x (2 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-21 02:01:11 home has 221 GB free (< 256 GB: 72 x (2 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-21 02:11:11 home has 221 GB free (< 256 GB: 72 x (2 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-21 02:21:11 home has 221 GB free (< 256 GB: 72 x (2 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-21 02:31:11 home has 221 GB free (< 256 GB: 72 x (2 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-21 02:41:11 home has 221 GB free (< 256 GB: 72 x (2 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-21 02:51:11 home has 221 GB free (< 256 GB: 72 x (2 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-21 03:01:11 home has 221 GB free (< 256 GB: 72 x (2 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-21 03:11:11 home has 221 GB free (< 256 GB: 72 x (2 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-21 03:21:12 home has 199 GB free (< 256 GB: 72 x (2 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-21 03:31:12 home has 199 GB free (< 256 GB: 72 x (2 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-21 03:41:12 home 199 GB free
+[run] 2026-12-21 03:41:12 READY_arprop_joint9g_s17 (14 events files checked (2026-12-16 22:35:24))
+[run] 2026-12-21 03:41:12 3 condition and training
+[run] 2026-12-21 03:41:12 relay backlog started in this job (scripts/gaas/relay_backlog.txt)
+[run] 2026-12-21 03:41:12 joint9g_s17 attempt 1
+[run] 2026-12-21 07:48:50 trainer exit code 0; [fullft] 12-21 07:45:24 u 62300/62306 ep 5.000 lr 1.00e-05 video 0.0491 action 0.0004 gn 0.04 11.2 samples/s peak 93.8 GiB gate 0.7150 ETA 0.0 h
+[run] 2026-12-21 07:48:50 joint9g_s17 finished: {
+ "status": "complete",
+ "updates": 62306,
+ "epochs": 5.000080249173684,
+ "samples_per_s": 11.15125449721322,
+ "peak_gib": 93.84880352020264,
+ "final_eval": {
+  "val_video": 0.07361168716077507,
+  "val_action": 0.009898371463968133,
+  "val_arm_rmse": 0.05826377090124879,
+  "val_arm_rmse_8": 0.03193
+[run] 2026-12-21 07:58:50 export watcher: .relayed_e3 .relayed_e5 
+[run] 2026-12-21 07:58:50 done

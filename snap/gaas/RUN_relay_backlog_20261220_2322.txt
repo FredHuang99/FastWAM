@@ -1,0 +1,16 @@
+[run] 2026-12-20 23:22:38 run relay_backlog; host hpc-gaas-g11; job 130920.gaas; cores 12; CUDA_VISIBLE_DEVICES=GPU-42a5637e-2c3e-4b89-4927-a26e173a0198
+GPU 0: NVIDIA H200 (UUID: GPU-42a5637e-2c3e-4b89-4927-a26e173a0198)
+[run] 2026-12-20 23:22:38 code 0e2e67f2 export_watch: watch export_at_updates tags too (Y0/X e48000 n
+[run] 2026-12-20 23:22:38 sets: 
+[run] 2026-12-20 23:22:39 apptainer: module apptainer/1.4.1 (apptainer version 1.4.1)
+[run] 2026-12-20 23:22:39 1 container, environment, unit tests
+[run] 2026-12-20 23:22:39 node hpc-gaas-g11: /tmp 730G free; home 221G free
+[run] 2026-12-20 23:23:00 relay backlog only (no training): press_clock e10 e20 e30;ranking_ar e30;robomme16_y0 e48000 e60000;robomme16_x e48000 e60000;
+[backlog] 2026-12-20 23:23:01 round 1: robomme16_y0 e48000
+[backlog] 2026-12-20 23:30:01 robomme16_y0 relayed now: .relayed_e48000 
+[backlog] 2026-12-21 00:00:01 every listed export is on the relay
+[backlog] 2026-12-21 00:00:01 finished; log /workspace/FastWAM-memory2/outputs/fullft/RELAY_BACKLOG_20261220_2323.txt
+[run] 2026-12-21 00:00:01 relay backlog: [backlog] 2026-12-21 00:00:01 every listed export is on the relay [backlog] 2026-12-21 00:00:01 finished; log /workspace/FastWAM-memory2/outputs/fullft/RELAY_BACKLOG_20261220_2323.txt 
+[run] 2026-12-21 00:00:01 press_clock relayed: .relayed_e10 .relayed_e20 .relayed_e30 
+[run] 2026-12-21 00:00:01 ranking_ar relayed: .relayed_e10 .relayed_e20 .relayed_e30 
+[run] 2026-12-21 00:00:01 done

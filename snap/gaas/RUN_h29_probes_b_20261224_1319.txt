@@ -1,0 +1,187 @@
+[run] 2026-12-24 13:19:14 run h29_probes_b; host hpc-gaas-g20; job 133160.gaas; cores 12; CUDA_VISIBLE_DEVICES=GPU-647458fd-7ac0-089b-7015-92aad946a187
+GPU 0: NVIDIA H200 (UUID: GPU-647458fd-7ac0-089b-7015-92aad946a187)
+[housekeep] 2026-12-24 13:19:32 du 36 GB outputs/memory_v2/press/dense_robomme_gen400_bin_v1
+[housekeep] 2026-12-24 13:19:32 du 34 GB outputs/robomme16/dense_robomme_g16_VideoPlaceOrder_v1
+[housekeep] 2026-12-24 13:19:32 du 31 GB outputs/memory_v2/press/dense_robomme_gen400_pick_v1
+[housekeep] 2026-12-24 13:19:32 du 30 GB outputs/robomme16/dense_robomme_g16_InsertPeg_v1
+[housekeep] 2026-12-24 13:19:32 du 29 GB outputs/robomme16/dense_robomme_g16_VideoPlaceButton_v1
+[housekeep] 2026-12-24 13:19:32 du 25 GB outputs/robomme16/dense_robomme_g16_SwingXtimes_v1
+[housekeep] 2026-12-24 13:19:32 du 25 GB outputs/robomme16/dense_robomme_g16_MoveCube_v1
+[housekeep] 2026-12-24 13:19:32 du 23 GB outputs/robomme16/dense_robomme_g16_ButtonUnmaskSwap_v1
+[housekeep] 2026-12-24 13:19:32 du 23 GB outputs/robomme16/dense_robomme_g16_RouteStick_v1
+[housekeep] 2026-12-24 13:19:32 du 22 GB outputs/memory_v2/press/dense_observe_and_pickup_gen800b_v1
+[housekeep] 2026-12-24 13:19:32 du 20 GB outputs/robomme16/dense_robomme_g16_VideoUnmaskSwap_v1
+[housekeep] 2026-12-24 13:19:32 du 20 GB outputs/robomme16/dense_robomme_g16_PickHighlight_v1
+[run] 2026-12-24 13:19:32 code 9fc139d9 new H200: h29_probes_b (H-29 for X e60000 and dagger e1-e4; t
+[run] 2026-12-24 13:19:32 sets: 
+[run] 2026-12-24 13:19:32 apptainer: module apptainer/1.4.1 (apptainer version 1.4.1)
+[run] 2026-12-24 13:19:32 1 container, environment, unit tests
+[run] 2026-12-24 13:19:32 node hpc-gaas-g20: /tmp 769G free; home 301G free
+[run] 2.10.0a0+b558c986e8.nv25.11 NVIDIA H200 SMs 132
+[W1224 13:20:03.722580457 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+162 passed, 1 warning in 8.50s
+[W1224 13:20:12.494233617 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-24 13:20:12 script run: scripts/gaas/script/h29_probes_b (# H-29 probes, second job (12-24, Opus). The first job (h29_probes, 12-24 01:25-01:31) probed only Y0 e60000: the X and # dagger exports were no longer on the n)
+[h29-pre] 2026-12-24 13:20:12 robomme16_dagger e4: fetching exports/robomme16_dagger_e4 (home 301 GB free)
+[relay] get hhyfred/memwam-fullft/exports/robomme16_dagger_e4/export_e4.pt -> /home/heyang.huang/mwam/FastWAM-memory2/outputs/fullft/robomme16_dagger/export_e4.pt (12042685193 bytes)
+[relay] get hhyfred/memwam-fullft/exports/robomme16_dagger_e4/export_e4.pt.sha256 -> /home/heyang.huang/mwam/FastWAM-memory2/outputs/fullft/robomme16_dagger/export_e4.pt.sha256 (79 bytes)
+[h29-pre] 2026-12-24 13:27:18 robomme16_dagger e4: OK, 12042685193 bytes, 426 s
+[h29-pre] 2026-12-24 13:27:18 robomme16_x e60000: fetching exports/robomme16_x_e60000 (home 290 GB free)
+[relay] get hhyfred/memwam-fullft/exports/robomme16_x_e60000/export_e60000.pt -> /home/heyang.huang/mwam/FastWAM-memory2/outputs/fullft/robomme16_x/export_e60000.pt (12041992081 bytes)
+[relay] get hhyfred/memwam-fullft/exports/robomme16_x_e60000/export_e60000.pt.sha256 -> /home/heyang.huang/mwam/FastWAM-memory2/outputs/fullft/robomme16_x/export_e60000.pt.sha256 (83 bytes)
+[h29-pre] 2026-12-24 13:34:01 robomme16_x e60000: OK, 12041992081 bytes, 403 s
+[h29-pre] 2026-12-24 13:34:01 robomme16_dagger e1: fetching exports/robomme16_dagger_e1 (home 278 GB free)
+[relay] get hhyfred/memwam-fullft/exports/robomme16_dagger_e1/export_e1.pt -> /home/heyang.huang/mwam/FastWAM-memory2/outputs/fullft/robomme16_dagger/export_e1.pt (12042685129 bytes)
+[relay] get hhyfred/memwam-fullft/exports/robomme16_dagger_e1/export_e1.pt.sha256 -> /home/heyang.huang/mwam/FastWAM-memory2/outputs/fullft/robomme16_dagger/export_e1.pt.sha256 (79 bytes)
+[h29-pre] 2026-12-24 13:39:14 robomme16_dagger e1: OK, 12042685129 bytes, 313 s
+[h29-pre] 2026-12-24 13:39:14 robomme16_dagger e2: fetching exports/robomme16_dagger_e2 (home 267 GB free)
+[relay] get hhyfred/memwam-fullft/exports/robomme16_dagger_e2/export_e2.pt -> /home/heyang.huang/mwam/FastWAM-memory2/outputs/fullft/robomme16_dagger/export_e2.pt (12042685193 bytes)
+[relay] get hhyfred/memwam-fullft/exports/robomme16_dagger_e2/export_e2.pt.sha256 -> /home/heyang.huang/mwam/FastWAM-memory2/outputs/fullft/robomme16_dagger/export_e2.pt.sha256 (79 bytes)
+[h29-pre] 2026-12-24 13:45:23 robomme16_dagger e2: OK, 12042685193 bytes, 369 s
+[h29-pre] 2026-12-24 13:45:23 robomme16_dagger e3: fetching exports/robomme16_dagger_e3 (home 256 GB free)
+[relay] get hhyfred/memwam-fullft/exports/robomme16_dagger_e3/export_e3.pt -> /home/heyang.huang/mwam/FastWAM-memory2/outputs/fullft/robomme16_dagger/export_e3.pt (12042685193 bytes)
+[relay] get hhyfred/memwam-fullft/exports/robomme16_dagger_e3/export_e3.pt.sha256 -> /home/heyang.huang/mwam/FastWAM-memory2/outputs/fullft/robomme16_dagger/export_e3.pt.sha256 (79 bytes)
+[h29-pre] 2026-12-24 13:52:10 robomme16_dagger e3: OK, 12042685193 bytes, 407 s
+[h29] robomme16_y0 e60000: done before (outputs/fullft/H29_robomme16_y0_e60000.json)
+[h29] robomme16_dagger: export_e4.pt; 1536 val anchors over 160 episodes of 16 tasks; roots 16; anchor_row 16; record True
+  0/1536 (49 s)
+  200/1536 (71 s)
+  400/1536 (100 s)
+  600/1536 (131 s)
+  800/1536 (155 s)
+  1000/1536 (180 s)
+  1200/1536 (210 s)
+  1400/1536 (243 s)
+[h29] BinFill            record - anchor -5.7 % (93)
+[h29] ButtonUnmask       record - anchor +7.0 % (88)
+[h29] ButtonUnmaskSwap   record - anchor -14.9 % (94)
+[h29] InsertPeg          record +32.8 % (96) anchor +3.2 % (96)
+[h29] MoveCube           record +8.2 % (96) anchor +8.0 % (96)
+[h29] PatternLock        record +148.5 % (96) anchor +1.7 % (96)
+[h29] PickHighlight      record - anchor -8.2 % (90)
+[h29] PickXtimes         record - anchor +0.3 % (92)
+[h29] RouteStick         record +81.9 % (96) anchor +25.1 % (96)
+[h29] StopCube           record - anchor +173.5 % (89)
+[h29] SwingXtimes        record - anchor +4.1 % (92)
+[h29] VideoPlaceButton   record +0.8 % (96) anchor +8.3 % (96)
+[h29] VideoPlaceOrder    record +2.0 % (96) anchor +23.4 % (96)
+[h29] VideoRepick        record +6.0 % (96) anchor -4.0 % (96)
+[h29] VideoUnmask        record +0.0 % (96) anchor +1.7 % (96)
+[h29] VideoUnmaskSwap    record +0.0 % (96) anchor -3.5 % (96)
+[h29] -> outputs/fullft/H29_robomme16_dagger_e4.json (265 s)
+[W1224 13:56:36.569884070 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[h29] robomme16_dagger e4: fetched copy deleted
+[h29] robomme16_x: export_e60000.pt; 1536 val anchors over 160 episodes of 16 tasks; roots 16; anchor_row 0; record False
+  0/1536 (34 s)
+  200/1536 (55 s)
+  400/1536 (77 s)
+  600/1536 (99 s)
+  800/1536 (121 s)
+  1000/1536 (142 s)
+  1200/1536 (164 s)
+  1400/1536 (186 s)
+[h29] BinFill            record - anchor +0.8 % (95)
+[h29] ButtonUnmask       record - anchor +1.1 % (94)
+[h29] ButtonUnmaskSwap   record - anchor -1.6 % (95)
+[h29] InsertPeg          record - anchor -0.1 % (95)
+[h29] MoveCube           record - anchor +0.7 % (95)
+[h29] PatternLock        record - anchor +13.1 % (94)
+[h29] PickHighlight      record - anchor +4.2 % (95)
+[h29] PickXtimes         record - anchor -7.9 % (95)
+[h29] RouteStick         record - anchor -0.5 % (95)
+[h29] StopCube           record - anchor +7.0 % (95)
+[h29] SwingXtimes        record - anchor +1.3 % (95)
+[h29] VideoPlaceButton   record - anchor +3.0 % (93)
+[h29] VideoPlaceOrder    record - anchor +0.2 % (95)
+[h29] VideoRepick        record - anchor -2.2 % (95)
+[h29] VideoUnmask        record - anchor +1.8 % (95)
+[h29] VideoUnmaskSwap    record - anchor -6.6 % (95)
+[h29] -> outputs/fullft/H29_robomme16_x_e60000.json (200 s)
+[W1224 13:59:58.389389802 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[h29] robomme16_x e60000: fetched copy deleted
+[h29] robomme16_dagger: export_e1.pt; 1536 val anchors over 160 episodes of 16 tasks; roots 16; anchor_row 16; record True
+  0/1536 (41 s)
+  200/1536 (62 s)
+  400/1536 (90 s)
+  600/1536 (121 s)
+  800/1536 (144 s)
+  1000/1536 (169 s)
+  1200/1536 (198 s)
+  1400/1536 (231 s)
+[h29] BinFill            record - anchor +4.3 % (93)
+[h29] ButtonUnmask       record - anchor +15.2 % (88)
+[h29] ButtonUnmaskSwap   record - anchor +1.2 % (94)
+[h29] InsertPeg          record +38.6 % (96) anchor +0.5 % (96)
+[h29] MoveCube           record +4.9 % (96) anchor +2.3 % (96)
+[h29] PatternLock        record +27.3 % (96) anchor +5.8 % (96)
+[h29] PickHighlight      record - anchor +2.1 % (90)
+[h29] PickXtimes         record - anchor -2.3 % (92)
+[h29] RouteStick         record +46.3 % (96) anchor +12.7 % (96)
+[h29] StopCube           record - anchor +28.3 % (89)
+[h29] SwingXtimes        record - anchor -1.6 % (92)
+[h29] VideoPlaceButton   record -0.3 % (96) anchor +1.6 % (96)
+[h29] VideoPlaceOrder    record -0.4 % (96) anchor +8.7 % (96)
+[h29] VideoRepick        record +0.9 % (96) anchor +1.3 % (96)
+[h29] VideoUnmask        record +0.0 % (96) anchor +1.5 % (96)
+[h29] VideoUnmaskSwap    record +0.0 % (96) anchor -6.3 % (96)
+[h29] -> outputs/fullft/H29_robomme16_dagger_e1.json (252 s)
+[W1224 14:04:12.887997300 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[h29] robomme16_dagger e1: fetched copy deleted
+[h29] robomme16_dagger: export_e2.pt; 1536 val anchors over 160 episodes of 16 tasks; roots 16; anchor_row 16; record True
+  0/1536 (41 s)
+  200/1536 (63 s)
+  400/1536 (91 s)
+  600/1536 (122 s)
+  800/1536 (146 s)
+  1000/1536 (171 s)
+  1200/1536 (201 s)
+  1400/1536 (233 s)
+[h29] BinFill            record - anchor +3.3 % (93)
+[h29] ButtonUnmask       record - anchor +7.0 % (88)
+[h29] ButtonUnmaskSwap   record - anchor -4.9 % (94)
+[h29] InsertPeg          record +53.6 % (96) anchor +0.7 % (96)
+[h29] MoveCube           record +6.3 % (96) anchor +7.9 % (96)
+[h29] PatternLock        record +54.9 % (96) anchor +4.9 % (96)
+[h29] PickHighlight      record - anchor -2.3 % (90)
+[h29] PickXtimes         record - anchor -0.5 % (92)
+[h29] RouteStick         record +37.4 % (96) anchor +26.1 % (96)
+[h29] StopCube           record - anchor +84.7 % (89)
+[h29] SwingXtimes        record - anchor +3.2 % (92)
+[h29] VideoPlaceButton   record +0.1 % (96) anchor +3.3 % (96)
+[h29] VideoPlaceOrder    record +3.4 % (96) anchor +6.4 % (96)
+[h29] VideoRepick        record +2.7 % (96) anchor +0.5 % (96)
+[h29] VideoUnmask        record +0.0 % (96) anchor +5.1 % (96)
+[h29] VideoUnmaskSwap    record +0.0 % (96) anchor -9.9 % (96)
+[h29] -> outputs/fullft/H29_robomme16_dagger_e2.json (255 s)
+[W1224 14:08:29.872422154 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[h29] robomme16_dagger e2: fetched copy deleted
+[h29] robomme16_dagger: export_e3.pt; 1536 val anchors over 160 episodes of 16 tasks; roots 16; anchor_row 16; record True
+  0/1536 (41 s)
+  200/1536 (63 s)
+  400/1536 (91 s)
+  600/1536 (122 s)
+  800/1536 (146 s)
+  1000/1536 (171 s)
+  1200/1536 (201 s)
+  1400/1536 (233 s)
+[h29] BinFill            record - anchor -2.0 % (93)
+[h29] ButtonUnmask       record - anchor -6.1 % (88)
+[h29] ButtonUnmaskSwap   record - anchor -11.9 % (94)
+[h29] InsertPeg          record +34.3 % (96) anchor +1.5 % (96)
+[h29] MoveCube           record +7.1 % (96) anchor +3.0 % (96)
+[h29] PatternLock        record +72.9 % (96) anchor +1.1 % (96)
+[h29] PickHighlight      record - anchor -5.9 % (90)
+[h29] PickXtimes         record - anchor +4.0 % (92)
+[h29] RouteStick         record +70.5 % (96) anchor +41.7 % (96)
+[h29] StopCube           record - anchor +110.7 % (89)
+[h29] SwingXtimes        record - anchor +1.3 % (92)
+[h29] VideoPlaceButton   record +0.6 % (96) anchor -0.4 % (96)
+[h29] VideoPlaceOrder    record +4.4 % (96) anchor +8.5 % (96)
+[h29] VideoRepick        record +12.5 % (96) anchor +1.9 % (96)
+[h29] VideoUnmask        record +0.0 % (96) anchor -1.0 % (96)
+[h29] VideoUnmaskSwap    record +0.0 % (96) anchor -13.9 % (96)
+[h29] -> outputs/fullft/H29_robomme16_dagger_e3.json (255 s)
+[W1224 14:12:45.587831498 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[h29] robomme16_dagger e3: fetched copy deleted
+[h29] 5 probe report(s) written; 0 missing
+[run] 2026-12-24 14:12:46 script run h29_probes_b done

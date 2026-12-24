@@ -1,0 +1,57 @@
+[run] 2026-12-22 04:09:11 run robomme16_dagger; host hpc-gaas-g20; job 131577.gaas; cores 48; CUDA_VISIBLE_DEVICES=GPU-83501b5f-6b67-b028-78c7-100870d96f83,GPU-688df166-cafb-7597-47e1-82c13f10cd04,GPU-647458fd-7ac0-089b-7015-92aad946a187,GPU-0ae9216d-983a-3518-38f7-c283b5e608ff
+GPU 0: NVIDIA H200 (UUID: GPU-0ae9216d-983a-3518-38f7-c283b5e608ff)
+GPU 1: NVIDIA H200 (UUID: GPU-647458fd-7ac0-089b-7015-92aad946a187)
+GPU 2: NVIDIA H200 (UUID: GPU-688df166-cafb-7597-47e1-82c13f10cd04)
+GPU 3: NVIDIA H200 (UUID: GPU-83501b5f-6b67-b028-78c7-100870d96f83)
+[housekeep] 2026-12-22 04:09:24 du 106 GB outputs/fullft/robomme16_x
+[housekeep] 2026-12-22 04:09:24 du 36 GB outputs/memory_v2/press/dense_robomme_gen400_bin_v1
+[housekeep] 2026-12-22 04:09:24 du 34 GB outputs/robomme16/dense_robomme_g16_VideoPlaceOrder_v1
+[housekeep] 2026-12-22 04:09:24 du 31 GB outputs/memory_v2/press/dense_robomme_gen400_pick_v1
+[housekeep] 2026-12-22 04:09:24 du 30 GB outputs/robomme16/dense_robomme_g16_InsertPeg_v1
+[housekeep] 2026-12-22 04:09:24 du 29 GB outputs/robomme16/dense_robomme_g16_VideoPlaceButton_v1
+[housekeep] 2026-12-22 04:09:24 du 25 GB outputs/robomme16/dense_robomme_g16_SwingXtimes_v1
+[housekeep] 2026-12-22 04:09:24 du 25 GB outputs/robomme16/dense_robomme_g16_MoveCube_v1
+[housekeep] 2026-12-22 04:09:24 du 23 GB outputs/robomme16/dense_robomme_g16_ButtonUnmaskSwap_v1
+[housekeep] 2026-12-22 04:09:24 du 23 GB outputs/robomme16/dense_robomme_g16_RouteStick_v1
+[housekeep] 2026-12-22 04:09:24 du 22 GB outputs/memory_v2/press/dense_observe_and_pickup_gen800b_v1
+[housekeep] 2026-12-22 04:09:24 du 20 GB outputs/robomme16/dense_robomme_g16_VideoUnmaskSwap_v1
+[run] 2026-12-22 04:09:24 code bb0d8770 H-33/H-24 cards for † (written before any † number): fetch e1
+[run] 2026-12-22 04:09:24 roots as available: 30 used; dropped: none
+[run] 2026-12-22 04:09:24 sets: seed=17 data.roots=[/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_BinFill_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_PickXtimes_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_SwingXtimes_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_StopCube_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_VideoUnmask_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_VideoUnmaskSwap_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_ButtonUnmask_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_ButtonUnmaskSwap_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_PickHighlight_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_VideoRepick_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_VideoPlaceButton_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_VideoPlaceOrder_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_MoveCube_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_InsertPeg_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_PatternLock_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_RouteStick_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_g16_SwingXtimes_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_g16_StopCube_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_g16_VideoUnmask_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_g16_VideoUnmaskSwap_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_g16_ButtonUnmask_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_g16_ButtonUnmaskSwap_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_g16_PickHighlight_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_g16_VideoRepick_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_g16_VideoPlaceButton_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_g16_VideoPlaceOrder_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_g16_MoveCube_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_g16_InsertPeg_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_g16_PatternLock_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_g16_RouteStick_v1] data.shift_roots=[/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_g16_SwingXtimes_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_g16_StopCube_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_g16_VideoUnmask_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_g16_VideoUnmaskSwap_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_g16_ButtonUnmask_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_g16_ButtonUnmaskSwap_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_g16_PickHighlight_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_g16_VideoRepick_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_g16_VideoPlaceButton_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_g16_VideoPlaceOrder_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_g16_MoveCube_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_g16_InsertPeg_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_g16_PatternLock_v1,/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_g16_RouteStick_v1] data.tasks=[BinFill,PickXtimes,SwingXtimes,StopCube,VideoUnmask,VideoUnmaskSwap,ButtonUnmask,ButtonUnmaskSwap,PickHighlight,VideoRepick,VideoPlaceButton,VideoPlaceOrder,MoveCube,InsertPeg,PatternLock,RouteStick] data.shown=keep data.events_rule=v41_cum40 model.base=/workspace/FastWAM/resources/base/libero_optional_idm_2cam224.pt model.stats= model.init_from=/workspace/FastWAM-memory2/outputs/fullft/robomme16_y0/export_e60000.pt history.variant=arprop history.event_max=64 history.lag=0 history.kinds=robomme_v41 history.source_bit=true history.overflow=registered history.align=end history.anchor_row=16 schedule.frame_epochs=4 schedule.export_at_epochs=[1,2,3,4]
+[run] 2026-12-22 04:09:24 apptainer: module apptainer/1.4.1 (apptainer version 1.4.1)
+[run] 2026-12-22 04:09:24 1 container, environment, unit tests
+[run] 2026-12-22 04:09:24 node hpc-gaas-g20: /tmp 773G free; home 200G free
+[run] 2.10.0a0+b558c986e8.nv25.11 NVIDIA H200 SMs 132
+[W1222 04:09:50.431832038 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+160 passed, 1 warning in 9.28s
+[W1222 04:10:01.101964431 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-22 04:10:01 2 data checks
+[run] 2026-12-22 04:10:12 two-task cache verified (8.3G)
+[run] 2026-12-22 04:10:12 home 200 GB free
+[ready] 3 PatternLock       500 eps  events max/p99 15/13.0  DIFFERENT (audit (13, 13.0));  over 64: 0; with shown rows: 500
+[ready] 3 RouteStick        500 eps  events max/p99 51/49.0  DIFFERENT (audit (43, 41.02));  over 64: 0; with shown rows: 500
+[ready] 1 proprio_raw and is_video_demo: every episode (6600)
+[ready] 2 record text positions are padding (align 'end'): 6600 / 6600 []
+[ready] 3 events per episode (max / p99) = the audit's second version in 2 / 16 tasks (reported, not a condition); differ: SwingXtimes 23/18.01 vs (23, 21.02); StopCube 5/4.0 vs (4, 3.01); VideoUnmask 16/13.0 vs (16, 12.04); VideoUnmaskSwap 18/13.0 vs (18, 16.02); ButtonUnmask 18/17.0 vs (18, 18.0); ButtonUnmaskSwap 27/22.0 vs (27, 25.02); PickHighlight 31/26.0 vs (31, 27.04); VideoRepick 37/35.0 vs (37, 35.02); VideoPlaceButton 47/43.01 vs (47, 45.02); VideoPlaceOrder 61/59.0 vs (61, 59.02); MoveCube 21/18.0 vs (21, 18.03); InsertPeg 26/24.0 vs (24, 22.02); PatternLock 15/13.0 vs (13, 13.0); RouteStick 51/49.0 vs (43, 41.02)
+[ready] 4 records over 64 (registered deletion): 0 episodes; tasks with shown rows (episodes): VideoUnmask:500, VideoUnmaskSwap:500, VideoRepick:300, VideoPlaceButton:300, VideoPlaceOrder:300, MoveCube:500, InsertPeg:500, PatternLock:500, RouteStick:500
+[ready] READY -> /workspace/FastWAM-memory2/outputs/fullft/READY_arprop_robomme16_dagger
+[W1222 04:11:49.842416125 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-22 04:11:49 READY_arprop_robomme16_dagger (rule v41_cum40, 6600 episodes, text positions ok, audit-equal tasks 2/16)
+[run] 2026-12-22 04:11:49 3 condition and training
+[run] 2026-12-22 04:11:49 relay backlog started in this job (scripts/gaas/relay_backlog.txt)
+[run] 2026-12-22 04:11:49 data parallel: 4 GPUs, torchrun (dist.py)
+[run] 2026-12-22 04:11:49 robomme16_dagger attempt 1
+[run] 2026-12-24 01:08:52 trainer exit code 0; [fullft] 12-24 01:05:05 u 96900/96908 ep 4.000 lr 1.00e-05 video 0.0243 action 0.0012 gn 0.07 38.4 samples/s peak 93.2 GiB gate 0.5670 ETA 0.0 h
+[run] 2026-12-24 01:08:52 robomme16_dagger finished: {
+ "status": "complete",
+ "updates": 96908,
+ "epochs": 4.000165105367537,
+ "samples_per_s": 38.36610520760455,
+ "peak_gib": 93.23686838150024,
+ "final_eval": {
+  "val_video": 0.05812604124843309,
+  "val_action": 0.014029228104637767
+ }
+}
+[run] 2026-12-24 01:13:52 export watcher: .relayed_e1 .relayed_e2 .relayed_e3 .relayed_e4 
+[run] 2026-12-24 01:13:52 done

@@ -1,0 +1,321 @@
+{
+ "export": "outputs/fullft/robomme16_dagger/export_e1.pt",
+ "run": "robomme16_dagger",
+ "rule": "HistoryRule(variant='arprop', index='rank', recent=(16, 32), event_max=64, tw_stride=32, tw_max=12, time_unit=16.0, anchor=True, drop_event_p=0.0, spurious_event_p=0.0, lag=0, event_delta=0.015, event_min_path=0.03, event_provisional=0.0, ordinal=0, repeat_theta=0.0, ledger_drop_p=0.0, ledger_keep=4, ledger_over_p=0.0, ledger_over_max=2, record_dropout=0.0, count_mode='', zoom=False, zoom_ref_box=(0.0, 0.0, 1.0, 1.0), zoom_cur_box=(0.0, 0.0, 1.0, 1.0), zoom_camera=0, zoom_match=False, entries_by_task=(), first_drop_p=0.0, first_drop_tasks=(), anchor_row=16, kinds='robomme_v41', source_bit=True, overflow='registered', align='end')",
+ "roots": [
+  "/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_BinFill_v1",
+  "/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_PickXtimes_v1",
+  "/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_SwingXtimes_v1",
+  "/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_StopCube_v1",
+  "/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_VideoUnmask_v1",
+  "/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_VideoUnmaskSwap_v1",
+  "/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_ButtonUnmask_v1",
+  "/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_ButtonUnmaskSwap_v1",
+  "/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_PickHighlight_v1",
+  "/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_VideoRepick_v1",
+  "/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_VideoPlaceButton_v1",
+  "/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_VideoPlaceOrder_v1",
+  "/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_MoveCube_v1",
+  "/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_InsertPeg_v1",
+  "/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_PatternLock_v1",
+  "/workspace/FastWAM-memory2/outputs/robomme16/dense_robomme_off_RouteStick_v1"
+ ],
+ "anchor_row": 16,
+ "noises": 2,
+ "line": 0.02,
+ "tasks": {
+  "BinFill": {
+   "anchors": 96,
+   "skipped": {
+    "anchor": 3,
+    "record": 96
+   },
+   "record": null,
+   "anchor": {
+    "anchors": 93,
+    "action_true": 0.017575673545667986,
+    "action_swapped": 0.01833466306646197,
+    "change": 0.04318409299204684,
+    "higher_at": 42,
+    "reading": "reads (>= 2 %)"
+   }
+  },
+  "ButtonUnmask": {
+   "anchors": 96,
+   "skipped": {
+    "anchor": 8,
+    "record": 96
+   },
+   "record": null,
+   "anchor": {
+    "anchors": 88,
+    "action_true": 0.007877094002506883,
+    "action_swapped": 0.009071236669177035,
+    "change": 0.1515968536480734,
+    "higher_at": 50,
+    "reading": "reads (>= 2 %)"
+   }
+  },
+  "ButtonUnmaskSwap": {
+   "anchors": 96,
+   "skipped": {
+    "anchor": 2,
+    "record": 96
+   },
+   "record": null,
+   "anchor": {
+    "anchors": 94,
+    "action_true": 0.006811054691955545,
+    "action_swapped": 0.00689506586229285,
+    "change": 0.012334531748295685,
+    "higher_at": 50,
+    "reading": "does not read (< 2 %)"
+   }
+  },
+  "InsertPeg": {
+   "anchors": 96,
+   "skipped": {},
+   "record": {
+    "anchors": 96,
+    "action_true": 0.025721392285213085,
+    "action_swapped": 0.035650385877464906,
+    "change": 0.38602084530081515,
+    "higher_at": 58,
+    "reading": "reads (>= 2 %)"
+   },
+   "anchor": {
+    "anchors": 96,
+    "action_true": 0.025721392285213085,
+    "action_swapped": 0.025850058578536544,
+    "change": 0.00500230671406654,
+    "higher_at": 51,
+    "reading": "does not read (< 2 %)"
+   }
+  },
+  "MoveCube": {
+   "anchors": 96,
+   "skipped": {},
+   "record": {
+    "anchors": 96,
+    "action_true": 0.011860340766437124,
+    "action_swapped": 0.012435990033518843,
+    "change": 0.048535643150381835,
+    "higher_at": 57,
+    "reading": "reads (>= 2 %)"
+   },
+   "anchor": {
+    "anchors": 96,
+    "action_true": 0.011860340766437124,
+    "action_swapped": 0.012131207278580783,
+    "change": 0.0228380041921028,
+    "higher_at": 53,
+    "reading": "reads (>= 2 %)"
+   }
+  },
+  "PatternLock": {
+   "anchors": 96,
+   "skipped": {},
+   "record": {
+    "anchors": 96,
+    "action_true": 0.006256332367873559,
+    "action_swapped": 0.007965381527365404,
+    "change": 0.273171094340809,
+    "higher_at": 69,
+    "reading": "reads (>= 2 %)"
+   },
+   "anchor": {
+    "anchors": 96,
+    "action_true": 0.006256332367873559,
+    "action_swapped": 0.006619141176903061,
+    "change": 0.05799065453947683,
+    "higher_at": 59,
+    "reading": "reads (>= 2 %)"
+   }
+  },
+  "PickHighlight": {
+   "anchors": 96,
+   "skipped": {
+    "anchor": 6,
+    "record": 96
+   },
+   "record": null,
+   "anchor": {
+    "anchors": 90,
+    "action_true": 0.010449945159350844,
+    "action_swapped": 0.010670541222611973,
+    "change": 0.021109781907681535,
+    "higher_at": 53,
+    "reading": "reads (>= 2 %)"
+   }
+  },
+  "PickXtimes": {
+   "anchors": 96,
+   "skipped": {
+    "anchor": 4,
+    "record": 96
+   },
+   "record": null,
+   "anchor": {
+    "anchors": 92,
+    "action_true": 0.00578869416411813,
+    "action_swapped": 0.0056577494887792654,
+    "change": -0.022620762407960626,
+    "higher_at": 46,
+    "reading": "does not read (< 2 %)"
+   }
+  },
+  "RouteStick": {
+   "anchors": 96,
+   "skipped": {},
+   "record": {
+    "anchors": 96,
+    "action_true": 0.003687239780823859,
+    "action_swapped": 0.005394635266272966,
+    "change": 0.4630551813659418,
+    "higher_at": 58,
+    "reading": "reads (>= 2 %)"
+   },
+   "anchor": {
+    "anchors": 96,
+    "action_true": 0.003687239780823859,
+    "action_swapped": 0.004157083743775066,
+    "change": 0.12742430405386518,
+    "higher_at": 54,
+    "reading": "reads (>= 2 %)"
+   }
+  },
+  "StopCube": {
+   "anchors": 96,
+   "skipped": {
+    "anchor": 7,
+    "record": 96
+   },
+   "record": null,
+   "anchor": {
+    "anchors": 89,
+    "action_true": 0.0020693435620471696,
+    "action_swapped": 0.002655803956493789,
+    "change": 0.28340407325424644,
+    "higher_at": 54,
+    "reading": "reads (>= 2 %)"
+   }
+  },
+  "SwingXtimes": {
+   "anchors": 96,
+   "skipped": {
+    "anchor": 4,
+    "record": 96
+   },
+   "record": null,
+   "anchor": {
+    "anchors": 92,
+    "action_true": 0.005587162591743198,
+    "action_swapped": 0.005498994069210747,
+    "change": -0.015780554276825343,
+    "higher_at": 45,
+    "reading": "does not read (< 2 %)"
+   }
+  },
+  "VideoPlaceButton": {
+   "anchors": 96,
+   "skipped": {},
+   "record": {
+    "anchors": 96,
+    "action_true": 0.009019780887825846,
+    "action_swapped": 0.008995265651662976,
+    "change": -0.002717941429814408,
+    "higher_at": 59,
+    "reading": "does not read (< 2 %)"
+   },
+   "anchor": {
+    "anchors": 96,
+    "action_true": 0.009019780887825846,
+    "action_swapped": 0.00916793651936132,
+    "change": 0.016425635320636456,
+    "higher_at": 52,
+    "reading": "does not read (< 2 %)"
+   }
+  },
+  "VideoPlaceOrder": {
+   "anchors": 96,
+   "skipped": {},
+   "record": {
+    "anchors": 96,
+    "action_true": 0.007630597847755401,
+    "action_swapped": 0.007599098806413925,
+    "change": -0.004127991275381104,
+    "higher_at": 47,
+    "reading": "does not read (< 2 %)"
+   },
+   "anchor": {
+    "anchors": 96,
+    "action_true": 0.007630597847755401,
+    "action_swapped": 0.008294301499574885,
+    "change": 0.08697924658874778,
+    "higher_at": 55,
+    "reading": "reads (>= 2 %)"
+   }
+  },
+  "VideoRepick": {
+   "anchors": 96,
+   "skipped": {},
+   "record": {
+    "anchors": 96,
+    "action_true": 0.009947828262786137,
+    "action_swapped": 0.010041788728112047,
+    "change": 0.009445324431002433,
+    "higher_at": 62,
+    "reading": "does not read (< 2 %)"
+   },
+   "anchor": {
+    "anchors": 96,
+    "action_true": 0.009947828262786137,
+    "action_swapped": 0.01007928793403797,
+    "change": 0.013214911614790381,
+    "higher_at": 55,
+    "reading": "does not read (< 2 %)"
+   }
+  },
+  "VideoUnmask": {
+   "anchors": 96,
+   "skipped": {},
+   "record": {
+    "anchors": 96,
+    "action_true": 0.012763452049654234,
+    "action_swapped": 0.012763452049654234,
+    "change": 0.0,
+    "higher_at": 0,
+    "reading": "does not read (< 2 %)"
+   },
+   "anchor": {
+    "anchors": 96,
+    "action_true": 0.012763452049654234,
+    "action_swapped": 0.012959532550321265,
+    "change": 0.015362654233683104,
+    "higher_at": 53,
+    "reading": "does not read (< 2 %)"
+   }
+  },
+  "VideoUnmaskSwap": {
+   "anchors": 96,
+   "skipped": {},
+   "record": {
+    "anchors": 96,
+    "action_true": 0.012269953599935471,
+    "action_swapped": 0.012269953599935471,
+    "change": 0.0,
+    "higher_at": 0,
+    "reading": "does not read (< 2 %)"
+   },
+   "anchor": {
+    "anchors": 96,
+    "action_true": 0.012269953599935471,
+    "action_swapped": 0.011498107365222646,
+    "change": -0.06290539148549712,
+    "higher_at": 48,
+    "reading": "does not read (< 2 %)"
+   }
+  }
+ },
+ "seconds": 252
+}

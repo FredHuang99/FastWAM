@@ -1,0 +1,34 @@
+[run] 2026-12-20 21:52:02 run joint9g_s17; host hpc-gaas-g11; job 130876.gaas; cores 12; CUDA_VISIBLE_DEVICES=GPU-2aaf5e10-453e-02e8-27e0-3c7cec1dd9b8
+GPU 0: NVIDIA H200 (UUID: GPU-2aaf5e10-453e-02e8-27e0-3c7cec1dd9b8)
+[run] 2026-12-20 21:52:02 code 0e2e67f2 export_watch: watch export_at_updates tags too (Y0/X e48000 n
+[run] 2026-12-20 21:52:02 sets: seed=17 model.init_from=/workspace/FastWAM-memory2/outputs/fullft/exports/joint9_e30/export_e30.pt data.roots=[/workspace/FastWAM/outputs/s1_dense_joint_h100_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_rearrange_blocks_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_blocks_ranking_try_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_cover_blocks_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_battery_try_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_swap_T_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_gen155_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_gen600_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_gen800b_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_swap_T_g400_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_press_button_g360_v1] data.tasks=[put_back_block,swap_blocks,rearrange_blocks,press_button,blocks_ranking_try,cover_blocks,battery_try,swap_T,observe_and_pickup] history.variant=arprop history.event_max=32 history.lag=0 history.event_delta=0.012 history.event_min_path=0.015 history.event_provisional=0.002 history.entries_by_task=[blocks_ranking_try:69,cover_blocks:42,battery_try:40] data.events=[/workspace/FastWAM-memory2/outputs/fullft/events/events_put_back_block_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_rearrange_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_blocks_ranking_try_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_cover_blocks_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_battery_try_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_T_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_observe_and_pickup_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_observe_and_pickup_gen155_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_observe_and_pickup_gen600_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_observe_and_pickup_gen800b_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_swap_T_g400_v3c.json,/workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_g360_v3c.json] schedule.frame_epochs=5 schedule.export_at_epochs=[3,5]
+[run] 2026-12-20 21:52:02 apptainer: module apptainer/1.4.1 (apptainer version 1.4.1)
+[run] 2026-12-20 21:52:02 1 container, environment, unit tests
+[run] 2026-12-20 21:52:02 node hpc-gaas-g11: /tmp 731G free; home 221G free
+[run] 2.10.0a0+b558c986e8.nv25.11 NVIDIA H200 SMs 132
+[W1220 21:52:26.969136412 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+158 passed, 1 warning in 8.08s
+[W1220 21:52:35.366102970 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-20 21:52:35 2 data checks
+[run] 2026-12-20 21:52:46 two-task cache verified (8.3G)
+[run] 2026-12-20 21:52:46 cache dense_rearrange_blocks_v1 verified before
+[run] 2026-12-20 21:52:46 cache dense_press_button_v1 verified before
+[run] 2026-12-20 21:52:46 cache dense_blocks_ranking_try_v1 verified before
+[run] 2026-12-20 21:52:46 cache dense_cover_blocks_v1 verified before
+[run] 2026-12-20 21:52:46 cache dense_battery_try_v1 verified before
+[run] 2026-12-20 21:52:46 cache dense_swap_T_v1 verified before
+[run] 2026-12-20 21:52:46 cache dense_observe_and_pickup_v1 verified before
+[run] 2026-12-20 21:52:46 cache dense_observe_and_pickup_gen155_v1 verified before
+[run] 2026-12-20 21:52:46 cache dense_observe_and_pickup_gen600_v1 verified before
+[run] 2026-12-20 21:52:46 cache dense_observe_and_pickup_gen800b_v1 verified before
+[run] 2026-12-20 21:52:46 cache dense_swap_T_g400_v1 verified before
+[run] 2026-12-20 21:52:46 cache dense_press_button_g360_v1 verified before
+[run] 2026-12-20 21:52:46 home has 221 GB free (< 256 GB: 72 x (2 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-20 22:02:46 home has 221 GB free (< 256 GB: 72 x (2 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-20 22:12:46 home has 221 GB free (< 256 GB: 72 x (2 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-20 22:22:46 home has 221 GB free (< 256 GB: 72 x (2 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-20 22:32:46 home has 221 GB free (< 256 GB: 72 x (2 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-20 22:42:47 home has 221 GB free (< 256 GB: 72 x (2 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-20 22:52:47 home has 221 GB free (< 256 GB: 72 x (2 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-20 23:02:47 home has 221 GB free (< 256 GB: 72 x (2 other runs training + this one) + 40, at least 160); waiting 10 min
+[run] 2026-12-20 23:12:47 home has 221 GB free (< 256 GB: 72 x (2 other runs training + this one) + 40, at least 160); waiting 10 min

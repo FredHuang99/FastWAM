@@ -1,0 +1,11 @@
+machine h200n host hpc-gaas-g20 at 2026-12-24 14:12:53
+info pushed from slot job 133160.gaas on hpc-gaas-g20
+idle  GPU 0: 0 MiB, 0 %
+ok   disk /home 68% used (301G free)
+ok   disk /home 68% used (301G free)
+BAD  lane A: only 0 followers waiting (submit_v23.sh on the login node tops it up to 4)
+BAD  lane B: only 0 followers waiting (submit_v23.sh on the login node tops it up to 4)
+BAD  lane C: only 0 followers waiting (submit_v23.sh on the login node tops it up to 4)
+BAD  lane D: only 0 followers waiting (submit_v23.sh on the login node tops it up to 4)
+BAD  slot lists: no run a follower could pick now (it would wait up to 3 h, then end)
+ok   disk forecast: next two hand-overs pass the gate (report/DISK_FORECAST.txt)

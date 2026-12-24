@@ -1,0 +1,58 @@
+[run] 2026-12-24 01:25:52 run h29_probes; host hpc-gaas-g03; job 132798.gaas; cores 12; CUDA_VISIBLE_DEVICES=GPU-b7bca22c-afd7-c5cc-4b9d-77f1121d5451
+GPU 0: NVIDIA H200 (UUID: GPU-b7bca22c-afd7-c5cc-4b9d-77f1121d5451)
+[housekeep] 2026-12-24 01:26:09 du 36 GB outputs/memory_v2/press/dense_robomme_gen400_bin_v1
+[housekeep] 2026-12-24 01:26:09 du 34 GB outputs/robomme16/dense_robomme_g16_VideoPlaceOrder_v1
+[housekeep] 2026-12-24 01:26:09 du 31 GB outputs/memory_v2/press/dense_robomme_gen400_pick_v1
+[housekeep] 2026-12-24 01:26:09 du 30 GB outputs/robomme16/dense_robomme_g16_InsertPeg_v1
+[housekeep] 2026-12-24 01:26:09 du 29 GB outputs/robomme16/dense_robomme_g16_VideoPlaceButton_v1
+[housekeep] 2026-12-24 01:26:09 du 25 GB outputs/robomme16/dense_robomme_g16_SwingXtimes_v1
+[housekeep] 2026-12-24 01:26:09 du 25 GB outputs/robomme16/dense_robomme_g16_MoveCube_v1
+[housekeep] 2026-12-24 01:26:09 du 23 GB outputs/robomme16/dense_robomme_g16_ButtonUnmaskSwap_v1
+[housekeep] 2026-12-24 01:26:09 du 23 GB outputs/robomme16/dense_robomme_g16_RouteStick_v1
+[housekeep] 2026-12-24 01:26:09 du 22 GB outputs/memory_v2/press/dense_observe_and_pickup_gen800b_v1
+[housekeep] 2026-12-24 01:26:09 du 20 GB outputs/robomme16/dense_robomme_g16_VideoUnmaskSwap_v1
+[housekeep] 2026-12-24 01:26:09 du 20 GB outputs/robomme16/dense_robomme_g16_PickHighlight_v1
+[run] 2026-12-24 01:26:09 code eb92bfc7 D-1223-1 / D-1223-2 (user 20:15): H-33 (all four epochs' vali
+[run] 2026-12-24 01:26:09 sets: 
+[run] 2026-12-24 01:26:09 apptainer: module apptainer/1.4.1 (apptainer version 1.4.1)
+[run] 2026-12-24 01:26:09 1 container, environment, unit tests
+[run] 2026-12-24 01:26:09 node hpc-gaas-g03: /tmp 392G free; home 301G free
+[run] 2.10.0a0+b558c986e8.nv25.11 NVIDIA H200 SMs 132
+[W1224 01:26:31.467245415 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+162 passed, 1 warning in 8.29s
+[W1224 01:26:40.052301829 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[run] 2026-12-24 01:26:40 script run: scripts/gaas/script/h29_probes (# H-29 probes (12-22 15:xx, Opus; MemWAM_RoboMME_Decision_v2_20261217.md row H-29; described only), run in the image on # the new H200 by gaas_run.pbs's script )
+[h29] robomme16_y0: export_e60000.pt; 1536 val anchors over 160 episodes of 16 tasks; roots 16; anchor_row 16; record True
+  0/1536 (50 s)
+  200/1536 (72 s)
+  400/1536 (100 s)
+  600/1536 (131 s)
+  800/1536 (155 s)
+  1000/1536 (180 s)
+  1200/1536 (211 s)
+  1400/1536 (244 s)
+[h29] BinFill            record - anchor -0.5 % (93)
+[h29] ButtonUnmask       record - anchor +2.6 % (88)
+[h29] ButtonUnmaskSwap   record - anchor +1.1 % (94)
+[h29] InsertPeg          record +0.3 % (96) anchor +0.4 % (96)
+[h29] MoveCube           record +0.4 % (96) anchor +1.1 % (96)
+[h29] PatternLock        record +0.3 % (96) anchor +2.2 % (96)
+[h29] PickHighlight      record - anchor +5.7 % (90)
+[h29] PickXtimes         record - anchor -3.0 % (92)
+[h29] RouteStick         record +0.9 % (96) anchor +3.3 % (96)
+[h29] StopCube           record - anchor +5.5 % (89)
+[h29] SwingXtimes        record - anchor +3.3 % (92)
+[h29] VideoPlaceButton   record +0.0 % (96) anchor +0.7 % (96)
+[h29] VideoPlaceOrder    record -0.9 % (96) anchor +0.3 % (96)
+[h29] VideoRepick        record +0.6 % (96) anchor -2.2 % (96)
+[h29] VideoUnmask        record +0.0 % (96) anchor -2.0 % (96)
+[h29] VideoUnmaskSwap    record +0.0 % (96) anchor -3.9 % (96)
+[h29] -> outputs/fullft/H29_robomme16_y0_e60000.json (265 s)
+[W1224 01:31:07.265771470 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[h29] robomme16_x e60000: no export here (outputs/fullft/robomme16_x/export_e60000.pt): skipped
+[h29] robomme16_dagger e1: no export here (outputs/fullft/robomme16_dagger/export_e1.pt): skipped
+[h29] robomme16_dagger e2: no export here (outputs/fullft/robomme16_dagger/export_e2.pt): skipped
+[h29] robomme16_dagger e3: no export here (outputs/fullft/robomme16_dagger/export_e3.pt): skipped
+[h29] robomme16_dagger e4: no export here (outputs/fullft/robomme16_dagger/export_e4.pt): skipped
+[h29] 1 probe report(s) written
+[run] 2026-12-24 01:31:08 script run h29_probes done

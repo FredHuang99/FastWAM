@@ -1,0 +1,30 @@
+[fullft] 12-24 01:00:50 u 96730/96908 ep 3.993 lr 1.00e-05 video 0.0323 action 0.0009 gn 0.08 38.4 samples/s peak 93.2 GiB gate 0.5669 ETA 0.1 h
+[fullft] 12-24 01:01:05 u 96740/96908 ep 3.993 lr 1.00e-05 video 0.0318 action 0.0019 gn 0.09 38.4 samples/s peak 93.2 GiB gate 0.5670 ETA 0.1 h
+[fullft] 12-24 01:01:20 u 96750/96908 ep 3.994 lr 1.00e-05 video 0.0286 action 0.0006 gn 0.11 38.4 samples/s peak 93.2 GiB gate 0.5670 ETA 0.1 h
+[fullft] 12-24 01:01:35 u 96760/96908 ep 3.994 lr 1.00e-05 video 0.0333 action 0.0012 gn 0.07 38.4 samples/s peak 93.2 GiB gate 0.5670 ETA 0.1 h
+[fullft] 12-24 01:01:50 u 96770/96908 ep 3.994 lr 1.00e-05 video 0.0320 action 0.0007 gn 0.07 38.4 samples/s peak 93.2 GiB gate 0.5671 ETA 0.1 h
+[fullft] 12-24 01:02:05 u 96780/96908 ep 3.995 lr 1.00e-05 video 0.0337 action 0.0005 gn 0.07 38.4 samples/s peak 93.2 GiB gate 0.5671 ETA 0.1 h
+[fullft] 12-24 01:02:20 u 96790/96908 ep 3.995 lr 1.00e-05 video 0.0357 action 0.0012 gn 0.10 38.4 samples/s peak 93.2 GiB gate 0.5671 ETA 0.1 h
+[fullft] 12-24 01:02:35 u 96800/96908 ep 3.996 lr 1.00e-05 video 0.0297 action 0.0011 gn 0.06 38.4 samples/s peak 93.2 GiB gate 0.5671 ETA 0.1 h
+[fullft] 12-24 01:02:50 u 96810/96908 ep 3.996 lr 1.00e-05 video 0.0354 action 0.0013 gn 0.09 38.4 samples/s peak 93.2 GiB gate 0.5671 ETA 0.0 h
+[fullft] 12-24 01:03:05 u 96820/96908 ep 3.996 lr 1.00e-05 video 0.0303 action 0.0005 gn 0.08 38.4 samples/s peak 93.2 GiB gate 0.5671 ETA 0.0 h
+[fullft] 12-24 01:03:20 u 96830/96908 ep 3.997 lr 1.00e-05 video 0.0279 action 0.0010 gn 0.07 38.4 samples/s peak 93.2 GiB gate 0.5671 ETA 0.0 h
+[fullft] 12-24 01:03:36 u 96840/96908 ep 3.997 lr 1.00e-05 video 0.0321 action 0.0006 gn 0.16 38.4 samples/s peak 93.2 GiB gate 0.5671 ETA 0.0 h
+[fullft] 12-24 01:03:51 u 96850/96908 ep 3.998 lr 1.00e-05 video 0.0322 action 0.0007 gn 0.13 38.4 samples/s peak 93.2 GiB gate 0.5671 ETA 0.0 h
+[fullft] 12-24 01:04:06 u 96860/96908 ep 3.998 lr 1.00e-05 video 0.0296 action 0.0005 gn 0.10 38.4 samples/s peak 93.2 GiB gate 0.5671 ETA 0.0 h
+[fullft] 12-24 01:04:21 u 96870/96908 ep 3.999 lr 1.00e-05 video 0.0276 action 0.0011 gn 0.13 38.4 samples/s peak 93.2 GiB gate 0.5671 ETA 0.0 h
+[fullft] 12-24 01:04:36 u 96880/96908 ep 3.999 lr 1.00e-05 video 0.0298 action 0.0007 gn 0.09 38.4 samples/s peak 93.2 GiB gate 0.5670 ETA 0.0 h
+[fullft] 12-24 01:04:50 u 96890/96908 ep 3.999 lr 1.00e-05 video 0.0303 action 0.0010 gn 0.12 38.4 samples/s peak 93.2 GiB gate 0.5670 ETA 0.0 h
+[fullft] 12-24 01:05:05 u 96900/96908 ep 4.000 lr 1.00e-05 video 0.0243 action 0.0012 gn 0.07 38.4 samples/s peak 93.2 GiB gate 0.5670 ETA 0.0 h
+[fullft] 12-24 01:05:33 exported /workspace/FastWAM-memory2/outputs/fullft/robomme16_dagger/export_e4.pt (11.2 GiB)
+[fullft] 12-24 01:06:26 eval {"val_video": 0.05812604124843309, "val_action": 0.014029228104637767, "update": 96908, "epoch": 4.0002}
+[fullft] 12-24 01:07:41 resume checkpoint saved at update 96908
+[fullft] 12-24 01:08:48 exported /workspace/FastWAM-memory2/outputs/fullft/robomme16_dagger/export_final.pt (11.2 GiB)
+[fullft] 12-24 01:08:48 summary {"status": "complete", "updates": 96908, "epochs": 4.000165105367537, "samples_per_s": 38.36610520760455, "peak_gib": 93.23686838150024, "final_eval": {"val_video": 0.05812604124843309, "val_action": 0.014029228104637767}}
+/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py:4879: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  warnings.warn(  # warn only once
+[W1224 01:08:48.161226360 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[W1224 01:08:48.161332626 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[W1224 01:08:49.484886649 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[W1224 01:08:49.801069161 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[W1224 01:08:51.891309638 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
