@@ -76,3 +76,14 @@ x8-h24-lane4 | [ -f $HOME/mwam/q8x/x8-h33-lane4.done ] | bash scripts/robomme/x8
 x8-h24-lane5 | [ -f $HOME/mwam/q8x/x8-h33-lane5.done ] | bash scripts/robomme/x8_lane.sh 5 scripts/robomme/x8_lanes/h24_g5.txt
 x8-h24-lane6 | [ -f $HOME/mwam/q8x/x8-h33-lane6.done ] | bash scripts/robomme/x8_lane.sh 6 scripts/robomme/x8_lanes/h24_g6.txt
 x8-h24-lane7 | [ -f $HOME/mwam/q8x/x8-h33-lane7.done ] | bash scripts/robomme/x8_lane.sh 7 scripts/robomme/x8_lanes/h24_g7.txt
+
+# 12-24 (Opus): RoboMME sensitivity (H24_ROBOMME16_REGISTERED.md section 4), 80 runs on the chosen dagger model e4, test set,
+# seed 42; compared with this machine's own unmodified x8_robomme16_dagger_chosen_<task>_test_s42 (user 12-24 13:14).
+x8-sens-lane0 | true | bash scripts/robomme/x8_lane.sh 0 scripts/robomme/x8_lanes/sens_g0.txt
+x8-sens-lane1 | true | bash scripts/robomme/x8_lane.sh 1 scripts/robomme/x8_lanes/sens_g1.txt
+x8-sens-lane2 | true | bash scripts/robomme/x8_lane.sh 2 scripts/robomme/x8_lanes/sens_g2.txt
+x8-sens-lane3 | true | bash scripts/robomme/x8_lane.sh 3 scripts/robomme/x8_lanes/sens_g3.txt
+x8-sens-lane4 | true | bash scripts/robomme/x8_lane.sh 4 scripts/robomme/x8_lanes/sens_g4.txt
+x8-sens-lane5 | true | bash scripts/robomme/x8_lane.sh 5 scripts/robomme/x8_lanes/sens_g5.txt
+x8-sens-lane6 | true | bash scripts/robomme/x8_lane.sh 6 scripts/robomme/x8_lanes/sens_g6.txt
+x8-sens-lane7 | true | bash scripts/robomme/x8_lane.sh 7 scripts/robomme/x8_lanes/sens_g7.txt

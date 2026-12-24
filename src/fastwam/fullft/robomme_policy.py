@@ -137,6 +137,35 @@ def noise_for(episode: int, frame: int, action_dim: int, salt: str = "") -> torc
 
 
 # ----------------------------------------------------------------------------- the policy
+# 12-24 (Opus; H24_ROBOMME16_REGISTERED.md section 4 = Decision v2 item 11 / H-30 / E-48, sensitivity at evaluation):
+# MWAM_SENS selects ONE change of the chosen model's inputs; unset = exactly as before.
+#   no_shown     the demonstration's record entries removed (events of phase "shown", the demo_end marker included)
+#   no_done      the executed record entries removed (events of phase "done")
+#   no_newkinds  turn and reverse entries not written (kinds turn_left / turn_right / reverse)
+#   anchor48 / anchor0   the anchor frame taken from history row 48 / 0 instead of the trained row
+# Only the record's entries (and the anchor row) change; the event frames that pick history images do not.
+SENS_MODES = ("no_shown", "no_done", "no_newkinds", "anchor48", "anchor0")
+NEW_KINDS = ("turn_left", "turn_right", "reverse")
+
+
+def sens_mode() -> str:
+    m = os.environ.get("MWAM_SENS", "").strip()
+    if m and m not in SENS_MODES:
+        raise ValueError(f"MWAM_SENS={m!r}: one of {SENS_MODES} or unset")
+    return m
+
+
+def sens_events(events, mode: str):
+    """The events the record is written from under sensitivity mode `mode` (others unchanged)."""
+    if mode == "no_shown":
+        return [e for e in events if e.get("phase", "done") != "shown"]
+    if mode == "no_done":
+        return [e for e in events if e.get("phase", "done") == "shown"]
+    if mode == "no_newkinds":
+        return [e for e in events if e.get("kind") not in NEW_KINDS]
+    return list(events)
+
+
 class RoboMMEPolicy:
     EVENT_VARIANTS = ("prop", "event", "arev")       # 12-02: arprop and arclk are supported (card 43)
 
@@ -147,6 +176,14 @@ class RoboMMEPolicy:
         self.device = torch.device(device)
         self.model, self.cfg, _ = load_export(checkpoint, device)
         self.rule = self.cfg.rule
+        self.sens = sens_mode()
+        if self.sens in ("anchor48", "anchor0"):
+            import dataclasses
+            if not getattr(self.rule, "anchor", False):
+                raise ValueError(f"MWAM_SENS={self.sens}: this model has no anchor frame")
+            self.rule = dataclasses.replace(self.rule, anchor_row=48 if self.sens == "anchor48" else 0)
+        if self.sens:
+            print(f"[robomme-policy] sensitivity MWAM_SENS={self.sens} (anchor_row {self.rule.anchor_row})", flush=True)
         if self.rule.variant in self.EVENT_VARIANTS:
             raise ValueError(f"history '{self.rule.variant}' is not supported on RoboMME (none / ar / arprop / arclk)")
         self.action_dim = None
@@ -323,7 +360,7 @@ class RoboMMEPolicy:
             from .data import record_tensors
             seen = list(self.v41_events)
             known = event_frames(seen, before=current, known_by=current - int(rule.lag))
-            entries = ledger_entries(rule, current, seen, self._proprio_of)
+            entries = ledger_entries(rule, current, sens_events(seen, getattr(self, "sens", "")), self._proprio_of)
             if os.environ.get("MWAM_LEDGER", "").strip().lower() == "off":
                 entries = []
             elif os.environ.get("MWAM_LEDGER", "").strip():
@@ -344,7 +381,7 @@ class RoboMMEPolicy:
                 check_ledger_slots(self.text[0], cap if per_task else int(rule.event_max), "(online instruction)")
             seen = list(self.stream.events)
             known = event_frames(seen, before=current, known_by=current - int(rule.lag))
-            evs = seen + self.stream.pending()
+            evs = sens_events(seen + self.stream.pending(), getattr(self, "sens", ""))
             entries = ledger_entries(rule_e, current, evs, self._proprio_of)
             if os.environ.get("MWAM_LEDGER", "").strip().lower() == "off":
                 entries = []

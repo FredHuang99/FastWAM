@@ -1,0 +1,14 @@
+# 12-24 (Opus): H24_ROBOMME16_REGISTERED.md section 4 (Decision v2 item 11 / H-30 / E-48), the five sensitivity items on
+# the chosen dagger model (H-33: e4), test set, seed 42, each against the unmodified one on the same episodes -- here the
+# 8-GPU 5090's own x8_robomme16_dagger_chosen_<task>_test_s42 (user 12-24 13:14: within one experiment one machine).
+# Format: RUN TAG TASK DATASET SEED LABEL SENS
+robomme16_dagger e4 VideoRepick test 42 x8_robomme16_dagger_e4_VideoRepick_test_s42_sens_no_shown no_shown
+robomme16_dagger e4 InsertPeg test 42 x8_robomme16_dagger_e4_InsertPeg_test_s42_sens_no_shown no_shown
+robomme16_dagger e4 VideoRepick test 42 x8_robomme16_dagger_e4_VideoRepick_test_s42_sens_no_done no_done
+robomme16_dagger e4 InsertPeg test 42 x8_robomme16_dagger_e4_InsertPeg_test_s42_sens_no_done no_done
+robomme16_dagger e4 VideoRepick test 42 x8_robomme16_dagger_e4_VideoRepick_test_s42_sens_no_newkinds no_newkinds
+robomme16_dagger e4 InsertPeg test 42 x8_robomme16_dagger_e4_InsertPeg_test_s42_sens_no_newkinds no_newkinds
+robomme16_dagger e4 VideoRepick test 42 x8_robomme16_dagger_e4_VideoRepick_test_s42_sens_anchor48 anchor48
+robomme16_dagger e4 InsertPeg test 42 x8_robomme16_dagger_e4_InsertPeg_test_s42_sens_anchor48 anchor48
+robomme16_dagger e4 VideoRepick test 42 x8_robomme16_dagger_e4_VideoRepick_test_s42_sens_anchor0 anchor0
+robomme16_dagger e4 InsertPeg test 42 x8_robomme16_dagger_e4_InsertPeg_test_s42_sens_anchor0 anchor0

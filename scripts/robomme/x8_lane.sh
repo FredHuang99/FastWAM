@@ -16,8 +16,8 @@ ROOT=scripts/robomme/eval_roots/robomme16_lite
 OK=$HOME/mwam/q8x/ok; mkdir -p $OK
 say() { echo "[x8-lane g$G] $(date '+%F %T') $*"; }
 
-run_one() {   # RUN TAG TASK DATASET SEED LABEL
-  local run=$1 tag=$2 task=$3 ds=$4 seed=$5 label=$6 ck rc
+run_one() {   # RUN TAG TASK DATASET SEED LABEL [SENS]  (12-24: optional 7th field = MWAM_SENS, the sensitivity change)
+  local run=$1 tag=$2 task=$3 ds=$4 seed=$5 label=$6 sens=${7:-} ck rc
   if [ "$tag" = @CHOSEN ]; then
     until tag=$(bash scripts/robomme/x8_h33.sh chosen); do say "$label waits for the H-33 choice"; sleep 900; done
   fi
@@ -35,7 +35,7 @@ run_one() {   # RUN TAG TASK DATASET SEED LABEL
   if [ "$seed" = - ]; then
     PIN_GPU=$G CK=$ck ROOT=$ROOT TASK=$task DATASET=$ds LABEL=$label bash scripts/robomme/robomme_8x_eval.sh < /dev/null
   else
-    PIN_GPU=$G MWAM_INFER_SEED=$seed CK=$ck ROOT=$ROOT TASK=$task DATASET=$ds LABEL=$label \
+    PIN_GPU=$G MWAM_INFER_SEED=$seed MWAM_SENS=$sens CK=$ck ROOT=$ROOT TASK=$task DATASET=$ds LABEL=$label \
       bash scripts/robomme/robomme_8x_eval.sh < /dev/null
   fi
   rc=$?
@@ -44,9 +44,9 @@ run_one() {   # RUN TAG TASK DATASET SEED LABEL
 }
 
 failed=()
-while read -r run tag task ds seed label <&3; do
+while read -r run tag task ds seed label sens <&3; do
   case "$run" in ''|\#*) continue;; esac
-  run_one $run $tag $task $ds $seed $label || failed+=("$run $tag $task $ds $seed $label")
+  run_one $run $tag $task $ds $seed $label $sens || failed+=("$run $tag $task $ds $seed $label $sens")
 done 3< $LIST
 left=0
 for f in "${failed[@]+"${failed[@]}"}"; do
