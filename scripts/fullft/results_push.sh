@@ -284,6 +284,14 @@ x8_part() {     # 12-19 05:4x (Opus; the user 05:31 "把这台机器加入巡检
       g() { echo "$v" | grep -o "\"$1\":[0-9]*" | head -n 1 | cut -d: -f2; }
       printf '%s\t%s\t%s\t%s\t%s\n' "$(basename $(dirname "$f"))" "$(g episodes)" "$(g requested)" "$(g success)" "$(g errors)"
     done; } > $S/x8/RUNS_8X.tsv 2>/dev/null
+  # 12-24: per-episode outcomes of every test-set run (label, episode, success 1/0) for the paired H-24 / sensitivity
+  # readings (scripts/robomme/h24_verdict.py --x8); about 11k lines.
+  { printf 'label\tepisode\tsuccess\n'
+    for f in $R/outputs/robomme/closed_loop_8x/*_test_s*/episodes.jsonl; do
+      [ -f "$f" ] || continue
+      l=$(basename $(dirname "$f"))
+      sed -nE 's/.*"episode": *([0-9]+).*"success": *(true|false).*/\1\t\2/p' "$f" | sed -e 's/true$/1/' -e 's/false$/0/' -e "s/^/$l\t/"
+    done; } > $S/x8/EPISODES_8X.tsv 2>/dev/null
   cp -p $H/q8x/STATUS.txt $S/report/Q8X_STATUS.txt 2>/dev/null
   ls $H/q8x/ 2>/dev/null | grep -v '\.log$' > $S/q8x/MARKERS.txt
   for f in $H/q8x/*.done; do [ -e "$f" ] && echo "$(basename $f .done): $(cat $f)"; done > $S/q8x/DONE.txt 2>/dev/null
