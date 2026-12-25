@@ -1,0 +1,46 @@
+{
+ "rule": "H24_ROBOMME16_REGISTERED.md sections 1-3",
+ "rows": {
+  "X": {
+   "run": "robomme16_x_e60000",
+   "outcomes": 2400,
+   "complete": true,
+   "mean": 17.333333333333336
+  },
+  "Y0": {
+   "run": "robomme16_y0_e60000",
+   "outcomes": 2400,
+   "complete": true,
+   "mean": 20.5
+  },
+  "D": {
+   "run": "robomme16_dagger_chosen",
+   "outcomes": 2400,
+   "complete": true,
+   "mean": 35.5
+  }
+ },
+ "ladder": {
+  "X->Y0 (H-26)": {
+   "D_points": 3.166666666666667,
+   "ci95": [
+    0.7916666666666667,
+    5.541666666666666
+   ],
+   "need": 15.0,
+   "verdict": "not met (described)"
+  },
+  "Y0->dagger (H-33)": {
+   "D_points": 15.0,
+   "ci95": [
+    11.916666666666666,
+    18.0
+   ],
+   "need": 10.0,
+   "verdict": "PASS"
+  }
+ },
+ "main_row_band": "< 48.6: RoboMME written as characterization + boundary",
+ "source": "8-GPU 5090, snap/x8/EPISODES_8X.tsv (results-x8 branch, 12-26)",
+ "official": "D-1224-1 (user 12-24 13:14): A40 still had no cards on 12-26 (dagger row 41/48 there), so the whole H-24 set is read on the 8-GPU 5090; snapshot results-x8 EPISODES_8X.tsv of 12-26; read 12-26 02:4x by Opus"
+}
