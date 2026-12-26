@@ -49671,6 +49671,7 @@ tasks:
 
 - id: A40-H24-robomme16_dagger-chosen-PatternLock-test-s0
   lane: a40
+  hold: true   # 12-27 04:5x Opus: descriptive only (H-24's official reading came from the 8-GPU 5090); B1 (registered, due 01-06) takes the A40's next free GPUs first; released once all 15 B1 shards have started
   kind: shell
   after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
@@ -49682,6 +49683,7 @@ tasks:
 
 - id: A40-H24-robomme16_dagger-chosen-RouteStick-test-s0
   lane: a40
+  hold: true   # 12-27 04:5x Opus: descriptive only (H-24's official reading came from the 8-GPU 5090); B1 (registered, due 01-06) takes the A40's next free GPUs first; released once all 15 B1 shards have started
   kind: shell
   after: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
   requires_pass: [A40-H33-chosen-from-x8, A40-robomme-eval-prep]
