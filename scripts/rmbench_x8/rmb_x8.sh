@@ -16,7 +16,8 @@
 #              RoboTwin base from the public yuanty/fastwam (sha256 checked)  log ~/mwam/results/rmb_fetch.log (+ _base)
 #   unpack     unpack the kit (and rmb_x8_kit2_v1 if fetched) into the container's folders; never overwrites a file that
 #              is already there (tar --skip-old-files: RoboMME's resources stay as they are); list what is still missing
-#   probe      one GPU idle for 3 min, ~3 min: sim5090.sh check + the online preflight          log ~/mwam/results/rmb_probe.log
+#   probe      one healthy GPU idle for 3 min, ~5 min, in its own container that sees only that GPU (image
+#              mwam-rmb:sm120 = docker commit of mwam-rmb): sim5090.sh check + the online preflight  log ~/mwam/results/rmb_probe.log
 #   resume     after a reboot (12-26 20:4x): start mwam-rmb again, restart our two loops (autopilot, results push) if
 #              they are not running, and restart the downloads if obs_cf1600 e10 is not complete. No GPU.
 #   status     the last lines of every log above
@@ -239,10 +240,13 @@ PY"
   say "obs_cf1600 e10 here: $(ls -la $RR/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt 2>&1 | awk '{print $5, $NF}')"
 }
 
-idle_gpu() {   # a GPU idle (< 1000 MiB, 0 %) at every look for 3 minutes, else nothing
+idle_gpu() {   # "index uuid" of a healthy GPU idle (< 1000 MiB, 0 %) at every look for 3 minutes, else nothing.
+               # 12-26 23:5x (GPU 6 of the .36 box: "Unable to determine the device handle ... Unknown Error"): a GPU
+               # nvidia-smi cannot read (no GPU- uuid or non-numeric memory / utilisation) is never chosen.
   local ok="" cand i
   for i in $(seq 1 18); do
-    cand=$(nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader,nounits | awk -F', ' '$2 + 0 < 1000 && $3 + 0 == 0 {print $1}' | sort)
+    cand=$(nvidia-smi --query-gpu=index,uuid,memory.used,utilization.gpu --format=csv,noheader,nounits 2>/dev/null \
+      | awk -F', ' '$2 ~ /^GPU-/ && $3 ~ /^[0-9]+$/ && $4 ~ /^[0-9]+$/ && $3 < 1000 && $4 == 0 {print $1" "$2}' | sort)
     if [ $i = 1 ]; then ok="$cand"; else ok=$(comm -12 <(echo "$ok") <(echo "$cand")); fi
     [ -z "$ok" ] && return 1
     sleep 10
@@ -250,15 +254,26 @@ idle_gpu() {   # a GPU idle (< 1000 MiB, 0 %) at every look for 3 minutes, else 
   echo "$ok" | head -n 1
 }
 
-probe() {
+probe() {   # 12-26 23:5x: in a short-lived container that sees ONE healthy GPU (docker --gpus device=<uuid>): CUDA and
+            # Vulkan (SAPIEN enumerates every GPU it can see) never touch another card, a broken one included
   need_up
   icd
-  local G; G=$(idle_gpu) || { say "no GPU idle for 3 minutes: try again later"; exit 1; }
-  say "GPU $G: sim5090.sh check (imports, versions vs the A40, render probe)"
-  docker exec -e CUDA_VISIBLE_DEVICES=$G $C bash $SIM check; say "check exit code $?"
+  local IMG=mwam-rmb:sm120
+  docker exec $C rm -rf /root/.cache/pip           # pip's download cache from the build step: not needed, not kept
+  docker commit -m "rmb_x8.sh probe $(date '+%F %T')" $C $IMG > /dev/null || { say "docker commit FAILED"; exit 1; }
+  say "image $IMG = mwam-policy + this container's apt packages, Vulkan ICD file and /opt/rmbench-fused-env link (env, data, code stay in the mounted folders)"
+  local G U
+  read -r G U < <(idle_gpu) || true
+  [ -n "${U:-}" ] || { say "no healthy GPU idle for 3 minutes: try again later"; exit 1; }
+  local RUN=(docker run --rm --gpus "device=$U" --network host --ipc host --ulimit nofile=65536:65536
+    -e NVIDIA_DRIVER_CAPABILITIES=compute,graphics,utility,video -e HOME=/root
+    -v $RR:$CW -v $RES:/workspace/FastWAM -v $RMB/env:/opt/rmbench-env -v $RMB/miniforge:/opt/miniforge
+    -v $RMB/restore-tmp:/restore-tmp -v $RMB/tmp:/mnt/tmp -v $L:/results $IMG)
+  say "GPU $G ($U), alone in a probe container: sim5090.sh check (imports, versions vs the A40, CUDA matmul, SAPIEN render)"
+  "${RUN[@]}" bash $SIM check; say "check exit code $?"
   say "GPU $G: online preflight (MWAM_DENSE_VERIFY=0, MWAM_TEXT_SOURCE=cache)"
-  docker exec -e CUDA_VISIBLE_DEVICES=$G -e MWAM_DENSE_VERIFY=0 -e MWAM_TEXT_SOURCE=cache -e PYTHONPATH=$CW/src $C \
-    bash -c "cd $CW && timeout 1500 /opt/mwam/bin/python -m fastwam.memory_v2.online preflight --root /workspace/FastWAM 2>&1 | tail -n 120"
+  "${RUN[@]}" env MWAM_DENSE_VERIFY=0 MWAM_TEXT_SOURCE=cache PYTHONPATH=$CW/src \
+    bash -c "cd $CW && timeout 1500 /opt/mwam/bin/python -m fastwam.memory_v2.online preflight --root /workspace/FastWAM 2>&1 | tail -n 150"
   say "preflight exit code $?"
 }
 
