@@ -130,9 +130,19 @@ PY
   on_relay $N && say "$N on the relay (manifest present)"
 }
 
+summary() {   # 12-26 14:5x: the snapshot keeps only a log's last 400 lines, which the upload progress bars filled
+  local m
+  for m in inv pack; do
+    tr '\r' '\n' < $R/outputs/fullft/X8KIT_$m.log | grep -a -v -e '%|' -e '█' -e $'\e\\[A' | grep -a -v '^[[:space:]]*$' \
+      > $R/outputs/fullft/X8KIT_SUMMARY_$m.txt
+    say "X8KIT_SUMMARY_$m.txt: $(wc -l < $R/outputs/fullft/X8KIT_SUMMARY_$m.txt) lines"
+  done
+}
+
 case "$MODE" in
   inv) inv ;;
   pack) pack ;;
+  summary) summary ;;
   *) say "unknown mode $MODE"; exit 2 ;;
 esac
 rc=$?

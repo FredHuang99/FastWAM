@@ -118853,3 +118853,14 @@ tasks:
   hypothesis: "8-GPU 5090 RMBench kit, part 2: RMBench resources, dense run files, text, observe_and_pickup banks, obs_s1600 e10 -> rmb_x8_kit_v1"
   command: "bash /workspace/FastWAM-memory2/scripts/rmbench_x8/a40_x8kit.sh pack"
   pass_if: "m['rc'] == 0"
+
+# 12-26 14:5x: the inventory / pack logs' useful lines, without the upload progress bars (the snapshot's 400-line tail
+# held only progress bars) -> outputs/fullft/X8KIT_SUMMARY_{inv,pack}.txt (in the snapshot).
+- id: A40-x8kit-summary-check
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "8-GPU 5090 RMBench kit: readable summaries of the inventory and pack logs"
+  command: "bash /workspace/FastWAM-memory2/scripts/rmbench_x8/a40_x8kit.sh summary"
+  pass_if: "m['rc'] == 0"
