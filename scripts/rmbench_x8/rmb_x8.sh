@@ -223,7 +223,7 @@ unpack() {   # into the container's folders; tar --skip-old-files: nothing alrea
         || { say "obs_s1600 e10: sha256 does NOT match the A40's"; exit 1; }
       say "obs_s1600 e10 in outputs/fullft/exports, sha256 matches the A40's"
     fi
-    date > $K/.unpacked 2>/dev/null || docker exec $C bash -c "date > $CW/outputs/x8_kit/$n/.unpacked"
+    { date > $K/.unpacked; } 2>/dev/null || docker exec $C bash -c "date > $CW/outputs/x8_kit/$n/.unpacked"   # root-owned folder
   done
   icd
   say "the dense run's IDENTITY paths, as the container sees them"
