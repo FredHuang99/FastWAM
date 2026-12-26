@@ -134,6 +134,10 @@ simfetch() {   # detached: both downloads (the long part: ~14 GB kit + 12 GB exp
 unpack() {   # into the container's folders; tar --skip-old-files: nothing already on this machine is overwritten
   need_up
   local n K t
+  if [ ! -f $RR/outputs/x8_kit/rmb_x8_kit2_v1/RELAY_MANIFEST.json ]; then   # small (code + small files): fetched here
+    say "download rmb_x8_kit2_v1 (small) from the cache relay"
+    bash $R/scripts/robomme/robomme_8x_fetch.sh cache rmb_x8_kit2_v1 outputs/x8_kit || say "rmb_x8_kit2_v1 not available (yet): unpacking without it"
+  fi
   for n in rmb_x8_kit_v1 rmb_x8_kit2_v1; do
     K=$RR/outputs/x8_kit/$n
     [ -f $K/RELAY_MANIFEST.json ] || { [ $n = rmb_x8_kit_v1 ] && { say "$n not downloaded yet: run step fetch"; exit 1; }; continue; }
