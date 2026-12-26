@@ -19,7 +19,11 @@
 # on its disk); $RES (readlink -f ~/mwam/FastWAM) is mounted read-write at /workspace/FastWAM (RMBench goes into it).
 # No token is ever read here: fetches go through robomme_8x_fetch.sh (the token file mounted read-only into its own
 # short-lived container).
+# 12-26 14:2x: machine chosen from the user's survey of both 8-GPU 5090 boxes (rmb_survey_*.log, 14:04): the ".36" box,
+# which already holds ~/mwam (checkout and resources on /data/hhy/mwam, 2.7 TB free), the mwam-policy / robomme images,
+# the autopilot and the results push; the ".35" box has none of them, /data at 94 %, and another user's jobs on 3 GPUs.
 set -u
+export LC_ALL=C          # the host's locale is Chinese: free / lscpu / df headers are parsed below
 D=${D:-$HOME/mwam}
 R=$D/FastWAM-memory2
 RR=$(readlink -f $R)
