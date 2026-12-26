@@ -12,7 +12,9 @@
 #   env        detached: miniforge + /opt/rmbench-env (python 3.10, CUDA 12.8.1 dev)          log ~/mwam/results/rmb_env.log
 #   simkit     fetch rmb_x8_simkit_v1 (sha256 checked) -> outputs/migration_5090_v1/simkit    log ~/mwam/results/rmb_simkit.log
 #   build      detached: pip (torch cu128 + the A40's exact versions), CuRobo / PyTorch3D (sm_120)  log ~/mwam/results/rmb_build.log
-#   kit        detached: fetch rmb_x8_kit_v1 (sha256 checked) and unpack it; fetch obs_cf1600 e10  log ~/mwam/results/rmb_kit.log
+#   fetch      detached: download rmb_x8_kit_v1 (sha256 checked) and obs_cf1600 e10 (B1)             log ~/mwam/results/rmb_fetch.log
+#   unpack     unpack the kit (and rmb_x8_kit2_v1 if fetched) into the container's folders; never overwrites a file that
+#              is already there (tar --skip-old-files: RoboMME's resources stay as they are); list what is still missing
 #   probe      one GPU idle for 3 min, ~3 min: sim5090.sh check + the online preflight          log ~/mwam/results/rmb_probe.log
 #   status     the last lines of every log above
 # Folders: the container's /opt/rmbench-env, /opt/miniforge, /restore-tmp, /mnt/tmp live in $RMB (next to the checkout,
@@ -35,12 +37,28 @@ CW=/workspace/FastWAM-memory2
 PIMG=${POLICY_IMG:-mwam-policy:latest}
 SIM=$CW/scripts/memory_v2/migrate/sim5090.sh
 mkdir -p $L
-STEP=${1:?check | container | env | simkit | build | kit | probe | status}
+STEP=${1:?check | container | env | simkit | build | fetch | unpack | probe | status}
 LOG=$L/rmb_$STEP.log
 [ "$STEP" = status ] || exec > >(tee -a $LOG) 2>&1
 say() { echo "[rmb-x8] $(date '+%F %T') $*"; }
 up() { docker inspect -f '{{.State.Running}}' $C 2>/dev/null | grep -q true; }
 need_up() { up || { say "container $C is not running: run step container first"; exit 1; }; }
+icd() {   # 12-26 17:4x: mwam-policy has no Vulkan ICD file (the toolkit injects NVIDIA's libraries, not the json):
+          # copy the host's /etc/vulkan/icd.d/nvidia_icd.json in (sim5090.sh points VK_ICD_FILENAMES at it)
+  docker exec $C test -s /etc/vulkan/icd.d/nvidia_icd.json && return 0
+  [ -s /etc/vulkan/icd.d/nvidia_icd.json ] || { say "the host has no /etc/vulkan/icd.d/nvidia_icd.json"; return 1; }
+  docker exec $C mkdir -p /etc/vulkan/icd.d && docker cp /etc/vulkan/icd.d/nvidia_icd.json $C:/etc/vulkan/icd.d/nvidia_icd.json \
+    && say "copied the host's Vulkan ICD file into $C: $(docker exec $C cat /etc/vulkan/icd.d/nvidia_icd.json | tr -d '\n ' | cut -c1-120)"
+}
+look() {  # read-only: what the container's /workspace/FastWAM (= $RES) already holds that a closed loop reads
+  say "in $RES (mounted at /workspace/FastWAM):"
+  for p in resources/base resources/encoders resources/tokenizer/google/umt5-xxl resources/prepared_dense_h100_v1 resources/RMBench \
+           scripts/memory_s1 src/fastwam/memory_s1 outputs/s1_dense_joint_h100_v1 outputs/s1_controlled_retraining_h100_v1/frozen; do
+    if [ -e $RES/$p ]; then echo "  present $p ($(du -sh $RES/$p 2>/dev/null | cut -f1))"; else echo "  absent  $p"; fi
+  done
+  ls $RES/resources/base $RES/resources/encoders 2>/dev/null | sed 's/^/    /'
+  [ -d $RES/.git ] && echo "  git: $(git -C $RES log --oneline -1 2>/dev/null | cut -c1-60) branch $(git -C $RES branch --show-current 2>/dev/null)"
+}
 
 check() {
   say "code $(git -C $R log --oneline -1 | cut -c1-70)"
@@ -84,7 +102,8 @@ container() {
     gcc-12 g++-12 build-essential git curl ca-certificates zstd cmake ninja-build \
     libvulkan1 vulkan-tools libgl1 libglib2.0-0 libegl1 libx11-6 libxext6 libsm6 ffmpeg > /tmp/apt.log 2>&1; rc=$?; tail -n 3 /tmp/apt.log; exit $rc' \
     || { say "apt FAILED (log above)"; exit 1; }
-  docker exec $C bash -c 'echo "  gcc-12: $(gcc-12 --version | head -1)"; ls /etc/vulkan/icd.d /usr/share/vulkan/icd.d 2>/dev/null | sed "s/^/  icd: /"'
+  docker exec $C bash -c 'echo "  gcc-12: $(gcc-12 --version | head -1)"'
+  icd
   say "$C ready"
 }
 
@@ -95,48 +114,49 @@ env_() {
   say "started; follow: tail -f $L/rmb_env.log"
 }
 
-simkit() {
-  need_up
-  say "fetch rmb_x8_simkit_v1 from the cache relay (every file sha256 checked)"
-  bash $R/scripts/robomme/robomme_8x_fetch.sh cache rmb_x8_simkit_v1 outputs/x8_kit || { say "fetch FAILED (not on the relay yet? the A40 uploads it)"; exit 1; }
-  docker exec $C bash -c "mkdir -p $CW/outputs/migration_5090_v1 && rm -rf $CW/outputs/migration_5090_v1/simkit \
-    && cp -a $CW/outputs/x8_kit/rmb_x8_simkit_v1 $CW/outputs/migration_5090_v1/simkit && ls $CW/outputs/migration_5090_v1/simkit" \
-    || { say "copy FAILED"; exit 1; }
-  say "simkit in place: $RR/outputs/migration_5090_v1/simkit"
-}
-
-build() {
-  need_up
-  [ -f $RR/outputs/migration_5090_v1/simkit/KIT.json ] || { say "no simkit yet: run step simkit first"; exit 1; }
-  [ -x $RMB/env/bin/python ] || { say "no /opt/rmbench-env yet: wait for step env (tail $L/rmb_env.log)"; exit 1; }
-  say "detached in $C: sim5090.sh pip, then build (CuRobo + PyTorch3D for sm_120, MAX_JOBS ${MAX_JOBS:-12} x 2)"
-  docker exec -d -e MAX_JOBS=${MAX_JOBS:-12} $C bash -c "{ bash $SIM pip && bash $SIM build; echo \"[rmb-x8] \$(date '+%F %T') build step exit code \$?\"; } >> /results/rmb_build.log 2>&1"
-  say "started; follow: tail -f $L/rmb_build.log"
-}
-
-kit() {
-  need_up
+simfetch() {   # detached: both downloads (the long part: ~14 GB kit + 12 GB export at a few MB/s)
   if [ "${INNER:-}" != 1 ]; then
-    say "detached: fetch + unpack rmb_x8_kit_v1, then fetch obs_cf1600 e10 (log $L/rmb_kit.log)"
-    INNER=1 setsid nohup bash $R/scripts/rmbench_x8/rmb_x8.sh kit > /dev/null 2>&1 < /dev/null &
-    say "started (pid $!); follow: tail -f $L/rmb_kit.log"; return 0
+    say "detached: download rmb_x8_kit_v1, then obs_cf1600 e10 (log $L/rmb_fetch.log)"
+    INNER=1 setsid nohup bash $R/scripts/rmbench_x8/rmb_x8.sh fetch > /dev/null 2>&1 < /dev/null &
+    say "started (pid $!); follow: tail -f $L/rmb_fetch.log"; return 0
   fi
-  local K=outputs/x8_kit/rmb_x8_kit_v1
-  if [ ! -f $RR/$K/.unpacked ]; then
-    bash $R/scripts/robomme/robomme_8x_fetch.sh cache rmb_x8_kit_v1 outputs/x8_kit || { say "kit fetch FAILED"; exit 1; }
-    say "unpack fw -> /workspace/FastWAM, m2 -> $CW, code -> /restore-tmp; the control export -> outputs/fullft/exports"
-    docker exec $C bash -c "set -e; K=$CW/$K
-      cat \$K/fw.tar.part* | tar -x -C /workspace/FastWAM
-      cat \$K/m2.tar.part* | tar -x -C $CW
-      cat \$K/code.tar.part* | tar -x -C /restore-tmp
-      mkdir -p $CW/outputs/fullft/exports/obs_s1600_e10
-      mv -f \$K/exports/obs_s1600_e10/* $CW/outputs/fullft/exports/obs_s1600_e10/
-      ( cd $CW/outputs/fullft/exports/obs_s1600_e10 && sha256sum export_e10.pt | cut -c1-64 > /tmp/s && grep -o '^[0-9a-f]\{64\}' export_e10.pt.sha256 | diff -q - /tmp/s )
-      date > \$K/.unpacked" || { say "unpack FAILED"; exit 1; }
-    say "unpacked; obs_s1600 e10 sha256 matches the A40's"
-  else
-    say "kit already unpacked"
-  fi
+  local n
+  for n in rmb_x8_kit_v1 ${EXTRA_KITS:-}; do
+    say "download $n from the cache relay (every file sha256 checked)"
+    bash $R/scripts/robomme/robomme_8x_fetch.sh cache $n outputs/x8_kit || { say "$n download FAILED"; exit 1; }
+    say "$n downloaded: $(du -sh $RR/outputs/x8_kit/$n | cut -f1)"
+  done
+  say "download obs_cf1600 e10 (B1) from the export relay (sha256 checked)"
+  bash $R/scripts/robomme/robomme_8x_fetch.sh export obs_cf1600 e10 || { say "obs_cf1600 e10 download FAILED"; exit 1; }
+  say "fetch step done"
+}
+
+unpack() {   # into the container's folders; tar --skip-old-files: nothing already on this machine is overwritten
+  need_up
+  local n K t
+  for n in rmb_x8_kit_v1 rmb_x8_kit2_v1; do
+    K=$RR/outputs/x8_kit/$n
+    [ -f $K/RELAY_MANIFEST.json ] || { [ $n = rmb_x8_kit_v1 ] && { say "$n not downloaded yet: run step fetch"; exit 1; }; continue; }
+    [ -f $K/.unpacked ] && { say "$n already unpacked"; continue; }
+    for t in fw m2 code; do
+      ls $K/$t.tar.part* > /dev/null 2>&1 || continue
+      local dest; case $t in fw) dest=/workspace/FastWAM;; m2) dest=$CW;; code) dest=/restore-tmp;; esac
+      local hostdest; case $t in fw) hostdest=$RES;; m2) hostdest=$RR;; code) hostdest=$RMB/restore-tmp;; esac
+      local have; have=$(grep -v '/$' $K/$t.list | while read -r f; do [ -e "$hostdest/$f" ] && echo x; done | wc -l)
+      say "$n $t -> $dest: $(grep -vc '/$' $K/$t.list) files, $have already here (kept as they are)"
+      docker exec $C bash -c "cat $CW/outputs/x8_kit/$n/$t.tar.part* | tar -x --skip-old-files -C $dest" || { say "unpack $n $t FAILED"; exit 1; }
+    done
+    if [ -d $K/exports/obs_s1600_e10 ]; then
+      docker exec $C bash -c "set -e; mkdir -p $CW/outputs/fullft/exports/obs_s1600_e10; cd $CW/outputs/fullft/exports/obs_s1600_e10
+        [ -f export_e10.pt ] || mv -f $CW/outputs/x8_kit/$n/exports/obs_s1600_e10/export_e10.pt* .
+        sha256sum export_e10.pt | cut -c1-64 > /tmp/s; grep -o '^[0-9a-f]\{64\}' export_e10.pt.sha256 | diff -q - /tmp/s" \
+        || { say "obs_s1600 e10: sha256 does NOT match the A40's"; exit 1; }
+      say "obs_s1600 e10 in outputs/fullft/exports, sha256 matches the A40's"
+    fi
+    date > $K/.unpacked 2>/dev/null || docker exec $C bash -c "date > $CW/outputs/x8_kit/$n/.unpacked"
+  done
+  icd
+  say "the dense run's IDENTITY paths, as the container sees them"
   docker exec $C bash -c "/opt/mwam/bin/python - <<'PY'
 import json
 from pathlib import Path
@@ -146,9 +166,8 @@ for k, v in sorted((ident.get('config', {}).get('paths') or {}).items()):
     p = Path(str(v)); p = p if p.is_absolute() else fw / p
     print(f'  {\"ok     \" if p.exists() else \"MISSING\"} {k}: {p}')
 PY"
-  say "fetch obs_cf1600 e10 (B1) from the export relay"
-  bash $R/scripts/robomme/robomme_8x_fetch.sh export obs_cf1600 e10 || { say "obs_cf1600 e10 fetch FAILED"; exit 1; }
-  say "kit step done"
+  look
+  say "obs_cf1600 e10 here: $(ls -la $RR/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt 2>&1 | awk '{print $5, $NF}')"
 }
 
 idle_gpu() {   # a GPU idle (< 1000 MiB, 0 %) at every look for 3 minutes, else nothing
@@ -164,6 +183,7 @@ idle_gpu() {   # a GPU idle (< 1000 MiB, 0 %) at every look for 3 minutes, else 
 
 probe() {
   need_up
+  icd
   local G; G=$(idle_gpu) || { say "no GPU idle for 3 minutes: try again later"; exit 1; }
   say "GPU $G: sim5090.sh check (imports, versions vs the A40, render probe)"
   docker exec -e CUDA_VISIBLE_DEVICES=$G $C bash $SIM check; say "check exit code $?"
@@ -174,14 +194,15 @@ probe() {
 }
 
 status() {
-  for s in check container env simkit build kit probe; do
+  for s in check container env simkit build fetch unpack probe; do
     [ -f $L/rmb_$s.log ] && { echo "== $L/rmb_$s.log"; tail -n 6 $L/rmb_$s.log; }
   done
   up && echo "== $C running" || echo "== $C NOT running"
 }
 
 case "$STEP" in
-  check) check ;; container) container ;; env) env_ ;; simkit) simkit ;; build) build ;; kit) kit ;; probe) probe ;;
+  check) check ;; container) container ;; env) env_ ;; simkit) simkit ;; build) build ;; fetch) fetch ;; unpack) unpack ;;
+  probe) probe ;;
   status) status ;;
   *) say "unknown step $STEP"; exit 2 ;;
 esac

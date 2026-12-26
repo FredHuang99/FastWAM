@@ -130,6 +130,28 @@ PY
   on_relay $N && say "$N on the relay (manifest present)"
 }
 
+kit2() {   # 12-26 17:5x: small files of the FastWAM root that the A40's online preflight reads and the 5090 may lack
+  local N=rmb_x8_kit2_v1
+  local D=$K/$N
+  if on_relay $N; then say "$N already on the relay"; return 0; fi
+  rm -rf $D; mkdir -p $D
+  local p
+  for p in scripts/memory_s1 src resources/base/robotwin_uncond_3cam_384_dataset_stats.json resources/prepared_dense_h100_v1 \
+           resources/tokenizer/google/umt5-xxl outputs/s1_controlled_retraining_h100_v1/frozen; do
+    if [ -e $FW/$p ]; then echo "  $(du -sb $FW/$p | cut -f1) B  $p"; else echo "  absent  $p"; fi
+  done
+  (cd $FW && for p in scripts/memory_s1 src resources/base/robotwin_uncond_3cam_384_dataset_stats.json resources/prepared_dense_h100_v1 \
+           resources/tokenizer/google/umt5-xxl outputs/s1_controlled_retraining_h100_v1/frozen; do
+     [ -e "$p" ] && find "$p" -type f -size -50M -not -path '*/__pycache__/*' -not -name '*.pyc'; done) > $D/fw.files
+  say "fw: $(wc -l < $D/fw.files) files (each under 50 MB, no __pycache__)"
+  (cd $FW && tar -cf - -T $D/fw.files) | split -b 4000m -d -a 3 - $D/fw.tar.part || { say "tar FAILED"; return 1; }
+  cat $D/fw.tar.part* | tar -tf - > $D/fw.list
+  printf '{"name": "%s", "made_on": "A40 mwam-a40", "unpack": {"fw": "/workspace/FastWAM"}}\n' $N > $D/KIT_INDEX.json
+  say "kit $D: $(du -sb $D | cut -f1) B; upload -> $N"
+  $CR put $D --name $N --tries 3 2>&1 | grep -a -v -e '%|' -e '█' || true
+  on_relay $N && say "$N on the relay (manifest present)" || { say "$N upload FAILED"; return 1; }
+}
+
 summary() {   # 12-26 14:5x: the snapshot keeps only a log's last 400 lines, which the upload progress bars filled
   local m
   for m in inv pack; do
@@ -143,6 +165,7 @@ case "$MODE" in
   inv) inv ;;
   pack) pack ;;
   summary) summary ;;
+  kit2) kit2 ;;
   *) say "unknown mode $MODE"; exit 2 ;;
 esac
 rc=$?

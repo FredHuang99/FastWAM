@@ -118864,3 +118864,15 @@ tasks:
   hypothesis: "8-GPU 5090 RMBench kit: readable summaries of the inventory and pack logs"
   command: "bash /workspace/FastWAM-memory2/scripts/rmbench_x8/a40_x8kit.sh summary"
   pass_if: "m['rc'] == 0"
+
+# 12-26 17:5x: second, small kit: the FastWAM root's own code and small files that the A40's online preflight reads
+# (scripts/memory_s1, src, the base dataset stats, prepared_dense_h100_v1, the umt5 tokenizer, the frozen bundle) ->
+# rmb_x8_kit2_v1; the 5090 unpacks it without overwriting anything it already has.
+- id: A40-x8kit2-pack-check
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 3
+  hypothesis: "8-GPU 5090 RMBench kit 2: FastWAM root code + small files -> rmb_x8_kit2_v1"
+  command: "bash /workspace/FastWAM-memory2/scripts/rmbench_x8/a40_x8kit.sh kit2"
+  pass_if: "m['rc'] == 0"
