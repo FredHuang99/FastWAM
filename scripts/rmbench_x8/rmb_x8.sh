@@ -17,6 +17,8 @@
 #   unpack     unpack the kit (and rmb_x8_kit2_v1 if fetched) into the container's folders; never overwrites a file that
 #              is already there (tar --skip-old-files: RoboMME's resources stay as they are); list what is still missing
 #   probe      one GPU idle for 3 min, ~3 min: sim5090.sh check + the online preflight          log ~/mwam/results/rmb_probe.log
+#   resume     after a reboot (12-26 20:4x): start mwam-rmb again, restart our two loops (autopilot, results push) if
+#              they are not running, and restart the downloads if obs_cf1600 e10 is not complete. No GPU.
 #   status     the last lines of every log above
 # Folders: the container's /opt/rmbench-env, /opt/miniforge, /restore-tmp, /mnt/tmp live in $RMB (next to the checkout,
 # on its disk); $RES (readlink -f ~/mwam/FastWAM) is mounted read-write at /workspace/FastWAM (RMBench goes into it).
@@ -38,7 +40,7 @@ CW=/workspace/FastWAM-memory2
 PIMG=${POLICY_IMG:-mwam-policy:latest}
 SIM=$CW/scripts/memory_v2/migrate/sim5090.sh
 mkdir -p $L
-STEP=${1:?check | container | env | simkit | build | fetch | unpack | probe | status}
+STEP=${1:?check | container | env | simkit | build | fetch | unpack | probe | resume | status}
 LOG=$L/rmb_$STEP.log
 [ "$STEP" = status ] || exec > >(tee -a $LOG) 2>&1
 say() { echo "[rmb-x8] $(date '+%F %T') $*"; }
@@ -152,8 +154,11 @@ fetch() {   # detached: both downloads (the long part: ~14 GB kit + 12 GB export
   bpid=$!
   say "RoboTwin base download started in parallel (pid $bpid, log $L/rmb_fetch_base.log)"
   for n in rmb_x8_kit_v1 ${EXTRA_KITS:-}; do
+    # 12-26 20:4x: once verified, a kit is not fetched again (after unpack its export has moved out of the folder)
+    [ -f $L/rmb_fetched_$n ] && { say "$n already downloaded and verified ($(cat $L/rmb_fetched_$n))"; continue; }
     say "download $n from the cache relay (every file sha256 checked)"
     bash $R/scripts/robomme/robomme_8x_fetch.sh cache $n outputs/x8_kit || { say "$n download FAILED"; exit 1; }
+    date '+%F %T' > $L/rmb_fetched_$n
     say "$n downloaded: $(du -sh $RR/outputs/x8_kit/$n | cut -f1)"
   done
   say "download obs_cf1600 e10 (B1) from the export relay (sha256 checked)"
@@ -257,6 +262,25 @@ probe() {
   say "preflight exit code $?"
 }
 
+resume() {   # 12-26 20:4x: the .36 box is being rebooted (GPU trouble); everything below survives a reboot on disk
+  container                                       # docker start if stopped; apt is a no-op; the ICD file is checked
+  if pgrep -f "bash $D/bin/autopilot.sh" > /dev/null; then say "autopilot running"
+  else
+    mkdir -p $D/bin && cp $R/scripts/robomme/robomme_8x_autopilot.sh $D/bin/autopilot.sh
+    setsid nohup bash $D/bin/autopilot.sh >> $D/autopilot.log 2>&1 < /dev/null &
+    say "autopilot restarted (pid $!; its queue is empty: nothing starts on a GPU)"
+  fi
+  bash $R/scripts/fullft/results_push.sh start 30 2>&1 | tail -n 2
+  local E=$RR/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt
+  if [ -f $E ] && [ -f $E.sha256 ] && [ "$(sha256sum $E | cut -c1-64)" = "$(grep -o '^[0-9a-f]\{64\}' $E.sha256)" ]; then
+    say "obs_cf1600 e10 complete (sha256 matches)"
+  else
+    say "obs_cf1600 e10 not complete: downloads restarted (finished files are only re-checked)"
+    fetch
+  fi
+  return 0
+}
+
 status() {
   for s in check container env simkit build fetch unpack probe; do
     [ -f $L/rmb_$s.log ] && { echo "== $L/rmb_$s.log"; tail -n 6 $L/rmb_$s.log; }
@@ -266,7 +290,7 @@ status() {
 
 case "$STEP" in
   check) check ;; container) container ;; env) env_ ;; simkit) simkit ;; build) build ;; fetch) fetch ;; unpack) unpack ;;
-  probe) probe ;;
+  probe) probe ;; resume) resume ;;
   status) status ;;
   *) say "unknown step $STEP"; exit 2 ;;
 esac
