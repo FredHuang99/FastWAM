@@ -114,7 +114,29 @@ env_() {
   say "started; follow: tail -f $L/rmb_env.log"
 }
 
-simfetch() {   # detached: both downloads (the long part: ~14 GB kit + 12 GB export at a few MB/s)
+simkit() {
+  need_up
+  say "fetch rmb_x8_simkit_v1 from the cache relay (every file sha256 checked)"
+  bash $R/scripts/robomme/robomme_8x_fetch.sh cache rmb_x8_simkit_v1 outputs/x8_kit || { say "fetch FAILED (not on the relay yet? the A40 uploads it)"; exit 1; }
+  docker exec $C bash -c "mkdir -p $CW/outputs/migration_5090_v1 && rm -rf $CW/outputs/migration_5090_v1/simkit \
+    && cp -a $CW/outputs/x8_kit/rmb_x8_simkit_v1 $CW/outputs/migration_5090_v1/simkit" \
+    || { say "copy FAILED"; exit 1; }
+  say "simkit in place: $RR/outputs/migration_5090_v1/simkit ($(find $RR/outputs/migration_5090_v1/simkit -type f | wc -l) files)"
+  icd
+  look
+}
+
+build() {
+  need_up
+  [ -f $RR/outputs/migration_5090_v1/simkit/KIT.json ] || { say "no simkit yet: run step simkit first"; exit 1; }
+  grep -q 'env step exit code 0' $L/rmb_env.log 2>/dev/null || { say "step env has not finished (tail -n 5 $L/rmb_env.log): run build after it prints 'env step exit code 0'"; exit 1; }
+  icd
+  say "detached in $C: sim5090.sh pip, then build (CuRobo + PyTorch3D for sm_120, MAX_JOBS ${MAX_JOBS:-12} x 2)"
+  docker exec -d -e MAX_JOBS=${MAX_JOBS:-12} $C bash -c "{ bash $SIM pip && bash $SIM build; echo \"[rmb-x8] \$(date '+%F %T') build step exit code \$?\"; } >> /results/rmb_build.log 2>&1"
+  say "started; follow: tail -f $L/rmb_build.log"
+}
+
+fetch() {   # detached: both downloads (the long part: ~14 GB kit + 12 GB export at a few MB/s)
   if [ "${INNER:-}" != 1 ]; then
     say "detached: download rmb_x8_kit_v1, then obs_cf1600 e10 (log $L/rmb_fetch.log)"
     INNER=1 setsid nohup bash $R/scripts/rmbench_x8/rmb_x8.sh fetch > /dev/null 2>&1 < /dev/null &
