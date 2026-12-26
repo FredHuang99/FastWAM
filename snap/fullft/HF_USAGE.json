@@ -1,0 +1,666 @@
+{
+ "time": "2026-12-26 15:17:30",
+ "account": "(logged-in account)",
+ "total_bytes": 813419841436,
+ "quota_gb": 1000.0,
+ "used_fraction": 0.8134,
+ "status": "WARN",
+ "repos": [
+  {
+   "repo": "hhyfred/fastwam-memory-s1-backup",
+   "type": "model",
+   "bytes": 2533306191,
+   "files": 6,
+   "top_folders": [
+    {
+     "name": "ready",
+     "gb": 2.47
+    },
+    {
+     "name": "migration",
+     "gb": 0.06
+    },
+    {
+     "name": ".",
+     "gb": 0.0
+    }
+   ],
+   "top_subfolders": [
+    {
+     "name": "ready/memory_s1_variable_t_seed17_v2",
+     "gb": 2.47
+    },
+    {
+     "name": "migration/a100_after_h100",
+     "gb": 0.06
+    }
+   ]
+  },
+  {
+   "repo": "hhyfred/memwam-diag-v1",
+   "type": "model",
+   "bytes": 9757092941,
+   "files": 153,
+   "top_folders": [
+    {
+     "name": "diag",
+     "gb": 9.76
+    },
+    {
+     "name": ".",
+     "gb": 0.0
+    }
+   ],
+   "top_subfolders": [
+    {
+     "name": "diag/e22_a100",
+     "gb": 6.14
+    },
+    {
+     "name": "diag/rmbench_demo_blocks_ranking_try",
+     "gb": 3.38
+    },
+    {
+     "name": "diag/env_h200",
+     "gb": 0.15
+    },
+    {
+     "name": "diag/press_told",
+     "gb": 0.05
+    },
+    {
+     "name": "diag/collect_1120",
+     "gb": 0.01
+    },
+    {
+     "name": "diag/collect_1118",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/al1_pack_v2",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/al1_pack",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/collect_1113",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/first_actions",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/first_requests",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/press_button_fast_g1260",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/collect_1115",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/a100_4300030",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/collect_1114",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/collect_1116",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/events_ruleA",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/collect_1117",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/blocks_ranking_try_g200",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/swap_T_g400_v3c",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/press_button_fast_g360",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/al0",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/press_button_g360_v3c",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/collect_1116b",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/swap_T_g400",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/PickXtimes_gen400_v3c",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/events_b1",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/parity_ref",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/BinFill_gen400_v3c",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/al2_frame0",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/blocks_ranking_try_v3c",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/observe_and_pickup_gen800b_v3c",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/robomme_v3c",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/blocks_ranking_try_v3a",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/observe_and_pickup_gen600_v3c",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/cover_blocks_v3c",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/battery_try_v3c",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/press_button_v3d",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/swap_blocks_v3c",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/events_battery",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/a100_ar_2task_e30x_stages",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/a100_ar2_prop_e30x_stages",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/press_fast",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/press_v3c",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/swap_T_v3c",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/a100_x7_stages",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/rearrange_blocks_v3c",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/put_back_block_v3c",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/a100_ar_2task_e30_stages",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/a100_ar2_prop_e30_stages",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/observe_and_pickup_gen155_v3c",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/a100_ar2_prop_e20_stages",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/a100_ar2_prop_e10_stages",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/bank_swap_blocks_a40",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/a100_ar_2task_e20_stages50",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/a100_ar_2task_e10_stages50",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/bank_observe_and_pickup_a40",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/press_timing_audit",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/bank_battery_try_a40",
+     "gb": 0.0
+    },
+    {
+     "name": "diag/bank_blocks_ranking_try_a40",
+     "gb": 0.0
+    }
+   ]
+  },
+  {
+   "repo": "hhyfred/memwam-caches",
+   "type": "model",
+   "bytes": 560281920433,
+   "files": 17935,
+   "top_folders": [
+    {
+     "name": "dense_press_button_g1260_v1",
+     "gb": 116.32
+    },
+    {
+     "name": "dense_blocks_ranking_try_g200_v1",
+     "gb": 54.63
+    },
+    {
+     "name": "dense_observe_and_pickup_cf1555_v1",
+     "gb": 44.51
+    },
+    {
+     "name": "dense_robomme_gen400_bin_v1",
+     "gb": 36.6
+    },
+    {
+     "name": "dense_robomme_g16_VideoPlaceOrder_v1__rest",
+     "gb": 34.14
+    },
+    {
+     "name": "dense_press_button_g360_v1",
+     "gb": 33.13
+    },
+    {
+     "name": "dense_robomme_gen400_pick_v1",
+     "gb": 32.24
+    },
+    {
+     "name": "dense_robomme_g16_VideoPlaceButton_v1__rest",
+     "gb": 29.35
+    },
+    {
+     "name": "dense_swap_T_g400_v1",
+     "gb": 25.73
+    },
+    {
+     "name": "dense_observe_and_pickup_gen800b_v1",
+     "gb": 22.91
+    },
+    {
+     "name": "dense_robomme_g16_VideoRepick_v1__rest",
+     "gb": 21.06
+    },
+    {
+     "name": "dense_robomme_v1",
+     "gb": 17.39
+    },
+    {
+     "name": "dense_observe_and_pickup_gen600_v1",
+     "gb": 17.17
+    },
+    {
+     "name": "rmb_x8_kit_v1",
+     "gb": 13.93
+    },
+    {
+     "name": "dense_blocks_ranking_try_v1",
+     "gb": 13.65
+    },
+    {
+     "name": "dense_place_block_mat_v1",
+     "gb": 9.92
+    },
+    {
+     "name": "dense_cover_blocks_v1",
+     "gb": 9.47
+    },
+    {
+     "name": "dense_battery_try_v1",
+     "gb": 6.26
+    },
+    {
+     "name": "dense_press_button_v1",
+     "gb": 4.9
+    },
+    {
+     "name": "dense_observe_and_pickup_gen155_v1",
+     "gb": 4.44
+    },
+    {
+     "name": "dense_rearrange_blocks_v1",
+     "gb": 3.76
+    },
+    {
+     "name": "dense_swap_T_v1",
+     "gb": 3.22
+    },
+    {
+     "name": "speedtest",
+     "gb": 2.0
+    },
+    {
+     "name": "dense_observe_and_pickup_v1",
+     "gb": 1.43
+    },
+    {
+     "name": "dense_press_button_g8probe_v1",
+     "gb": 0.8
+    },
+    {
+     "name": "zoom_obs_match_a476d745",
+     "gb": 0.35
+    },
+    {
+     "name": "zoom_obs_02102ba0",
+     "gb": 0.35
+    },
+    {
+     "name": "dense_observe_and_pickup_cf10probe2_v1",
+     "gb": 0.29
+    },
+    {
+     "name": "dense_observe_and_pickup_cf10probe_v1",
+     "gb": 0.29
+    },
+    {
+     "name": "rmb_x8_simkit_v1",
+     "gb": 0.02
+    },
+    {
+     "name": "rmb_x8_kit2_v1",
+     "gb": 0.02
+    },
+    {
+     "name": ".",
+     "gb": 0.0
+    }
+   ],
+   "top_subfolders": [
+    {
+     "name": "dense_press_button_g1260_v1/cache",
+     "gb": 116.32
+    },
+    {
+     "name": "dense_blocks_ranking_try_g200_v1/cache",
+     "gb": 54.63
+    },
+    {
+     "name": "dense_observe_and_pickup_cf1555_v1/cache",
+     "gb": 44.5
+    },
+    {
+     "name": "dense_robomme_gen400_bin_v1/cache",
+     "gb": 36.6
+    },
+    {
+     "name": "dense_robomme_g16_VideoPlaceOrder_v1__rest/cache",
+     "gb": 34.14
+    },
+    {
+     "name": "dense_press_button_g360_v1/cache",
+     "gb": 33.13
+    },
+    {
+     "name": "dense_robomme_gen400_pick_v1/cache",
+     "gb": 32.24
+    },
+    {
+     "name": "dense_robomme_g16_VideoPlaceButton_v1__rest/cache",
+     "gb": 29.35
+    },
+    {
+     "name": "dense_swap_T_g400_v1/cache",
+     "gb": 25.73
+    },
+    {
+     "name": "dense_observe_and_pickup_gen800b_v1/cache",
+     "gb": 22.9
+    },
+    {
+     "name": "dense_robomme_g16_VideoRepick_v1__rest/cache",
+     "gb": 21.06
+    },
+    {
+     "name": "dense_robomme_v1/cache",
+     "gb": 17.39
+    },
+    {
+     "name": "dense_observe_and_pickup_gen600_v1/cache",
+     "gb": 17.17
+    },
+    {
+     "name": "dense_blocks_ranking_try_v1/cache",
+     "gb": 13.65
+    },
+    {
+     "name": "rmb_x8_kit_v1/exports",
+     "gb": 12.04
+    },
+    {
+     "name": "dense_place_block_mat_v1/cache",
+     "gb": 9.92
+    },
+    {
+     "name": "dense_cover_blocks_v1/cache",
+     "gb": 9.47
+    },
+    {
+     "name": "dense_battery_try_v1/cache",
+     "gb": 6.26
+    },
+    {
+     "name": "dense_press_button_v1/cache",
+     "gb": 4.9
+    },
+    {
+     "name": "dense_observe_and_pickup_gen155_v1/cache",
+     "gb": 4.44
+    },
+    {
+     "name": "dense_rearrange_blocks_v1/cache",
+     "gb": 3.76
+    },
+    {
+     "name": "dense_swap_T_v1/cache",
+     "gb": 3.22
+    },
+    {
+     "name": "dense_observe_and_pickup_v1/cache",
+     "gb": 1.43
+    },
+    {
+     "name": "dense_press_button_g8probe_v1/cache",
+     "gb": 0.8
+    },
+    {
+     "name": "dense_observe_and_pickup_cf10probe2_v1/cache",
+     "gb": 0.29
+    },
+    {
+     "name": "dense_observe_and_pickup_cf10probe_v1/cache",
+     "gb": 0.29
+    },
+    {
+     "name": "rmb_x8_simkit_v1/sources",
+     "gb": 0.02
+    },
+    {
+     "name": "dense_robomme_gen400_pick_v1/events",
+     "gb": 0.0
+    },
+    {
+     "name": "dense_robomme_gen400_bin_v1/events",
+     "gb": 0.0
+    },
+    {
+     "name": "dense_robomme_v1/events",
+     "gb": 0.0
+    },
+    {
+     "name": "rmb_x8_simkit_v1/unowned",
+     "gb": 0.0
+    }
+   ]
+  },
+  {
+   "repo": "hhyfred/memwam-fullft",
+   "type": "model",
+   "bytes": 240847521871,
+   "files": 43,
+   "top_folders": [
+    {
+     "name": "exports",
+     "gb": 240.85
+    },
+    {
+     "name": "diag",
+     "gb": 0.0
+    },
+    {
+     "name": ".",
+     "gb": 0.0
+    }
+   ],
+   "top_subfolders": [
+    {
+     "name": "exports/joint9g_s17_e3",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/robomme16_y0_e48000",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/robomme16_y0_e60000",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/robomme16_dagger_e2",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/robomme16_dagger_e3",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/robomme16_dagger_e4",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/robomme16_dagger_e1",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/press_g400_e10",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/swapT_ow_e30",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/robomme_r2_arprop_e20",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/robomme_g400_arprop_e5",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/robomme_g400_arprop_e3",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/robomme_r2_clock_e20",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/obs_cf1600_e10",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/obs_s1600_s18_e5",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/obs_cf1600_e5",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/robomme16_x_e48000",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/robomme16_x_e60000",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/robomme_r2_ar_e20",
+     "gb": 12.04
+    },
+    {
+     "name": "exports/robomme_r1_pick_e10",
+     "gb": 12.04
+    },
+    {
+     "name": "diag/events_2task",
+     "gb": 0.0
+    }
+   ]
+  }
+ ]
+}

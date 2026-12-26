@@ -1,0 +1,9 @@
+[g400T] 2026-12-06 17:44:30 inputs: 400 generated demos, both caches, events_swap_T.json (sha256 bbca2ce149ff2411)
+GEN EVENTS swap_T g400: PASS, 400 demos -> /workspace/FastWAM-memory2/outputs/fullft/events/events_swap_T_g400.json
+[ready] swap_T: 450 dense episodes (root /workspace/FastWAM-memory2/outputs/memory_v2/press/dense_swap_T_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_swap_T_g400_v1); event lists: 450 by id, 450 after matching by episode number; e.g. dense ['swap_T/episode_0000000', 'swap_T/episode_0000001'] / events ['swap_T/episode_0000000', 'swap_T/episode_0000001']
+[ready] swap_T: close frames equal in 900/900 episode-arms (1.000, need >= 0.95); text positions not padding in 0 episodes []
+[ready] ALL CHECKS PASSED -> /workspace/FastWAM-memory2/outputs/fullft/READY_arprop_swapT_g400_precheck5090
+[relay] put /workspace/FastWAM-memory2/outputs/fullft/events/events_swap_T_g400.json (375404 bytes) -> hhyfred/memwam-diag-v1/diag/swap_T_g400/events_swap_T_g400.json
+[relay] put /workspace/FastWAM-memory2/outputs/fullft/GEN_EVENTS_swap_T_g400.json (548 bytes) -> hhyfred/memwam-diag-v1/diag/swap_T_g400/GEN_EVENTS_swap_T_g400.json
+[relay] put /workspace/FastWAM-memory2/outputs/fullft/SWAPT_G400_PRECHECK.json (926 bytes) -> hhyfred/memwam-diag-v1/diag/swap_T_g400/SWAPT_G400_PRECHECK.json
+[g400T] 2026-12-06 17:44:44 PASS -> relay diag/swap_T_g400 (events sha256 373f15e4312de912)

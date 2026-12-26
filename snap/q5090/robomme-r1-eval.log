@@ -1,0 +1,22 @@
+[robomme-eval] 2026-12-03 15:29:49 checkout 064ffc9 q5090: comment time of card 47 (commit time); GPU 1
+[robomme-eval] 2026-12-03 15:29:51 resident client is up
+[fetch] disk before: /dev/nvme0n1p1  3.7T  2.8T  943G  75% /workspace/FastWAM-memory2
+[fetch] 2026-12-03 07:29:51 fetching robomme_r1_pick_e10 (attempt 1)
+[relay] get hhyfred/memwam-fullft/exports/robomme_r1_pick_e10/export_e10.pt -> /workspace/FastWAM-memory2/outputs/fullft/exports/robomme_r1_pick_e10/export_e10.pt (12041985315 bytes)
+[relay] get hhyfred/memwam-fullft/exports/robomme_r1_pick_e10/export_e10.pt.sha256 -> /workspace/FastWAM-memory2/outputs/fullft/exports/robomme_r1_pick_e10/export_e10.pt.sha256 (80 bytes)
+export_e10.pt: OK
+total 11759768
+drwxr-xr-x  2 root root        4096 Dec  3 07:32 .
+drwxr-xr-x 73 root root        4096 Dec  3 07:29 ..
+-rw-r--r--  1 root root 12041985315 Dec  3 07:32 export_e10.pt
+-rw-r--r--  1 root root          80 Dec  3 07:32 export_e10.pt.sha256
+[robomme-eval] 2026-12-03 15:32:10 job {"task": "PickXtimes", "dataset": "test", "episodes": null, "max_steps": 1300, "label": "robomme_r1_pick_e10_PickXtimes"}; export /workspace/FastWAM-memory2/outputs/fullft/exports/robomme_r1_pick_e10/export_e10.pt
+[robomme-policy] 2026-12-03 07:40:17 PickXtimes episode 44: fail after 236 steps (7.7 s)
+[robomme-policy] 2026-12-03 07:40:21 PickXtimes episode 45: fail after 116 steps (3.8 s)
+[robomme-policy] 2026-12-03 07:40:31 PickXtimes episode 46: fail after 276 steps (9.1 s)
+[robomme-policy] 2026-12-03 07:40:34 PickXtimes episode 47: fail after 101 steps (3.3 s)
+[robomme-policy] 2026-12-03 07:40:45 PickXtimes episode 48: fail after 323 steps (10.5 s)
+[robomme-policy] 2026-12-03 07:40:49 PickXtimes episode 49: fail after 121 steps (4.0 s)
+[robomme-policy] SUMMARY {"task": "PickXtimes", "dataset": "test", "episodes": 50, "success": 3, "errors": 0, "status": {"max_steps": 2, "fail": 45, "success": 3}, "max_steps": 1300, "label": "robomme_r1_pick_e10_PickXtimes"}
+[robomme-policy] 2026-12-03 07:40:49 close
+[robomme-eval] 2026-12-03 15:40:50 SUMMARY {"task":"PickXtimes","dataset":"test","episodes":50,"success":3,"errors":0,"status":{"max_steps":2,"fail":45,"success":3},"max_steps":1300,"label":"robomme_r1_pick_e10_PickXtimes"}
