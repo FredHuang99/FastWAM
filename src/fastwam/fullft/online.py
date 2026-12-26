@@ -273,7 +273,6 @@ class FullPolicy:
             t5_on_gpu = torch.cuda.get_device_properties(self.device).total_memory > 60 * 2 ** 30
         self.t5_on_gpu = bool(t5_on_gpu)
         self.t5_cpu_encode = not self.t5_on_gpu
-        import os
         self.text_source = os.environ.get("MWAM_TEXT_SOURCE", "t5").strip().lower() or "t5"
         if self.text_source not in ("t5", "cache"):
             raise ValueError(f"MWAM_TEXT_SOURCE must be t5 or cache, got {self.text_source!r}")

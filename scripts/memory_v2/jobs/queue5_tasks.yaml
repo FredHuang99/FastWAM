@@ -118878,3 +118878,17 @@ tasks:
   hypothesis: "8-GPU 5090 RMBench kit 2: FastWAM root code + small files -> rmb_x8_kit2_v1"
   command: "bash /workspace/FastWAM-memory2/scripts/rmbench_x8/a40_x8kit.sh kit2"
   pass_if: "m['rc'] == 0"
+
+# 12-27 07:5x (Opus): 86ee699 (12-26) broke every fullft closed loop: FullPolicy.__init__ read os.environ above its own
+# local `import os` (UnboundLocalError). The A40's 15 B1 shards (A40-B1-cf1600-*) all ended in that Python exception
+# at policy start (05:27-06:01), their gates failed and 45 dependants were SKIPPED. Fixed in the same commit as this
+# task (+ test_local_import_order.py). This CPU-lane task sets those 63 tasks and A40-B1-report back to pending, only
+# after checking the fix is in this checkout.
+- id: A40-B1-reset-20261227-check
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "after the FullPolicy os fix: B1's 18 failed + 45 skipped tasks and its report back to pending"
+  command: "bash /workspace/FastWAM-memory2/scripts/fullft/queue_reset.sh /workspace/FastWAM-memory2/scripts/fullft/resets/B1_20261227.txt \"not __import__('test_local_import_order')._uses_before_local_import(__import__('pathlib').Path('src/fastwam/fullft/online.py'))\""
+  pass_if: "m['rc'] == 0"
