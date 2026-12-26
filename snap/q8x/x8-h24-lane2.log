@@ -1,0 +1,80 @@
+[x8-lane g2] 2026-12-24 09:50:01 end x8_robomme16_x_e60000_VideoPlaceButton_test_s0 rc 0
+[x8-lane g2] 2026-12-24 09:50:01 start x8_robomme16_dagger_chosen_SwingXtimes_test_s7 (robomme16_dagger e4 SwingXtimes test seed 7)
+[8x-eval] 2026-12-24 09:50:02 x8_robomme16_dagger_chosen_SwingXtimes_test_s7: 50 episodes to run (SwingXtimes test; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 09:53:05 GPU 2, port 47702; code 86a5c39 x8_fetch_watchdog: stop only a download that stopped
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 7, noise salt 'seed7'
+[robomme-policy] 2026-12-24 01:54:51 listening on 127.0.0.1:47702
+[8x-eval] 2026-12-24 09:54:56 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-24 02:22:26 SwingXtimes episode 48: success after 325 steps (25.7 s)
+[robomme-client] 2026-12-24 02:22:54 SwingXtimes episode 49: success after 357 steps (26.4 s)
+[robomme-client] DONE {"task": "SwingXtimes", "dataset": "test", "episodes": 50, "success": 44, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 44, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 10:22:55 client exit 0; every requested episode has a row
+[x8-lane g2] 2026-12-24 10:22:56 end x8_robomme16_dagger_chosen_SwingXtimes_test_s7 rc 0
+[x8-lane g2] 2026-12-24 10:22:56 start x8_robomme16_dagger_chosen_VideoPlaceButton_test_s7 (robomme16_dagger e4 VideoPlaceButton test seed 7)
+[8x-eval] 2026-12-24 10:22:57 x8_robomme16_dagger_chosen_VideoPlaceButton_test_s7: 50 episodes to run (VideoPlaceButton test; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 10:26:00 GPU 2, port 47702; code 86a5c39 x8_fetch_watchdog: stop only a download that stopped
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 7, noise salt 'seed7'
+[robomme-policy] 2026-12-24 02:27:41 listening on 127.0.0.1:47702
+[8x-eval] 2026-12-24 10:27:51 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-24 02:48:46 VideoPlaceButton episode 48: success after 173 steps (20.3 s)
+[robomme-client] 2026-12-24 02:49:07 VideoPlaceButton episode 49: success after 170 steps (19.7 s)
+[robomme-client] DONE {"task": "VideoPlaceButton", "dataset": "test", "episodes": 50, "success": 11, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 11, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 10:49:08 client exit 0; every requested episode has a row
+[x8-lane g2] 2026-12-24 10:49:09 end x8_robomme16_dagger_chosen_VideoPlaceButton_test_s7 rc 0
+[x8-lane g2] 2026-12-24 10:49:09 start x8_robomme16_dagger_chosen_SwingXtimes_test_s42 (robomme16_dagger e4 SwingXtimes test seed 42)
+[8x-eval] 2026-12-24 10:49:09 x8_robomme16_dagger_chosen_SwingXtimes_test_s42: 50 episodes to run (SwingXtimes test; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 10:52:13 GPU 2, port 47702; code 86a5c39 x8_fetch_watchdog: stop only a download that stopped
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 42, noise salt 'seed42'
+[robomme-policy] 2026-12-24 02:53:57 listening on 127.0.0.1:47702
+[8x-eval] 2026-12-24 10:54:04 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-24 03:21:36 SwingXtimes episode 48: success after 323 steps (24.5 s)
+[robomme-client] 2026-12-24 03:22:04 SwingXtimes episode 49: success after 368 steps (26.2 s)
+[robomme-client] DONE {"task": "SwingXtimes", "dataset": "test", "episodes": 50, "success": 47, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 47, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 11:22:05 client exit 0; every requested episode has a row
+[x8-lane g2] 2026-12-24 11:22:06 end x8_robomme16_dagger_chosen_SwingXtimes_test_s42 rc 0
+[x8-lane g2] 2026-12-24 11:22:06 start x8_robomme16_dagger_chosen_VideoPlaceButton_test_s42 (robomme16_dagger e4 VideoPlaceButton test seed 42)
+[8x-eval] 2026-12-24 11:22:06 x8_robomme16_dagger_chosen_VideoPlaceButton_test_s42: 50 episodes to run (VideoPlaceButton test; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 11:25:10 GPU 2, port 47702; code 86a5c39 x8_fetch_watchdog: stop only a download that stopped
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 42, noise salt 'seed42'
+[robomme-policy] 2026-12-24 03:26:53 listening on 127.0.0.1:47702
+[8x-eval] 2026-12-24 11:27:01 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-24 03:46:28 VideoPlaceButton episode 48: success after 185 steps (20.6 s)
+[robomme-client] 2026-12-24 03:46:49 VideoPlaceButton episode 49: success after 172 steps (19.5 s)
+[robomme-client] DONE {"task": "VideoPlaceButton", "dataset": "test", "episodes": 50, "success": 12, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 12, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 11:46:50 client exit 0; every requested episode has a row
+[x8-lane g2] 2026-12-24 11:46:51 end x8_robomme16_dagger_chosen_VideoPlaceButton_test_s42 rc 0
+[x8-lane g2] 2026-12-24 11:46:51 start x8_robomme16_dagger_chosen_SwingXtimes_test_s0 (robomme16_dagger e4 SwingXtimes test seed 0)
+[8x-eval] 2026-12-24 11:46:51 x8_robomme16_dagger_chosen_SwingXtimes_test_s0: 50 episodes to run (SwingXtimes test; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 11:49:55 GPU 2, port 47702; code 86a5c39 x8_fetch_watchdog: stop only a download that stopped
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 0, noise salt 'seed0'
+[robomme-policy] 2026-12-24 03:51:37 listening on 127.0.0.1:47702
+[8x-eval] 2026-12-24 11:51:46 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-24 04:17:48 SwingXtimes episode 48: success after 331 steps (23.5 s)
+[robomme-client] 2026-12-24 04:18:15 SwingXtimes episode 49: success after 380 steps (26.2 s)
+[robomme-client] DONE {"task": "SwingXtimes", "dataset": "test", "episodes": 50, "success": 47, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 47, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 12:18:16 client exit 0; every requested episode has a row
+[x8-lane g2] 2026-12-24 12:18:17 end x8_robomme16_dagger_chosen_SwingXtimes_test_s0 rc 0
+[x8-lane g2] 2026-12-24 12:18:17 start x8_robomme16_dagger_chosen_VideoPlaceButton_test_s0 (robomme16_dagger e4 VideoPlaceButton test seed 0)
+[8x-eval] 2026-12-24 12:18:17 x8_robomme16_dagger_chosen_VideoPlaceButton_test_s0: 50 episodes to run (VideoPlaceButton test; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 12:21:21 GPU 2, port 47702; code 86a5c39 x8_fetch_watchdog: stop only a download that stopped
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 0, noise salt 'seed0'
+[robomme-policy] 2026-12-24 04:23:13 listening on 127.0.0.1:47702
+[8x-eval] 2026-12-24 12:23:22 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-24 04:42:15 VideoPlaceButton episode 48: success after 178 steps (19.5 s)
+[robomme-client] 2026-12-24 04:42:36 VideoPlaceButton episode 49: success after 170 steps (18.9 s)
+[robomme-client] DONE {"task": "VideoPlaceButton", "dataset": "test", "episodes": 50, "success": 12, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 12, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 12:42:37 client exit 0; every requested episode has a row
+[x8-lane g2] 2026-12-24 12:42:37 end x8_robomme16_dagger_chosen_VideoPlaceButton_test_s0 rc 0
+[x8-lane g2] 2026-12-24 12:42:37 lane done: 0 failed once, 0 still failed

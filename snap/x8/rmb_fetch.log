@@ -1,0 +1,21 @@
+[rmb-x8] 2026-12-26 18:47:00 detached: download rmb_x8_kit_v1, then obs_cf1600 e10 (log /home/hhy/mwam/results/rmb_fetch.log)
+[rmb-x8] 2026-12-26 18:47:00 started (pid 3193871); follow: tail -f /home/hhy/mwam/results/rmb_fetch.log
+[rmb-x8] 2026-12-26 18:47:00 RoboTwin base download started in parallel (pid 3193878, log /home/hhy/mwam/results/rmb_fetch_base.log)
+[rmb-x8] 2026-12-26 18:47:00 download rmb_x8_kit_v1 from the cache relay (every file sha256 checked)
+[cache] rmb_x8_kit_v1: downloaded in 1 s (attempt 1)
+[cache] rmb_x8_kit_v1: the snapshot brought no RELAY_MANIFEST.json; fetching it by name
+[cache] rmb_x8_kit_v1: 9 files missing or wrong after the snapshot: fetching them by name (round 1, 8 at a time)
+[cache]   exports/obs_s1600_e10/export_e10.pt: ChunkedEncodingError: ('Connection broken: IncompleteRead(2366616796 bytes read, 9675446791 more expected)', IncompleteRead(2366616796 bytes read, 9675446791 more expected))
+[cache] rmb_x8_kit_v1: 1 files missing or wrong after the snapshot: fetching them by name (round 2, 8 at a time)
+[cache] GET OK rmb_x8_kit_v1: 9 files, 12.97 GiB in outputs/x8_kit/rmb_x8_kit_v1
+[8x-fetch] 2026-12-26 20:20:37 cache rmb_x8_kit_v1: rc 0, 5617 s, 13930184878 bytes
+[rmb-x8] 2026-12-26 20:20:37 rmb_x8_kit_v1 downloaded: 18G
+[rmb-x8] 2026-12-26 20:20:37 download obs_cf1600 e10 (B1) from the export relay (sha256 checked)
+[fetch] disk before: /dev/sdb1       7.3T  4.7T  2.6T  65% /workspace/FastWAM-memory2
+[fetch] 2026-12-26 12:20:38 fetching obs_cf1600_e10 (attempt 1, cap 4500 s)
+[relay] get hhyfred/memwam-fullft/exports/obs_cf1600_e10/export_e10.pt -> /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt (12042063523 bytes)
+[relay] get hhyfred/memwam-fullft/exports/obs_cf1600_e10/export_e10.pt.sha256 -> /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10/export_e10.pt.sha256 (80 bytes)
+[8x-fetch] 2026-12-26 20:56:47 export obs_cf1600_e10: rc 0, 2170 s, 12042063523 bytes
+[rmb-x8] 2026-12-26 20:56:47 waiting for the RoboTwin base download (pid 3193878)
+[rmb-x8] 2026-12-26 20:56:47 RoboTwin base: ok ([base] robotwin_uncond_3cam_384.pt 12041813092 bytes, sha256 776475b22566 OK [base] robotwin_uncond_3cam_384_dataset_stats.json 88715 bytes, sha256 7a02c46cfc8c OK )
+[rmb-x8] 2026-12-26 20:56:47 fetch step done

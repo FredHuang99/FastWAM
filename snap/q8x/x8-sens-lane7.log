@@ -1,0 +1,80 @@
+[x8-lane g7] 2026-12-24 18:05:14 start x8_robomme16_dagger_e4_VideoPlaceOrder_test_s42_sens_no_newkinds (robomme16_dagger e4 VideoPlaceOrder test seed 42)
+[8x-eval] 2026-12-24 18:05:14 x8_robomme16_dagger_e4_VideoPlaceOrder_test_s42_sens_no_newkinds: 50 episodes to run (VideoPlaceOrder test; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 18:08:18 GPU 7, port 47707; code f016875 sens_read.py: the registered RoboMME sensitivity rea
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 42, noise salt 'seed42'
+[robomme-policy] 2026-12-24 10:10:05 listening on 127.0.0.1:47707
+[8x-eval] 2026-12-24 18:10:09 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-24 10:32:51 VideoPlaceOrder episode 48: fail after 174 steps (21.3 s)
+[robomme-client] 2026-12-24 10:33:20 VideoPlaceOrder episode 49: fail after 175 steps (26.6 s)
+[robomme-client] DONE {"task": "VideoPlaceOrder", "dataset": "test", "episodes": 50, "success": 14, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 14, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 18:33:21 client exit 0; every requested episode has a row
+[x8-lane g7] 2026-12-24 18:33:21 end x8_robomme16_dagger_e4_VideoPlaceOrder_test_s42_sens_no_newkinds rc 0
+[x8-lane g7] 2026-12-24 18:33:21 start x8_robomme16_dagger_e4_RouteStick_test_s42_sens_no_newkinds (robomme16_dagger e4 RouteStick test seed 42)
+[8x-eval] 2026-12-24 18:33:22 x8_robomme16_dagger_e4_RouteStick_test_s42_sens_no_newkinds: 50 episodes to run (RouteStick test; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 18:36:25 GPU 7, port 47707; code f016875 sens_read.py: the registered RoboMME sensitivity rea
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 42, noise salt 'seed42'
+[robomme-policy] 2026-12-24 10:38:10 listening on 127.0.0.1:47707
+[8x-eval] 2026-12-24 18:38:16 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+         at line 85 in /workspace/urdfdom/urdf_parser/src/model.cpp
+[robomme-client] 2026-12-24 10:53:09 RouteStick episode 49: fail after 108 steps (12.9 s)
+[robomme-client] DONE {"task": "RouteStick", "dataset": "test", "episodes": 50, "success": 3, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 3, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 18:53:11 client exit 0; every requested episode has a row
+[x8-lane g7] 2026-12-24 18:53:11 end x8_robomme16_dagger_e4_RouteStick_test_s42_sens_no_newkinds rc 0
+[x8-lane g7] 2026-12-24 18:53:11 start x8_robomme16_dagger_e4_VideoPlaceOrder_test_s42_sens_anchor48 (robomme16_dagger e4 VideoPlaceOrder test seed 42)
+[8x-eval] 2026-12-24 18:53:11 x8_robomme16_dagger_e4_VideoPlaceOrder_test_s42_sens_anchor48: 50 episodes to run (VideoPlaceOrder test; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 18:56:15 GPU 7, port 47707; code f016875 sens_read.py: the registered RoboMME sensitivity rea
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 42, noise salt 'seed42'
+[robomme-policy] 2026-12-24 10:58:00 listening on 127.0.0.1:47707
+[8x-eval] 2026-12-24 18:58:06 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-24 11:22:00 VideoPlaceOrder episode 48: fail after 173 steps (22.8 s)
+[robomme-client] 2026-12-24 11:22:27 VideoPlaceOrder episode 49: fail after 178 steps (25.9 s)
+[robomme-client] DONE {"task": "VideoPlaceOrder", "dataset": "test", "episodes": 50, "success": 11, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 11, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 19:22:28 client exit 0; every requested episode has a row
+[x8-lane g7] 2026-12-24 19:22:29 end x8_robomme16_dagger_e4_VideoPlaceOrder_test_s42_sens_anchor48 rc 0
+[x8-lane g7] 2026-12-24 19:22:29 start x8_robomme16_dagger_e4_RouteStick_test_s42_sens_anchor48 (robomme16_dagger e4 RouteStick test seed 42)
+[8x-eval] 2026-12-24 19:22:29 x8_robomme16_dagger_e4_RouteStick_test_s42_sens_anchor48: 50 episodes to run (RouteStick test; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 19:25:33 GPU 7, port 47707; code f016875 sens_read.py: the registered RoboMME sensitivity rea
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 42, noise salt 'seed42'
+[robomme-policy] 2026-12-24 11:27:16 listening on 127.0.0.1:47707
+[8x-eval] 2026-12-24 19:27:23 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+         at line 85 in /workspace/urdfdom/urdf_parser/src/model.cpp
+[robomme-client] 2026-12-24 11:40:21 RouteStick episode 49: fail after 54 steps (8.6 s)
+[robomme-client] DONE {"task": "RouteStick", "dataset": "test", "episodes": 50, "success": 4, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 4, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 19:40:21 client exit 0; every requested episode has a row
+[x8-lane g7] 2026-12-24 19:40:22 end x8_robomme16_dagger_e4_RouteStick_test_s42_sens_anchor48 rc 0
+[x8-lane g7] 2026-12-24 19:40:22 start x8_robomme16_dagger_e4_VideoPlaceOrder_test_s42_sens_anchor0 (robomme16_dagger e4 VideoPlaceOrder test seed 42)
+[8x-eval] 2026-12-24 19:40:23 x8_robomme16_dagger_e4_VideoPlaceOrder_test_s42_sens_anchor0: 50 episodes to run (VideoPlaceOrder test; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 19:40:23 no GPU idle for 3 minutes (1 / 36); waiting 5 min
+[8x-eval] 2026-12-24 19:48:26 GPU 7, port 47707; code f016875 sens_read.py: the registered RoboMME sensitivity rea
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 42, noise salt 'seed42'
+[robomme-policy] 2026-12-24 11:50:10 listening on 127.0.0.1:47707
+[8x-eval] 2026-12-24 19:50:17 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-24 12:14:00 VideoPlaceOrder episode 48: fail after 178 steps (21.8 s)
+[robomme-client] 2026-12-24 12:14:25 VideoPlaceOrder episode 49: fail after 175 steps (23.4 s)
+[robomme-client] DONE {"task": "VideoPlaceOrder", "dataset": "test", "episodes": 50, "success": 12, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 12, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 20:14:26 client exit 0; every requested episode has a row
+[x8-lane g7] 2026-12-24 20:14:27 end x8_robomme16_dagger_e4_VideoPlaceOrder_test_s42_sens_anchor0 rc 0
+[x8-lane g7] 2026-12-24 20:14:27 start x8_robomme16_dagger_e4_RouteStick_test_s42_sens_anchor0 (robomme16_dagger e4 RouteStick test seed 42)
+[8x-eval] 2026-12-24 20:14:27 x8_robomme16_dagger_e4_RouteStick_test_s42_sens_anchor0: 50 episodes to run (RouteStick test; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 20:17:31 GPU 7, port 47707; code f016875 sens_read.py: the registered RoboMME sensitivity rea
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 42, noise salt 'seed42'
+[robomme-policy] 2026-12-24 12:19:13 listening on 127.0.0.1:47707
+[8x-eval] 2026-12-24 20:19:21 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+         at line 85 in /workspace/urdfdom/urdf_parser/src/model.cpp
+[robomme-client] 2026-12-24 12:30:36 RouteStick episode 49: fail after 53 steps (8.3 s)
+[robomme-client] DONE {"task": "RouteStick", "dataset": "test", "episodes": 50, "success": 2, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 2, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 20:30:37 client exit 0; every requested episode has a row
+[x8-lane g7] 2026-12-24 20:30:37 end x8_robomme16_dagger_e4_RouteStick_test_s42_sens_anchor0 rc 0
+[x8-lane g7] 2026-12-24 20:30:37 lane done: 0 failed once, 0 still failed

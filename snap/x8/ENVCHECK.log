@@ -1,0 +1,5 @@
+[env-check] gpu: ok (0.5 s) {'torch': '2.7.1+cu128', 'cuda': '12.8', 'gpu': 'NVIDIA GeForce RTX 5090', 'capability': [12, 0], 'memory_gb': 31.4, 'bf16_tflops': 93.1}
+[env-check] load: ok (59.1 s) {'vae': 'WanVideoVAE38', 't5': 'WanTextEncoder', 'gpu_gb': 11.9}
+[env-check] encode: ok (0.5 s) {'text': [1, 128, 4096], 'tokens': 25, 'latent': [1, 48, 1, 14, 28], 'finite': True, 'peak_gb': 12.0}
+[env-check] base: ok (0.0 s) {'entries': 4, 'parameters_b': 0.0}
+[env-check] RESULT {"ok": true, "gpu": {"torch": "2.7.1+cu128", "cuda": "12.8", "gpu": "NVIDIA GeForce RTX 5090", "capability": [12, 0], "memory_gb": 31.4, "bf16_tflops": 93.1}, "gpu_s": 0.5, "load": {"vae": "WanVideoVAE38", "t5": "WanTextEncoder", "gpu_gb": 11.9}, "load_s": 59.1, "encode": {"text": [1, 128, 4096], "tokens": 25, "latent": [1, 48, 1, 14, 28], "finite": true, "peak_gb": 12.0}, "encode_s": 0.5, "base": {"entries": 4, "parameters_b": 0.0}, "base_s": 0.0}

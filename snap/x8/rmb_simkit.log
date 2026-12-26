@@ -1,0 +1,14 @@
+[rmb-x8] 2026-12-26 17:51:50 fetch rmb_x8_simkit_v1 from the cache relay (every file sha256 checked)
+[cache] rmb_x8_simkit_v1: downloaded in 1 s (attempt 1)
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs/x8_kit/rmb_x8_simkit_v1/RELAY_MANIFEST.json'
+[8x-fetch] 2026-12-26 17:51:52 cache rmb_x8_simkit_v1: rc 1, 2 s, 0 bytes
+[rmb-x8] 2026-12-26 17:51:52 fetch FAILED (not on the relay yet? the A40 uploads it)
+[rmb-x8] 2026-12-26 17:54:15 fetch rmb_x8_simkit_v1 from the cache relay (every file sha256 checked)
+[cache] rmb_x8_simkit_v1: downloaded in 1 s (attempt 1)
+[cache] rmb_x8_simkit_v1: the snapshot brought no RELAY_MANIFEST.json; fetching it by name
+[cache] rmb_x8_simkit_v1: 1324 files missing or wrong after the snapshot: fetching them by name (round 1, 8 at a time)
+[cache] GET OK rmb_x8_simkit_v1: 1324 files, 0.02 GiB in outputs/x8_kit/rmb_x8_simkit_v1
+[8x-fetch] 2026-12-26 17:56:20 cache rmb_x8_simkit_v1: rc 0, 125 s, 24881868 bytes
+[rmb-x8] 2026-12-26 17:56:20 simkit in place: /data/hhy/mwam/FastWAM-memory2/outputs/migration_5090_v1/simkit (1325 files)
+[rmb-x8] 2026-12-26 17:56:20 copied the host's Vulkan ICD file into mwam-rmb: {"file_format_version":"1.0.1","ICD":{"library_path":"libGLX_nvidia.so.0","api_version":"1.4.312"}}
+[rmb-x8] 2026-12-26 17:56:20 in /data/hhy/mwam/FastWAM (mounted at /workspace/FastWAM):

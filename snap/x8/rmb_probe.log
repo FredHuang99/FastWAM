@@ -1,0 +1,7 @@
+[rmb-x8] 2026-12-26 23:58:42 image mwam-rmb:sm120 = mwam-policy + this container's apt packages, Vulkan ICD file and /opt/rmbench-fused-env link (env, data, code stay in the mounted folders)
+[rmb-x8] 2026-12-27 00:01:46 GPU 0 (GPU-8ce42f8f-7d67-5f24-ee46-8752317955bc), alone in a probe container: sim5090.sh check (imports, versions vs the A40, CUDA matmul, SAPIEN render)
+docker: Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: error running prestart hook #0: exit status 1, stdout: , stderr: Auto-detected mode as 'legacy'
+[rmb-x8] 2026-12-27 00:01:46 check exit code 125
+[rmb-x8] 2026-12-27 00:01:46 GPU 0: online preflight (MWAM_DENSE_VERIFY=0, MWAM_TEXT_SOURCE=cache)
+docker: Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: error running prestart hook #0: exit status 1, stdout: , stderr: Auto-detected mode as 'legacy'
+[rmb-x8] 2026-12-27 00:01:47 preflight exit code 125

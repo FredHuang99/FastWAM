@@ -1,0 +1,80 @@
+[x8-lane g6] 2026-12-24 17:50:36 end x8_robomme16_dagger_e4_ButtonUnmaskSwap_test_s42_sens_no_done rc 0
+[x8-lane g6] 2026-12-24 17:50:36 start x8_robomme16_dagger_e4_StopCube_test_s42_sens_no_newkinds (robomme16_dagger e4 StopCube test seed 42)
+[8x-eval] 2026-12-24 17:50:36 x8_robomme16_dagger_e4_StopCube_test_s42_sens_no_newkinds: 50 episodes to run (StopCube test; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 17:53:40 GPU 6, port 47706; code 76af303 RoboMME sensitivity (H24 registration section 4 / De
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 42, noise salt 'seed42'
+[robomme-policy] 2026-12-24 09:55:24 listening on 127.0.0.1:47706
+[8x-eval] 2026-12-24 17:55:31 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-24 10:09:11 StopCube episode 48: fail after 390 steps (32.6 s)
+[robomme-client] 2026-12-24 10:09:22 StopCube episode 49: fail after 127 steps (9.8 s)
+[robomme-client] DONE {"task": "StopCube", "dataset": "test", "episodes": 50, "success": 13, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 13, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 18:09:23 client exit 0; every requested episode has a row
+[x8-lane g6] 2026-12-24 18:09:24 end x8_robomme16_dagger_e4_StopCube_test_s42_sens_no_newkinds rc 0
+[x8-lane g6] 2026-12-24 18:09:24 start x8_robomme16_dagger_e4_ButtonUnmaskSwap_test_s42_sens_no_newkinds (robomme16_dagger e4 ButtonUnmaskSwap test seed 42)
+[8x-eval] 2026-12-24 18:09:24 x8_robomme16_dagger_e4_ButtonUnmaskSwap_test_s42_sens_no_newkinds: 50 episodes to run (ButtonUnmaskSwap test; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 18:12:28 GPU 6, port 47706; code f016875 sens_read.py: the registered RoboMME sensitivity rea
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 42, noise salt 'seed42'
+[robomme-policy] 2026-12-24 10:14:13 listening on 127.0.0.1:47706
+[8x-eval] 2026-12-24 18:14:18 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-24 10:38:59 ButtonUnmaskSwap episode 48: fail after 334 steps (25.8 s)
+[robomme-client] 2026-12-24 10:39:25 ButtonUnmaskSwap episode 49: fail after 327 steps (24.6 s)
+[robomme-client] DONE {"task": "ButtonUnmaskSwap", "dataset": "test", "episodes": 50, "success": 11, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 11, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 18:39:26 client exit 0; every requested episode has a row
+[x8-lane g6] 2026-12-24 18:39:27 end x8_robomme16_dagger_e4_ButtonUnmaskSwap_test_s42_sens_no_newkinds rc 0
+[x8-lane g6] 2026-12-24 18:39:27 start x8_robomme16_dagger_e4_StopCube_test_s42_sens_anchor48 (robomme16_dagger e4 StopCube test seed 42)
+[8x-eval] 2026-12-24 18:39:27 x8_robomme16_dagger_e4_StopCube_test_s42_sens_anchor48: 50 episodes to run (StopCube test; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 18:42:30 GPU 6, port 47706; code f016875 sens_read.py: the registered RoboMME sensitivity rea
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 42, noise salt 'seed42'
+[robomme-policy] 2026-12-24 10:44:16 listening on 127.0.0.1:47706
+[8x-eval] 2026-12-24 18:44:21 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-24 10:53:41 StopCube episode 48: fail after 75 steps (5.4 s)
+[robomme-client] 2026-12-24 10:53:48 StopCube episode 49: fail after 75 steps (5.7 s)
+[robomme-client] DONE {"task": "StopCube", "dataset": "test", "episodes": 50, "success": 0, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 0, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 18:53:48 client exit 0; every requested episode has a row
+[x8-lane g6] 2026-12-24 18:53:49 end x8_robomme16_dagger_e4_StopCube_test_s42_sens_anchor48 rc 0
+[x8-lane g6] 2026-12-24 18:53:49 start x8_robomme16_dagger_e4_ButtonUnmaskSwap_test_s42_sens_anchor48 (robomme16_dagger e4 ButtonUnmaskSwap test seed 42)
+[8x-eval] 2026-12-24 18:53:49 x8_robomme16_dagger_e4_ButtonUnmaskSwap_test_s42_sens_anchor48: 50 episodes to run (ButtonUnmaskSwap test; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 18:56:53 GPU 6, port 47706; code f016875 sens_read.py: the registered RoboMME sensitivity rea
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 42, noise salt 'seed42'
+[robomme-policy] 2026-12-24 10:58:39 listening on 127.0.0.1:47706
+[8x-eval] 2026-12-24 18:58:43 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-24 12:18:31 ButtonUnmaskSwap episode 48: max_steps after 1300 steps (95.3 s)
+[robomme-client] 2026-12-24 12:20:05 ButtonUnmaskSwap episode 49: max_steps after 1300 steps (92.1 s)
+[robomme-client] DONE {"task": "ButtonUnmaskSwap", "dataset": "test", "episodes": 50, "success": 1, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 1, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 20:20:05 client exit 0; every requested episode has a row
+[x8-lane g6] 2026-12-24 20:20:06 end x8_robomme16_dagger_e4_ButtonUnmaskSwap_test_s42_sens_anchor48 rc 0
+[x8-lane g6] 2026-12-24 20:20:06 start x8_robomme16_dagger_e4_StopCube_test_s42_sens_anchor0 (robomme16_dagger e4 StopCube test seed 42)
+[8x-eval] 2026-12-24 20:20:07 x8_robomme16_dagger_e4_StopCube_test_s42_sens_anchor0: 50 episodes to run (StopCube test; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 20:23:10 GPU 6, port 47706; code f016875 sens_read.py: the registered RoboMME sensitivity rea
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 42, noise salt 'seed42'
+[robomme-policy] 2026-12-24 12:24:52 listening on 127.0.0.1:47706
+[8x-eval] 2026-12-24 20:25:01 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-24 12:37:55 StopCube episode 48: fail after 463 steps (31.2 s)
+[robomme-client] 2026-12-24 12:38:05 StopCube episode 49: fail after 129 steps (9.1 s)
+[robomme-client] DONE {"task": "StopCube", "dataset": "test", "episodes": 50, "success": 4, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 4, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 20:38:06 client exit 0; every requested episode has a row
+[x8-lane g6] 2026-12-24 20:38:07 end x8_robomme16_dagger_e4_StopCube_test_s42_sens_anchor0 rc 0
+[x8-lane g6] 2026-12-24 20:38:07 start x8_robomme16_dagger_e4_ButtonUnmaskSwap_test_s42_sens_anchor0 (robomme16_dagger e4 ButtonUnmaskSwap test seed 42)
+[8x-eval] 2026-12-24 20:38:07 x8_robomme16_dagger_e4_ButtonUnmaskSwap_test_s42_sens_anchor0: 50 episodes to run (ButtonUnmaskSwap test; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 20:41:11 GPU 6, port 47706; code f016875 sens_read.py: the registered RoboMME sensitivity rea
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 42, noise salt 'seed42'
+[robomme-policy] 2026-12-24 12:42:52 listening on 127.0.0.1:47706
+[8x-eval] 2026-12-24 20:42:52 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-24 13:05:34 ButtonUnmaskSwap episode 48: fail after 335 steps (23.0 s)
+[robomme-client] 2026-12-24 13:05:59 ButtonUnmaskSwap episode 49: fail after 336 steps (22.7 s)
+[robomme-client] DONE {"task": "ButtonUnmaskSwap", "dataset": "test", "episodes": 50, "success": 10, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 10, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 21:05:59 client exit 0; every requested episode has a row
+[x8-lane g6] 2026-12-24 21:06:00 end x8_robomme16_dagger_e4_ButtonUnmaskSwap_test_s42_sens_anchor0 rc 0
+[x8-lane g6] 2026-12-24 21:06:00 lane done: 0 failed once, 0 still failed

@@ -1,0 +1,10 @@
+[rmb-x8] 2026-12-26 18:46:59 detached in mwam-rmb: sim5090.sh pip, then build (CuRobo + PyTorch3D for sm_120, MAX_JOBS 12 x 2)
+[rmb-x8] 2026-12-26 18:47:00 started; follow: tail -f /home/hhy/mwam/results/rmb_build.log
+[sim5090] 2026-12-26 10:47:00 torch stack for sm_120: torch==2.7.1 torchvision==0.22.1 torchaudio==2.7.1 (https://download.pytorch.org/whl/cu128)
+[sim5090] 2026-12-26 11:26:54 250 packages at the A100 versions (--no-deps); not copied: nvidia-cublas-cu12==12.6.4.1 nvidia-cuda-cupti-cu12==12.6.80 nvidia-cuda-nvrtc-cu12==12.6.77 nvidia-cuda-runtime-cu12==12.6.77 nvidia-cudnn-cu12==9.5.1.17 nvidia-cufft-cu12==11.3.0.4 nvidia-curand-cu12==10.3.7.77 nvidia-cusolver-cu12==11.7.1.2 nvidia-cusparse-cu12==12.5.4.2 nvidia-cusparselt-cu12==0.6.3 nvidia-nccl-cu12==2.21.5 nvidia-nvjitlink-cu12==12.6.85 nvidia-nvtx-cu12==12.6.77 nvidia_curobo
+[sim5090] 2026-12-26 11:49:47 pip check reported the lines above (review; expected only around the rebuilt packages)
+[sim5090] 2026-12-26 11:49:47 step pip finished, exit code 0
+[sim5090] 2026-12-26 11:49:47 nvcc release 12.8; gcc-12 (Ubuntu 12.4.0-2ubuntu1~24.04.2) 12.4.0; TORCH_CUDA_ARCH_LIST=12.0 MAX_JOBS=12 x 2 builds
+[sim5090] 2026-12-26 11:49:47 building PyTorch3D and CuRobo 0.7.8 in parallel (logs /workspace/FastWAM/outputs/fused_environment_5090_sm120/build_pytorch3d.log, /workspace/FastWAM/outputs/fused_environment_5090_sm120/build_curobo.log)
+[sim5090] 2026-12-26 11:54:07 step build finished, exit code 0
+[rmb-x8] 2026-12-26 11:54:07 build step exit code 0

@@ -1,0 +1,40 @@
+[setup-8x] 2026-12-19 03:26:13 ===== 5 model files
+[setup-8x] 2026-12-19 03:26:13 HF endpoint https://hf-mirror.com
+[setup-8x] 2026-12-19 03:26:13 HF token: not used with a mirror (it would be sent to https://hf-mirror.com)
+  File "/app/.venv/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 1374, in _hf_hub_download_to_local_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+  File "/app/.venv/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 1815, in _raise_on_head_call_error
+    raise LocalEntryNotFoundError(
+huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the file on the Hub and we cannot find the requested files in the local cache. Please check your connection and try again or make sure your Internet connection is on.
+[setup-8x] 2026-12-19 03:26:16 FAILED: LIBERO base download
+nohup: 忽略输入
+[setup-8x] 2026-12-19 03:28:24 start on jss-Rack-Server; D /home/hhy/mwam (50G free); docker root /scratch/docker
+[setup-8x] 2026-12-19 03:28:24 ===== 1 our code
+[setup-8x] 2026-12-19 03:28:25 code fce8622 8-GPU 5090 setup step 5: HF_ENDPOINT from the caller (e.g. htt
+[setup-8x] 2026-12-19 03:28:25 ===== 2 RoboMME image robomme:582ab30
+[setup-8x] 2026-12-19 03:28:25 robomme:582ab30 exists
+[setup-8x] 2026-12-19 03:28:25 ===== 3 render smoke
+[setup-8x] 2026-12-19 03:28:25 smoke passed before
+[setup-8x] 2026-12-19 03:28:25 ===== 4 the existing image fastwam:installed (read only)
+[setup-8x] 2026-12-19 03:28:25   python /opt/conda/bin/python 3.14.7
+[setup-8x] 2026-12-19 03:28:25   ModuleNotFoundError: No module named 'torch'
+[setup-8x] 2026-12-19 03:28:25 ===== 5 model files
+[setup-8x] 2026-12-19 03:28:25 HF endpoint https://huggingface.co (default)
+[setup-8x] 2026-12-19 03:28:25 HF token: the user's file is mounted (not read here)
+nohup: 忽略输入
+[setup-8x] 2026-12-19 03:56:57 start on jss-Rack-Server; D /home/hhy/mwam (50G free); docker root /scratch/docker
+[setup-8x] 2026-12-19 03:56:57 ===== 1 our code
+[setup-8x] 2026-12-19 03:56:58 code ec63bc9 8-GPU 5090 downloads: HF_HUB_DISABLE_XET=1 by default (the xet
+[setup-8x] 2026-12-19 03:56:58 ===== 2 RoboMME image robomme:582ab30
+[setup-8x] 2026-12-19 03:56:58 robomme:582ab30 exists
+[setup-8x] 2026-12-19 03:56:58 ===== 3 render smoke
+[setup-8x] 2026-12-19 03:56:58 smoke passed before
+[setup-8x] 2026-12-19 03:56:58 ===== 4 the existing image fastwam:installed (read only)
+[setup-8x] 2026-12-19 03:56:59   python /opt/conda/bin/python 3.14.7
+[setup-8x] 2026-12-19 03:56:59   ModuleNotFoundError: No module named 'torch'
+[setup-8x] 2026-12-19 03:56:59 ===== 5 model files
+[setup-8x] 2026-12-19 03:56:59 HF endpoint https://huggingface.co (default)
+[setup-8x] 2026-12-19 03:56:59 HF token: the user's file is mounted (not read here)
+[setup-8x] 2026-12-19 04:10:54 LIBERO base ok (12041735545 bytes, sha256 26b4efff...)
+[setup-8x] 2026-12-19 04:27:10 encoders: models_t5_umt5-xxl-enc-bf16.pth 11361920418 Wan2.2_VAE.pth 2818839170 ; tokenizer files 4
+[setup-8x] 2026-12-19 04:27:10 DONE (stage A; next: the policy side, chosen from step 4's report)

@@ -1,0 +1,9 @@
+[rmb-x8] 2026-12-26 17:40:59 detached in mwam-rmb: sim5090.sh conda, then env (log /home/hhy/mwam/results/rmb_env.log; sim5090's own log /data/hhy/mwam/FastWAM/outputs/fused_environment_5090_sm120/SIM_5090.log)
+[rmb-x8] 2026-12-26 17:40:59 started; follow: tail -f /home/hhy/mwam/results/rmb_env.log
+[sim5090] 2026-12-26 09:40:59 miniforge 25.3.1-0 -> /opt/miniforge (same installer as the A100)
+[sim5090] 2026-12-26 09:41:23 step conda finished, exit code 0
+[sim5090] 2026-12-26 09:41:23 conda env /opt/rmbench-env: python 3.10 (the A100: )
+[sim5090] 2026-12-26 09:42:16 CUDA development packages (nvidia/label/cuda-12.8.1; the A100 has the same set at 12.6.3)
+[sim5090] 2026-12-26 09:46:35 /opt/rmbench-fused-env -> /opt/rmbench-env; python 3.10.22
+[sim5090] 2026-12-26 09:46:35 step env finished, exit code 0
+[rmb-x8] 2026-12-26 09:46:35 env step exit code 0

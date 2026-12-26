@@ -1,0 +1,80 @@
+[8x-eval] 2026-12-24 09:06:18 x8_robomme16_dagger_chosen_VideoUnmaskSwap_test_s7: 50 episodes to run (VideoUnmaskSwap test; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 09:06:18 no GPU idle for 3 minutes (1 / 36); waiting 5 min
+[8x-eval] 2026-12-24 09:14:21 GPU 5, port 47705; code 86a5c39 x8_fetch_watchdog: stop only a download that stopped
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 7, noise salt 'seed7'
+[robomme-policy] 2026-12-24 01:16:03 listening on 127.0.0.1:47705
+[8x-eval] 2026-12-24 09:16:12 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-24 01:28:55 VideoUnmaskSwap episode 48: fail after 113 steps (9.5 s)
+[robomme-client] 2026-12-24 01:29:07 VideoUnmaskSwap episode 49: fail after 106 steps (10.4 s)
+[robomme-client] DONE {"task": "VideoUnmaskSwap", "dataset": "test", "episodes": 50, "success": 16, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 16, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 09:29:08 client exit 0; every requested episode has a row
+[x8-lane g5] 2026-12-24 09:29:08 end x8_robomme16_dagger_chosen_VideoUnmaskSwap_test_s7 rc 0
+[x8-lane g5] 2026-12-24 09:29:08 start x8_robomme16_dagger_chosen_InsertPeg_test_s7 (robomme16_dagger e4 InsertPeg test seed 7)
+[8x-eval] 2026-12-24 09:29:09 x8_robomme16_dagger_chosen_InsertPeg_test_s7: 50 episodes to run (InsertPeg test; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 09:32:12 GPU 5, port 47705; code 86a5c39 x8_fetch_watchdog: stop only a download that stopped
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 7, noise salt 'seed7'
+[robomme-policy] 2026-12-24 01:33:59 listening on 127.0.0.1:47705
+[8x-eval] 2026-12-24 09:34:03 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-24 02:09:20 InsertPeg episode 48: fail after 103 steps (11.8 s)
+[robomme-client] 2026-12-24 02:09:45 InsertPeg episode 49: success after 254 steps (23.8 s)
+[robomme-client] DONE {"task": "InsertPeg", "dataset": "test", "episodes": 50, "success": 8, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 8, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 10:09:46 client exit 0; every requested episode has a row
+[x8-lane g5] 2026-12-24 10:09:47 end x8_robomme16_dagger_chosen_InsertPeg_test_s7 rc 0
+[x8-lane g5] 2026-12-24 10:09:47 start x8_robomme16_dagger_chosen_VideoUnmaskSwap_test_s42 (robomme16_dagger e4 VideoUnmaskSwap test seed 42)
+[8x-eval] 2026-12-24 10:09:47 x8_robomme16_dagger_chosen_VideoUnmaskSwap_test_s42: 50 episodes to run (VideoUnmaskSwap test; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 10:12:50 GPU 5, port 47705; code 86a5c39 x8_fetch_watchdog: stop only a download that stopped
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 42, noise salt 'seed42'
+[robomme-policy] 2026-12-24 02:14:35 listening on 127.0.0.1:47705
+[8x-eval] 2026-12-24 10:14:41 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-24 02:26:40 VideoUnmaskSwap episode 48: fail after 115 steps (10.0 s)
+[robomme-client] 2026-12-24 02:26:52 VideoUnmaskSwap episode 49: fail after 107 steps (9.8 s)
+[robomme-client] DONE {"task": "VideoUnmaskSwap", "dataset": "test", "episodes": 50, "success": 18, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 18, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 10:26:53 client exit 0; every requested episode has a row
+[x8-lane g5] 2026-12-24 10:26:54 end x8_robomme16_dagger_chosen_VideoUnmaskSwap_test_s42 rc 0
+[x8-lane g5] 2026-12-24 10:26:54 start x8_robomme16_dagger_chosen_InsertPeg_test_s42 (robomme16_dagger e4 InsertPeg test seed 42)
+[8x-eval] 2026-12-24 10:26:54 x8_robomme16_dagger_chosen_InsertPeg_test_s42: 50 episodes to run (InsertPeg test; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 10:29:58 GPU 5, port 47705; code 86a5c39 x8_fetch_watchdog: stop only a download that stopped
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 42, noise salt 'seed42'
+[robomme-policy] 2026-12-24 02:31:39 listening on 127.0.0.1:47705
+[8x-eval] 2026-12-24 10:31:48 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-24 03:05:38 InsertPeg episode 48: max_steps after 1300 steps (104.8 s)
+[robomme-client] 2026-12-24 03:06:03 InsertPeg episode 49: success after 253 steps (23.2 s)
+[robomme-client] DONE {"task": "InsertPeg", "dataset": "test", "episodes": 50, "success": 10, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 10, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 11:06:03 client exit 0; every requested episode has a row
+[x8-lane g5] 2026-12-24 11:06:05 end x8_robomme16_dagger_chosen_InsertPeg_test_s42 rc 0
+[x8-lane g5] 2026-12-24 11:06:05 start x8_robomme16_dagger_chosen_VideoUnmaskSwap_test_s0 (robomme16_dagger e4 VideoUnmaskSwap test seed 0)
+[8x-eval] 2026-12-24 11:06:05 x8_robomme16_dagger_chosen_VideoUnmaskSwap_test_s0: 50 episodes to run (VideoUnmaskSwap test; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 11:06:05 no GPU idle for 3 minutes (1 / 36); waiting 5 min
+[8x-eval] 2026-12-24 11:14:09 GPU 5, port 47705; code 86a5c39 x8_fetch_watchdog: stop only a download that stopped
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 0, noise salt 'seed0'
+[robomme-policy] 2026-12-24 03:15:52 listening on 127.0.0.1:47705
+[8x-eval] 2026-12-24 11:16:00 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-24 03:27:24 VideoUnmaskSwap episode 48: fail after 105 steps (8.5 s)
+[robomme-client] 2026-12-24 03:27:34 VideoUnmaskSwap episode 49: fail after 106 steps (9.3 s)
+[robomme-client] DONE {"task": "VideoUnmaskSwap", "dataset": "test", "episodes": 50, "success": 16, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 16, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 11:27:35 client exit 0; every requested episode has a row
+[x8-lane g5] 2026-12-24 11:27:36 end x8_robomme16_dagger_chosen_VideoUnmaskSwap_test_s0 rc 0
+[x8-lane g5] 2026-12-24 11:27:36 start x8_robomme16_dagger_chosen_InsertPeg_test_s0 (robomme16_dagger e4 InsertPeg test seed 0)
+[8x-eval] 2026-12-24 11:27:36 x8_robomme16_dagger_chosen_InsertPeg_test_s0: 50 episodes to run (InsertPeg test; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 11:30:40 GPU 5, port 47705; code 86a5c39 x8_fetch_watchdog: stop only a download that stopped
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 0, noise salt 'seed0'
+[robomme-policy] 2026-12-24 03:32:23 listening on 127.0.0.1:47705
+[8x-eval] 2026-12-24 11:32:31 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-24 03:58:42 InsertPeg episode 48: fail after 107 steps (11.2 s)
+[robomme-client] 2026-12-24 03:59:06 InsertPeg episode 49: success after 248 steps (22.4 s)
+[robomme-client] DONE {"task": "InsertPeg", "dataset": "test", "episodes": 50, "success": 9, "errors": 1, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 9, "errors": 1, "missing": []}
+[8x-eval] 2026-12-24 11:59:06 client exit 0; every requested episode has a row
+[x8-lane g5] 2026-12-24 11:59:07 end x8_robomme16_dagger_chosen_InsertPeg_test_s0 rc 0
+[x8-lane g5] 2026-12-24 11:59:07 lane done: 0 failed once, 0 still failed
