@@ -242,6 +242,14 @@ def main():
                 raise SystemExit(1)
             time.sleep(60 * attempt)
     folder = dest / args.name
+    if not (folder / MANIFEST).is_file():
+        # 12-26 17:5x (8-GPU 5090, rmb_x8_simkit_v1: "Fetching 0 files", then no manifest): on this repo (~19,000 files)
+        # the snapshot's file listing can leave out a whole folder (cf. the 12-22 note below: some files left out). The
+        # manifest is uploaded last and is what `ls` and the sender check, so fetch it by name; the by-name pass below
+        # then fetches every file the manifest lists.
+        from huggingface_hub import hf_hub_download
+        print(f"[cache] {args.name}: the snapshot brought no {MANIFEST}; fetching it by name", flush=True)
+        hf_hub_download(args.repo, filename=f"{args.name}/{MANIFEST}", repo_type="model", local_dir=str(dest))
     if args.into:                                        # 12-18: a later part of a root -> merge, then check the whole
         into = Path(args.into)
         into.mkdir(parents=True, exist_ok=True)
@@ -267,13 +275,18 @@ def main():
             if not bad:
                 break
             print(f"[cache] {args.name}: {len(bad)} files missing or wrong after the snapshot: fetching them by name "
-                  f"(round {rnd})", flush=True)
-            for rel in bad:
+                  f"(round {rnd}, 8 at a time)", flush=True)
+
+            def one(rel):
                 try:
                     (folder / rel).unlink(missing_ok=True)
                     hf_hub_download(args.repo, filename=f"{args.name}/{rel}", repo_type="model", local_dir=str(dest))
                 except Exception as e:                   # noqa: BLE001 (reported by verify below)
                     print(f"[cache]   {rel}: {type(e).__name__}: {e}", flush=True)
+
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(8) as pool:
+                list(pool.map(one, bad))
         problems = verify(folder, manifest)
     print(f"[cache] GET {'OK' if not problems else 'FAILED'} {args.name}: {len(manifest['files'])} files, "
           f"{manifest['total_bytes'] / 2 ** 30:.2f} GiB in {folder}", flush=True)
