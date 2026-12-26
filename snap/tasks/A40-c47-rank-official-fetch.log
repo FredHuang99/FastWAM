@@ -1,0 +1,87 @@
+
+[queue5] 2026-12-05 19:00:51 $ bash -c cd /workspace/FastWAM-memory2 && N=rmbench_demo_blocks_ranking_try && D=outputs/fullft/$N && T=outputs/memory_v2/press/demo_clean/blocks_ranking_try/aloha_agilex && mkdir -p $D && until /opt/hf-tools/bin/python scripts/memory_v2/migrate/relay.py get --prefix diag/$N --out $D && [ -s $D/$N.tgz.sha256 ]; do echo "waiting for diag/$N $(date '+%F %T')"; sleep 300; done && (cd $D && sha256sum -c $N.tgz.sha256) && mkdir -p $T && tar xzf $D/$N.tgz -C $T && test -s $T/seed.txt && echo "official ranking demos: $(ls $T/data | wc -l) hdf5, $(wc -w < $T/seed.txt) seeds"
+Traceback (most recent call last):
+  File "/opt/hf-tools/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 761, in hf_raise_for_status
+    response.raise_for_status()
+  File "/opt/hf-tools/lib/python3.12/site-packages/httpx/_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '404 Not Found' for url 'https://huggingface.co/api/models/hhyfred/memwam-diag-v1/tree/main/diag%2Frmbench_demo_blocks_ranking_try?recursive=true&expand=false'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/FastWAM-memory2/scripts/memory_v2/migrate/relay.py", line 81, in <module>
+    main()
+  File "/workspace/FastWAM-memory2/scripts/memory_v2/migrate/relay.py", line 49, in main
+    names = [x.path for x in api.list_repo_tree(args.repo, path_in_repo=prefix, repo_type="model", recursive=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hf-tools/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 3922, in list_repo_tree
+    for path_info in paginate(path=tree_url, headers=headers, params={"recursive": recursive, "expand": expand}):
+  File "/opt/hf-tools/lib/python3.12/site-packages/huggingface_hub/utils/_pagination.py", line 36, in paginate
+    hf_raise_for_status(r)
+  File "/opt/hf-tools/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 781, in hf_raise_for_status
+    raise _format(RemoteEntryNotFoundError, message, response, repo_type=repo_type, repo_id=repo_id) from e
+huggingface_hub.errors.RemoteEntryNotFoundError: 404 Client Error. (Request ID: Root=1-6b13eee4-407de38a78e7fef048736aff;304f09b1-718a-4834-9f73-bc53aa863f9d)
+
+Entry Not Found for url: https://huggingface.co/api/models/hhyfred/memwam-diag-v1/tree/main/diag%2Frmbench_demo_blocks_ranking_try?recursive=true&expand=false.
+diag/rmbench_demo_blocks_ranking_try does not exist on "main"
+waiting for diag/rmbench_demo_blocks_ranking_try 2026-12-05 11:00:52
+Traceback (most recent call last):
+  File "/opt/hf-tools/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 761, in hf_raise_for_status
+    response.raise_for_status()
+  File "/opt/hf-tools/lib/python3.12/site-packages/httpx/_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '404 Not Found' for url 'https://huggingface.co/api/models/hhyfred/memwam-diag-v1/tree/main/diag%2Frmbench_demo_blocks_ranking_try?recursive=true&expand=false'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/FastWAM-memory2/scripts/memory_v2/migrate/relay.py", line 81, in <module>
+    main()
+  File "/workspace/FastWAM-memory2/scripts/memory_v2/migrate/relay.py", line 49, in main
+    names = [x.path for x in api.list_repo_tree(args.repo, path_in_repo=prefix, repo_type="model", recursive=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hf-tools/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 3922, in list_repo_tree
+    for path_info in paginate(path=tree_url, headers=headers, params={"recursive": recursive, "expand": expand}):
+  File "/opt/hf-tools/lib/python3.12/site-packages/huggingface_hub/utils/_pagination.py", line 36, in paginate
+    hf_raise_for_status(r)
+  File "/opt/hf-tools/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 781, in hf_raise_for_status
+    raise _format(RemoteEntryNotFoundError, message, response, repo_type=repo_type, repo_id=repo_id) from e
+huggingface_hub.errors.RemoteEntryNotFoundError: 404 Client Error. (Request ID: Root=1-6b13f010-362522167807ca881766c364;2b8e7c0b-14f5-4e90-8e5c-ef3171dd109d)
+
+Entry Not Found for url: https://huggingface.co/api/models/hhyfred/memwam-diag-v1/tree/main/diag%2Frmbench_demo_blocks_ranking_try?recursive=true&expand=false.
+diag/rmbench_demo_blocks_ranking_try does not exist on "main"
+waiting for diag/rmbench_demo_blocks_ranking_try 2026-12-05 11:05:52
+Traceback (most recent call last):
+  File "/opt/hf-tools/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 761, in hf_raise_for_status
+    response.raise_for_status()
+  File "/opt/hf-tools/lib/python3.12/site-packages/httpx/_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '404 Not Found' for url 'https://huggingface.co/api/models/hhyfred/memwam-diag-v1/tree/main/diag%2Frmbench_demo_blocks_ranking_try?recursive=true&expand=false'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/FastWAM-memory2/scripts/memory_v2/migrate/relay.py", line 81, in <module>
+    main()
+  File "/workspace/FastWAM-memory2/scripts/memory_v2/migrate/relay.py", line 49, in main
+    names = [x.path for x in api.list_repo_tree(args.repo, path_in_repo=prefix, repo_type="model", recursive=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hf-tools/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 3922, in list_repo_tree
+    for path_info in paginate(path=tree_url, headers=headers, params={"recursive": recursive, "expand": expand}):
+  File "/opt/hf-tools/lib/python3.12/site-packages/huggingface_hub/utils/_pagination.py", line 36, in paginate
+    hf_raise_for_status(r)
+  File "/opt/hf-tools/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 781, in hf_raise_for_status
+    raise _format(RemoteEntryNotFoundError, message, response, repo_type=repo_type, repo_id=repo_id) from e
+huggingface_hub.errors.RemoteEntryNotFoundError: 404 Client Error. (Request ID: Root=1-6b13f13d-67d2c8ae5a2d92a90bef549c;478726b0-6891-451c-addb-90d6379327db)
+
+Entry Not Found for url: https://huggingface.co/api/models/hhyfred/memwam-diag-v1/tree/main/diag%2Frmbench_demo_blocks_ranking_try?recursive=true&expand=false.
+diag/rmbench_demo_blocks_ranking_try does not exist on "main"
+waiting for diag/rmbench_demo_blocks_ranking_try 2026-12-05 11:10:53
+[relay] get hhyfred/memwam-diag-v1/diag/rmbench_demo_blocks_ranking_try/rmbench_demo_blocks_ranking_try.tgz -> outputs/fullft/rmbench_demo_blocks_ranking_try/rmbench_demo_blocks_ranking_try.tgz (3381748687 bytes)
+[relay] get hhyfred/memwam-diag-v1/diag/rmbench_demo_blocks_ranking_try/rmbench_demo_blocks_ranking_try.tgz.sha256 -> outputs/fullft/rmbench_demo_blocks_ranking_try/rmbench_demo_blocks_ranking_try.tgz.sha256 (102 bytes)
+rmbench_demo_blocks_ranking_try.tgz: OK
+official ranking demos: 50 hdf5, 50 seeds

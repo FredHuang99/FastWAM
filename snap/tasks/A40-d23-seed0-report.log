@@ -1,0 +1,4 @@
+
+[queue5] 2026-12-07 22:45:14 $ bash -c cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag_v24.py d23seed0
+{"run": "plan v24 diagnostic 23, user item ji: 50 against 10 denoising steps on the seed-0 swap_T bank", "s50": {"finished": 100, "success": 87}, "s10": {"finished": 100, "success": 85}, "paired": {"scenes": 100, "new": 87, "ref": 85, "D": 0.02, "ci95": [-0.03, 0.07], "only_new": 4, "only_ref": 2}, "condition_not_more_than_2_below": true, "verdict": "DESCRIBED"}
+DIAG V24 D23SEED0: DESCRIBED -> /workspace/FastWAM-memory2/outputs/fullft/DIAG_V24_D23SEED0.json

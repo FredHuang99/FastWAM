@@ -1,0 +1,26 @@
+
+[queue5] 2026-12-10 02:27:42 $ bash -c cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/diag8.py report
+swapT_x16    1-50: 26 vs 27 of 50 (gain -1; line reached False)
+swapT_x32    1-50: 29 vs 27 of 50 (gain 2; line reached False)
+swapT_s50    1-50: 23 vs 27 of 50 (gain -4; line reached False)
+press_x16    1-50: 8 vs 13 of 50 (gain -5; line reached False)
+press_x32    1-50: 13 vs 13 of 50 (gain 0; line reached False)
+press_s50    1-50: 12 vs 13 of 50 (gain -1; line reached False)
+rearr18_x16  1-50: 43 vs 31 of 50 (gain 12; line reached True); 1-100 89 vs 61
+rearr17_x16  1-50: 45 vs 49 of 50 (gain -4; line reached False); 1-100 88 vs 93
+rank_x16     1-50: 35 vs 46 of 50 (gain -11; line reached False)
+joint3_x16   1-50: 46 vs 46 of 50 (gain 0; line reached False)
+obs800_x16   1-50: 25 vs 27 of 50 (gain -2; line reached False)
+cf200_x16    1-50: 35 vs 24 of 50 (gain 11; line reached True); 1-100 71 vs 46
+cf800_x16    1-50: 45 vs 35 of 50 (gain 10; line reached True); 1-100 88 vs 69
+rj3_x16      1-50: 48 vs 47 of 50 (gain 1; line reached False); 1-100 96 vs 96
+long18_x16   1-50: 43 vs 43 of 50 (gain 0; line reached False); 1-100 86 vs 85
+long17_x16   no paired episodes yet
+s1600_x16    1-50: 43 vs 45 of 50 (gain -2; line reached False)
+rp18_x16     1-50: 43 vs 44 of 50 (gain -1; line reached False); 1-100 86 vs 86
+rp17_x16     1-50: 38 vs 30 of 50 (gain 8; line reached True); 1-100 79 vs 63
+rj3s18_x16   1-50: 45 vs 34 of 50 (gain 11; line reached True); 1-100 90 vs 73
+g400_x16     1-50: 25 vs 23 of 50 (gain 2; line reached False)
+g400_prov2   1-50: 29 vs 23 of 50 (gain 6; line reached False)
+j9e20_s50    1-50: 45 vs 44 of 50 (gain 1; line reached False); 1-100 92 vs 91
+DIAG8 REPORT written /workspace/FastWAM-memory2/outputs/fullft/DIAG_V22_DIAG8.json

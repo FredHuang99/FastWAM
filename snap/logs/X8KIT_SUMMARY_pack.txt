@@ -1,0 +1,47 @@
+[x8kit] 2026-12-26 05:46:39 mode pack; code 86ee699 RMBench on the 8-GPU 5090 (D-1225-1 prep, user 13:31): rmb_x8.; disk 3.8T free
+[x8kit] 2026-12-26 05:46:49 fw.tar: resources/RMBench (no data/demo_clean, data/download_cache, .git) + the dense run's top-level files
+[x8kit] 2026-12-26 06:12:44 m2.tar: text folder + observe_and_pickup scene banks
+[x8kit] 2026-12-26 06:12:46 code.tar: /restore-tmp/dense_joint_v1
+{
+ "name": "rmb_x8_kit_v1",
+ "created": "2026-12-26 06:12:47",
+ "made_on": "A40 mwam-a40",
+ "unpack": {
+  "fw": "/workspace/FastWAM",
+  "m2": "/workspace/FastWAM-memory2",
+  "code": "/restore-tmp"
+ },
+ "tars": {
+  "fw": {
+   "parts": [
+    "fw.tar.part000"
+   ],
+   "members": 178053
+  },
+  "m2": {
+   "parts": [
+    "m2.tar.part000"
+   ],
+   "members": 99
+  },
+  "code": {
+   "parts": [
+    "code.tar.part000"
+   ],
+   "members": 24
+  }
+ },
+ "exports": [
+  "exports/obs_s1600_e10/export_e10.pt",
+  "exports/obs_s1600_e10/export_e10.pt.sha256"
+ ]
+}
+[x8kit] 2026-12-26 06:12:47 kit /workspace/FastWAM-memory2/outputs/x8_kit/rmb_x8_kit_v1: 13930183602 B in 9 files
+[x8kit] 2026-12-26 06:12:47 upload -> rmb_x8_kit_v1 (cache relay; manifest last)
+[cache] rmb_x8_kit_v1: manifest of 9 files, 12.97 GiB (46 s)
+[cache] rmb_x8_kit_v1: room ok (17920 + 10 <= 20000 files)
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+[cache] rmb_x8_kit_v1: uploaded in 53 s (attempt 1)
+[cache] PUT DONE rmb_x8_kit_v1 -> hhyfred/memwam-caches/rmb_x8_kit_v1
+[x8kit] 2026-12-26 06:14:50 rmb_x8_kit_v1 on the relay (manifest present)
+[x8kit] 2026-12-26 06:14:50 mode pack finished, exit code 0

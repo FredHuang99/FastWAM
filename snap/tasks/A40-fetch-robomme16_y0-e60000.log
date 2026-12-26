@@ -1,0 +1,12 @@
+
+[queue5] 2026-12-21 20:59:31 $ bash -c RUN=robomme16_y0 TAG=e60000 bash /workspace/FastWAM-memory2/scripts/fullft/export_fetch.sh
+[fetch] disk before: /dev/sdb         19T   14T  4.0T  78% /workspace/FastWAM-memory2
+[fetch] 2026-12-21 12:59:35 fetching robomme16_y0_e60000 (attempt 1)
+[relay] get hhyfred/memwam-fullft/exports/robomme16_y0_e60000/export_e60000.pt -> /workspace/FastWAM-memory2/outputs/fullft/exports/robomme16_y0_e60000/export_e60000.pt (12042689273 bytes)
+[relay] get hhyfred/memwam-fullft/exports/robomme16_y0_e60000/export_e60000.pt.sha256 -> /workspace/FastWAM-memory2/outputs/fullft/exports/robomme16_y0_e60000/export_e60000.pt.sha256 (83 bytes)
+export_e60000.pt: OK
+total 11760464
+drwxr-xr-x   2 root root        4096 Dec 21 13:07 .
+drwxr-xr-x 194 root root       12288 Dec 21 12:59 ..
+-rw-r--r--   1 root root 12042689273 Dec 21 13:07 export_e60000.pt
+-rw-r--r--   1 root root          83 Dec 21 13:07 export_e60000.pt.sha256

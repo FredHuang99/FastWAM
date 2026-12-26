@@ -1,0 +1,166 @@
+
+[queue5] 2026-12-06 02:17:59 $ bash -c cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/swapT_split.py swaptdiag:swapT_joint3_s18_e30_from51 --out SWAPT_SPLIT_swapT_joint3_s18_e30_from51.json && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/swapT_diag5_5090.py e --items swaptdiag:swapT_joint3_s18_e30_from51
+
+== swaptdiag:swapT_joint3_s18_e30_from51: 50 episodes
+  seed 4300054: success 1; targets 287; grippers [1.0, 0.72]; start yaw diff 14.7
+     T1: lifted True at 74 by left (max 19.3 cm), down at 175 z 0.76; to target 0.2 cm / 11.1 deg; to own start 18.1 cm
+     T2: lifted True at 74 by right (max 23.9 cm), down at 280 z 0.758; to target 0.3 cm / 5.1 deg; to own start 18.1 cm
+  seed 4300055: success 0; targets 600; grippers [0.18, 0.99]; start yaw diff 58.2
+     T1: lifted True at 74 by left (max 19.9 cm), down at 174 z 0.76; to target 0.2 cm / 2.3 deg; to own start 18.3 cm
+     T2: lifted True at 74 by right (max 20.1 cm), down at 282 z 0.758; to target 0.4 cm / 18.4 deg; to own start 18.3 cm
+  seed 4300057: success 1; targets 299; grippers [1.0, 0.7]; start yaw diff 6.0
+     T1: lifted True at 75 by left (max 19.4 cm), down at 178 z 0.76; to target 0.2 cm / 5.3 deg; to own start 18.1 cm
+     T2: lifted True at 75 by right (max 31.0 cm), down at 293 z 0.758; to target 0.3 cm / 7.4 deg; to own start 18.0 cm
+  seed 4300058: success 1; targets 297; grippers [1.0, 0.71]; start yaw diff 0.8
+     T1: lifted True at 74 by left (max 19.1 cm), down at 178 z 0.76; to target 0.4 cm / 0.9 deg; to own start 18.3 cm
+     T2: lifted True at 74 by right (max 19.4 cm), down at 290 z 0.758; to target 0.2 cm / 2.5 deg; to own start 18.0 cm
+  seed 4300059: success 1; targets 291; grippers [1.0, 0.69]; start yaw diff 23.7
+     T1: lifted True at 73 by left (max 19.5 cm), down at 176 z 0.76; to target 0.0 cm / 3.6 deg; to own start 18.0 cm
+     T2: lifted True at 73 by right (max 22.3 cm), down at 285 z 0.758; to target 0.1 cm / 7.3 deg; to own start 18.1 cm
+  seed 4300060: success 1; targets 296; grippers [1.0, 0.72]; start yaw diff 18.3
+     T1: lifted True at 74 by left (max 20.0 cm), down at 175 z 0.76; to target 0.5 cm / 5.8 deg; to own start 18.1 cm
+     T2: lifted True at 74 by right (max 20.0 cm), down at 289 z 0.758; to target 0.1 cm / 9.5 deg; to own start 18.2 cm
+  seed 4300061: success 1; targets 293; grippers [1.0, 0.7]; start yaw diff 16.4
+     T1: lifted True at 74 by left (max 21.2 cm), down at 174 z 0.76; to target 0.2 cm / 3.6 deg; to own start 18.5 cm
+     T2: lifted True at 74 by right (max 19.9 cm), down at 287 z 0.758; to target 0.4 cm / 2.6 deg; to own start 18.2 cm
+  seed 4300062: success 1; targets 291; grippers [1.0, 0.71]; start yaw diff 47.4
+     T1: lifted True at 74 by left (max 23.2 cm), down at 172 z 0.76; to target 0.6 cm / 6.9 deg; to own start 18.0 cm
+     T2: lifted True at 74 by right (max 19.5 cm), down at 285 z 0.758; to target 0.4 cm / 4.2 deg; to own start 17.8 cm
+  seed 4300063: success 1; targets 293; grippers [1.0, 0.71]; start yaw diff 51.1
+     T1: lifted True at 73 by left (max 19.8 cm), down at 176 z 0.76; to target 0.1 cm / 0.5 deg; to own start 18.1 cm
+     T2: lifted True at 73 by right (max 21.3 cm), down at 287 z 0.758; to target 0.1 cm / 2.6 deg; to own start 18.1 cm
+  seed 4300064: success 1; targets 299; grippers [1.0, 0.71]; start yaw diff 43.8
+     T1: lifted True at 73 by left (max 19.1 cm), down at 176 z 0.76; to target 0.4 cm / 3.9 deg; to own start 18.2 cm
+     T2: lifted True at 73 by right (max 19.6 cm), down at 293 z 0.758; to target 0.2 cm / 2.1 deg; to own start 18.1 cm
+  seed 4300065: success 1; targets 292; grippers [1.0, 0.72]; start yaw diff 44.0
+     T1: lifted True at 74 by left (max 20.2 cm), down at 174 z 0.76; to target 0.0 cm / 0.3 deg; to own start 18.2 cm
+     T2: lifted True at 74 by right (max 20.0 cm), down at 286 z 0.758; to target 1.0 cm / 3.6 deg; to own start 17.8 cm
+  seed 4300066: success 1; targets 294; grippers [1.0, 0.71]; start yaw diff 28.5
+     T1: lifted True at 74 by left (max 19.3 cm), down at 175 z 0.76; to target 0.2 cm / 3.0 deg; to own start 18.1 cm
+     T2: lifted True at 74 by right (max 19.8 cm), down at 288 z 0.758; to target 0.5 cm / 8.8 deg; to own start 17.6 cm
+  seed 4300067: success 1; targets 290; grippers [1.0, 0.68]; start yaw diff 24.9
+     T1: lifted True at 74 by left (max 19.1 cm), down at 179 z 0.76; to target 0.4 cm / 0.8 deg; to own start 18.3 cm
+     T2: lifted True at 74 by right (max 22.7 cm), down at 284 z 0.758; to target 0.8 cm / 8.6 deg; to own start 17.9 cm
+  seed 4300068: success 1; targets 293; grippers [1.0, 0.68]; start yaw diff 32.2
+     T1: lifted True at 74 by left (max 19.6 cm), down at 175 z 0.76; to target 0.2 cm / 4.1 deg; to own start 18.2 cm
+     T2: lifted True at 74 by right (max 19.9 cm), down at 287 z 0.758; to target 0.4 cm / 3.3 deg; to own start 17.7 cm
+  seed 4300069: success 1; targets 294; grippers [1.0, 0.71]; start yaw diff 23.8
+     T1: lifted True at 74 by left (max 22.0 cm), down at 174 z 0.76; to target 0.5 cm / 14.8 deg; to own start 18.5 cm
+     T2: lifted True at 74 by right (max 19.8 cm), down at 288 z 0.758; to target 0.6 cm / 0.9 deg; to own start 18.0 cm
+  seed 4300071: success 1; targets 292; grippers [1.0, 0.71]; start yaw diff 1.1
+     T1: lifted True at 74 by left (max 20.3 cm), down at 174 z 0.76; to target 0.3 cm / 4.4 deg; to own start 18.2 cm
+     T2: lifted True at 74 by right (max 19.8 cm), down at 286 z 0.758; to target 0.2 cm / 1.1 deg; to own start 18.1 cm
+  seed 4300072: success 1; targets 298; grippers [1.0, 0.67]; start yaw diff 63.5
+     T1: lifted True at 74 by left (max 19.6 cm), down at 176 z 0.76; to target 0.3 cm / 3.4 deg; to own start 18.3 cm
+     T2: lifted True at 74 by right (max 19.4 cm), down at 292 z 0.758; to target 0.6 cm / 14.1 deg; to own start 18.1 cm
+  seed 4300074: success 1; targets 290; grippers [1.0, 0.68]; start yaw diff 0.6
+     T1: lifted True at 74 by left (max 21.2 cm), down at 174 z 0.76; to target 0.1 cm / 2.0 deg; to own start 18.1 cm
+     T2: lifted True at 74 by right (max 19.6 cm), down at 284 z 0.758; to target 0.3 cm / 1.6 deg; to own start 17.8 cm
+  seed 4300075: success 1; targets 286; grippers [1.0, 0.71]; start yaw diff 3.2
+     T1: lifted True at 74 by left (max 20.2 cm), down at 176 z 0.76; to target 0.9 cm / 1.5 deg; to own start 17.9 cm
+     T2: lifted True at 74 by right (max 23.7 cm), down at 280 z 0.758; to target 0.3 cm / 1.7 deg; to own start 17.8 cm
+  seed 4300076: success 1; targets 288; grippers [1.0, 0.72]; start yaw diff 13.3
+     T1: lifted True at 74 by left (max 19.8 cm), down at 176 z 0.76; to target 0.8 cm / 0.7 deg; to own start 17.8 cm
+     T2: lifted True at 74 by right (max 20.2 cm), down at 281 z 0.758; to target 0.1 cm / 2.4 deg; to own start 17.9 cm
+  seed 4300077: success 1; targets 295; grippers [1.0, 0.72]; start yaw diff 15.8
+     T1: lifted True at 74 by left (max 20.3 cm), down at 174 z 0.76; to target 0.4 cm / 10.9 deg; to own start 18.2 cm
+     T2: lifted True at 73 by right (max 19.8 cm), down at 288 z 0.758; to target 0.2 cm / 0.8 deg; to own start 17.9 cm
+  seed 4300078: success 1; targets 292; grippers [1.0, 0.71]; start yaw diff 34.0
+     T1: lifted True at 73 by left (max 19.1 cm), down at 178 z 0.76; to target 0.3 cm / 0.4 deg; to own start 18.5 cm
+     T2: lifted True at 73 by right (max 19.8 cm), down at 286 z 0.758; to target 0.1 cm / 0.8 deg; to own start 18.3 cm
+  seed 4300079: success 1; targets 293; grippers [1.0, 0.69]; start yaw diff 14.6
+     T1: lifted True at 74 by left (max 20.1 cm), down at 173 z 0.76; to target 0.2 cm / 2.9 deg; to own start 18.2 cm
+     T2: lifted True at 74 by right (max 19.9 cm), down at 287 z 0.758; to target 0.0 cm / 6.0 deg; to own start 18.0 cm
+  seed 4300080: success 1; targets 289; grippers [1.0, 0.68]; start yaw diff 3.0
+     T1: lifted True at 74 by left (max 23.3 cm), down at 253 z 0.76; to target 0.6 cm / 5.2 deg; to own start 18.2 cm
+     T2: lifted True at 74 by right (max 19.4 cm), down at 283 z 0.758; to target 0.4 cm / 8.1 deg; to own start 17.7 cm
+  seed 4300081: success 1; targets 289; grippers [1.0, 0.69]; start yaw diff 30.7
+     T1: lifted True at 73 by left (max 21.1 cm), down at 171 z 0.76; to target 0.7 cm / 13.2 deg; to own start 18.2 cm
+     T2: lifted True at 73 by right (max 19.8 cm), down at 283 z 0.758; to target 0.2 cm / 7.5 deg; to own start 18.2 cm
+  seed 4300082: success 1; targets 298; grippers [1.0, 0.68]; start yaw diff 69.4
+     T1: lifted True at 74 by left (max 19.1 cm), down at 179 z 0.76; to target 0.4 cm / 6.5 deg; to own start 18.3 cm
+     T2: lifted True at 74 by right (max 19.6 cm), down at 292 z 0.758; to target 0.1 cm / 0.1 deg; to own start 18.1 cm
+  seed 4300083: success 0; targets 600; grippers [1.0, 1.0]; start yaw diff 57.0
+     T1: lifted True at 75 by left (max 19.8 cm), down at 176 z 0.76; to target 0.4 cm / 12.0 deg; to own start 18.4 cm
+     T2: lifted True at 75 by right (max 20.2 cm), down at 289 z 0.758; to target 0.2 cm / 15.7 deg; to own start 18.0 cm
+  seed 4300084: success 1; targets 288; grippers [1.0, 0.69]; start yaw diff 18.4
+     T1: lifted True at 74 by left (max 19.9 cm), down at 176 z 0.76; to target 0.7 cm / 3.7 deg; to own start 18.0 cm
+     T2: lifted True at 74 by right (max 24.5 cm), down at 282 z 0.758; to target 0.2 cm / 1.9 deg; to own start 17.8 cm
+  seed 4300085: success 1; targets 300; grippers [1.0, 0.7]; start yaw diff 33.0
+     T1: lifted True at 74 by left (max 19.0 cm), down at 176 z 0.76; to target 0.1 cm / 0.2 deg; to own start 18.1 cm
+     T2: lifted True at 74 by right (max 19.4 cm), down at 294 z 0.758; to target 0.3 cm / 0.7 deg; to own start 17.8 cm
+  seed 4300087: success 1; targets 290; grippers [1.0, 0.69]; start yaw diff 15.6
+     T1: lifted True at 74 by left (max 21.8 cm), down at 172 z 0.76; to target 0.1 cm / 6.1 deg; to own start 18.0 cm
+     T2: lifted True at 74 by right (max 19.9 cm), down at 284 z 0.758; to target 0.2 cm / 7.7 deg; to own start 17.9 cm
+  seed 4300088: success 0; targets 600; grippers [1.0, 0.99]; start yaw diff 31.0
+     T1: lifted True at 75 by left (max 19.6 cm), down at 176 z 0.76; to target 0.4 cm / 16.1 deg; to own start 18.1 cm
+     T2: lifted True at 75 by right (max 20.2 cm), down at 287 z 0.758; to target 0.4 cm / 12.3 deg; to own start 18.4 cm
+  seed 4300089: success 0; targets 600; grippers [0.18, 0.99]; start yaw diff 69.9
+     T1: lifted True at 74 by left (max 19.7 cm), down at 176 z 0.76; to target 0.3 cm / 15.1 deg; to own start 18.6 cm
+     T2: lifted True at 74 by right (max 21.8 cm), down at 282 z 0.758; to target 1.2 cm / 8.1 deg; to own start 18.6 cm
+  seed 4300090: success 0; targets 600; grippers [0.18, 1.0]; start yaw diff 21.6
+     T1: lifted True at 73 by left (max 19.7 cm), down at 175 z 0.76; to target 0.2 cm / 18.5 deg; to own start 18.6 cm
+     T2: lifted True at 73 by right (max 19.5 cm), down at 282 z 0.758; to target 0.5 cm / 1.9 deg; to own start 18.4 cm
+  seed 4300091: success 1; targets 303; grippers [1.0, 0.71]; start yaw diff 8.4
+     T1: lifted True at 76 by left (max 19.6 cm), down at 180 z 0.76; to target 0.2 cm / 2.4 deg; to own start 18.0 cm
+     T2: lifted True at 76 by right (max 34.4 cm), down at 297 z 0.758; to target 0.5 cm / 6.1 deg; to own start 18.0 cm
+  seed 4300092: success 1; targets 300; grippers [1.0, 0.72]; start yaw diff 43.5
+     T1: lifted True at 74 by left (max 19.1 cm), down at 179 z 0.76; to target 0.2 cm / 0.6 deg; to own start 18.2 cm
+     T2: lifted True at 74 by right (max 19.5 cm), down at 294 z 0.758; to target 0.1 cm / 1.8 deg; to own start 18.0 cm
+  seed 4300093: success 1; targets 287; grippers [1.0, 0.68]; start yaw diff 15.0
+     T1: lifted True at 72 by left (max 19.7 cm), down at 174 z 0.76; to target 0.2 cm / 4.7 deg; to own start 18.0 cm
+     T2: lifted True at 73 by right (max 22.3 cm), down at 281 z 0.758; to target 0.3 cm / 3.5 deg; to own start 18.1 cm
+  seed 4300094: success 1; targets 291; grippers [1.0, 0.7]; start yaw diff 27.1
+     T1: lifted True at 73 by left (max 20.5 cm), down at 172 z 0.76; to target 1.0 cm / 14.0 deg; to own start 18.5 cm
+     T2: lifted True at 73 by right (max 19.6 cm), down at 285 z 0.758; to target 0.7 cm / 4.7 deg; to own start 18.2 cm
+  seed 4300095: success 1; targets 295; grippers [1.0, 0.7]; start yaw diff 14.9
+     T1: lifted True at 75 by left (max 19.8 cm), down at 179 z 0.76; to target 0.8 cm / 0.9 deg; to own start 18.4 cm
+     T2: lifted True at 75 by right (max 19.4 cm), down at 289 z 0.758; to target 0.1 cm / 5.2 deg; to own start 18.1 cm
+  seed 4300096: success 1; targets 291; grippers [1.0, 0.71]; start yaw diff 9.0
+     T1: lifted True at 73 by left (max 24.0 cm), down at 170 z 0.76; to target 0.4 cm / 11.4 deg; to own start 18.2 cm
+     T2: lifted True at 73 by right (max 19.7 cm), down at 285 z 0.758; to target 0.4 cm / 7.5 deg; to own start 18.2 cm
+  seed 4300097: success 0; targets 600; grippers [0.18, 0.99]; start yaw diff 76.6
+     T1: lifted True at 74 by left (max 19.6 cm), down at 174 z 0.76; to target 0.8 cm / 18.0 deg; to own start 18.2 cm
+     T2: lifted True at 73 by right (max 19.7 cm), down at 286 z 0.758; to target 0.4 cm / 14.0 deg; to own start 17.8 cm
+  seed 4300098: success 1; targets 291; grippers [1.0, 0.71]; start yaw diff 1.3
+     T1: lifted True at 74 by left (max 24.3 cm), down at 172 z 0.76; to target 0.0 cm / 5.7 deg; to own start 18.3 cm
+     T2: lifted True at 74 by right (max 19.7 cm), down at 285 z 0.758; to target 0.4 cm / 0.6 deg; to own start 18.2 cm
+  seed 4300099: success 1; targets 293; grippers [1.0, 0.71]; start yaw diff 27.3
+     T1: lifted True at 74 by left (max 19.7 cm), down at 174 z 0.76; to target 0.2 cm / 1.7 deg; to own start 18.1 cm
+     T2: lifted True at 74 by right (max 19.8 cm), down at 287 z 0.758; to target 0.4 cm / 3.2 deg; to own start 17.8 cm
+  seed 4300100: success 1; targets 298; grippers [1.0, 0.68]; start yaw diff 78.2
+     T1: lifted True at 74 by left (max 19.2 cm), down at 180 z 0.76; to target 0.4 cm / 0.2 deg; to own start 18.4 cm
+     T2: lifted True at 74 by right (max 19.4 cm), down at 292 z 0.758; to target 0.2 cm / 10.8 deg; to own start 18.1 cm
+  seed 4300101: success 1; targets 299; grippers [1.0, 0.67]; start yaw diff 1.1
+     T1: lifted True at 75 by left (max 19.8 cm), down at 178 z 0.76; to target 0.8 cm / 0.5 deg; to own start 18.0 cm
+     T2: lifted True at 75 by right (max 19.4 cm), down at 293 z 0.758; to target 0.6 cm / 1.1 deg; to own start 17.9 cm
+  seed 4300102: success 1; targets 285; grippers [1.0, 0.7]; start yaw diff 46.4
+     T1: lifted True at 73 by left (max 19.7 cm), down at 174 z 0.76; to target 0.2 cm / 0.1 deg; to own start 18.1 cm
+     T2: lifted True at 73 by right (max 26.0 cm), down at 279 z 0.758; to target 0.4 cm / 8.6 deg; to own start 17.8 cm
+  seed 4300103: success 0; targets 600; grippers [0.99, 1.0]; start yaw diff 31.0
+     T1: lifted True at 74 by left (max 19.6 cm), down at 176 z 0.76; to target 0.3 cm / 15.6 deg; to own start 18.4 cm
+     T2: lifted True at 74 by right (max 20.1 cm), down at 286 z 0.758; to target 0.2 cm / 5.6 deg; to own start 18.2 cm
+  seed 4300104: success 1; targets 292; grippers [1.0, 0.71]; start yaw diff 67.4
+     T1: lifted True at 74 by left (max 19.8 cm), down at 175 z 0.76; to target 0.3 cm / 15.0 deg; to own start 18.3 cm
+     T2: lifted True at 74 by right (max 20.4 cm), down at 286 z 0.758; to target 0.8 cm / 10.3 deg; to own start 18.3 cm
+  seed 4300105: success 1; targets 291; grippers [1.0, 0.71]; start yaw diff 10.4
+     T1: lifted True at 73 by left (max 19.6 cm), down at 176 z 0.76; to target 0.1 cm / 5.5 deg; to own start 18.0 cm
+     T2: lifted True at 73 by right (max 22.6 cm), down at 285 z 0.758; to target 0.5 cm / 4.5 deg; to own start 18.0 cm
+  seed 4300106: success 1; targets 294; grippers [1.0, 0.72]; start yaw diff 43.1
+     T1: lifted True at 74 by left (max 20.4 cm), down at 175 z 0.76; to target 0.5 cm / 14.8 deg; to own start 18.1 cm
+     T2: lifted True at 74 by right (max 19.8 cm), down at 288 z 0.758; to target 0.3 cm / 0.5 deg; to own start 17.8 cm
+  seed 4300107: success 1; targets 293; grippers [1.0, 0.67]; start yaw diff 50.5
+     T1: lifted True at 74 by left (max 19.9 cm), down at 175 z 0.76; to target 0.2 cm / 4.9 deg; to own start 18.0 cm
+     T2: lifted True at 74 by right (max 22.1 cm), down at 287 z 0.758; to target 0.9 cm / 10.2 deg; to own start 18.0 cm
+   43  success   e.g. seeds ['4300054', '4300057', '4300058', '4300059']
+    7  POSE: both within 2.5 cm, an angle >= 15 deg off   e.g. seeds ['4300055', '4300083', '4300088', '4300089']
+
+SWAPT SPLIT: written outputs/fullft/SWAPT_SPLIT_swapT_joint3_s18_e30_from51.json
+
+== swaptdiag:swapT_joint3_s18_e30_from51: back-at-own-start failures 0, successes 5
+  SUCCESS 4300054: later T_block2 (right); at closest {"target": 277, "hand_to_other_start_cm": 1.0, "block_angle_to_required_deg": 4.8, "block_to_other_start_cm": 0.3, "block_above_own_start_cm": 4.4, "gripper": 0.41}; near the other start {"targets": 24, "min_angle_deg": 3.8}
+  SUCCESS 4300057: later T_block2 (right); at closest {"target": 271, "hand_to_other_start_cm": 0.7, "block_angle_to_required_deg": 6.3, "block_to_other_start_cm": 0.8, "block_above_own_start_cm": 7.8, "gripper": 0.41}; near the other start {"targets": 26, "min_angle_deg": 6.0}
+  SUCCESS 4300058: later T_block2 (right); at closest {"target": 279, "hand_to_other_start_cm": 0.9, "block_angle_to_required_deg": 4.8, "block_to_other_start_cm": 0.3, "block_above_own_start_cm": 6.2, "gripper": 0.41}; near the other start {"targets": 25, "min_angle_deg": 3.7}
+  SUCCESS 4300059: later T_block2 (right); at closest {"target": 284, "hand_to_other_start_cm": 1.0, "block_angle_to_required_deg": 7.3, "block_to_other_start_cm": 0.1, "block_above_own_start_cm": 3.6, "gripper": 0.42}; near the other start {"targets": 25, "min_angle_deg": 6.2}
+  SUCCESS 4300060: later T_block2 (right); at closest {"target": 266, "hand_to_other_start_cm": 1.5, "block_angle_to_required_deg": 9.2, "block_to_other_start_cm": 1.2, "block_above_own_start_cm": 7.6, "gripper": 0.41}; near the other start {"targets": 26, "min_angle_deg": 8.8}
+DIAG 12: written outputs/fullft/SWAPT_DIAG12_swapT_joint3_s18_e30_from51.json

@@ -1,0 +1,276 @@
+[x8kit] 2026-12-26 05:46:40 mode inv; code 86ee699 RMBench on the 8-GPU 5090 (D-1225-1 prep, user 13:31): rmb_x8.; disk 3.8T free
+[x8kit] 2026-12-26 05:46:40 sizes (du -sb, bytes)
+        50465381  /workspace/FastWAM-memory2/outputs/migration_5090_v1/simkit
+      1551980373  /workspace/FastWAM/resources/RMBench
+           42570  /workspace/FastWAM/resources/RMBench/data
+                  /workspace/FastWAM/resources/RMBench/data/demo_clean
+                  /workspace/FastWAM/resources/RMBench/data/download_cache
+                  /workspace/FastWAM/resources/RMBench/.git
+          214478  /restore-tmp/dense_joint_v1
+     33427853266  /workspace/FastWAM/outputs/s1_dense_joint_h100_v1
+        28493076  /workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_v1
+     12042063667  /workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10
+     12042063603  /workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10
+[x8kit] 2026-12-26 06:01:31 resources/RMBench, top level (bytes)
+110	/workspace/FastWAM/resources/RMBench/task_config
+4081	/workspace/FastWAM/resources/RMBench/env_cfg
+42570	/workspace/FastWAM/resources/RMBench/data
+74203	/workspace/FastWAM/resources/RMBench/description
+183315	/workspace/FastWAM/resources/RMBench/scripts
+9248353	/workspace/FastWAM/resources/RMBench/eval_result
+189562628	/workspace/FastWAM/resources/RMBench/envs
+1352865113	/workspace/FastWAM/resources/RMBench/assets
+[x8kit] 2026-12-26 06:01:32 resources/RMBench/data, top level (bytes)
+7947	/workspace/FastWAM/resources/RMBench/data/_download.py
+16620	/workspace/FastWAM/resources/RMBench/data/decode_image_bit.py
+18003	/workspace/FastWAM/resources/RMBench/data/__pycache__
+[x8kit] 2026-12-26 06:01:32 the dense joint run, top level
+total 468
+drwxr-xr-x  11 root root   4096 Nov 15 16:16 .
+drwxr-xr-x   7 root root   4096 Nov 16 11:03 ..
+-rw-r--r--   1 root root   4350 Nov 15 15:58 DIGEST_REPAIR.json
+-rw-r--r--   1 root root  23523 Nov 15 15:58 IDENTITY.json
+-rw-r--r--   1 root root   4318 Nov 15 15:58 NUMERICAL_REPAIR.json
+-rw-r--r--   1 root root    277 Nov 15 15:58 PACKAGE.json
+-rw-r--r--   1 root root    104 Nov 15 15:58 PARITY_TRACE_LATEST.json
+-rw-r--r--   1 root root    770 Nov 15 15:58 PLAN.json
+-rw-r--r--   1 root root    840 Nov 15 15:58 PREPARED.json
+-rw-r--r--   1 root root 225006 Nov 15 15:58 RECORDS.json
+-rw-r--r--   1 root root   4940 Nov 15 15:58 REPORT.json
+-rw-r--r--   1 root root 129930 Nov 15 15:58 WINDOWS.json
+drwxr-xr-x   2 root root   4096 Nov 15 15:58 audit
+drwxr-xr-x 102 root root   4096 Nov 15 16:08 cache
+-rw-r--r--   1 root root    289 Nov 15 16:08 episodes.csv
+drwxr-xr-x   3 root root   4096 Nov 15 16:15 evaluate-source
+drwxr-xr-x   2 root root   4096 Nov 15 16:15 launches
+drwxr-xr-x   2 root root   4096 Nov 15 16:15 plans
+drwxr-xr-x   3 root root   4096 Nov 15 16:15 qualify-A
+-rw-r--r--   1 root root    687 Nov 15 16:15 qualify-A.rank0.error.json
+drwxr-xr-x   3 root root   4096 Nov 15 16:15 qualify-B
+drwxr-xr-x   4 root root   4096 Nov 15 16:16 repairs
+drwxr-xr-x   4 root root   4096 Nov 15 16:54 train-A
+-rw-r--r--   1 root root    926 Nov 15 16:16 train-A-e1.rank0.error.json
+[x8kit] 2026-12-26 06:01:32 dense code
+total 212
+drwxr-xr-x 3 root root  4096 Nov 15 14:16 .
+drwxr-xr-x 3 root root  4096 Nov 15 14:16 ..
+-rw-r--r-- 1 root root  1305 Nov 15 14:16 LOCAL_VALIDATION.json
+-rw-r--r-- 1 root root 14264 Nov 15 14:16 RUNBOOK.txt
+drwxr-xr-x 2 root root  4096 Nov 16 11:46 __pycache__
+-rw-r--r-- 1 root root 16248 Nov 15 14:16 audit.py
+-rw-r--r-- 1 root root  1884 Nov 15 14:16 backend_contract.py
+-rw-r--r-- 1 root root  5680 Nov 15 14:16 check.py
+-rw-r--r-- 1 root root  7671 Nov 15 14:16 common.py
+-rw-r--r-- 1 root root 10303 Nov 15 14:16 data_path.py
+-rw-r--r-- 1 root root  2028 Nov 15 14:16 deploy.sh
+-rw-r--r-- 1 root root  1228 Nov 15 14:16 download.sh
+-rw-r--r-- 1 root root  7604 Nov 15 14:16 evaluation.py
+-rw-r--r-- 1 root root   201 Nov 15 14:16 launch.sh
+-rw-r--r-- 1 root root  6987 Nov 15 14:16 manage.py
+-rw-r--r-- 1 root root 14092 Nov 15 14:16 model_path.py
+-rw-r--r-- 1 root root  6410 Nov 15 14:16 parity_checks.py
+-rw-r--r-- 1 root root 11825 Nov 15 14:16 physical.py
+-rw-r--r-- 1 root root  1632 Nov 15 14:16 recipe.json
+-rw-r--r-- 1 root root  1359 Nov 15 14:16 run_step.sh
+-rw-r--r-- 1 root root  4121 Nov 15 14:16 runtime.py
+-rw-r--r-- 1 root root  5377 Nov 15 14:16 sim_adapter.py
+-rw-r--r-- 1 root root   835 Nov 15 14:16 sim_worker.py
+-rw-r--r-- 1 root root 20778 Nov 15 14:16 training.py
+-rw-r--r-- 1 root root  6436 Nov 15 14:16 transfer.py
+-rw-r--r-- 1 root root  5446 Nov 15 14:16 worker.py
+[x8kit] 2026-12-26 06:01:32 observe_and_pickup scene banks
+  /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_observe_and_pickup: 9 files, 349798 B
+  /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_offextra_observe_and_pickup: 1 files, 2605 B
+  /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_official_observe_and_pickup: 1 files, 32626 B
+  /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed42_n100_observe_and_pickup: 6 files, 277638 B
+[x8kit] 2026-12-26 06:01:32 text folder (MWAM_TEXT_SOURCE=cache)
+/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_v1
+/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_v1/RELAY_MANIFEST.json
+/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_v1/RECORDS.json
+/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_v1/cache
+/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_v1/cache/observe_and_pickup_episode_0000000
+/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_v1/cache/observe_and_pickup_episode_0000000/encodings.pt
+/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_v1/.text_only
+[x8kit] 2026-12-26 06:01:32 exports here
+/workspace/FastWAM-memory2/outputs/fullft/exports/obs_cf1600_e10:
+total 11759852
+drwxr-xr-x   2 root root        4096 Dec 25 00:33 .
+drwxr-xr-x 200 root root       12288 Dec 25 00:24 ..
+-rw-r--r--   1 root root 12042063523 Dec 25 00:33 export_e10.pt
+-rw-r--r--   1 root root          80 Dec 25 00:33 export_e10.pt.sha256
+/workspace/FastWAM-memory2/outputs/fullft/exports/obs_s1600_e10:
+total 11759852
+drwxr-xr-x   2 root root        4096 Nov 30 22:06 .
+drwxr-xr-x 200 root root       12288 Dec 25 00:24 ..
+-rw-r--r--   2 root root 12042063587 Nov 30 22:06 export_e10.pt
+-rw-r--r--   2 root root          80 Nov 30 22:06 export_e10.pt.sha256
+[x8kit] 2026-12-26 06:01:32 exports on the relay (hhyfred/memwam-fullft)
+  obs_s1600_e10: 
+  obs_cf1600_e10: export_e10.pt 12042063523 export_e10.pt.sha256 80 
+[x8kit] 2026-12-26 06:01:34 the dense run's IDENTITY config paths (resolved against /workspace/FastWAM)
+  base: /workspace/FastWAM/resources/base/robotwin_uncond_3cam_384.pt -> /workspace/FastWAM/resources/base/robotwin_uncond_3cam_384.pt (12041813092 B)
+  cache: /workspace/FastWAM/resources/cache_s1_dense_h100_v1 -> /workspace/FastWAM/resources/cache_s1_dense_h100_v1 (-1 B)
+  prepared: /workspace/FastWAM/resources/prepared_dense_h100_v1 -> /workspace/FastWAM/resources/prepared_dense_h100_v1 (511113 B)
+  raw: /workspace/FastWAM/resources/RMBench/data/demo_clean -> /workspace/FastWAM/resources/RMBench/data/demo_clean (-1 B)
+  run: /workspace/FastWAM/outputs/memory_s1_variable_t_h100_phase_seed17 -> /workspace/FastWAM/outputs/memory_s1_variable_t_h100_phase_seed17 (-1 B)
+  stats: /workspace/FastWAM/resources/base/robotwin_uncond_3cam_384_dataset_stats.json -> /workspace/FastWAM/resources/base/robotwin_uncond_3cam_384_dataset_stats.json (88715 B)
+  t5: /workspace/FastWAM/resources/encoders/models_t5_umt5-xxl-enc-bf16.pth -> /workspace/FastWAM/resources/encoders/models_t5_umt5-xxl-enc-bf16.pth (11361920418 B)
+  tokenizer: /workspace/FastWAM/resources/tokenizer/google/umt5-xxl -> /workspace/FastWAM/resources/tokenizer/google/umt5-xxl (21454081 B)
+  vae: /workspace/FastWAM/resources/encoders/Wan2.2_VAE.pth -> /workspace/FastWAM/resources/encoders/Wan2.2_VAE.pth (2818839170 B)
+  IDENTITY keys: ['code', 'config', 'encoder_software', 'frozen', 'git', 'legacy_identity', 'recipe', 'schema', 'simulator_sources', 'source_checkpoint', 'source_files']
+[x8kit] 2026-12-26 06:01:34 dense code: identity() and sig() (what a closed loop authenticates)
+62:def identity(out):
+63-    prepared = read(out / 'PREPARED.json'); verify(out, prepared['files'])
+64-    value = read(out / 'IDENTITY.json')
+65-    actual=code()
+66-    if value['code'] != actual:
+67-        repair_path=out/'DIGEST_REPAIR.json'
+68-        if not repair_path.is_file():raise ValueError('Delivery changed without a verified diagnostic repair')
+69-        repair=read(repair_path)
+70-        numerical_path=out/'NUMERICAL_REPAIR.json'
+71-        if not numerical_path.is_file():raise ValueError('Numerical repair receipt missing')
+72-        numerical=read(numerical_path)
+73-        prior=repair.get('after_code',{})
+74-        changed={n for n in set(prior)|set(actual) if prior.get(n)!=actual.get(n)}
+75-        if (repair.get('kind')!='scalar-parameter-digest-v1'
+76-                or repair.get('data_identity')!=sig(value)
+77-                or repair.get('before_code')!=value['code']
+78-                or numerical.get('kind')!='bf16-shape-parity-v1'
+79-                or numerical.get('data_identity')!=sig(value)
+80-                or numerical.get('parent_receipt_sha256')!=sha(repair_path)
+81-                or numerical.get('before_code')!=prior
+82-                or numerical.get('after_code')!=actual
+83-                or changed!={'common.py','training.py','parity_checks.py'}):
+84-            raise ValueError('Code differs from the explicitly recorded numerical repair chain')
+85-    if value['encoder_software']!=encoder_software():raise ValueError('Encoder/runtime packages changed since preparation')
+86-    verify(ROOT, value['source_files'])
+87-    return sig(value)
+88-
+89-def finish(out, stage, value, artifacts=()):
+90-    folder = out / stage; write(folder / 'result.json', value)
+91-    write(folder / 'COMPLETE.json', {'identity': identity(out), 'stage': stage, 'execution_code_signature': sig(code()),
+92-          'files': {n: sha(safe(folder, n)) for n in ('result.json', *artifacts)}})
+93-
+94-def result(out, stage, required=True):
+95-    p = out / stage / 'COMPLETE.json'
+96-    if not p.exists():
+97-        if required: raise ValueError(f'Missing successful stage: {stage}')
+98-        return None
+99-    r = read(p)
+100-    if r['stage'] != stage or r['identity'] != identity(out): raise ValueError('Stage identity changed: ' + stage)
+101-    if stage not in ('audit','cache') and r.get('execution_code_signature')!=sig(code()):
+102-        raise ValueError('Execution receipt does not match current implementation: '+stage)
+103-    verify(p.parent, r['files'])
+104-    for name in r['files']:
+105-        if name.endswith('/COMPLETE.json'):
+106-            child=safe(p.parent,name);verify(child.parent,read(child)['files'])
+107-    value=read(p.parent / 'result.json')
+35:def sig(value):
+36-    return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+37-
+38-def safe(root, name):
+39-    root = Path(root).resolve(); path = (root / name).resolve()
+40-    if not path.is_relative_to(root): raise ValueError(f'Path escapes root: {name}')
+41-    return path
+42-
+43-def verify(root, files):
+44-    for name, expected in files.items():
+45-        p = safe(root, name); actual = sha(p) if p.is_file() else 'MISSING'
+46-        if actual != expected: raise ValueError(f'{p}: expected={expected}; actual={actual}')
+47-
+[x8kit] 2026-12-26 06:01:34 simulator env here
+/opt/rmbench-env
+3.10.22 | packaged by conda-forge | (main, Oct  6 2026, 23:02:24) [GCC 14.4.0]
+[x8kit] 2026-12-26 06:01:34 online preflight (no GPU visible; parts that need one print an error)
+== preflight 2026-12-26 06:01:34  root=/workspace/FastWAM  memory2=/workspace/FastWAM-memory2
+-- 1. GPUs (index, uuid, name, used, total, util) and compute processes
+0, GPU-bd373228-f8cf-0e65-62fc-f554ce5270c1, NVIDIA A40, 25620 MiB, 46068 MiB, 0 %
+1, GPU-c3277a18-5132-4219-1d5d-e58790559a89, NVIDIA A40, 26048 MiB, 46068 MiB, 99 %
+2, GPU-eb24a0df-95a6-bd8a-9d38-4555753ea46d, NVIDIA A40, 25606 MiB, 46068 MiB, 1 %
+3, GPU-6fd68d6d-69bf-2fb1-f97c-407f2470548f, NVIDIA A40, 39878 MiB, 46068 MiB, 99 %
+4, GPU-61e3695f-a12d-1973-407a-08dddd7d85ea, NVIDIA A40, 21658 MiB, 46068 MiB, 96 %
+5, GPU-46d31eb8-86ac-5284-6b5c-43eda381a4e2, NVIDIA A40, 39860 MiB, 46068 MiB, 96 %
+6, GPU-4637964f-8db3-8f28-9709-ed04da10a8f1, NVIDIA A40, 39862 MiB, 46068 MiB, 0 %
+7, GPU-4c1d883f-4351-5c2b-e475-154574b7ea63, NVIDIA A40, 25626 MiB, 46068 MiB, 0 %
+  (none)
+-- 2. dense delivery (Codex) and its config
+  OK      /restore-tmp/dense_joint_v1/common.py
+  OK      /restore-tmp/dense_joint_v1/data_path.py
+  OK      /restore-tmp/dense_joint_v1/model_path.py
+  OK      /restore-tmp/dense_joint_v1/recipe.json
+  OK      /restore-tmp/dense_joint_v1/physical.py
+  OK      /restore-tmp/dense_joint_v1/sim_worker.py
+  OK      /restore-tmp/dense_joint_v1/sim_adapter.py
+  OK      /workspace/FastWAM/outputs/s1_dense_joint_h100_v1/IDENTITY.json
+  config.closed_loop: {"enabled": false, "simulator_python": "/opt/rmbench-fused-env/bin/python", "simulator_root": "resources/RMBench", "curobo_backend": "fused_graph_v1", "internal_seed": 17, "official_seed": 42, "internal_episodes": 10, "official_episodes": 100, "evidence_manifest": "resources/evidence_ranges.json"}
+  config.selection_runtime: null
+  config.hardware: {"extensions_directory": "outputs/recovery_h100_resume_v1/simulator/torch_extensions_sm90", "warmup_lock_directory": "outputs/s1_controlled_retraining_h100_v1/warmup_locks"}
+  config.recovery: {"old_run_id": "memory_s1_variable_t_seed17_v2", "ready_directory": "outputs/recovery_aws_h100/restored", "output": "outputs/recovery_aws_h100", "expected_world_size": 1, "image": "nvcr.io/nvidia/pytorch:25.11-py3", "cuda_arch": "9.0", "max_jobs": 4}
+  config.history: {"online_phase": "episode_seeded", "online_period": 8, "online_cycle": [], "archive_stride": 1, "online_mode": "fixed"}
+  config.seed: 17
+  paths.base         OK      /workspace/FastWAM/resources/base/robotwin_uncond_3cam_384.pt
+  paths.stats        OK      /workspace/FastWAM/resources/base/robotwin_uncond_3cam_384_dataset_stats.json
+  paths.vae          OK      /workspace/FastWAM/resources/encoders/Wan2.2_VAE.pth
+  paths.t5           OK      /workspace/FastWAM/resources/encoders/models_t5_umt5-xxl-enc-bf16.pth
+  paths.tokenizer    OK      /workspace/FastWAM/resources/tokenizer/google/umt5-xxl
+  paths.raw          MISSING /workspace/FastWAM/resources/RMBench/data/demo_clean
+  paths.prepared     OK      /workspace/FastWAM/resources/prepared_dense_h100_v1
+  paths.cache        MISSING /workspace/FastWAM/resources/cache_s1_dense_h100_v1
+  paths.run          MISSING /workspace/FastWAM/outputs/memory_s1_variable_t_h100_phase_seed17
+  frozen bundle: OK      /workspace/FastWAM/outputs/s1_controlled_retraining_h100_v1/frozen/FROZEN.json
+     put_back_block: seed=1800000 ordinal=0 instruction='There are four mats, one block, and a button on the table. One block is on one of the mats. First, put the block to the center, then press the button. Then, put the block back in its original position.'
+     swap_blocks: seed=1800000 ordinal=0 instruction='There are three traies on the table, and two blocks are placed in two different traies. You may move only one block at a time, and each tray can hold at most one block. Swap the positions of the two blocks. Finally press the button.'
+-- 3. simulator-side sources
+  OK      /workspace/FastWAM/scripts/memory_s1/sim_eval.py
+  OK      /workspace/FastWAM/scripts/memory_s1/deploy_policy.py
+  OK      /workspace/FastWAM/scripts/memory_s1/sim_feedback.py
+  OK      /workspace/FastWAM/scripts/memory_s1/sim_instrumentation.py
+  OK      /workspace/FastWAM/src/fastwam/memory_s1/eval_state.py
+  OK      /workspace/FastWAM/src/fastwam/memory_s1/selection_runtime.py
+  OK      /workspace/FastWAM/src/fastwam/memory_s1/simulator_backend.py
+  OK      /workspace/FastWAM/src/fastwam/memory_s1/fused_evaluation.py
+  OK      /workspace/FastWAM/resources/RMBench/scripts/eval_policy.py
+  OK      /workspace/FastWAM/resources/RMBench/envs/curobo
+  OK      /workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_worker.py
+  OK      /workspace/FastWAM-memory2/scripts/memory_v2/sim/sim_adapter.py
+-- 4. simulator Python environments (import probe, first visible GPU)
+  FOUND   /opt/rmbench-fused-env/bin/python
+          {"python": "3.10.22", "torch": "2.6.0+cu126", "cuda": "12.6", "cuda_available": false, "sapien": "3.0.0b1", "mplib": "0.2.1", "curobo": "0.7.8", "pytorch3d": "0.7.8", "numpy": "1.26.4", "curobo.curobolib.lbfgs_step_cu": "ok", "curobo.curobolib.kinematics_fused_cu": "ok", "curobo.curobolib.geom_cu": "ok", "pytorch3d._C": "ok"}
+  MISSING /opt/rmbench-a100-env/bin/python
+  FOUND   /opt/rmbench-env/bin/python
+          {"python": "3.10.22", "torch": "2.6.0+cu126", "cuda": "12.6", "cuda_available": false, "sapien": "3.0.0b1", "mplib": "0.2.1", "curobo": "0.7.8", "pytorch3d": "0.7.8", "numpy": "1.26.4", "curobo.curobolib.lbfgs_step_cu": "ok", "curobo.curobolib.kinematics_fused_cu": "ok", "curobo.curobolib.geom_cu": "ok", "pytorch3d._C": "ok"}
+-- 5. CuRobo torch-extension directories (fused_graph_v1 JIT kernels)
+  (none found under outputs/)
+-- 6. existing expert-feasible scene banks
+  (none)
+-- 7. memory_v2 checkpoints (update_001340)
+  /workspace/FastWAM-memory2/outputs/memory_v2/v2_A_b0/checkpoints/update_001340.pt  329 MiB
+  /workspace/FastWAM-memory2/outputs/memory_v2/v2_A_bfull/checkpoints/update_001340.pt  329 MiB
+  /workspace/FastWAM-memory2/outputs/memory_v2/v2_A_bfull_cf/checkpoints/update_001340.pt  329 MiB
+  /workspace/FastWAM-memory2/outputs/memory_v2/v2_A_bfull_s18/checkpoints/update_001340.pt  329 MiB
+  /workspace/FastWAM-memory2/outputs/memory_v2/v2_A_cf/checkpoints/update_001340.pt  329 MiB
+  /workspace/FastWAM-memory2/outputs/memory_v2/v2_A_cf_s18/checkpoints/update_001340.pt  329 MiB
+  /workspace/FastWAM-memory2/outputs/memory_v2/v2_A_memory_only/checkpoints/update_001340.pt  329 MiB
+  /workspace/FastWAM-memory2/outputs/memory_v2/v2_A_noabs/checkpoints/update_001340.pt  329 MiB
+-- 8. rendering / policy env
+  OK      /etc/vulkan/icd.d/nvidia_icd.json
+  MISSING /usr/share/vulkan/icd.d/nvidia_icd.json
+  VK_ICD_FILENAMES=None
+  policy torch: 2.6.0a0+df5bbc09d1.nv24.12
+  policy pynvml: ok
+  policy yaml: 6.0.2
+  policy numpy: 1.26.4
+  policy torchvision: 0.20.0a0
+  policy pytest: 8.1.1
+  disk free under /workspace/FastWAM-memory2: 3815 GiB
+  host RAM free: 430 GiB
+== preflight done 2026-12-26 06:02:37
+[x8kit] 2026-12-26 06:02:46 upload /workspace/FastWAM-memory2/outputs/migration_5090_v1/simkit -> rmb_x8_simkit_v1 (50465381 B)
+[cache] rmb_x8_simkit_v1: manifest of 1324 files, 0.02 GiB (3 s)
+[cache] rmb_x8_simkit_v1: room ok (16595 + 1325 <= 20000 files)
+It seems you are trying to upload a large folder at once. This might take some time and then fail if the folder is too large. For such cases, it is recommended to upload in smaller batches or to use `HfApi().upload_large_folder(...)`/`hf upload-large-folder` instead. For more details, check out https://huggingface.co/docs/huggingface_hub/main/en/guides/upload#upload-a-large-folder.
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+[cache] rmb_x8_simkit_v1: uploaded in 50 s (attempt 1)
+[cache] PUT DONE rmb_x8_simkit_v1 -> hhyfred/memwam-caches/rmb_x8_simkit_v1
+[x8kit] 2026-12-26 06:04:00 rmb_x8_simkit_v1 on the relay (manifest present)
+[x8kit] 2026-12-26 06:04:00 mode inv finished, exit code 0

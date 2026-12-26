@@ -1,0 +1,962 @@
+
+[queue5] 2026-12-02 01:13:46 $ bash -c C=/workspace/FastWAM-memory2/outputs/memory_v2/closed_loop; P=/opt/mwam/bin/python; S=/workspace/FastWAM-memory2/scripts/memory_v2/official_scenes.py; t=observe_and_pickup; B=$C/scenes_seed0_n100_$t; cd /workspace/FastWAM-memory2; for i in $(seq 1 60); do $P $S complete $B $t 100 && break; PYTHONPATH=src CUDA_VISIBLE_DEVICES=0 $P -m fastwam.memory_v2.online plan --seed 0 --episodes 100 --tasks $t --output $B && continue; $P $S skip-expert-error $B $t; rc=$?; [ $rc -eq 1 ] && exit 1; done; $P $S complete $B $t 100
+observe_and_pickup: /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_observe_and_pickup/observe_and_pickup.json NOT complete (0 scenes, next seed None)
+[closed-loop] WARNING dense config was recorded for sm9.0; this GPU is sm8.6: TORCH_EXTENSIONS_DIR -> /workspace/FastWAM/outputs/fused_environment_memory_v2_sm86/torch_extensions (give --extensions-dir to reuse built kernels)
+[plan] 2026-12-01 17:13:48 observe_and_pickup: 100 expert-feasible scenes, seed 0 -> /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_observe_and_pickup/observe_and_pickup.json
+[backend] pid=1261587 fused_graph_v1; native guards retained; launch_blocking unset
+[simulator_import] running 
+============= Config =============
+
+[95mMessy Table:[0m False
+[95mRandom Background:[0m False
+[95mRandom Light:[0m False
+[95mRandom Table Height:[0m 0
+[95mRandom Head Camera Distance:[0m 0
+[94mHead Camera Config:[0m LargeView, True
+[94mWrist Camera Config:[0m LargeView, True
+[94mEmbodiment Config:[0m aloha-agilex
+
+==================================
+[scene_setup] running task=observe_and_pickup seed=100000
+[backend] pid=1261817 fused_graph_v1; native guards retained; launch_blocking unset
+[backend] pid=1261816 fused_graph_v1; native guards retained; launch_blocking unset
+Warp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.
+Warp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.
+[planner_warmup] waiting batch=1
+[planner_warmup] running batch=1 wait_seconds=7.459000335074961e-05
+[planner_warmup] waiting batch=1
+[planner_warmup] complete batch=1 seconds=7.22536115499679
+[planner_warmup] running batch=1 wait_seconds=7.120141563005745
+[fused verified] pid=1261817 optimizers=5 captures=10 replays=284
+[planner_warmup] waiting batch=10
+[planner_warmup] complete batch=1 seconds=9.577842683007475
+[planner_warmup] running batch=10 wait_seconds=9.273342827014858
+[fused verified] pid=1261816 optimizers=5 captures=10 replays=284
+[planner_warmup] waiting batch=10
+[planner_warmup] complete batch=10 seconds=3.7977495140221436
+[planner_warmup] running batch=10 wait_seconds=3.3893136349797715
+[fused verified] pid=1261817 optimizers=10 captures=20 replays=599
+[planner_warmup] complete batch=10 seconds=4.096027263003634
+[fused verified] pid=1261816 optimizers=10 captures=20 replays=599
+[expert_filter] running task=observe_and_pickup seed=100000
+[freeze_instruction] running task=observe_and_pickup seed=100000
+[candidate] complete task=observe_and_pickup seed=100000 accepted=True seconds=38.84266929799924
+[scene-plan] observe_and_pickup accepted=1/100 candidate=100000 feasible=True seconds=38.9
+[scene_setup] running task=observe_and_pickup seed=100001
+[expert_filter] running task=observe_and_pickup seed=100001
+[freeze_instruction] running task=observe_and_pickup seed=100001
+[candidate] complete task=observe_and_pickup seed=100001 accepted=True seconds=2.077570651017595
+[scene-plan] observe_and_pickup accepted=2/100 candidate=100001 feasible=True seconds=2.2
+[scene_setup] running task=observe_and_pickup seed=100002
+[expert_filter] running task=observe_and_pickup seed=100002
+[freeze_instruction] running task=observe_and_pickup seed=100002
+[candidate] complete task=observe_and_pickup seed=100002 accepted=True seconds=1.9187603700265754
+[scene-plan] observe_and_pickup accepted=3/100 candidate=100002 feasible=True seconds=2.0
+[scene_setup] running task=observe_and_pickup seed=100003
+[expert_filter] running task=observe_and_pickup seed=100003
+[freeze_instruction] running task=observe_and_pickup seed=100003
+[candidate] complete task=observe_and_pickup seed=100003 accepted=True seconds=1.543040194985224
+[scene-plan] observe_and_pickup accepted=4/100 candidate=100003 feasible=True seconds=1.6
+[scene_setup] running task=observe_and_pickup seed=100004
+[expert_filter] running task=observe_and_pickup seed=100004
+[freeze_instruction] running task=observe_and_pickup seed=100004
+[candidate] complete task=observe_and_pickup seed=100004 accepted=True seconds=1.6605940079898573
+[scene-plan] observe_and_pickup accepted=5/100 candidate=100004 feasible=True seconds=1.7
+[scene_setup] running task=observe_and_pickup seed=100005
+[expert_filter] running task=observe_and_pickup seed=100005
+[freeze_instruction] running task=observe_and_pickup seed=100005
+[candidate] complete task=observe_and_pickup seed=100005 accepted=True seconds=1.8900915840058587
+[scene-plan] observe_and_pickup accepted=6/100 candidate=100005 feasible=True seconds=1.9
+[scene_setup] running task=observe_and_pickup seed=100006
+[expert_filter] running task=observe_and_pickup seed=100006
+[freeze_instruction] running task=observe_and_pickup seed=100006
+[candidate] complete task=observe_and_pickup seed=100006 accepted=True seconds=3.810665880009765
+[scene-plan] observe_and_pickup accepted=7/100 candidate=100006 feasible=True seconds=3.9
+[scene_setup] running task=observe_and_pickup seed=100007
+[expert_filter] running task=observe_and_pickup seed=100007
+[freeze_instruction] running task=observe_and_pickup seed=100007
+[candidate] complete task=observe_and_pickup seed=100007 accepted=True seconds=1.9052398720232304
+[scene-plan] observe_and_pickup accepted=8/100 candidate=100007 feasible=True seconds=1.9
+[scene_setup] running task=observe_and_pickup seed=100008
+[expert_filter] running task=observe_and_pickup seed=100008
+[freeze_instruction] running task=observe_and_pickup seed=100008
+[candidate] complete task=observe_and_pickup seed=100008 accepted=True seconds=1.614814602973638
+[scene-plan] observe_and_pickup accepted=9/100 candidate=100008 feasible=True seconds=1.6
+[scene_setup] running task=observe_and_pickup seed=100009
+[expert_filter] running task=observe_and_pickup seed=100009
+[freeze_instruction] running task=observe_and_pickup seed=100009
+[candidate] complete task=observe_and_pickup seed=100009 accepted=True seconds=1.5850045810220763
+[scene-plan] observe_and_pickup accepted=10/100 candidate=100009 feasible=True seconds=1.6
+[scene_setup] running task=observe_and_pickup seed=100010
+[expert_filter] running task=observe_and_pickup seed=100010
+[freeze_instruction] running task=observe_and_pickup seed=100010
+[candidate] complete task=observe_and_pickup seed=100010 accepted=True seconds=3.880412372003775
+[scene-plan] observe_and_pickup accepted=11/100 candidate=100010 feasible=True seconds=3.9
+[scene_setup] running task=observe_and_pickup seed=100011
+[expert_filter] running task=observe_and_pickup seed=100011
+[freeze_instruction] running task=observe_and_pickup seed=100011
+[candidate] complete task=observe_and_pickup seed=100011 accepted=True seconds=1.9260982999985572
+[scene-plan] observe_and_pickup accepted=12/100 candidate=100011 feasible=True seconds=2.0
+[scene_setup] running task=observe_and_pickup seed=100012
+[expert_filter] running task=observe_and_pickup seed=100012
+[freeze_instruction] running task=observe_and_pickup seed=100012
+[candidate] complete task=observe_and_pickup seed=100012 accepted=True seconds=1.713248398998985
+[scene-plan] observe_and_pickup accepted=13/100 candidate=100012 feasible=True seconds=1.7
+[scene_setup] running task=observe_and_pickup seed=100013
+Traceback (most recent call last):
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 113, in freeze
+    environment.setup_demo(now_ep_num=ordinal, seed=seed, is_test=True, **config)
+  File "/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py", line 10, in setup_demo
+    super()._init_task_env_(**kwags)
+  File "/workspace/FastWAM/resources/RMBench/envs/_base_task.py", line 144, in _init_task_env_
+    raise UnStableError(
+envs.utils.create_actor.UnStableError: Objects is unstable in seed(100013), unstable objects: 013_playingcards
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 328, in <module>
+    main()
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 322, in main
+    plan_scenes(args, official)
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 156, in plan_scenes
+    official.main({"task_name": args.task, "task_config": "demo_clean", "ckpt_setting": "memory_s1_scene_plan",
+  File "/workspace/FastWAM/resources/RMBench/scripts/eval_policy.py", line 172, in main
+    st_seed, suc_num, task_total_reward = eval_policy(task_name,
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 127, in freeze
+    raise RuntimeError("Scene infrastructure failed; the candidate seed was not skipped. " + error)
+RuntimeError: Scene infrastructure failed; the candidate seed was not skipped. Traceback (most recent call last):
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 113, in freeze
+    environment.setup_demo(now_ep_num=ordinal, seed=seed, is_test=True, **config)
+  File "/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py", line 10, in setup_demo
+    super()._init_task_env_(**kwags)
+  File "/workspace/FastWAM/resources/RMBench/envs/_base_task.py", line 144, in _init_task_env_
+    raise UnStableError(
+envs.utils.create_actor.UnStableError: Objects is unstable in seed(100013), unstable objects: 013_playingcards
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/FastWAM-memory2/src/fastwam/memory_v2/online.py", line 1378, in <module>
+    main()
+  File "/workspace/FastWAM-memory2/src/fastwam/memory_v2/online.py", line 1374, in main
+    {"preflight": cmd_preflight, "parity": cmd_parity, "plan": cmd_plan, "run": cmd_run, "summary": cmd_summary, "gen": cmd_gen}[args.command](args)
+  File "/workspace/FastWAM-memory2/src/fastwam/memory_v2/online.py", line 903, in cmd_plan
+    subprocess.run(cmd, cwd=Path(spec.root) / sim_cfg["closed_loop"]["simulator_root"], env=env, check=True)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/opt/rmbench-fused-env/bin/python', '-B', '-u', '/workspace/FastWAM/scripts/memory_s1/sim_eval.py', '--operation', 'plan', '--task', 'observe_and_pickup', '--episodes', '100', '--seed', '0', '--output', '/workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_observe_and_pickup/observe_and_pickup.json', '--contract', '/workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_observe_and_pickup/observe_and_pickup.contract.json', '--gpu-uuid', 'GPU-bd373228-f8cf-0e65-62fc-f554ce5270c1', '--stop-root', '/workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_observe_and_pickup']' returned non-zero exit status 1.
+observe_and_pickup: seed 100013 rejected (expert exception: envs.utils.create_actor.UnStableError: Objects is unstable in seed(100013), unstable objects: 013_playingcards); next_seed -> 100014
+observe_and_pickup: /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_observe_and_pickup/observe_and_pickup.json NOT complete (13 scenes, next seed 100014)
+[closed-loop] WARNING dense config was recorded for sm9.0; this GPU is sm8.6: TORCH_EXTENSIONS_DIR -> /workspace/FastWAM/outputs/fused_environment_memory_v2_sm86/torch_extensions (give --extensions-dir to reuse built kernels)
+[plan] 2026-12-01 17:15:07 observe_and_pickup: 100 expert-feasible scenes, seed 0 -> /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_observe_and_pickup/observe_and_pickup.json
+[backend] pid=1262412 fused_graph_v1; native guards retained; launch_blocking unset
+[simulator_import] running 
+============= Config =============
+
+[95mMessy Table:[0m False
+[95mRandom Background:[0m False
+[95mRandom Light:[0m False
+[95mRandom Table Height:[0m 0
+[95mRandom Head Camera Distance:[0m 0
+[94mHead Camera Config:[0m LargeView, True
+[94mWrist Camera Config:[0m LargeView, True
+[94mEmbodiment Config:[0m aloha-agilex
+
+==================================
+[scene_setup] running task=observe_and_pickup seed=100014
+[backend] pid=1262530 fused_graph_v1; native guards retained; launch_blocking unset
+[backend] pid=1262531 fused_graph_v1; native guards retained; launch_blocking unset
+Warp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.
+[planner_warmup] waiting batch=1
+[planner_warmup] running batch=1 wait_seconds=6.883899914100766e-05
+Warp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.
+[planner_warmup] waiting batch=1
+[planner_warmup] complete batch=1 seconds=5.077732676989399
+[planner_warmup] running batch=1 wait_seconds=3.8632127110031433
+[fused verified] pid=1262530 optimizers=5 captures=10 replays=284
+[planner_warmup] waiting batch=10
+[planner_warmup] complete batch=1 seconds=5.0100988280028105
+[planner_warmup] running batch=10 wait_seconds=4.665516302018659
+[fused verified] pid=1262531 optimizers=5 captures=10 replays=284
+[planner_warmup] waiting batch=10
+[planner_warmup] complete batch=10 seconds=3.8849021650094073
+[planner_warmup] running batch=10 wait_seconds=3.515098951989785
+[fused verified] pid=1262530 optimizers=10 captures=20 replays=599
+[planner_warmup] complete batch=10 seconds=3.9997909429948777
+[fused verified] pid=1262531 optimizers=10 captures=20 replays=599
+[expert_filter] running task=observe_and_pickup seed=100014
+[freeze_instruction] running task=observe_and_pickup seed=100014
+[candidate] complete task=observe_and_pickup seed=100014 accepted=True seconds=36.47153029299807
+[scene-plan] observe_and_pickup accepted=14/100 candidate=100014 feasible=True seconds=36.5
+[scene_setup] running task=observe_and_pickup seed=100015
+[expert_filter] running task=observe_and_pickup seed=100015
+[freeze_instruction] running task=observe_and_pickup seed=100015
+[candidate] complete task=observe_and_pickup seed=100015 accepted=True seconds=1.7253892899898347
+[scene-plan] observe_and_pickup accepted=15/100 candidate=100015 feasible=True seconds=1.8
+[scene_setup] running task=observe_and_pickup seed=100016
+[expert_filter] running task=observe_and_pickup seed=100016
+[freeze_instruction] running task=observe_and_pickup seed=100016
+[candidate] complete task=observe_and_pickup seed=100016 accepted=True seconds=1.5826603150053415
+[scene-plan] observe_and_pickup accepted=16/100 candidate=100016 feasible=True seconds=1.6
+[scene_setup] running task=observe_and_pickup seed=100017
+[expert_filter] running task=observe_and_pickup seed=100017
+[freeze_instruction] running task=observe_and_pickup seed=100017
+[candidate] complete task=observe_and_pickup seed=100017 accepted=True seconds=1.9006728590175044
+[scene-plan] observe_and_pickup accepted=17/100 candidate=100017 feasible=True seconds=2.1
+[scene_setup] running task=observe_and_pickup seed=100018
+[expert_filter] running task=observe_and_pickup seed=100018
+Traceback (most recent call last):
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 115, in freeze
+    info = environment.play_once()
+  File "/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py", line 164, in play_once
+    self.move(self.grasp_actor(self.object[self.target_object_idx], arm_tag=arm_tag, pre_grasp_dis=0.1, grasp_dis=0.02), language_annotation=f'Pick up the target object.')
+  File "/workspace/FastWAM/resources/RMBench/envs/_base_task.py", line 1258, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/workspace/FastWAM/resources/RMBench/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 328, in <module>
+    main()
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 322, in main
+    plan_scenes(args, official)
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 156, in plan_scenes
+    official.main({"task_name": args.task, "task_config": "demo_clean", "ckpt_setting": "memory_s1_scene_plan",
+  File "/workspace/FastWAM/resources/RMBench/scripts/eval_policy.py", line 172, in main
+    st_seed, suc_num, task_total_reward = eval_policy(task_name,
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 127, in freeze
+    raise RuntimeError("Scene infrastructure failed; the candidate seed was not skipped. " + error)
+RuntimeError: Scene infrastructure failed; the candidate seed was not skipped. Traceback (most recent call last):
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 115, in freeze
+    info = environment.play_once()
+  File "/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py", line 164, in play_once
+    self.move(self.grasp_actor(self.object[self.target_object_idx], arm_tag=arm_tag, pre_grasp_dis=0.1, grasp_dis=0.02), language_annotation=f'Pick up the target object.')
+  File "/workspace/FastWAM/resources/RMBench/envs/_base_task.py", line 1258, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/workspace/FastWAM/resources/RMBench/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/FastWAM-memory2/src/fastwam/memory_v2/online.py", line 1378, in <module>
+    main()
+  File "/workspace/FastWAM-memory2/src/fastwam/memory_v2/online.py", line 1374, in main
+    {"preflight": cmd_preflight, "parity": cmd_parity, "plan": cmd_plan, "run": cmd_run, "summary": cmd_summary, "gen": cmd_gen}[args.command](args)
+  File "/workspace/FastWAM-memory2/src/fastwam/memory_v2/online.py", line 903, in cmd_plan
+    subprocess.run(cmd, cwd=Path(spec.root) / sim_cfg["closed_loop"]["simulator_root"], env=env, check=True)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/opt/rmbench-fused-env/bin/python', '-B', '-u', '/workspace/FastWAM/scripts/memory_s1/sim_eval.py', '--operation', 'plan', '--task', 'observe_and_pickup', '--episodes', '100', '--seed', '0', '--output', '/workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_observe_and_pickup/observe_and_pickup.json', '--contract', '/workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_observe_and_pickup/observe_and_pickup.contract.json', '--gpu-uuid', 'GPU-bd373228-f8cf-0e65-62fc-f554ce5270c1', '--stop-root', '/workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_observe_and_pickup']' returned non-zero exit status 1.
+observe_and_pickup: seed 100018 rejected (expert exception: AssertionError: target_pose cannot be None for move action.); next_seed -> 100019
+observe_and_pickup: /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_observe_and_pickup/observe_and_pickup.json NOT complete (17 scenes, next seed 100019)
+[closed-loop] WARNING dense config was recorded for sm9.0; this GPU is sm8.6: TORCH_EXTENSIONS_DIR -> /workspace/FastWAM/outputs/fused_environment_memory_v2_sm86/torch_extensions (give --extensions-dir to reuse built kernels)
+[plan] 2026-12-01 17:16:04 observe_and_pickup: 100 expert-feasible scenes, seed 0 -> /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_observe_and_pickup/observe_and_pickup.json
+[backend] pid=1262964 fused_graph_v1; native guards retained; launch_blocking unset
+[simulator_import] running 
+============= Config =============
+
+[95mMessy Table:[0m False
+[95mRandom Background:[0m False
+[95mRandom Light:[0m False
+[95mRandom Table Height:[0m 0
+[95mRandom Head Camera Distance:[0m 0
+[94mHead Camera Config:[0m LargeView, True
+[94mWrist Camera Config:[0m LargeView, True
+[94mEmbodiment Config:[0m aloha-agilex
+
+==================================
+[scene_setup] running task=observe_and_pickup seed=100019
+[backend] pid=1263035 fused_graph_v1; native guards retained; launch_blocking unset
+[backend] pid=1263036 fused_graph_v1; native guards retained; launch_blocking unset
+Warp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.
+[planner_warmup] waiting batch=1
+[planner_warmup] running batch=1 wait_seconds=9.830499766394496e-05
+Warp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.
+[planner_warmup] waiting batch=1
+[planner_warmup] complete batch=1 seconds=5.078441716992529
+[planner_warmup] running batch=1 wait_seconds=3.820247761992505
+[fused verified] pid=1263035 optimizers=5 captures=10 replays=284
+[planner_warmup] waiting batch=10
+[planner_warmup] complete batch=1 seconds=7.118290129990783
+[planner_warmup] running batch=10 wait_seconds=6.756916062993696
+[fused verified] pid=1263036 optimizers=5 captures=10 replays=284
+[planner_warmup] waiting batch=10
+[planner_warmup] complete batch=10 seconds=4.0626826910011005
+[planner_warmup] running batch=10 wait_seconds=3.678896863013506
+[fused verified] pid=1263035 optimizers=10 captures=20 replays=599
+[planner_warmup] complete batch=10 seconds=8.941321482998319
+[fused verified] pid=1263036 optimizers=10 captures=20 replays=599
+[expert_filter] running task=observe_and_pickup seed=100019
+[freeze_instruction] running task=observe_and_pickup seed=100019
+[candidate] complete task=observe_and_pickup seed=100019 accepted=True seconds=38.411419209005544
+[scene-plan] observe_and_pickup accepted=18/100 candidate=100019 feasible=True seconds=38.4
+[scene_setup] running task=observe_and_pickup seed=100020
+[expert_filter] running task=observe_and_pickup seed=100020
+[freeze_instruction] running task=observe_and_pickup seed=100020
+[candidate] complete task=observe_and_pickup seed=100020 accepted=True seconds=1.851558020018274
+[scene-plan] observe_and_pickup accepted=19/100 candidate=100020 feasible=True seconds=1.9
+[scene_setup] running task=observe_and_pickup seed=100021
+[expert_filter] running task=observe_and_pickup seed=100021
+[freeze_instruction] running task=observe_and_pickup seed=100021
+[candidate] complete task=observe_and_pickup seed=100021 accepted=True seconds=2.6833887769898865
+[scene-plan] observe_and_pickup accepted=20/100 candidate=100021 feasible=True seconds=2.7
+[scene_setup] running task=observe_and_pickup seed=100022
+[expert_filter] running task=observe_and_pickup seed=100022
+[freeze_instruction] running task=observe_and_pickup seed=100022
+[candidate] complete task=observe_and_pickup seed=100022 accepted=True seconds=3.189077248011017
+[scene-plan] observe_and_pickup accepted=21/100 candidate=100022 feasible=True seconds=3.2
+[scene_setup] running task=observe_and_pickup seed=100023
+[expert_filter] running task=observe_and_pickup seed=100023
+[freeze_instruction] running task=observe_and_pickup seed=100023
+[candidate] complete task=observe_and_pickup seed=100023 accepted=True seconds=5.229797889012843
+[scene-plan] observe_and_pickup accepted=22/100 candidate=100023 feasible=True seconds=5.3
+[scene_setup] running task=observe_and_pickup seed=100024
+[expert_filter] running task=observe_and_pickup seed=100024
+[freeze_instruction] running task=observe_and_pickup seed=100024
+[candidate] complete task=observe_and_pickup seed=100024 accepted=True seconds=3.635307352000382
+[scene-plan] observe_and_pickup accepted=23/100 candidate=100024 feasible=True seconds=3.7
+[scene_setup] running task=observe_and_pickup seed=100025
+[expert_filter] running task=observe_and_pickup seed=100025
+[freeze_instruction] running task=observe_and_pickup seed=100025
+[candidate] complete task=observe_and_pickup seed=100025 accepted=True seconds=3.2579479979758617
+[scene-plan] observe_and_pickup accepted=24/100 candidate=100025 feasible=True seconds=3.4
+[scene_setup] running task=observe_and_pickup seed=100026
+[expert_filter] running task=observe_and_pickup seed=100026
+[freeze_instruction] running task=observe_and_pickup seed=100026
+[candidate] complete task=observe_and_pickup seed=100026 accepted=True seconds=3.80983208399266
+[scene-plan] observe_and_pickup accepted=25/100 candidate=100026 feasible=True seconds=3.8
+[scene_setup] running task=observe_and_pickup seed=100027
+[expert_filter] running task=observe_and_pickup seed=100027
+[freeze_instruction] running task=observe_and_pickup seed=100027
+[candidate] complete task=observe_and_pickup seed=100027 accepted=True seconds=1.7898535249987617
+[scene-plan] observe_and_pickup accepted=26/100 candidate=100027 feasible=True seconds=1.8
+[scene_setup] running task=observe_and_pickup seed=100028
+[expert_filter] running task=observe_and_pickup seed=100028
+[freeze_instruction] running task=observe_and_pickup seed=100028
+[candidate] complete task=observe_and_pickup seed=100028 accepted=True seconds=4.000154581997776
+[scene-plan] observe_and_pickup accepted=27/100 candidate=100028 feasible=True seconds=4.0
+[scene_setup] running task=observe_and_pickup seed=100029
+[expert_filter] running task=observe_and_pickup seed=100029
+[freeze_instruction] running task=observe_and_pickup seed=100029
+[candidate] complete task=observe_and_pickup seed=100029 accepted=True seconds=1.5574192340136506
+[scene-plan] observe_and_pickup accepted=28/100 candidate=100029 feasible=True seconds=1.6
+[scene_setup] running task=observe_and_pickup seed=100030
+[expert_filter] running task=observe_and_pickup seed=100030
+[freeze_instruction] running task=observe_and_pickup seed=100030
+[candidate] complete task=observe_and_pickup seed=100030 accepted=True seconds=1.8461903760035057
+[scene-plan] observe_and_pickup accepted=29/100 candidate=100030 feasible=True seconds=1.9
+[scene_setup] running task=observe_and_pickup seed=100031
+[expert_filter] running task=observe_and_pickup seed=100031
+[freeze_instruction] running task=observe_and_pickup seed=100031
+[candidate] complete task=observe_and_pickup seed=100031 accepted=True seconds=1.5281049039913341
+[scene-plan] observe_and_pickup accepted=30/100 candidate=100031 feasible=True seconds=1.6
+[scene_setup] running task=observe_and_pickup seed=100032
+[expert_filter] running task=observe_and_pickup seed=100032
+[freeze_instruction] running task=observe_and_pickup seed=100032
+[candidate] complete task=observe_and_pickup seed=100032 accepted=True seconds=1.9642471040133387
+[scene-plan] observe_and_pickup accepted=31/100 candidate=100032 feasible=True seconds=2.0
+[scene_setup] running task=observe_and_pickup seed=100033
+[expert_filter] running task=observe_and_pickup seed=100033
+[freeze_instruction] running task=observe_and_pickup seed=100033
+[candidate] complete task=observe_and_pickup seed=100033 accepted=True seconds=1.7117087630031165
+[scene-plan] observe_and_pickup accepted=32/100 candidate=100033 feasible=True seconds=1.7
+[scene_setup] running task=observe_and_pickup seed=100034
+[expert_filter] running task=observe_and_pickup seed=100034
+[freeze_instruction] running task=observe_and_pickup seed=100034
+[candidate] complete task=observe_and_pickup seed=100034 accepted=True seconds=1.8586964609858114
+[scene-plan] observe_and_pickup accepted=33/100 candidate=100034 feasible=True seconds=1.9
+[scene_setup] running task=observe_and_pickup seed=100035
+[expert_filter] running task=observe_and_pickup seed=100035
+[freeze_instruction] running task=observe_and_pickup seed=100035
+[candidate] complete task=observe_and_pickup seed=100035 accepted=True seconds=1.7566410919826012
+[scene-plan] observe_and_pickup accepted=34/100 candidate=100035 feasible=True seconds=1.8
+[scene_setup] running task=observe_and_pickup seed=100036
+[expert_filter] running task=observe_and_pickup seed=100036
+[freeze_instruction] running task=observe_and_pickup seed=100036
+[candidate] complete task=observe_and_pickup seed=100036 accepted=True seconds=3.5327611320244614
+[scene-plan] observe_and_pickup accepted=35/100 candidate=100036 feasible=True seconds=3.6
+[scene_setup] running task=observe_and_pickup seed=100037
+[expert_filter] running task=observe_and_pickup seed=100037
+[freeze_instruction] running task=observe_and_pickup seed=100037
+[candidate] complete task=observe_and_pickup seed=100037 accepted=True seconds=3.093009403994074
+[scene-plan] observe_and_pickup accepted=36/100 candidate=100037 feasible=True seconds=3.1
+[scene_setup] running task=observe_and_pickup seed=100038
+[expert_filter] running task=observe_and_pickup seed=100038
+[freeze_instruction] running task=observe_and_pickup seed=100038
+[candidate] complete task=observe_and_pickup seed=100038 accepted=True seconds=1.7036744990036823
+[scene-plan] observe_and_pickup accepted=37/100 candidate=100038 feasible=True seconds=1.7
+[scene_setup] running task=observe_and_pickup seed=100039
+[expert_filter] running task=observe_and_pickup seed=100039
+[freeze_instruction] running task=observe_and_pickup seed=100039
+[candidate] complete task=observe_and_pickup seed=100039 accepted=True seconds=5.918241092003882
+[scene-plan] observe_and_pickup accepted=38/100 candidate=100039 feasible=True seconds=6.0
+[scene_setup] running task=observe_and_pickup seed=100040
+[expert_filter] running task=observe_and_pickup seed=100040
+[freeze_instruction] running task=observe_and_pickup seed=100040
+[candidate] complete task=observe_and_pickup seed=100040 accepted=True seconds=5.273088084999472
+[scene-plan] observe_and_pickup accepted=39/100 candidate=100040 feasible=True seconds=5.3
+[scene_setup] running task=observe_and_pickup seed=100041
+[expert_filter] running task=observe_and_pickup seed=100041
+[freeze_instruction] running task=observe_and_pickup seed=100041
+[candidate] complete task=observe_and_pickup seed=100041 accepted=True seconds=1.9107691559765954
+[scene-plan] observe_and_pickup accepted=40/100 candidate=100041 feasible=True seconds=1.9
+[scene_setup] running task=observe_and_pickup seed=100042
+[expert_filter] running task=observe_and_pickup seed=100042
+[freeze_instruction] running task=observe_and_pickup seed=100042
+[candidate] complete task=observe_and_pickup seed=100042 accepted=True seconds=3.9003271739929914
+[scene-plan] observe_and_pickup accepted=41/100 candidate=100042 feasible=True seconds=3.9
+[scene_setup] running task=observe_and_pickup seed=100043
+[expert_filter] running task=observe_and_pickup seed=100043
+[freeze_instruction] running task=observe_and_pickup seed=100043
+[candidate] complete task=observe_and_pickup seed=100043 accepted=True seconds=2.0795972099876963
+[scene-plan] observe_and_pickup accepted=42/100 candidate=100043 feasible=True seconds=2.1
+[scene_setup] running task=observe_and_pickup seed=100044
+[expert_filter] running task=observe_and_pickup seed=100044
+[freeze_instruction] running task=observe_and_pickup seed=100044
+[candidate] complete task=observe_and_pickup seed=100044 accepted=True seconds=2.005055510002421
+[scene-plan] observe_and_pickup accepted=43/100 candidate=100044 feasible=True seconds=2.0
+[scene_setup] running task=observe_and_pickup seed=100045
+[expert_filter] running task=observe_and_pickup seed=100045
+[freeze_instruction] running task=observe_and_pickup seed=100045
+[candidate] complete task=observe_and_pickup seed=100045 accepted=True seconds=1.7124970939767081
+[scene-plan] observe_and_pickup accepted=44/100 candidate=100045 feasible=True seconds=1.8
+[scene_setup] running task=observe_and_pickup seed=100046
+[expert_filter] running task=observe_and_pickup seed=100046
+[freeze_instruction] running task=observe_and_pickup seed=100046
+[candidate] complete task=observe_and_pickup seed=100046 accepted=True seconds=2.943081675010035
+[scene-plan] observe_and_pickup accepted=45/100 candidate=100046 feasible=True seconds=3.0
+[scene_setup] running task=observe_and_pickup seed=100047
+[expert_filter] running task=observe_and_pickup seed=100047
+[freeze_instruction] running task=observe_and_pickup seed=100047
+[candidate] complete task=observe_and_pickup seed=100047 accepted=True seconds=1.6638934530201368
+[scene-plan] observe_and_pickup accepted=46/100 candidate=100047 feasible=True seconds=1.7
+[scene_setup] running task=observe_and_pickup seed=100048
+[expert_filter] running task=observe_and_pickup seed=100048
+[freeze_instruction] running task=observe_and_pickup seed=100048
+[candidate] complete task=observe_and_pickup seed=100048 accepted=True seconds=2.09801945000072
+[scene-plan] observe_and_pickup accepted=47/100 candidate=100048 feasible=True seconds=2.1
+[scene_setup] running task=observe_and_pickup seed=100049
+[expert_filter] running task=observe_and_pickup seed=100049
+[freeze_instruction] running task=observe_and_pickup seed=100049
+[candidate] complete task=observe_and_pickup seed=100049 accepted=True seconds=2.190870266989805
+[scene-plan] observe_and_pickup accepted=48/100 candidate=100049 feasible=True seconds=2.2
+[scene_setup] running task=observe_and_pickup seed=100050
+[expert_filter] running task=observe_and_pickup seed=100050
+[freeze_instruction] running task=observe_and_pickup seed=100050
+[candidate] complete task=observe_and_pickup seed=100050 accepted=True seconds=1.6421735640033148
+[scene-plan] observe_and_pickup accepted=49/100 candidate=100050 feasible=True seconds=1.7
+[scene_setup] running task=observe_and_pickup seed=100051
+[expert_filter] running task=observe_and_pickup seed=100051
+[freeze_instruction] running task=observe_and_pickup seed=100051
+[candidate] complete task=observe_and_pickup seed=100051 accepted=True seconds=2.730056934989989
+[scene-plan] observe_and_pickup accepted=50/100 candidate=100051 feasible=True seconds=2.9
+[scene_setup] running task=observe_and_pickup seed=100052
+[expert_filter] running task=observe_and_pickup seed=100052
+[freeze_instruction] running task=observe_and_pickup seed=100052
+[candidate] complete task=observe_and_pickup seed=100052 accepted=True seconds=1.7758508939878084
+[scene-plan] observe_and_pickup accepted=51/100 candidate=100052 feasible=True seconds=1.8
+[scene_setup] running task=observe_and_pickup seed=100053
+[expert_filter] running task=observe_and_pickup seed=100053
+[freeze_instruction] running task=observe_and_pickup seed=100053
+[candidate] complete task=observe_and_pickup seed=100053 accepted=True seconds=1.5376004989957437
+[scene-plan] observe_and_pickup accepted=52/100 candidate=100053 feasible=True seconds=1.6
+[scene_setup] running task=observe_and_pickup seed=100054
+[expert_filter] running task=observe_and_pickup seed=100054
+[freeze_instruction] running task=observe_and_pickup seed=100054
+[candidate] complete task=observe_and_pickup seed=100054 accepted=True seconds=2.6486830989888404
+[scene-plan] observe_and_pickup accepted=53/100 candidate=100054 feasible=True seconds=2.7
+[scene_setup] running task=observe_and_pickup seed=100055
+[expert_filter] running task=observe_and_pickup seed=100055
+[freeze_instruction] running task=observe_and_pickup seed=100055
+[candidate] complete task=observe_and_pickup seed=100055 accepted=True seconds=4.678199091984425
+[scene-plan] observe_and_pickup accepted=54/100 candidate=100055 feasible=True seconds=4.7
+[scene_setup] running task=observe_and_pickup seed=100056
+[expert_filter] running task=observe_and_pickup seed=100056
+[freeze_instruction] running task=observe_and_pickup seed=100056
+[candidate] complete task=observe_and_pickup seed=100056 accepted=True seconds=4.543850542017026
+[scene-plan] observe_and_pickup accepted=55/100 candidate=100056 feasible=True seconds=4.6
+[scene_setup] running task=observe_and_pickup seed=100057
+[expert_filter] running task=observe_and_pickup seed=100057
+[freeze_instruction] running task=observe_and_pickup seed=100057
+[candidate] complete task=observe_and_pickup seed=100057 accepted=True seconds=4.5549172809987795
+[scene-plan] observe_and_pickup accepted=56/100 candidate=100057 feasible=True seconds=4.6
+[scene_setup] running task=observe_and_pickup seed=100058
+Traceback (most recent call last):
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 113, in freeze
+    environment.setup_demo(now_ep_num=ordinal, seed=seed, is_test=True, **config)
+  File "/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py", line 10, in setup_demo
+    super()._init_task_env_(**kwags)
+  File "/workspace/FastWAM/resources/RMBench/envs/_base_task.py", line 144, in _init_task_env_
+    raise UnStableError(
+envs.utils.create_actor.UnStableError: Objects is unstable in seed(100058), unstable objects: 010_mouse
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 328, in <module>
+    main()
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 322, in main
+    plan_scenes(args, official)
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 156, in plan_scenes
+    official.main({"task_name": args.task, "task_config": "demo_clean", "ckpt_setting": "memory_s1_scene_plan",
+  File "/workspace/FastWAM/resources/RMBench/scripts/eval_policy.py", line 172, in main
+    st_seed, suc_num, task_total_reward = eval_policy(task_name,
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 127, in freeze
+    raise RuntimeError("Scene infrastructure failed; the candidate seed was not skipped. " + error)
+RuntimeError: Scene infrastructure failed; the candidate seed was not skipped. Traceback (most recent call last):
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 113, in freeze
+    environment.setup_demo(now_ep_num=ordinal, seed=seed, is_test=True, **config)
+  File "/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py", line 10, in setup_demo
+    super()._init_task_env_(**kwags)
+  File "/workspace/FastWAM/resources/RMBench/envs/_base_task.py", line 144, in _init_task_env_
+    raise UnStableError(
+envs.utils.create_actor.UnStableError: Objects is unstable in seed(100058), unstable objects: 010_mouse
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/FastWAM-memory2/src/fastwam/memory_v2/online.py", line 1378, in <module>
+    main()
+  File "/workspace/FastWAM-memory2/src/fastwam/memory_v2/online.py", line 1374, in main
+    {"preflight": cmd_preflight, "parity": cmd_parity, "plan": cmd_plan, "run": cmd_run, "summary": cmd_summary, "gen": cmd_gen}[args.command](args)
+  File "/workspace/FastWAM-memory2/src/fastwam/memory_v2/online.py", line 903, in cmd_plan
+    subprocess.run(cmd, cwd=Path(spec.root) / sim_cfg["closed_loop"]["simulator_root"], env=env, check=True)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/opt/rmbench-fused-env/bin/python', '-B', '-u', '/workspace/FastWAM/scripts/memory_s1/sim_eval.py', '--operation', 'plan', '--task', 'observe_and_pickup', '--episodes', '100', '--seed', '0', '--output', '/workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_observe_and_pickup/observe_and_pickup.json', '--contract', '/workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_observe_and_pickup/observe_and_pickup.contract.json', '--gpu-uuid', 'GPU-bd373228-f8cf-0e65-62fc-f554ce5270c1', '--stop-root', '/workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_observe_and_pickup']' returned non-zero exit status 1.
+observe_and_pickup: seed 100058 rejected (expert exception: envs.utils.create_actor.UnStableError: Objects is unstable in seed(100058), unstable objects: 010_mouse); next_seed -> 100059
+observe_and_pickup: /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_observe_and_pickup/observe_and_pickup.json NOT complete (56 scenes, next seed 100059)
+[closed-loop] WARNING dense config was recorded for sm9.0; this GPU is sm8.6: TORCH_EXTENSIONS_DIR -> /workspace/FastWAM/outputs/fused_environment_memory_v2_sm86/torch_extensions (give --extensions-dir to reuse built kernels)
+[plan] 2026-12-01 17:18:49 observe_and_pickup: 100 expert-feasible scenes, seed 0 -> /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_observe_and_pickup/observe_and_pickup.json
+[backend] pid=1264611 fused_graph_v1; native guards retained; launch_blocking unset
+[simulator_import] running 
+============= Config =============
+
+[95mMessy Table:[0m False
+[95mRandom Background:[0m False
+[95mRandom Light:[0m False
+[95mRandom Table Height:[0m 0
+[95mRandom Head Camera Distance:[0m 0
+[94mHead Camera Config:[0m LargeView, True
+[94mWrist Camera Config:[0m LargeView, True
+[94mEmbodiment Config:[0m aloha-agilex
+
+==================================
+[scene_setup] running task=observe_and_pickup seed=100059
+[backend] pid=1264895 fused_graph_v1; native guards retained; launch_blocking unset
+[backend] pid=1264894 fused_graph_v1; native guards retained; launch_blocking unset
+Warp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.
+[planner_warmup] waiting batch=1
+[planner_warmup] running batch=1 wait_seconds=0.00011547800386324525
+Warp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.
+[planner_warmup] waiting batch=1
+[planner_warmup] complete batch=1 seconds=5.0273878169828095
+[planner_warmup] running batch=1 wait_seconds=3.9255588590167463
+[fused verified] pid=1264894 optimizers=5 captures=10 replays=284
+[planner_warmup] waiting batch=10
+[planner_warmup] complete batch=1 seconds=4.989267338998616
+[planner_warmup] running batch=10 wait_seconds=4.5466574449965265
+[fused verified] pid=1264895 optimizers=5 captures=10 replays=284
+[planner_warmup] waiting batch=10
+[planner_warmup] complete batch=10 seconds=3.9565301109978464
+[planner_warmup] running batch=10 wait_seconds=3.553902454004856
+[fused verified] pid=1264894 optimizers=10 captures=20 replays=599
+[planner_warmup] complete batch=10 seconds=3.9319489579938818
+[fused verified] pid=1264895 optimizers=10 captures=20 replays=599
+[expert_filter] running task=observe_and_pickup seed=100059
+[freeze_instruction] running task=observe_and_pickup seed=100059
+[candidate] complete task=observe_and_pickup seed=100059 accepted=True seconds=31.547237941995263
+[scene-plan] observe_and_pickup accepted=57/100 candidate=100059 feasible=True seconds=31.6
+[scene_setup] running task=observe_and_pickup seed=100060
+[expert_filter] running task=observe_and_pickup seed=100060
+[freeze_instruction] running task=observe_and_pickup seed=100060
+[candidate] complete task=observe_and_pickup seed=100060 accepted=True seconds=2.024782519991277
+[scene-plan] observe_and_pickup accepted=58/100 candidate=100060 feasible=True seconds=2.1
+[scene_setup] running task=observe_and_pickup seed=100061
+[expert_filter] running task=observe_and_pickup seed=100061
+[freeze_instruction] running task=observe_and_pickup seed=100061
+[candidate] complete task=observe_and_pickup seed=100061 accepted=True seconds=2.5706820230116136
+[scene-plan] observe_and_pickup accepted=59/100 candidate=100061 feasible=True seconds=2.6
+[scene_setup] running task=observe_and_pickup seed=100062
+[expert_filter] running task=observe_and_pickup seed=100062
+[freeze_instruction] running task=observe_and_pickup seed=100062
+[candidate] complete task=observe_and_pickup seed=100062 accepted=True seconds=5.070081707002828
+[scene-plan] observe_and_pickup accepted=60/100 candidate=100062 feasible=True seconds=5.1
+[scene_setup] running task=observe_and_pickup seed=100063
+[expert_filter] running task=observe_and_pickup seed=100063
+[freeze_instruction] running task=observe_and_pickup seed=100063
+[candidate] complete task=observe_and_pickup seed=100063 accepted=True seconds=2.627626795001561
+[scene-plan] observe_and_pickup accepted=61/100 candidate=100063 feasible=True seconds=2.7
+[scene_setup] running task=observe_and_pickup seed=100064
+[expert_filter] running task=observe_and_pickup seed=100064
+[freeze_instruction] running task=observe_and_pickup seed=100064
+[candidate] complete task=observe_and_pickup seed=100064 accepted=True seconds=1.6698304550081957
+[scene-plan] observe_and_pickup accepted=62/100 candidate=100064 feasible=True seconds=1.7
+[scene_setup] running task=observe_and_pickup seed=100065
+[expert_filter] running task=observe_and_pickup seed=100065
+[candidate] complete task=observe_and_pickup seed=100065 accepted=False seconds=1.298677038983442
+[scene-plan] observe_and_pickup accepted=62/100 candidate=100065 feasible=False seconds=1.3
+[scene_setup] running task=observe_and_pickup seed=100066
+[expert_filter] running task=observe_and_pickup seed=100066
+[freeze_instruction] running task=observe_and_pickup seed=100066
+[candidate] complete task=observe_and_pickup seed=100066 accepted=True seconds=1.929329085018253
+[scene-plan] observe_and_pickup accepted=63/100 candidate=100066 feasible=True seconds=2.0
+[scene_setup] running task=observe_and_pickup seed=100067
+[expert_filter] running task=observe_and_pickup seed=100067
+[freeze_instruction] running task=observe_and_pickup seed=100067
+[candidate] complete task=observe_and_pickup seed=100067 accepted=True seconds=1.5069311170082074
+[scene-plan] observe_and_pickup accepted=64/100 candidate=100067 feasible=True seconds=1.5
+[scene_setup] running task=observe_and_pickup seed=100068
+[expert_filter] running task=observe_and_pickup seed=100068
+[freeze_instruction] running task=observe_and_pickup seed=100068
+[candidate] complete task=observe_and_pickup seed=100068 accepted=True seconds=3.7350538309838157
+[scene-plan] observe_and_pickup accepted=65/100 candidate=100068 feasible=True seconds=3.8
+[scene_setup] running task=observe_and_pickup seed=100069
+[expert_filter] running task=observe_and_pickup seed=100069
+[freeze_instruction] running task=observe_and_pickup seed=100069
+[candidate] complete task=observe_and_pickup seed=100069 accepted=True seconds=2.4568121320044156
+[scene-plan] observe_and_pickup accepted=66/100 candidate=100069 feasible=True seconds=2.5
+[scene_setup] running task=observe_and_pickup seed=100070
+[expert_filter] running task=observe_and_pickup seed=100070
+[freeze_instruction] running task=observe_and_pickup seed=100070
+[candidate] complete task=observe_and_pickup seed=100070 accepted=True seconds=1.6802025929791853
+[scene-plan] observe_and_pickup accepted=67/100 candidate=100070 feasible=True seconds=1.7
+[scene_setup] running task=observe_and_pickup seed=100071
+[expert_filter] running task=observe_and_pickup seed=100071
+[freeze_instruction] running task=observe_and_pickup seed=100071
+[candidate] complete task=observe_and_pickup seed=100071 accepted=True seconds=1.8465612310101278
+[scene-plan] observe_and_pickup accepted=68/100 candidate=100071 feasible=True seconds=1.9
+[scene_setup] running task=observe_and_pickup seed=100072
+[expert_filter] running task=observe_and_pickup seed=100072
+[freeze_instruction] running task=observe_and_pickup seed=100072
+[candidate] complete task=observe_and_pickup seed=100072 accepted=True seconds=2.1328582570131402
+[scene-plan] observe_and_pickup accepted=69/100 candidate=100072 feasible=True seconds=2.2
+[scene_setup] running task=observe_and_pickup seed=100073
+[expert_filter] running task=observe_and_pickup seed=100073
+[freeze_instruction] running task=observe_and_pickup seed=100073
+[candidate] complete task=observe_and_pickup seed=100073 accepted=True seconds=2.002599972009193
+[scene-plan] observe_and_pickup accepted=70/100 candidate=100073 feasible=True seconds=2.0
+[scene_setup] running task=observe_and_pickup seed=100074
+[expert_filter] running task=observe_and_pickup seed=100074
+[freeze_instruction] running task=observe_and_pickup seed=100074
+[candidate] complete task=observe_and_pickup seed=100074 accepted=True seconds=1.5909191239916254
+[scene-plan] observe_and_pickup accepted=71/100 candidate=100074 feasible=True seconds=1.6
+[scene_setup] running task=observe_and_pickup seed=100075
+[expert_filter] running task=observe_and_pickup seed=100075
+[freeze_instruction] running task=observe_and_pickup seed=100075
+[candidate] complete task=observe_and_pickup seed=100075 accepted=True seconds=4.960165417985991
+[scene-plan] observe_and_pickup accepted=72/100 candidate=100075 feasible=True seconds=5.0
+[scene_setup] running task=observe_and_pickup seed=100076
+[expert_filter] running task=observe_and_pickup seed=100076
+[freeze_instruction] running task=observe_and_pickup seed=100076
+[candidate] complete task=observe_and_pickup seed=100076 accepted=True seconds=2.8860415809904225
+[scene-plan] observe_and_pickup accepted=73/100 candidate=100076 feasible=True seconds=2.9
+[scene_setup] running task=observe_and_pickup seed=100077
+[expert_filter] running task=observe_and_pickup seed=100077
+[freeze_instruction] running task=observe_and_pickup seed=100077
+[candidate] complete task=observe_and_pickup seed=100077 accepted=True seconds=3.96827305998886
+[scene-plan] observe_and_pickup accepted=74/100 candidate=100077 feasible=True seconds=4.2
+[scene_setup] running task=observe_and_pickup seed=100078
+[expert_filter] running task=observe_and_pickup seed=100078
+[freeze_instruction] running task=observe_and_pickup seed=100078
+[candidate] complete task=observe_and_pickup seed=100078 accepted=True seconds=3.37542937399121
+[scene-plan] observe_and_pickup accepted=75/100 candidate=100078 feasible=True seconds=3.4
+[scene_setup] running task=observe_and_pickup seed=100079
+[expert_filter] running task=observe_and_pickup seed=100079
+[freeze_instruction] running task=observe_and_pickup seed=100079
+[candidate] complete task=observe_and_pickup seed=100079 accepted=True seconds=3.5705747029860504
+[scene-plan] observe_and_pickup accepted=76/100 candidate=100079 feasible=True seconds=3.6
+[scene_setup] running task=observe_and_pickup seed=100080
+[expert_filter] running task=observe_and_pickup seed=100080
+[freeze_instruction] running task=observe_and_pickup seed=100080
+[candidate] complete task=observe_and_pickup seed=100080 accepted=True seconds=2.105252687993925
+[scene-plan] observe_and_pickup accepted=77/100 candidate=100080 feasible=True seconds=2.1
+[scene_setup] running task=observe_and_pickup seed=100081
+[expert_filter] running task=observe_and_pickup seed=100081
+[freeze_instruction] running task=observe_and_pickup seed=100081
+[candidate] complete task=observe_and_pickup seed=100081 accepted=True seconds=2.4040839200024493
+[scene-plan] observe_and_pickup accepted=78/100 candidate=100081 feasible=True seconds=2.4
+[scene_setup] running task=observe_and_pickup seed=100082
+[expert_filter] running task=observe_and_pickup seed=100082
+[freeze_instruction] running task=observe_and_pickup seed=100082
+[candidate] complete task=observe_and_pickup seed=100082 accepted=True seconds=2.625362593011232
+[scene-plan] observe_and_pickup accepted=79/100 candidate=100082 feasible=True seconds=2.7
+[scene_setup] running task=observe_and_pickup seed=100083
+Traceback (most recent call last):
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 113, in freeze
+    environment.setup_demo(now_ep_num=ordinal, seed=seed, is_test=True, **config)
+  File "/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py", line 10, in setup_demo
+    super()._init_task_env_(**kwags)
+  File "/workspace/FastWAM/resources/RMBench/envs/_base_task.py", line 144, in _init_task_env_
+    raise UnStableError(
+envs.utils.create_actor.UnStableError: Objects is unstable in seed(100083), unstable objects: 010_mouse, 009_toycar
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 328, in <module>
+    main()
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 322, in main
+    plan_scenes(args, official)
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 156, in plan_scenes
+    official.main({"task_name": args.task, "task_config": "demo_clean", "ckpt_setting": "memory_s1_scene_plan",
+  File "/workspace/FastWAM/resources/RMBench/scripts/eval_policy.py", line 172, in main
+    st_seed, suc_num, task_total_reward = eval_policy(task_name,
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 127, in freeze
+    raise RuntimeError("Scene infrastructure failed; the candidate seed was not skipped. " + error)
+RuntimeError: Scene infrastructure failed; the candidate seed was not skipped. Traceback (most recent call last):
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 113, in freeze
+    environment.setup_demo(now_ep_num=ordinal, seed=seed, is_test=True, **config)
+  File "/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py", line 10, in setup_demo
+    super()._init_task_env_(**kwags)
+  File "/workspace/FastWAM/resources/RMBench/envs/_base_task.py", line 144, in _init_task_env_
+    raise UnStableError(
+envs.utils.create_actor.UnStableError: Objects is unstable in seed(100083), unstable objects: 010_mouse, 009_toycar
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/FastWAM-memory2/src/fastwam/memory_v2/online.py", line 1378, in <module>
+    main()
+  File "/workspace/FastWAM-memory2/src/fastwam/memory_v2/online.py", line 1374, in main
+    {"preflight": cmd_preflight, "parity": cmd_parity, "plan": cmd_plan, "run": cmd_run, "summary": cmd_summary, "gen": cmd_gen}[args.command](args)
+  File "/workspace/FastWAM-memory2/src/fastwam/memory_v2/online.py", line 903, in cmd_plan
+    subprocess.run(cmd, cwd=Path(spec.root) / sim_cfg["closed_loop"]["simulator_root"], env=env, check=True)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/opt/rmbench-fused-env/bin/python', '-B', '-u', '/workspace/FastWAM/scripts/memory_s1/sim_eval.py', '--operation', 'plan', '--task', 'observe_and_pickup', '--episodes', '100', '--seed', '0', '--output', '/workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_observe_and_pickup/observe_and_pickup.json', '--contract', '/workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_observe_and_pickup/observe_and_pickup.contract.json', '--gpu-uuid', 'GPU-bd373228-f8cf-0e65-62fc-f554ce5270c1', '--stop-root', '/workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_observe_and_pickup']' returned non-zero exit status 1.
+observe_and_pickup: seed 100083 rejected (expert exception: envs.utils.create_actor.UnStableError: Objects is unstable in seed(100083), unstable objects: 010_mouse, 009_toycar); next_seed -> 100084
+observe_and_pickup: /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_observe_and_pickup/observe_and_pickup.json NOT complete (79 scenes, next seed 100084)
+[closed-loop] WARNING dense config was recorded for sm9.0; this GPU is sm8.6: TORCH_EXTENSIONS_DIR -> /workspace/FastWAM/outputs/fused_environment_memory_v2_sm86/torch_extensions (give --extensions-dir to reuse built kernels)
+[plan] 2026-12-01 17:20:43 observe_and_pickup: 100 expert-feasible scenes, seed 0 -> /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_observe_and_pickup/observe_and_pickup.json
+[backend] pid=1266604 fused_graph_v1; native guards retained; launch_blocking unset
+[simulator_import] running 
+============= Config =============
+
+[95mMessy Table:[0m False
+[95mRandom Background:[0m False
+[95mRandom Light:[0m False
+[95mRandom Table Height:[0m 0
+[95mRandom Head Camera Distance:[0m 0
+[94mHead Camera Config:[0m LargeView, True
+[94mWrist Camera Config:[0m LargeView, True
+[94mEmbodiment Config:[0m aloha-agilex
+
+==================================
+[scene_setup] running task=observe_and_pickup seed=100084
+[backend] pid=1266673 fused_graph_v1; native guards retained; launch_blocking unset
+[backend] pid=1266674 fused_graph_v1; native guards retained; launch_blocking unset
+Warp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.
+[planner_warmup] waiting batch=1
+[planner_warmup] running batch=1 wait_seconds=5.73779980186373e-05
+Warp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.
+[planner_warmup] waiting batch=1
+[planner_warmup] complete batch=1 seconds=4.921448214008706
+[planner_warmup] running batch=1 wait_seconds=3.674373285000911
+[fused verified] pid=1266673 optimizers=5 captures=10 replays=284
+[planner_warmup] waiting batch=10
+[planner_warmup] complete batch=1 seconds=7.622715845995117
+[planner_warmup] running batch=10 wait_seconds=7.312996074993862
+[fused verified] pid=1266674 optimizers=5 captures=10 replays=284
+[planner_warmup] waiting batch=10
+[planner_warmup] complete batch=10 seconds=3.8734245089872275
+[planner_warmup] running batch=10 wait_seconds=3.509033759997692
+[fused verified] pid=1266673 optimizers=10 captures=20 replays=599
+[planner_warmup] complete batch=10 seconds=8.786276236001868
+[fused verified] pid=1266674 optimizers=10 captures=20 replays=599
+[expert_filter] running task=observe_and_pickup seed=100084
+[freeze_instruction] running task=observe_and_pickup seed=100084
+[candidate] complete task=observe_and_pickup seed=100084 accepted=True seconds=38.42583492799895
+[scene-plan] observe_and_pickup accepted=80/100 candidate=100084 feasible=True seconds=38.5
+[scene_setup] running task=observe_and_pickup seed=100085
+[expert_filter] running task=observe_and_pickup seed=100085
+[freeze_instruction] running task=observe_and_pickup seed=100085
+[candidate] complete task=observe_and_pickup seed=100085 accepted=True seconds=2.3102902839891613
+[scene-plan] observe_and_pickup accepted=81/100 candidate=100085 feasible=True seconds=2.3
+[scene_setup] running task=observe_and_pickup seed=100086
+[expert_filter] running task=observe_and_pickup seed=100086
+[freeze_instruction] running task=observe_and_pickup seed=100086
+[candidate] complete task=observe_and_pickup seed=100086 accepted=True seconds=1.7844112220045645
+[scene-plan] observe_and_pickup accepted=82/100 candidate=100086 feasible=True seconds=1.8
+[scene_setup] running task=observe_and_pickup seed=100087
+[expert_filter] running task=observe_and_pickup seed=100087
+[freeze_instruction] running task=observe_and_pickup seed=100087
+[candidate] complete task=observe_and_pickup seed=100087 accepted=True seconds=4.0895053450076375
+[scene-plan] observe_and_pickup accepted=83/100 candidate=100087 feasible=True seconds=4.2
+[scene_setup] running task=observe_and_pickup seed=100088
+[expert_filter] running task=observe_and_pickup seed=100088
+[freeze_instruction] running task=observe_and_pickup seed=100088
+[candidate] complete task=observe_and_pickup seed=100088 accepted=True seconds=1.7989165399922058
+[scene-plan] observe_and_pickup accepted=84/100 candidate=100088 feasible=True seconds=1.8
+[scene_setup] running task=observe_and_pickup seed=100089
+[expert_filter] running task=observe_and_pickup seed=100089
+[freeze_instruction] running task=observe_and_pickup seed=100089
+[candidate] complete task=observe_and_pickup seed=100089 accepted=True seconds=1.7860012429882772
+[scene-plan] observe_and_pickup accepted=85/100 candidate=100089 feasible=True seconds=1.8
+[scene_setup] running task=observe_and_pickup seed=100090
+[expert_filter] running task=observe_and_pickup seed=100090
+[freeze_instruction] running task=observe_and_pickup seed=100090
+[candidate] complete task=observe_and_pickup seed=100090 accepted=True seconds=1.7211284790246282
+[scene-plan] observe_and_pickup accepted=86/100 candidate=100090 feasible=True seconds=1.8
+[scene_setup] running task=observe_and_pickup seed=100091
+[expert_filter] running task=observe_and_pickup seed=100091
+[freeze_instruction] running task=observe_and_pickup seed=100091
+[candidate] complete task=observe_and_pickup seed=100091 accepted=True seconds=1.834127909009112
+[scene-plan] observe_and_pickup accepted=87/100 candidate=100091 feasible=True seconds=1.9
+[scene_setup] running task=observe_and_pickup seed=100092
+[expert_filter] running task=observe_and_pickup seed=100092
+[freeze_instruction] running task=observe_and_pickup seed=100092
+[candidate] complete task=observe_and_pickup seed=100092 accepted=True seconds=3.7564256000041496
+[scene-plan] observe_and_pickup accepted=88/100 candidate=100092 feasible=True seconds=3.8
+[scene_setup] running task=observe_and_pickup seed=100093
+[expert_filter] running task=observe_and_pickup seed=100093
+[freeze_instruction] running task=observe_and_pickup seed=100093
+[candidate] complete task=observe_and_pickup seed=100093 accepted=True seconds=1.7705847489996813
+[scene-plan] observe_and_pickup accepted=89/100 candidate=100093 feasible=True seconds=1.8
+[scene_setup] running task=observe_and_pickup seed=100094
+[expert_filter] running task=observe_and_pickup seed=100094
+[freeze_instruction] running task=observe_and_pickup seed=100094
+[candidate] complete task=observe_and_pickup seed=100094 accepted=True seconds=4.908657430001767
+[scene-plan] observe_and_pickup accepted=90/100 candidate=100094 feasible=True seconds=4.9
+[scene_setup] running task=observe_and_pickup seed=100095
+[expert_filter] running task=observe_and_pickup seed=100095
+[freeze_instruction] running task=observe_and_pickup seed=100095
+[candidate] complete task=observe_and_pickup seed=100095 accepted=True seconds=5.275267099001212
+[scene-plan] observe_and_pickup accepted=91/100 candidate=100095 feasible=True seconds=5.3
+[scene_setup] running task=observe_and_pickup seed=100096
+[expert_filter] running task=observe_and_pickup seed=100096
+[freeze_instruction] running task=observe_and_pickup seed=100096
+[candidate] complete task=observe_and_pickup seed=100096 accepted=True seconds=2.345788987004198
+[scene-plan] observe_and_pickup accepted=92/100 candidate=100096 feasible=True seconds=2.4
+[scene_setup] running task=observe_and_pickup seed=100097
+[expert_filter] running task=observe_and_pickup seed=100097
+[freeze_instruction] running task=observe_and_pickup seed=100097
+[candidate] complete task=observe_and_pickup seed=100097 accepted=True seconds=2.151039405987831
+[scene-plan] observe_and_pickup accepted=93/100 candidate=100097 feasible=True seconds=2.2
+[scene_setup] running task=observe_and_pickup seed=100098
+[expert_filter] running task=observe_and_pickup seed=100098
+[freeze_instruction] running task=observe_and_pickup seed=100098
+[candidate] complete task=observe_and_pickup seed=100098 accepted=True seconds=3.3551342069986276
+[scene-plan] observe_and_pickup accepted=94/100 candidate=100098 feasible=True seconds=3.4
+[scene_setup] running task=observe_and_pickup seed=100099
+Traceback (most recent call last):
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 113, in freeze
+    environment.setup_demo(now_ep_num=ordinal, seed=seed, is_test=True, **config)
+  File "/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py", line 10, in setup_demo
+    super()._init_task_env_(**kwags)
+  File "/workspace/FastWAM/resources/RMBench/envs/_base_task.py", line 144, in _init_task_env_
+    raise UnStableError(
+envs.utils.create_actor.UnStableError: Objects is unstable in seed(100099), unstable objects: 009_toycar
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 328, in <module>
+    main()
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 322, in main
+    plan_scenes(args, official)
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 156, in plan_scenes
+    official.main({"task_name": args.task, "task_config": "demo_clean", "ckpt_setting": "memory_s1_scene_plan",
+  File "/workspace/FastWAM/resources/RMBench/scripts/eval_policy.py", line 172, in main
+    st_seed, suc_num, task_total_reward = eval_policy(task_name,
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 127, in freeze
+    raise RuntimeError("Scene infrastructure failed; the candidate seed was not skipped. " + error)
+RuntimeError: Scene infrastructure failed; the candidate seed was not skipped. Traceback (most recent call last):
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 113, in freeze
+    environment.setup_demo(now_ep_num=ordinal, seed=seed, is_test=True, **config)
+  File "/workspace/FastWAM/resources/RMBench/envs/observe_and_pickup.py", line 10, in setup_demo
+    super()._init_task_env_(**kwags)
+  File "/workspace/FastWAM/resources/RMBench/envs/_base_task.py", line 144, in _init_task_env_
+    raise UnStableError(
+envs.utils.create_actor.UnStableError: Objects is unstable in seed(100099), unstable objects: 009_toycar
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/FastWAM-memory2/src/fastwam/memory_v2/online.py", line 1378, in <module>
+    main()
+  File "/workspace/FastWAM-memory2/src/fastwam/memory_v2/online.py", line 1374, in main
+    {"preflight": cmd_preflight, "parity": cmd_parity, "plan": cmd_plan, "run": cmd_run, "summary": cmd_summary, "gen": cmd_gen}[args.command](args)
+  File "/workspace/FastWAM-memory2/src/fastwam/memory_v2/online.py", line 903, in cmd_plan
+    subprocess.run(cmd, cwd=Path(spec.root) / sim_cfg["closed_loop"]["simulator_root"], env=env, check=True)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/opt/rmbench-fused-env/bin/python', '-B', '-u', '/workspace/FastWAM/scripts/memory_s1/sim_eval.py', '--operation', 'plan', '--task', 'observe_and_pickup', '--episodes', '100', '--seed', '0', '--output', '/workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_observe_and_pickup/observe_and_pickup.json', '--contract', '/workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_observe_and_pickup/observe_and_pickup.contract.json', '--gpu-uuid', 'GPU-bd373228-f8cf-0e65-62fc-f554ce5270c1', '--stop-root', '/workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_observe_and_pickup']' returned non-zero exit status 1.
+observe_and_pickup: seed 100099 rejected (expert exception: envs.utils.create_actor.UnStableError: Objects is unstable in seed(100099), unstable objects: 009_toycar); next_seed -> 100100
+observe_and_pickup: /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_observe_and_pickup/observe_and_pickup.json NOT complete (94 scenes, next seed 100100)
+[closed-loop] WARNING dense config was recorded for sm9.0; this GPU is sm8.6: TORCH_EXTENSIONS_DIR -> /workspace/FastWAM/outputs/fused_environment_memory_v2_sm86/torch_extensions (give --extensions-dir to reuse built kernels)
+[plan] 2026-12-01 17:22:19 observe_and_pickup: 100 expert-feasible scenes, seed 0 -> /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_observe_and_pickup/observe_and_pickup.json
+[backend] pid=1267747 fused_graph_v1; native guards retained; launch_blocking unset
+[simulator_import] running 
+============= Config =============
+
+[95mMessy Table:[0m False
+[95mRandom Background:[0m False
+[95mRandom Light:[0m False
+[95mRandom Table Height:[0m 0
+[95mRandom Head Camera Distance:[0m 0
+[94mHead Camera Config:[0m LargeView, True
+[94mWrist Camera Config:[0m LargeView, True
+[94mEmbodiment Config:[0m aloha-agilex
+
+==================================
+[scene_setup] running task=observe_and_pickup seed=100100
+[backend] pid=1268103 fused_graph_v1; native guards retained; launch_blocking unset
+[backend] pid=1268102 fused_graph_v1; native guards retained; launch_blocking unset
+Warp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.
+[planner_warmup] waiting batch=1
+[planner_warmup] running batch=1 wait_seconds=5.398198845796287e-05
+Warp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.
+[planner_warmup] waiting batch=1
+[planner_warmup] complete batch=1 seconds=5.041983016999438
+[planner_warmup] running batch=1 wait_seconds=3.693959300988354
+[fused verified] pid=1268102 optimizers=5 captures=10 replays=284
+[planner_warmup] waiting batch=10
+[planner_warmup] complete batch=1 seconds=5.011613284994382
+[planner_warmup] running batch=10 wait_seconds=4.681627042009495
+[fused verified] pid=1268103 optimizers=5 captures=10 replays=284
+[planner_warmup] waiting batch=10
+[planner_warmup] complete batch=10 seconds=3.8886165540025104
+[planner_warmup] running batch=10 wait_seconds=3.539190827985294
+[fused verified] pid=1268102 optimizers=10 captures=20 replays=599
+[planner_warmup] complete batch=10 seconds=3.8585827460046858
+[fused verified] pid=1268103 optimizers=10 captures=20 replays=599
+[expert_filter] running task=observe_and_pickup seed=100100
+[freeze_instruction] running task=observe_and_pickup seed=100100
+[candidate] complete task=observe_and_pickup seed=100100 accepted=True seconds=31.088410837983247
+[scene-plan] observe_and_pickup accepted=95/100 candidate=100100 feasible=True seconds=31.1
+[scene_setup] running task=observe_and_pickup seed=100101
+[expert_filter] running task=observe_and_pickup seed=100101
+[freeze_instruction] running task=observe_and_pickup seed=100101
+[candidate] complete task=observe_and_pickup seed=100101 accepted=True seconds=2.8263962540077046
+[scene-plan] observe_and_pickup accepted=96/100 candidate=100101 feasible=True seconds=2.9
+[scene_setup] running task=observe_and_pickup seed=100102
+[expert_filter] running task=observe_and_pickup seed=100102
+[freeze_instruction] running task=observe_and_pickup seed=100102
+[candidate] complete task=observe_and_pickup seed=100102 accepted=True seconds=1.6401725719915703
+[scene-plan] observe_and_pickup accepted=97/100 candidate=100102 feasible=True seconds=1.7
+[scene_setup] running task=observe_and_pickup seed=100103
+[expert_filter] running task=observe_and_pickup seed=100103
+[freeze_instruction] running task=observe_and_pickup seed=100103
+[candidate] complete task=observe_and_pickup seed=100103 accepted=True seconds=1.6107816720032133
+[scene-plan] observe_and_pickup accepted=98/100 candidate=100103 feasible=True seconds=1.6
+[scene_setup] running task=observe_and_pickup seed=100104
+[expert_filter] running task=observe_and_pickup seed=100104
+[freeze_instruction] running task=observe_and_pickup seed=100104
+[candidate] complete task=observe_and_pickup seed=100104 accepted=True seconds=2.7401732120197266
+[scene-plan] observe_and_pickup accepted=99/100 candidate=100104 feasible=True seconds=2.8
+[scene_setup] running task=observe_and_pickup seed=100105
+[expert_filter] running task=observe_and_pickup seed=100105
+[freeze_instruction] running task=observe_and_pickup seed=100105
+[candidate] complete task=observe_and_pickup seed=100105 accepted=True seconds=4.03520587697858
+[scene-plan] observe_and_pickup accepted=100/100 candidate=100105 feasible=True seconds=4.1
+Data has been saved to eval_result/observe_and_pickup/deploy_policy/demo_clean/memory_s1_scene_plan/2026-12-01 17:22:39/_result.txt
+[plan] 2026-12-01 17:23:25 observe_and_pickup: complete=True scenes=100
+observe_and_pickup: /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_observe_and_pickup/observe_and_pickup.json complete (100 scenes, next seed 100106)
+observe_and_pickup: /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_observe_and_pickup/observe_and_pickup.json complete (100 scenes, next seed 100106)

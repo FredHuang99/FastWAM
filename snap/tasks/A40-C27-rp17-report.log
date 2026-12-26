@@ -1,0 +1,4 @@
+
+[queue5] 2026-12-01 09:02:51 $ bash -c cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v22_verdict.py desc rearrange_blocks v20:rearr_pw_e30 v22:rearr_pw_rp_e30 --name=c27_rp17
+{"run": "plan v22 described: v22:rearr_pw_rp_e30 beside v20:rearr_pw_e30 (rearrange_blocks)", "reference": "v20:rearr_pw_e30", "reference_success": 93, "items": {"v22:rearr_pw_rp_e30": {"finished": 100, "success": 63, "against_reference": {"scenes": 100, "new": 63, "ref": 93, "D": -0.3, "ci95": [-0.41, -0.19], "only_new": 4, "only_ref": 34}, "classes": {"success": 63, "pressed twice or more (after step 1 was complete)": 28, "stage 1, second step never started (block2 never lifted)": 4, "stage 1, then moved block1 again (which-block error)": 3, "never pressed: block1 placed on the empty mat": 2}}}, "verdict": "DESCRIBED"}
+V22 DESC c27_rp17: DESCRIBED

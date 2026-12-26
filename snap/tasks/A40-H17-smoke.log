@@ -1,0 +1,59 @@
+
+[queue5] 2026-12-15 19:49:54 $ /opt/mwam/bin/python -m fastwam.memory_v2.online run --checkpoint /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_s18_e10/export_e10.pt --label press_g400_s18_e10_hold_smoke --modes on --scenes /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed42_n100_press_button --output /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/h17smoke --tasks press_button --execute 8 --replan hold --limit 1
+[dense] WARNING runtime packages differ from the dense preparation receipt (cache is read, not re-encoded): {"python": {"recorded": "3.12.3 (main, Aug 14 2025, 17:47:21) [GCC 13.3.0]", "actual": "3.12.3 (main, Nov  6 2024, 18:32:19) [GCC 13.2.0]"}, "packages.Pillow": {"recorded": "12.0.0", "actual": "11.0.0"}, "packages.numpy": {"recorded": "2.1.0", "actual": "1.26.4"}, "packages.torch": {"recorded": "2.10.0a0+b558c986e8.nv25.11", "actual": "2.6.0a0+df5bbc09d1.nv24.12"}, "packages.torchvision": {"recorded": "0.25.0a0+7a13ad0f", "actual": "0.20.0a0"}}
+[closed-loop] 2026-12-15 11:53:37 1 scenes x modes ['on'] -> labels {'on': 'press_g400_s18_e10_hold_smoke'}; checkpoint /workspace/FastWAM-memory2/outputs/fullft/exports/press_g400_s18_e10/export_e10.pt; T5 on CPU; max_targets=official
+[closed-loop] WARNING dense config was recorded for sm9.0; this GPU is sm8.6: TORCH_EXTENSIONS_DIR -> /workspace/FastWAM/outputs/fused_environment_memory_v2_sm86/torch_extensions (give --extensions-dir to reuse built kernels)
+[closed-loop] 2026-12-15 11:53:37 start press_g400_s18_e10_hold_smoke/on press_button seed=4300000 target_limit=1500 -> /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/h17smoke/press_g400_s18_e10_hold_smoke/on/press_button/seed_4300000
+[fullft] text from the training cache (press_button/episode_0000000, 50 episodes share it; fingerprint 86b7d3c298c6)
+/restore-tmp/dense_joint_v1/data_path.py:16: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:206.)
+  return torch.stack([TF.resize(torch.from_numpy(np.ascontiguousarray(a)).permute(2,0,1).float()/255.,
+[decide] 2026-12-15 11:55:18 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=0/1500 hist=0 policy=0.8s elapsed=8s
+[decide] 2026-12-15 11:55:49 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=64/1500 hist=3 policy=0.8s elapsed=39s
+[decide] 2026-12-15 11:56:02 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=96/1500 hist=3 policy=0.7s elapsed=52s
+[decide] 2026-12-15 11:56:17 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=136/1500 hist=3 policy=0.7s elapsed=67s
+[decide] 2026-12-15 11:56:32 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=177/1500 hist=3 policy=0.8s elapsed=82s
+[decide] 2026-12-15 11:56:45 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=209/1500 hist=3 policy=0.7s elapsed=95s
+[decide] 2026-12-15 11:57:07 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=250/1500 hist=3 policy=0.8s elapsed=117s
+[decide] 2026-12-15 11:57:31 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=330/1500 hist=3 policy=0.6s elapsed=141s
+[decide] 2026-12-15 11:57:43 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=371/1500 hist=3 policy=0.6s elapsed=153s
+[decide] 2026-12-15 11:57:52 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=403/1500 hist=3 policy=0.6s elapsed=163s
+[decide] 2026-12-15 11:58:08 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=435/1500 hist=3 policy=0.5s elapsed=178s
+[decide] 2026-12-15 11:58:30 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=467/1500 hist=3 policy=0.6s elapsed=200s
+[decide] 2026-12-15 11:58:40 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=499/1500 hist=3 policy=0.6s elapsed=210s
+[decide] 2026-12-15 11:58:50 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=531/1500 hist=3 policy=0.6s elapsed=220s
+[decide] 2026-12-15 11:59:00 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=563/1500 hist=3 policy=0.6s elapsed=230s
+[decide] 2026-12-15 11:59:09 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=595/1500 hist=3 policy=0.5s elapsed=239s
+[decide] 2026-12-15 11:59:19 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=627/1500 hist=3 policy=0.6s elapsed=249s
+[decide] 2026-12-15 11:59:31 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=659/1500 hist=3 policy=0.6s elapsed=262s
+[decide] 2026-12-15 11:59:46 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=691/1500 hist=3 policy=0.5s elapsed=276s
+[decide] 2026-12-15 11:59:56 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=723/1500 hist=3 policy=0.5s elapsed=286s
+[decide] 2026-12-15 12:00:05 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=755/1500 hist=3 policy=0.5s elapsed=295s
+[decide] 2026-12-15 12:00:15 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=787/1500 hist=3 policy=0.5s elapsed=305s
+[decide] 2026-12-15 12:00:25 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=819/1500 hist=3 policy=0.5s elapsed=315s
+[decide] 2026-12-15 12:00:34 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=851/1500 hist=3 policy=0.5s elapsed=324s
+[decide] 2026-12-15 12:00:44 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=883/1500 hist=3 policy=0.5s elapsed=334s
+[decide] 2026-12-15 12:00:54 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=915/1500 hist=3 policy=0.5s elapsed=344s
+[decide] 2026-12-15 12:01:03 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=947/1500 hist=3 policy=0.5s elapsed=354s
+[decide] 2026-12-15 12:01:16 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=979/1500 hist=3 policy=0.5s elapsed=366s
+[decide] 2026-12-15 12:01:32 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=1011/1500 hist=3 policy=0.5s elapsed=382s
+[decide] 2026-12-15 12:01:45 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=1043/1500 hist=3 policy=0.5s elapsed=395s
+[decide] 2026-12-15 12:01:55 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=1075/1500 hist=3 policy=0.5s elapsed=405s
+[decide] 2026-12-15 12:02:05 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=1107/1500 hist=3 policy=0.5s elapsed=415s
+[decide] 2026-12-15 12:02:14 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=1139/1500 hist=3 policy=0.5s elapsed=424s
+[decide] 2026-12-15 12:02:24 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=1171/1500 hist=3 policy=0.6s elapsed=434s
+[decide] 2026-12-15 12:02:34 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=1203/1500 hist=3 policy=0.5s elapsed=444s
+[decide] 2026-12-15 12:02:43 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=1235/1500 hist=3 policy=0.5s elapsed=454s
+[decide] 2026-12-15 12:02:53 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=1267/1500 hist=3 policy=0.5s elapsed=463s
+[decide] 2026-12-15 12:03:03 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=1299/1500 hist=3 policy=0.5s elapsed=473s
+[decide] 2026-12-15 12:03:12 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=1331/1500 hist=3 policy=0.5s elapsed=482s
+[decide] 2026-12-15 12:03:22 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=1363/1500 hist=3 policy=0.5s elapsed=492s
+[decide] 2026-12-15 12:03:32 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=1395/1500 hist=3 policy=0.5s elapsed=502s
+[decide] 2026-12-15 12:03:41 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=1427/1500 hist=3 policy=0.5s elapsed=511s
+[decide] 2026-12-15 12:03:51 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=1459/1500 hist=3 policy=0.5s elapsed=521s
+[decide] 2026-12-15 12:04:03 press_g400_s18_e10_hold_smoke/on press_button seed=4300000 frame=1491/1500 hist=3 policy=0.5s elapsed=533s
+[closed-loop] 2026-12-15 12:04:16 done  press_g400_s18_e10_hold_smoke/on press_button seed=4300000 success=False targets=1500/1500 reward=0.0 lift=None  639s
+
+label/mode              task               n  success  95% CI        lift5cm  reward  targets dep_null  dep_off   dep_on  pol_s
+press_g400_s18_e10_hold_smoke/onpress_button       1     0.00  [0.00,0.79]         -    0.00     1500        -        -        -    0.6
+
+[summary] 1 episodes, 0 open errors -> /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/h17smoke/SUMMARY.json

@@ -1,0 +1,12 @@
+
+[queue5] 2026-12-17 05:03:43 $ bash -c cd /workspace/FastWAM-memory2 && cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/h39_step2.py report
+[h39b] swap_blocks          joint9_e30_s0          rows 3,1,2: our bank 100/100 -> official list 100/100; problems 0
+[h39b] swap_T               swapT_g400_e10_s0      rows 3: our bank 100/100 -> official list 100/100; problems 0
+[h39b] swap_T               joint9_e30_s50_s0      rows 1,2: our bank 95/100 -> official list 96/100; problems 0
+[h39b] observe_and_pickup   obs_s1600_e10_s0       rows 3: our bank 92/100 -> official list 87/96; problems 4
+[h39b] observe_and_pickup   obs_arprop_e30_s0      rows 1: our bank 17/100 -> official list 16/96; problems 4
+[h39b] observe_and_pickup   joint9_e30_s0          rows 2: our bank 20/100 -> official list 20/96; problems 4
+[h39b] row 3: old [100, 100, 96, 99, 99, 99, 100, 92, 51] = 92.89 -> new [100, 100, 96, 99, 99, 99, 100, 91, 51] = 92.78
+[h39b] row 1: old [100, 100, 96, 99, 99, 99, 95, 17, 28] = 81.44 -> new [100, 100, 96, 99, 99, 99, 96, 17, 28] = 81.56
+[h39b] row 2: old [100, 100, 94, 95, 99, 99, 95, 20, 0] = 78.0 -> new [100, 100, 94, 95, 99, 99, 96, 21, 0] = 78.22
+[h39b] FableQueue: {'relation_flips_row3': [], 'row3_avg_move': 0.10999999999999943, 'write': False} -> /workspace/FastWAM-memory2/outputs/fullft/H39_STEP2.json
