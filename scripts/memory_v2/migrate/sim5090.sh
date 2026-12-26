@@ -37,7 +37,11 @@ trap 'rc=$?; echo "[sim5090] $(date "+%F %T") step $STEP finished, exit code $rc
 step() { echo "[sim5090] $(date '+%F %T') $*"; }
 unset PIP_CONSTRAINT PIP_BUILD_CONSTRAINT UV_CONSTRAINT PYTHONPATH PYTHONHOME VIRTUAL_ENV CONDA_PINNED_PACKAGES
 export PIP_CONFIG_FILE=/dev/null PYTHONUNBUFFERED=1 CONDA_SUBDIR=linux-64
-[ -f "$KIT/KIT.json" ] || { echo "simkit missing at $KIT: run h100_restore.sh delta after the A100 shipped it"; exit 1; }
+# 12-26: only the steps that read the simkit need it (the 8-GPU 5090 builds conda / env while its simkit is on the way)
+case "$STEP" in
+  conda|env) ;;
+  *) [ -f "$KIT/KIT.json" ] || { echo "simkit missing at $KIT: run h100_restore.sh delta after the A100 shipped it (8-GPU 5090: rmb_x8.sh simkit)"; exit 1; } ;;
+esac
 
 build_env() {   # compiler / CUDA variables for every build or JIT step
   export CUDA_HOME=$ENV CC=/usr/bin/gcc-12 CXX=/usr/bin/g++-12 CUDAHOSTCXX=/usr/bin/g++-12
@@ -64,7 +68,7 @@ conda_() {
 
 env_() {
   if [ ! -x "$ENV/bin/python" ]; then
-    step "conda env $ENV: python 3.10 (the A100: $(grep -E '^python ' "$KIT/conda_cuda.txt" | awk '{print $2}'))"
+    step "conda env $ENV: python 3.10 (the A100: $(grep -E '^python ' "$KIT/conda_cuda.txt" 2>/dev/null | awk '{print $2}'))"
     $CONDA create -y -p "$ENV" --override-channels -c conda-forge python=3.10 pip
   fi
   if ! "$ENV/bin/nvcc" --version 2>/dev/null | grep -q "release $CUDA_VER"; then

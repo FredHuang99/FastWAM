@@ -1,0 +1,183 @@
+#!/usr/bin/env bash
+# 8-GPU RTX 5090 server HOST, 12-26 13:5x (Opus; D-1225-1: B1 and its control obs_s1600 e10 are evaluated here if the A40
+# is still taken on 12-27; user 13:31 "5090的环境安装你给我命令吧"). The RMBench closed loop's environment, next to
+# RoboMME's (nothing of RoboMME changes): one long-lived container mwam-rmb from mwam-policy:latest (its /opt/mwam =
+# FastWAM's own venv, torch 2.7.1+cu128 for sm_120) holding the RMBench simulator env that
+# scripts/memory_v2/migrate/sim5090.sh builds (the dual 5090's recipe of 11-07: python 3.10, conda CUDA 12.8.1,
+# torch 2.7.1 cu128, every other package at the A100 / A40 version, CuRobo / PyTorch3D built for sm_120 from the
+# A40's own sources). The A40 ships what is missing (scripts/rmbench_x8/a40_x8kit.sh) through the cache relay.
+# Steps (rerunning one is safe; long ones run detached inside mwam-rmb and write their own logs):
+#   check      read-only, ~1 min: paths, disks, CPUs, memory, images, GPUs, the network routes the build uses
+#   container  create mwam-rmb (if absent) and install compilers / Vulkan / build tools in it (apt), ~5-10 min
+#   env        detached: miniforge + /opt/rmbench-env (python 3.10, CUDA 12.8.1 dev)          log ~/mwam/results/rmb_env.log
+#   simkit     fetch rmb_x8_simkit_v1 (sha256 checked) -> outputs/migration_5090_v1/simkit    log ~/mwam/results/rmb_simkit.log
+#   build      detached: pip (torch cu128 + the A40's exact versions), CuRobo / PyTorch3D (sm_120)  log ~/mwam/results/rmb_build.log
+#   kit        detached: fetch rmb_x8_kit_v1 (sha256 checked) and unpack it; fetch obs_cf1600 e10  log ~/mwam/results/rmb_kit.log
+#   probe      one GPU idle for 3 min, ~3 min: sim5090.sh check + the online preflight          log ~/mwam/results/rmb_probe.log
+#   status     the last lines of every log above
+# Folders: the container's /opt/rmbench-env, /opt/miniforge, /restore-tmp, /mnt/tmp live in $RMB (next to the checkout,
+# on its disk); $RES (readlink -f ~/mwam/FastWAM) is mounted read-write at /workspace/FastWAM (RMBench goes into it).
+# No token is ever read here: fetches go through robomme_8x_fetch.sh (the token file mounted read-only into its own
+# short-lived container).
+set -u
+D=${D:-$HOME/mwam}
+R=$D/FastWAM-memory2
+RR=$(readlink -f $R)
+RES=$(readlink -f $D/FastWAM)
+RMB=$(dirname $RR)/rmb
+L=$D/results
+C=mwam-rmb
+CW=/workspace/FastWAM-memory2
+PIMG=${POLICY_IMG:-mwam-policy:latest}
+SIM=$CW/scripts/memory_v2/migrate/sim5090.sh
+mkdir -p $L
+STEP=${1:?check | container | env | simkit | build | kit | probe | status}
+LOG=$L/rmb_$STEP.log
+[ "$STEP" = status ] || exec > >(tee -a $LOG) 2>&1
+say() { echo "[rmb-x8] $(date '+%F %T') $*"; }
+up() { docker inspect -f '{{.State.Running}}' $C 2>/dev/null | grep -q true; }
+need_up() { up || { say "container $C is not running: run step container first"; exit 1; }; }
+
+check() {
+  say "code $(git -C $R log --oneline -1 | cut -c1-70)"
+  say "checkout $R -> $RR; resources $D/FastWAM -> $RES; env folders -> $RMB"
+  df -h $RR $RES / | sed 's/^/  /'
+  say "CPUs $(nproc); memory $(free -g | awk '/Mem:/ {print $2" GB, "$7" GB available"}')"
+  say "images"; docker images --format '  {{.Repository}}:{{.Tag}} {{.Size}} {{.CreatedSince}}' | head -n 12
+  say "containers"; docker ps -a --format '  {{.Names}} {{.Image}} {{.Status}}' | head -n 15
+  say "GPUs"; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader | sed 's/^/  /'
+  say "already here: resources/RMBench $( [ -d $RES/resources/RMBench ] && du -sh $RES/resources/RMBench | cut -f1 || echo absent);" \
+      "simkit $( [ -f $RR/outputs/migration_5090_v1/simkit/KIT.json ] && echo present || echo absent);" \
+      "env $( [ -x $RMB/env/bin/python ] && echo present || echo absent)"
+  say "network (HTTP code, seconds; from this host)"
+  for u in https://github.com/conda-forge/miniforge/releases/download/25.3.1-0/Miniforge3-Linux-x86_64.sh \
+           https://conda.anaconda.org/conda-forge/noarch/repodata.json.zst \
+           https://conda.anaconda.org/nvidia/label/cuda-12.8.1/linux-64/repodata.json \
+           https://pypi.org/simple/sapien/ https://download.pytorch.org/whl/cu128/torch/ https://huggingface.co/api/models/gpt2; do
+    printf '  %-95s %s\n' "$u" "$(curl -s -o /dev/null -I -L --max-time 30 -w '%{http_code} %{time_total}s' "$u" 2>&1)"
+  done
+  say "the policy image: OS, compilers, CUDA, Vulkan ICD, its python"
+  docker run --rm --gpus all -e NVIDIA_DRIVER_CAPABILITIES=compute,graphics,utility,video $PIMG bash -c '
+    . /etc/os-release; echo "  $PRETTY_NAME"; for b in gcc gcc-12 g++-12 nvcc curl git apt-get; do echo "  $b: $(command -v $b || echo -)"; done
+    ls /etc/vulkan/icd.d /usr/share/vulkan/icd.d 2>/dev/null | sed "s/^/  icd: /"
+    /opt/mwam/bin/python -c "import sys, torch; print(\"  /opt/mwam:\", sys.version.split()[0], torch.__version__, torch.version.cuda, torch.cuda.device_count(), \"GPUs\")"' 2>&1 | tail -n 20
+}
+
+container() {
+  if up; then say "$C already running"
+  elif docker inspect $C > /dev/null 2>&1; then say "$C exists but stopped: start"; docker start $C > /dev/null || exit 1
+  else
+    mkdir -p $RMB/env $RMB/miniforge $RMB/restore-tmp $RMB/tmp
+    say "create $C from $PIMG (all GPUs visible; each step picks its own GPU, the container holds none)"
+    docker run -d --name $C --gpus all --network host --ipc host --ulimit nofile=65536:65536 \
+      -e NVIDIA_DRIVER_CAPABILITIES=compute,graphics,utility,video -e HOME=/root \
+      -v $RR:$CW -v $RES:/workspace/FastWAM -v $RMB/env:/opt/rmbench-env -v $RMB/miniforge:/opt/miniforge \
+      -v $RMB/restore-tmp:/restore-tmp -v $RMB/tmp:/mnt/tmp -v $L:/results \
+      $PIMG sleep infinity > /dev/null || { say "docker run FAILED"; exit 1; }
+  fi
+  say "apt: compilers, build tools, Vulkan / GL libraries (as install_environments.sh system)"
+  docker exec -e DEBIAN_FRONTEND=noninteractive $C bash -c 'apt-get update -qq && apt-get install -y -qq --no-install-recommends \
+    gcc-12 g++-12 build-essential git curl ca-certificates zstd cmake ninja-build \
+    libvulkan1 vulkan-tools libgl1 libglib2.0-0 libegl1 libx11-6 libxext6 libsm6 ffmpeg > /tmp/apt.log 2>&1; rc=$?; tail -n 3 /tmp/apt.log; exit $rc' \
+    || { say "apt FAILED (log above)"; exit 1; }
+  docker exec $C bash -c 'echo "  gcc-12: $(gcc-12 --version | head -1)"; ls /etc/vulkan/icd.d /usr/share/vulkan/icd.d 2>/dev/null | sed "s/^/  icd: /"'
+  say "$C ready"
+}
+
+env_() {
+  need_up
+  say "detached in $C: sim5090.sh conda, then env (log $L/rmb_env.log; sim5090's own log $RES/outputs/fused_environment_5090_sm120/SIM_5090.log)"
+  docker exec -d $C bash -c "{ bash $SIM conda && bash $SIM env; echo \"[rmb-x8] \$(date '+%F %T') env step exit code \$?\"; } >> /results/rmb_env.log 2>&1"
+  say "started; follow: tail -f $L/rmb_env.log"
+}
+
+simkit() {
+  need_up
+  say "fetch rmb_x8_simkit_v1 from the cache relay (every file sha256 checked)"
+  bash $R/scripts/robomme/robomme_8x_fetch.sh cache rmb_x8_simkit_v1 outputs/x8_kit || { say "fetch FAILED (not on the relay yet? the A40 uploads it)"; exit 1; }
+  docker exec $C bash -c "mkdir -p $CW/outputs/migration_5090_v1 && rm -rf $CW/outputs/migration_5090_v1/simkit \
+    && cp -a $CW/outputs/x8_kit/rmb_x8_simkit_v1 $CW/outputs/migration_5090_v1/simkit && ls $CW/outputs/migration_5090_v1/simkit" \
+    || { say "copy FAILED"; exit 1; }
+  say "simkit in place: $RR/outputs/migration_5090_v1/simkit"
+}
+
+build() {
+  need_up
+  [ -f $RR/outputs/migration_5090_v1/simkit/KIT.json ] || { say "no simkit yet: run step simkit first"; exit 1; }
+  [ -x $RMB/env/bin/python ] || { say "no /opt/rmbench-env yet: wait for step env (tail $L/rmb_env.log)"; exit 1; }
+  say "detached in $C: sim5090.sh pip, then build (CuRobo + PyTorch3D for sm_120, MAX_JOBS ${MAX_JOBS:-12} x 2)"
+  docker exec -d -e MAX_JOBS=${MAX_JOBS:-12} $C bash -c "{ bash $SIM pip && bash $SIM build; echo \"[rmb-x8] \$(date '+%F %T') build step exit code \$?\"; } >> /results/rmb_build.log 2>&1"
+  say "started; follow: tail -f $L/rmb_build.log"
+}
+
+kit() {
+  need_up
+  if [ "${INNER:-}" != 1 ]; then
+    say "detached: fetch + unpack rmb_x8_kit_v1, then fetch obs_cf1600 e10 (log $L/rmb_kit.log)"
+    INNER=1 setsid nohup bash $R/scripts/rmbench_x8/rmb_x8.sh kit > /dev/null 2>&1 < /dev/null &
+    say "started (pid $!); follow: tail -f $L/rmb_kit.log"; return 0
+  fi
+  local K=outputs/x8_kit/rmb_x8_kit_v1
+  if [ ! -f $RR/$K/.unpacked ]; then
+    bash $R/scripts/robomme/robomme_8x_fetch.sh cache rmb_x8_kit_v1 outputs/x8_kit || { say "kit fetch FAILED"; exit 1; }
+    say "unpack fw -> /workspace/FastWAM, m2 -> $CW, code -> /restore-tmp; the control export -> outputs/fullft/exports"
+    docker exec $C bash -c "set -e; K=$CW/$K
+      cat \$K/fw.tar.part* | tar -x -C /workspace/FastWAM
+      cat \$K/m2.tar.part* | tar -x -C $CW
+      cat \$K/code.tar.part* | tar -x -C /restore-tmp
+      mkdir -p $CW/outputs/fullft/exports/obs_s1600_e10
+      mv -f \$K/exports/obs_s1600_e10/* $CW/outputs/fullft/exports/obs_s1600_e10/
+      ( cd $CW/outputs/fullft/exports/obs_s1600_e10 && sha256sum export_e10.pt | cut -c1-64 > /tmp/s && grep -o '^[0-9a-f]\{64\}' export_e10.pt.sha256 | diff -q - /tmp/s )
+      date > \$K/.unpacked" || { say "unpack FAILED"; exit 1; }
+    say "unpacked; obs_s1600 e10 sha256 matches the A40's"
+  else
+    say "kit already unpacked"
+  fi
+  docker exec $C bash -c "/opt/mwam/bin/python - <<'PY'
+import json
+from pathlib import Path
+fw = Path('/workspace/FastWAM')
+ident = json.loads((fw / 'outputs/s1_dense_joint_h100_v1/IDENTITY.json').read_text())
+for k, v in sorted((ident.get('config', {}).get('paths') or {}).items()):
+    p = Path(str(v)); p = p if p.is_absolute() else fw / p
+    print(f'  {\"ok     \" if p.exists() else \"MISSING\"} {k}: {p}')
+PY"
+  say "fetch obs_cf1600 e10 (B1) from the export relay"
+  bash $R/scripts/robomme/robomme_8x_fetch.sh export obs_cf1600 e10 || { say "obs_cf1600 e10 fetch FAILED"; exit 1; }
+  say "kit step done"
+}
+
+idle_gpu() {   # a GPU idle (< 1000 MiB, 0 %) at every look for 3 minutes, else nothing
+  local ok="" cand i
+  for i in $(seq 1 18); do
+    cand=$(nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader,nounits | awk -F', ' '$2 + 0 < 1000 && $3 + 0 == 0 {print $1}' | sort)
+    if [ $i = 1 ]; then ok="$cand"; else ok=$(comm -12 <(echo "$ok") <(echo "$cand")); fi
+    [ -z "$ok" ] && return 1
+    sleep 10
+  done
+  echo "$ok" | head -n 1
+}
+
+probe() {
+  need_up
+  local G; G=$(idle_gpu) || { say "no GPU idle for 3 minutes: try again later"; exit 1; }
+  say "GPU $G: sim5090.sh check (imports, versions vs the A40, render probe)"
+  docker exec -e CUDA_VISIBLE_DEVICES=$G $C bash $SIM check; say "check exit code $?"
+  say "GPU $G: online preflight (MWAM_DENSE_VERIFY=0, MWAM_TEXT_SOURCE=cache)"
+  docker exec -e CUDA_VISIBLE_DEVICES=$G -e MWAM_DENSE_VERIFY=0 -e MWAM_TEXT_SOURCE=cache -e PYTHONPATH=$CW/src $C \
+    bash -c "cd $CW && timeout 1500 /opt/mwam/bin/python -m fastwam.memory_v2.online preflight --root /workspace/FastWAM 2>&1 | tail -n 120"
+  say "preflight exit code $?"
+}
+
+status() {
+  for s in check container env simkit build kit probe; do
+    [ -f $L/rmb_$s.log ] && { echo "== $L/rmb_$s.log"; tail -n 6 $L/rmb_$s.log; }
+  done
+  up && echo "== $C running" || echo "== $C NOT running"
+}
+
+case "$STEP" in
+  check) check ;; container) container ;; env) env_ ;; simkit) simkit ;; build) build ;; kit) kit ;; probe) probe ;;
+  status) status ;;
+  *) say "unknown step $STEP"; exit 2 ;;
+esac

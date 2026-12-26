@@ -257,7 +257,11 @@ class FullPolicy:
         self.rule = self.run_cfg.rule
         self.export_state = dict(state.get("state", {}))
         del state
-        self.spec = dense.DenseSpec()
+        # 12-26 (D-1225-1, the 8-GPU 5090): MWAM_DENSE_VERIFY=0 authenticates the dense joint run by its recorded
+        # signature (dense.bind's existing verify_identity=False path) instead of re-hashing its cache, which an
+        # evaluation-only machine does not hold (it reads only the run's IDENTITY / RECORDS and, with
+        # MWAM_TEXT_SOURCE=cache, one text file whose fingerprint every run prints). Unset = unchanged (verified).
+        self.spec = dense.DenseSpec(verify_identity=os.environ.get("MWAM_DENSE_VERIFY", "1").strip() != "0")
         self.info = {}
         self.dense_cfg = copy.deepcopy(dense.dense_config(self.spec))
         self.normaliser = ReleaseNormalizer(self.run_cfg.model.stats)

@@ -352,4 +352,11 @@ obs_s1600_s18 | seed=18 data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2
 #   before any scene; cards 25 / 30's checks 1-4 on every part before any cache). Cache name unchanged. Known
 #   difference, written down now: obs_s1600's generated scenes were rendered on the 5090, these on the A40 (different
 #   GPU; the render gate bounds the difference against the official demos). A40 queue: A40-B1-fs-* (before H-24).
+# 12-26 13:31 DEVIATION D-1226-1 (APPROVED by the user, verbatim "门槛这个我通过"; applies only if D-1225-1 moves B1 to
+#   the 8-GPU 5090 on 12-27): B1 and its control are then evaluated on ONE machine, the 8-GPU 5090 (the user's 12-24 rule:
+#   one experiment, one machine). obs_s1600 e10 is re-evaluated there at the same settings (execute 8, denoising 10, the
+#   same 100 seed-42 scenes, MWAM_TEXT_SOURCE=cache), and reading (1)'s line "obs_s1600 e10's 89" (an A40 number) becomes
+#   obs_s1600 e10's number on the 5090 at those settings. Unchanged: "STRICTLY above", reading (2) (paired on the same
+#   scenes, bootstrap 10,000 / seed 0, the -0.10 margin, the one pre-set extension to 200 pairs), the step-count rule, the
+#   seed 0 report, the 01-06 deadline, fs1600_verdict.py's logic (only its input folders change).
 obs_cf1600 | data.roots=[/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_v1,/workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_cf1555_v1] data.tasks=[observe_and_pickup] schedule.frame_epochs=10 schedule.export_at_epochs=[5,10] | bash scripts/fullft/obs_cf1600_ready.sh

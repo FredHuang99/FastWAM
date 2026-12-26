@@ -118830,3 +118830,26 @@ tasks:
   hypothesis: "turn A40 GPU sharing off again (share_mib 0, the default)"
   command: "cd /workspace/FastWAM-memory2 && python3 scripts/memory_v2/pool5.py share --mib 0 --free 28000"
   pass_if: "m['rc'] == 0"
+
+# 12-26 13:5x (Opus; D-1225-1 + user 13:31 "5090的环境安装你给我命令吧"): what the 8-GPU 5090 needs from the A40 to run
+# B1 (obs_cf1600 e10) and its control (obs_s1600 e10) as RMBench closed loops there, CPU lane only (no GPU is touched).
+# check: inventory + online preflight (no GPU) + upload the simulator build kit (rmb_x8_simkit_v1); pack: the RMBench
+# resources / dense run files / text / scene banks / the control's export as rmb_x8_kit_v1 (cache relay, sha256 manifest).
+# The A40's own B1 tasks stay pending (not on hold): they keep obs_cf1600 e10 on the export relay (hf_prune_auto guard 3).
+- id: A40-x8kit-check
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 3
+  hypothesis: "8-GPU 5090 RMBench kit, part 1: inventory, online preflight without GPU, upload simkit (rmb_x8_simkit_v1)"
+  command: "bash /workspace/FastWAM-memory2/scripts/rmbench_x8/a40_x8kit.sh inv"
+  pass_if: "m['rc'] == 0"
+
+- id: A40-x8kit-pack
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 14
+  hypothesis: "8-GPU 5090 RMBench kit, part 2: RMBench resources, dense run files, text, observe_and_pickup banks, obs_s1600 e10 -> rmb_x8_kit_v1"
+  command: "bash /workspace/FastWAM-memory2/scripts/rmbench_x8/a40_x8kit.sh pack"
+  pass_if: "m['rc'] == 0"
