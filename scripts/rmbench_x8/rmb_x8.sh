@@ -12,7 +12,8 @@
 #   env        detached: miniforge + /opt/rmbench-env (python 3.10, CUDA 12.8.1 dev)          log ~/mwam/results/rmb_env.log
 #   simkit     fetch rmb_x8_simkit_v1 (sha256 checked) -> outputs/migration_5090_v1/simkit    log ~/mwam/results/rmb_simkit.log
 #   build      detached: pip (torch cu128 + the A40's exact versions), CuRobo / PyTorch3D (sm_120)  log ~/mwam/results/rmb_build.log
-#   fetch      detached: download rmb_x8_kit_v1 (sha256 checked) and obs_cf1600 e10 (B1)             log ~/mwam/results/rmb_fetch.log
+#   fetch      detached: download rmb_x8_kit_v1 (sha256 checked), obs_cf1600 e10 (B1) and, in parallel, Fast-WAM's
+#              RoboTwin base from the public yuanty/fastwam (sha256 checked)  log ~/mwam/results/rmb_fetch.log (+ _base)
 #   unpack     unpack the kit (and rmb_x8_kit2_v1 if fetched) into the container's folders; never overwrites a file that
 #              is already there (tar --skip-old-files: RoboMME's resources stay as they are); list what is still missing
 #   probe      one GPU idle for 3 min, ~3 min: sim5090.sh check + the online preflight          log ~/mwam/results/rmb_probe.log
@@ -57,7 +58,8 @@ look() {  # read-only: what the container's /workspace/FastWAM (= $RES) already 
     if [ -e $RES/$p ]; then echo "  present $p ($(du -sh $RES/$p 2>/dev/null | cut -f1))"; else echo "  absent  $p"; fi
   done
   ls $RES/resources/base $RES/resources/encoders 2>/dev/null | sed 's/^/    /'
-  [ -d $RES/.git ] && echo "  git: $(git -C $RES log --oneline -1 2>/dev/null | cut -c1-60) branch $(git -C $RES branch --show-current 2>/dev/null)"
+  if [ -d $RES/.git ]; then echo "  git: $(git -C $RES log --oneline -1 2>/dev/null | cut -c1-60) branch $(git -C $RES branch --show-current 2>/dev/null)"; fi
+  return 0   # 12-26 18:4x: look is read-only and must never fail its caller (simkit && fetch stopped on a false test)
 }
 
 check() {
@@ -142,7 +144,13 @@ fetch() {   # detached: both downloads (the long part: ~14 GB kit + 12 GB export
     INNER=1 setsid nohup bash $R/scripts/rmbench_x8/rmb_x8.sh fetch > /dev/null 2>&1 < /dev/null &
     say "started (pid $!); follow: tail -f $L/rmb_fetch.log"; return 0
   fi
-  local n
+  local n bpid
+  # 12-26 18:4x: the RMBench policy builds its model from Fast-WAM's RoboTwin base before loading an export
+  # (fullft/model.py FullModel.from_release); this machine has only the LIBERO base (RoboMME). Public repo yuanty/fastwam
+  # (scripts/memory_s1/download_resources.py), sha256 as recorded in scripts/memory_s1/portable/recovery.py. In parallel.
+  base_dl > $L/rmb_fetch_base.log 2>&1 &
+  bpid=$!
+  say "RoboTwin base download started in parallel (pid $bpid, log $L/rmb_fetch_base.log)"
   for n in rmb_x8_kit_v1 ${EXTRA_KITS:-}; do
     say "download $n from the cache relay (every file sha256 checked)"
     bash $R/scripts/robomme/robomme_8x_fetch.sh cache $n outputs/x8_kit || { say "$n download FAILED"; exit 1; }
@@ -150,7 +158,37 @@ fetch() {   # detached: both downloads (the long part: ~14 GB kit + 12 GB export
   done
   say "download obs_cf1600 e10 (B1) from the export relay (sha256 checked)"
   bash $R/scripts/robomme/robomme_8x_fetch.sh export obs_cf1600 e10 || { say "obs_cf1600 e10 download FAILED"; exit 1; }
+  say "waiting for the RoboTwin base download (pid $bpid)"
+  if wait $bpid; then say "RoboTwin base: ok ($(tail -n 2 $L/rmb_fetch_base.log | tr '\n' ' '))"
+  else say "RoboTwin base download FAILED: $(tail -n 3 $L/rmb_fetch_base.log | tr '\n' ' ')"; exit 1; fi
   say "fetch step done"
+}
+
+base_dl() {   # inside mwam-rmb (root; /workspace/FastWAM = $RES, read-write); public files, no token
+  docker exec -e HF_HOME=/tmp/hf -e HF_HUB_DISABLE_XET=1 -e HF_HUB_DOWNLOAD_TIMEOUT=60 $C bash -c "mkdir -p /workspace/FastWAM/resources/base && cd /workspace/FastWAM/resources/base && /opt/mwam/bin/python - <<'PY'
+import hashlib, os, sys
+from huggingface_hub import hf_hub_download
+want = {'robotwin_uncond_3cam_384.pt': '776475b22566a791854ecf31cf3b50f25e7d8d94c343132ec16eb94994aa9e63',
+        'robotwin_uncond_3cam_384_dataset_stats.json': '7a02c46cfc8c5e746c0afbe41fca73f723eda34cbc083f8ca54f76d8f7468095'}
+for name, sha in want.items():
+    if not os.path.exists(name):
+        for attempt in range(1, 4):
+            try:
+                hf_hub_download(repo_id='yuanty/fastwam', filename=name, local_dir='.')
+                break
+            except Exception as e:
+                print('[base]', name, 'attempt', attempt, type(e).__name__, e, flush=True)
+                if attempt == 3:
+                    sys.exit(1)
+    h = hashlib.sha256()
+    with open(name, 'rb') as f:
+        for b in iter(lambda: f.read(1 << 24), b''):
+            h.update(b)
+    ok = h.hexdigest() == sha
+    print('[base]', name, os.path.getsize(name), 'bytes, sha256', h.hexdigest()[:12], 'OK' if ok else 'MISMATCH (expected ' + sha[:12] + ')', flush=True)
+    if not ok:
+        sys.exit(1)
+PY"
 }
 
 unpack() {   # into the container's folders; tar --skip-old-files: nothing already on this machine is overwritten
