@@ -46,6 +46,8 @@ cls = load("closed_loop_stages", REPO / "scripts/memory_v2/closed_loop_stages.py
 ORDER = {"put_back_block": ("lifted", "centre", "pressed", "stage1", "regrasp", "returned", "success"),
          "swap_blocks": ("lifted", "s1", "s2", "s3", "pressed", "success"),
          "press_button": ("pressed", "n1_correct", "n2_correct", "confirmed", "count_correct", "success")}
+# 12-27: tasks without a stage table (e.g. observe_and_pickup, B1) are reported by success alone instead of a KeyError
+_ORDER_GET = lambda task: ORDER.get(task, ("success",))
 PRIORITY = ("sim_error", "never_lifted", "same_block_again", "unseen_state", "phase_regression", "idle", "empty_air_close")
 CLASS_TEXT = {
     "sim_error": "simulator / worker error (ERROR.json, no result)",
@@ -127,7 +129,7 @@ def classify(task, a, rows, bank):
 
 
 def first_failed(task, a):
-    for k in ORDER[task]:
+    for k in _ORDER_GET(task):
         if not a.get(k):
             return k
     return None
@@ -151,10 +153,10 @@ def section_result(task, s):
         out.append(f"- metric error: {m.get('pass_if_error') or m.get('metrics_error')}")
     cells = [(k, v) for k, v in m.items() if "/" in k and isinstance(v, dict) and "n" in v]
     if cells:
-        out += ["", "| condition | n | " + " | ".join(ORDER[cells[0][0].split('/')[0]]) + " | progress | decision correct | reference (same scenes) |",
-                "|---|---|" + "---|" * len(ORDER[cells[0][0].split('/')[0]]) + "---|---|---|"]
+        out += ["", "| condition | n | " + " | ".join(_ORDER_GET(cells[0][0].split('/')[0])) + " | progress | decision correct | reference (same scenes) |",
+                "|---|---|" + "---|" * len(_ORDER_GET(cells[0][0].split('/')[0])) + "---|---|---|"]
         for k, v in sorted(cells):
-            stages = ORDER[k.split("/")[0]]
+            stages = _ORDER_GET(k.split("/")[0])
             ref = r.get(k)
             refs = (" ".join(f"{st}={ref.get(st, 0)}" for st in stages) + f" prog={ref.get('progress_mean', 0):.3f} (n={ref['n']})"
                     if ref else "-")
