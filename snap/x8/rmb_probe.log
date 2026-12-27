@@ -1,0 +1,20 @@
+[rmb-x8] 2026-12-26 23:58:42 image mwam-rmb:sm120 = mwam-policy + this container's apt packages, Vulkan ICD file and /opt/rmbench-fused-env link (env, data, code stay in the mounted folders)
+[rmb-x8] 2026-12-27 00:01:46 GPU 0 (GPU-8ce42f8f-7d67-5f24-ee46-8752317955bc), alone in a probe container: sim5090.sh check (imports, versions vs the A40, CUDA matmul, SAPIEN render)
+docker: Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: error running prestart hook #0: exit status 1, stdout: , stderr: Auto-detected mode as 'legacy'
+[rmb-x8] 2026-12-27 00:01:46 check exit code 125
+[rmb-x8] 2026-12-27 00:01:46 GPU 0: online preflight (MWAM_DENSE_VERIFY=0, MWAM_TEXT_SOURCE=cache)
+docker: Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: error running prestart hook #0: exit status 1, stdout: , stderr: Auto-detected mode as 'legacy'
+[rmb-x8] 2026-12-27 00:01:47 preflight exit code 125
+[rmb-x8] 2026-12-27 14:08:05 image mwam-rmb:sm120 = mwam-policy + this container's apt packages, Vulkan ICD file and /opt/rmbench-fused-env link (env, data, code stay in the mounted folders)
+[rmb-x8] 2026-12-27 14:11:09 GPU 0 (GPU-8ce42f8f-7d67-5f24-ee46-8752317955bc), alone in a probe container: sim5090.sh check (imports, versions vs the A40, CUDA matmul, SAPIEN render)
+[sim5090] 2026-12-27 06:11:10 import probe (the same probe as online preflight)
+[sim5090] 2026-12-27 06:11:30 package versions vs the A100 env (expected differences: torch stack, its CUDA wheels, CuRobo / PyTorch3D builds, pip / packaging)
+[sim5090] 2026-12-27 06:11:34 site-packages files vs their RECORD (the A100: 0 modified)
+[simkit] /workspace/FastWAM/outputs/fused_environment_5090_sm120/record_check: 0 modified files (of 50595 checked against RECORD), 1 unowned text files (0 too large, skipped), total 24.7 MB
+[simkit] unowned files (first 30 of 1):
+[sim5090] 2026-12-27 06:12:28 offscreen render probe (SAPIEN, cuda:0)
+[sim5090] 2026-12-27 06:12:30 step check finished, exit code 0
+[rmb-x8] 2026-12-27 14:12:30 check exit code 0
+[rmb-x8] 2026-12-27 14:12:30 GPU 0: online preflight (MWAM_DENSE_VERIFY=0, MWAM_TEXT_SOURCE=cache)
+  policy pynvml: ERROR ModuleNotFoundError("No module named 'pynvml'")
+[rmb-x8] 2026-12-27 14:12:39 preflight exit code 0

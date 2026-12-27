@@ -1,0 +1,11 @@
+[8x-eval] 2026-12-21 02:28:16 x8_robomme16_y0_e48000_PatternLock_val: 50 episodes to run (PatternLock val; export outputs/fullft/exports/robomme16_y0_e48000/export_e48000.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-21 02:31:20 GPU 2, port 47702; code 0e2e67f export_watch: watch export_at_updates tags too (Y0/X
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_y0_e48000/export_e48000.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9
+[robomme-policy] 2026-12-20 18:33:01 listening on 127.0.0.1:47702
+[8x-eval] 2026-12-21 02:33:10 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+         at line 85 in /workspace/urdfdom/urdf_parser/src/model.cpp
+[robomme-client] 2026-12-20 18:39:20 PatternLock episode 49: error after 49 steps (5.3 s) ee step (rpy): IK failed (status=IK Failed! Cannot find valid solution., num_solutions=0)
+[robomme-client] DONE {"task": "PatternLock", "dataset": "val", "episodes": 50, "success": 2, "errors": 29, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 2, "errors": 29, "missing": []}
+[8x-eval] 2026-12-21 02:39:21 client exit 0; every requested episode has a row

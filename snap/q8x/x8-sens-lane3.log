@@ -1,0 +1,80 @@
+[x8-lane g3] 2026-12-24 17:37:59 end x8_robomme16_dagger_e4_InsertPeg_test_s42_sens_no_done rc 0
+[x8-lane g3] 2026-12-24 17:37:59 start x8_robomme16_dagger_e4_VideoRepick_test_s42_sens_no_newkinds (robomme16_dagger e4 VideoRepick test seed 42)
+[8x-eval] 2026-12-24 17:38:00 x8_robomme16_dagger_e4_VideoRepick_test_s42_sens_no_newkinds: 50 episodes to run (VideoRepick test; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 17:41:03 GPU 3, port 47703; code 76af303 RoboMME sensitivity (H24 registration section 4 / De
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 42, noise salt 'seed42'
+[robomme-policy] 2026-12-24 09:42:47 listening on 127.0.0.1:47703
+[8x-eval] 2026-12-24 17:42:53 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-24 10:00:12 VideoRepick episode 48: fail after 104 steps (11.0 s)
+[robomme-client] 2026-12-24 10:00:32 VideoRepick episode 49: fail after 181 steps (18.4 s)
+[robomme-client] DONE {"task": "VideoRepick", "dataset": "test", "episodes": 50, "success": 12, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 12, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 18:00:33 client exit 0; every requested episode has a row
+[x8-lane g3] 2026-12-24 18:00:33 end x8_robomme16_dagger_e4_VideoRepick_test_s42_sens_no_newkinds rc 0
+[x8-lane g3] 2026-12-24 18:00:33 start x8_robomme16_dagger_e4_InsertPeg_test_s42_sens_no_newkinds (robomme16_dagger e4 InsertPeg test seed 42)
+[8x-eval] 2026-12-24 18:00:34 x8_robomme16_dagger_e4_InsertPeg_test_s42_sens_no_newkinds: 50 episodes to run (InsertPeg test; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 18:03:37 GPU 3, port 47703; code f016875 sens_read.py: the registered RoboMME sensitivity rea
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 42, noise salt 'seed42'
+[robomme-policy] 2026-12-24 10:05:24 listening on 127.0.0.1:47703
+[8x-eval] 2026-12-24 18:05:28 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-24 10:34:42 InsertPeg episode 48: fail after 107 steps (12.8 s)
+[robomme-client] 2026-12-24 10:35:08 InsertPeg episode 49: success after 255 steps (23.8 s)
+[robomme-client] DONE {"task": "InsertPeg", "dataset": "test", "episodes": 50, "success": 7, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 7, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 18:35:09 client exit 0; every requested episode has a row
+[x8-lane g3] 2026-12-24 18:35:09 end x8_robomme16_dagger_e4_InsertPeg_test_s42_sens_no_newkinds rc 0
+[x8-lane g3] 2026-12-24 18:35:09 start x8_robomme16_dagger_e4_VideoRepick_test_s42_sens_anchor48 (robomme16_dagger e4 VideoRepick test seed 42)
+[8x-eval] 2026-12-24 18:35:10 x8_robomme16_dagger_e4_VideoRepick_test_s42_sens_anchor48: 50 episodes to run (VideoRepick test; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 18:38:13 GPU 3, port 47703; code f016875 sens_read.py: the registered RoboMME sensitivity rea
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 42, noise salt 'seed42'
+[robomme-policy] 2026-12-24 10:40:03 listening on 127.0.0.1:47703
+[8x-eval] 2026-12-24 18:40:04 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-24 10:57:48 VideoRepick episode 48: fail after 100 steps (12.1 s)
+[robomme-client] 2026-12-24 10:58:01 VideoRepick episode 49: fail after 103 steps (12.2 s)
+[robomme-client] DONE {"task": "VideoRepick", "dataset": "test", "episodes": 50, "success": 7, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 7, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 18:58:02 client exit 0; every requested episode has a row
+[x8-lane g3] 2026-12-24 18:58:03 end x8_robomme16_dagger_e4_VideoRepick_test_s42_sens_anchor48 rc 0
+[x8-lane g3] 2026-12-24 18:58:03 start x8_robomme16_dagger_e4_InsertPeg_test_s42_sens_anchor48 (robomme16_dagger e4 InsertPeg test seed 42)
+[8x-eval] 2026-12-24 18:58:04 x8_robomme16_dagger_e4_InsertPeg_test_s42_sens_anchor48: 50 episodes to run (InsertPeg test; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 19:01:07 GPU 3, port 47703; code f016875 sens_read.py: the registered RoboMME sensitivity rea
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 42, noise salt 'seed42'
+[robomme-policy] 2026-12-24 11:02:52 listening on 127.0.0.1:47703
+[8x-eval] 2026-12-24 19:02:57 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-24 11:37:52 InsertPeg episode 48: max_steps after 1300 steps (111.8 s)
+[robomme-client] 2026-12-24 11:38:19 InsertPeg episode 49: success after 258 steps (24.8 s)
+[robomme-client] DONE {"task": "InsertPeg", "dataset": "test", "episodes": 50, "success": 8, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 8, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 19:38:19 client exit 0; every requested episode has a row
+[x8-lane g3] 2026-12-24 19:38:21 end x8_robomme16_dagger_e4_InsertPeg_test_s42_sens_anchor48 rc 0
+[x8-lane g3] 2026-12-24 19:38:21 start x8_robomme16_dagger_e4_VideoRepick_test_s42_sens_anchor0 (robomme16_dagger e4 VideoRepick test seed 42)
+[8x-eval] 2026-12-24 19:38:21 x8_robomme16_dagger_e4_VideoRepick_test_s42_sens_anchor0: 50 episodes to run (VideoRepick test; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 19:41:24 GPU 3, port 47703; code f016875 sens_read.py: the registered RoboMME sensitivity rea
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 42, noise salt 'seed42'
+[robomme-policy] 2026-12-24 11:43:11 listening on 127.0.0.1:47703
+[8x-eval] 2026-12-24 19:43:15 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-24 11:59:33 VideoRepick episode 48: fail after 103 steps (11.6 s)
+[robomme-client] 2026-12-24 11:59:52 VideoRepick episode 49: fail after 182 steps (17.4 s)
+[robomme-client] DONE {"task": "VideoRepick", "dataset": "test", "episodes": 50, "success": 7, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 7, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 19:59:53 client exit 0; every requested episode has a row
+[x8-lane g3] 2026-12-24 19:59:53 end x8_robomme16_dagger_e4_VideoRepick_test_s42_sens_anchor0 rc 0
+[x8-lane g3] 2026-12-24 19:59:53 start x8_robomme16_dagger_e4_InsertPeg_test_s42_sens_anchor0 (robomme16_dagger e4 InsertPeg test seed 42)
+[8x-eval] 2026-12-24 19:59:54 x8_robomme16_dagger_e4_InsertPeg_test_s42_sens_anchor0: 50 episodes to run (InsertPeg test; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 20:02:57 GPU 3, port 47703; code f016875 sens_read.py: the registered RoboMME sensitivity rea
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 42, noise salt 'seed42'
+[robomme-policy] 2026-12-24 12:04:40 listening on 127.0.0.1:47703
+[8x-eval] 2026-12-24 20:04:48 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-24 12:32:25 InsertPeg episode 48: fail after 108 steps (11.5 s)
+[robomme-client] 2026-12-24 12:32:50 InsertPeg episode 49: success after 263 steps (22.9 s)
+[robomme-client] DONE {"task": "InsertPeg", "dataset": "test", "episodes": 50, "success": 7, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 7, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 20:32:51 client exit 0; every requested episode has a row
+[x8-lane g3] 2026-12-24 20:32:52 end x8_robomme16_dagger_e4_InsertPeg_test_s42_sens_anchor0 rc 0
+[x8-lane g3] 2026-12-24 20:32:52 lane done: 0 failed once, 0 still failed

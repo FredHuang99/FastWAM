@@ -1,0 +1,80 @@
+[x8-lane g7] 2026-12-23 22:49:45 end x8_robomme16_dagger_e1_RouteStick_val_s7 rc 0
+[x8-lane g7] 2026-12-23 22:49:45 start x8_robomme16_dagger_e2_ButtonUnmaskSwap_val_s7 (robomme16_dagger e2 ButtonUnmaskSwap val seed 7)
+[8x-eval] 2026-12-23 22:49:45 x8_robomme16_dagger_e2_ButtonUnmaskSwap_val_s7: 50 episodes to run (ButtonUnmaskSwap val; export outputs/fullft/exports/robomme16_dagger_e2/export_e2.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-23 22:52:48 GPU 7, port 47707; code eb92bfc D-1223-1 / D-1223-2 (user 20:15): H-33 (all four epo
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e2/export_e2.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 7, noise salt 'seed7'
+[robomme-policy] 2026-12-23 14:54:34 listening on 127.0.0.1:47707
+[8x-eval] 2026-12-23 22:54:39 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-23 15:20:05 ButtonUnmaskSwap episode 48: fail after 488 steps (35.0 s)
+[robomme-client] 2026-12-23 15:20:30 ButtonUnmaskSwap episode 49: success after 327 steps (23.0 s)
+[robomme-client] DONE {"task": "ButtonUnmaskSwap", "dataset": "val", "episodes": 50, "success": 9, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 9, "errors": 0, "missing": []}
+[8x-eval] 2026-12-23 23:20:30 client exit 0; every requested episode has a row
+[x8-lane g7] 2026-12-23 23:20:31 end x8_robomme16_dagger_e2_ButtonUnmaskSwap_val_s7 rc 0
+[x8-lane g7] 2026-12-23 23:20:31 start x8_robomme16_dagger_e2_RouteStick_val_s7 (robomme16_dagger e2 RouteStick val seed 7)
+[8x-eval] 2026-12-23 23:20:32 x8_robomme16_dagger_e2_RouteStick_val_s7: 50 episodes to run (RouteStick val; export outputs/fullft/exports/robomme16_dagger_e2/export_e2.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-23 23:23:35 GPU 7, port 47707; code eb92bfc D-1223-1 / D-1223-2 (user 20:15): H-33 (all four epo
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e2/export_e2.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 7, noise salt 'seed7'
+[robomme-policy] 2026-12-23 15:25:18 listening on 127.0.0.1:47707
+[8x-eval] 2026-12-23 23:25:26 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+         at line 85 in /workspace/urdfdom/urdf_parser/src/model.cpp
+[robomme-client] 2026-12-23 15:40:21 RouteStick episode 49: fail after 103 steps (12.2 s)
+[robomme-client] DONE {"task": "RouteStick", "dataset": "val", "episodes": 50, "success": 9, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 9, "errors": 0, "missing": []}
+[8x-eval] 2026-12-23 23:40:22 client exit 0; every requested episode has a row
+[x8-lane g7] 2026-12-23 23:40:23 end x8_robomme16_dagger_e2_RouteStick_val_s7 rc 0
+[x8-lane g7] 2026-12-24 01:28:40 start x8_robomme16_dagger_e3_ButtonUnmaskSwap_val_s7 (robomme16_dagger e3 ButtonUnmaskSwap val seed 7)
+[8x-eval] 2026-12-24 01:28:40 x8_robomme16_dagger_e3_ButtonUnmaskSwap_val_s7: 50 episodes to run (ButtonUnmaskSwap val; export outputs/fullft/exports/robomme16_dagger_e3/export_e3.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 01:31:45 GPU 7, port 47707; code eb92bfc D-1223-1 / D-1223-2 (user 20:15): H-33 (all four epo
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e3/export_e3.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 7, noise salt 'seed7'
+[robomme-policy] 2026-12-23 17:34:21 listening on 127.0.0.1:47707
+[8x-eval] 2026-12-24 01:34:26 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-23 18:00:24 ButtonUnmaskSwap episode 48: fail after 328 steps (24.9 s)
+[robomme-client] 2026-12-23 18:00:53 ButtonUnmaskSwap episode 49: fail after 330 steps (27.6 s)
+[robomme-client] DONE {"task": "ButtonUnmaskSwap", "dataset": "val", "episodes": 50, "success": 10, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 10, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 02:00:54 client exit 0; every requested episode has a row
+[x8-lane g7] 2026-12-24 02:00:55 end x8_robomme16_dagger_e3_ButtonUnmaskSwap_val_s7 rc 0
+[x8-lane g7] 2026-12-24 02:00:55 start x8_robomme16_dagger_e3_RouteStick_val_s7 (robomme16_dagger e3 RouteStick val seed 7)
+[8x-eval] 2026-12-24 02:00:55 x8_robomme16_dagger_e3_RouteStick_val_s7: 50 episodes to run (RouteStick val; export outputs/fullft/exports/robomme16_dagger_e3/export_e3.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 02:03:59 GPU 7, port 47707; code 216f441 8-GPU 5090: stalled export download (e3 hung 2.5 h w
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e3/export_e3.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 7, noise salt 'seed7'
+[robomme-policy] 2026-12-23 18:05:48 listening on 127.0.0.1:47707
+[8x-eval] 2026-12-24 02:05:49 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+         at line 85 in /workspace/urdfdom/urdf_parser/src/model.cpp
+[robomme-client] 2026-12-23 18:21:29 RouteStick episode 49: fail after 165 steps (17.3 s)
+[robomme-client] DONE {"task": "RouteStick", "dataset": "val", "episodes": 50, "success": 11, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 11, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 02:21:30 client exit 0; every requested episode has a row
+[x8-lane g7] 2026-12-24 02:21:30 end x8_robomme16_dagger_e3_RouteStick_val_s7 rc 0
+[x8-lane g7] 2026-12-24 02:28:33 start x8_robomme16_dagger_e4_ButtonUnmaskSwap_val_s7 (robomme16_dagger e4 ButtonUnmaskSwap val seed 7)
+[8x-eval] 2026-12-24 02:28:33 x8_robomme16_dagger_e4_ButtonUnmaskSwap_val_s7: 50 episodes to run (ButtonUnmaskSwap val; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 02:31:37 GPU 7, port 47707; code 216f441 8-GPU 5090: stalled export download (e3 hung 2.5 h w
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 7, noise salt 'seed7'
+[robomme-policy] 2026-12-23 18:34:10 listening on 127.0.0.1:47707
+[8x-eval] 2026-12-24 02:34:19 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-23 19:00:46 ButtonUnmaskSwap episode 48: fail after 328 steps (24.8 s)
+[robomme-client] 2026-12-23 19:01:13 ButtonUnmaskSwap episode 49: fail after 323 steps (25.3 s)
+[robomme-client] DONE {"task": "ButtonUnmaskSwap", "dataset": "val", "episodes": 50, "success": 10, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 10, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 03:01:14 client exit 0; every requested episode has a row
+[x8-lane g7] 2026-12-24 03:01:14 end x8_robomme16_dagger_e4_ButtonUnmaskSwap_val_s7 rc 0
+[x8-lane g7] 2026-12-24 03:01:14 start x8_robomme16_dagger_e4_RouteStick_val_s7 (robomme16_dagger e4 RouteStick val seed 7)
+[8x-eval] 2026-12-24 03:01:15 x8_robomme16_dagger_e4_RouteStick_val_s7: 50 episodes to run (RouteStick val; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 03:04:18 GPU 7, port 47707; code 86a5c39 x8_fetch_watchdog: stop only a download that stopped
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 7, noise salt 'seed7'
+[robomme-policy] 2026-12-23 19:06:11 listening on 127.0.0.1:47707
+[8x-eval] 2026-12-24 03:06:19 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+         at line 85 in /workspace/urdfdom/urdf_parser/src/model.cpp
+[robomme-client] 2026-12-23 19:21:24 RouteStick episode 49: fail after 103 steps (12.6 s)
+[robomme-client] DONE {"task": "RouteStick", "dataset": "val", "episodes": 50, "success": 4, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 4, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 03:21:25 client exit 0; every requested episode has a row
+[x8-lane g7] 2026-12-24 03:21:26 end x8_robomme16_dagger_e4_RouteStick_val_s7 rc 0
+[x8-lane g7] 2026-12-24 03:21:26 lane done: 0 failed once, 0 still failed

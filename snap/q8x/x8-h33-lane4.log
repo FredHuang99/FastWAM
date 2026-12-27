@@ -1,0 +1,80 @@
+[8x-eval] 2026-12-23 22:23:23 client exit 0; every requested episode has a row
+[x8-lane g4] 2026-12-23 22:23:23 end x8_robomme16_dagger_e2_VideoUnmask_val_s7 rc 0
+[x8-lane g4] 2026-12-23 22:23:23 start x8_robomme16_dagger_e2_MoveCube_val_s7 (robomme16_dagger e2 MoveCube val seed 7)
+[8x-eval] 2026-12-23 22:23:24 x8_robomme16_dagger_e2_MoveCube_val_s7: 50 episodes to run (MoveCube val; export outputs/fullft/exports/robomme16_dagger_e2/export_e2.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-23 22:26:26 GPU 4, port 47704; code eb92bfc D-1223-1 / D-1223-2 (user 20:15): H-33 (all four epo
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e2/export_e2.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 7, noise salt 'seed7'
+[robomme-policy] 2026-12-23 14:28:09 listening on 127.0.0.1:47704
+[8x-eval] 2026-12-23 22:28:17 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-23 14:53:48 MoveCube episode 48: max_steps after 1300 steps (104.4 s)
+[robomme-client] 2026-12-23 14:54:09 MoveCube episode 49: fail after 214 steps (19.6 s)
+[robomme-client] DONE {"task": "MoveCube", "dataset": "val", "episodes": 50, "success": 23, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 23, "errors": 0, "missing": []}
+[8x-eval] 2026-12-23 22:54:10 client exit 0; every requested episode has a row
+[x8-lane g4] 2026-12-23 22:54:11 end x8_robomme16_dagger_e2_MoveCube_val_s7 rc 0
+[x8-lane g4] 2026-12-23 22:54:11 fetch robomme16_dagger e3
+[fetch] disk before: /dev/sdb1       7.3T  4.6T  2.7T  63% /workspace/FastWAM-memory2
+[fetch] 2026-12-23 14:54:19 fetching robomme16_dagger_e3 (attempt 1)
+[relay] get hhyfred/memwam-fullft/exports/robomme16_dagger_e3/export_e3.pt -> /workspace/FastWAM-memory2/outputs/fullft/exports/robomme16_dagger_e3/export_e3.pt (12042685193 bytes)
+[relay] get hhyfred/memwam-fullft/exports/robomme16_dagger_e3/export_e3.pt.sha256 -> /workspace/FastWAM-memory2/outputs/fullft/exports/robomme16_dagger_e3/export_e3.pt.sha256 (79 bytes)
+export_e3.pt: OK
+total 11760440
+drwxr-xr-x 2 root root          53 Dec 23 17:28 .
+drwxr-xr-x 7 root root         168 Dec 23 14:54 ..
+-rw-r--r-- 1 root root 12042685193 Dec 23 17:28 export_e3.pt
+-rw-r--r-- 1 root root          79 Dec 23 17:28 export_e3.pt.sha256
+[8x-fetch] 2026-12-24 01:28:40 export robomme16_dagger_e3: rc 0, 9269 s, 12042685193 bytes
+[x8-lane g4] 2026-12-24 01:28:40 start x8_robomme16_dagger_e3_VideoUnmask_val_s7 (robomme16_dagger e3 VideoUnmask val seed 7)
+[8x-eval] 2026-12-24 01:28:41 x8_robomme16_dagger_e3_VideoUnmask_val_s7: 50 episodes to run (VideoUnmask val; export outputs/fullft/exports/robomme16_dagger_e3/export_e3.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 01:31:46 GPU 4, port 47704; code eb92bfc D-1223-1 / D-1223-2 (user 20:15): H-33 (all four epo
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e3/export_e3.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 7, noise salt 'seed7'
+[robomme-policy] 2026-12-23 17:34:25 listening on 127.0.0.1:47704
+[8x-eval] 2026-12-24 01:34:27 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-23 17:45:43 VideoUnmask episode 48: fail after 109 steps (9.7 s)
+[robomme-client] 2026-12-23 17:46:05 VideoUnmask episode 49: fail after 242 steps (20.0 s)
+[robomme-client] DONE {"task": "VideoUnmask", "dataset": "val", "episodes": 50, "success": 14, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 14, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 01:46:06 client exit 0; every requested episode has a row
+[x8-lane g4] 2026-12-24 01:46:06 end x8_robomme16_dagger_e3_VideoUnmask_val_s7 rc 0
+[x8-lane g4] 2026-12-24 01:46:06 start x8_robomme16_dagger_e3_MoveCube_val_s7 (robomme16_dagger e3 MoveCube val seed 7)
+[8x-eval] 2026-12-24 01:46:07 x8_robomme16_dagger_e3_MoveCube_val_s7: 50 episodes to run (MoveCube val; export outputs/fullft/exports/robomme16_dagger_e3/export_e3.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 01:49:10 GPU 4, port 47704; code 216f441 8-GPU 5090: stalled export download (e3 hung 2.5 h w
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e3/export_e3.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 7, noise salt 'seed7'
+[robomme-policy] 2026-12-23 17:50:58 listening on 127.0.0.1:47704
+[8x-eval] 2026-12-24 01:51:00 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-23 18:16:36 MoveCube episode 48: max_steps after 1300 steps (102.2 s)
+[robomme-client] 2026-12-23 18:16:54 MoveCube episode 49: success after 181 steps (17.1 s)
+[robomme-client] DONE {"task": "MoveCube", "dataset": "val", "episodes": 50, "success": 32, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 32, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 02:16:55 client exit 0; every requested episode has a row
+[x8-lane g4] 2026-12-24 02:16:56 end x8_robomme16_dagger_e3_MoveCube_val_s7 rc 0
+[x8-lane g4] 2026-12-24 02:28:33 start x8_robomme16_dagger_e4_VideoUnmask_val_s7 (robomme16_dagger e4 VideoUnmask val seed 7)
+[8x-eval] 2026-12-24 02:28:33 x8_robomme16_dagger_e4_VideoUnmask_val_s7: 50 episodes to run (VideoUnmask val; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 02:31:37 GPU 4, port 47704; code 216f441 8-GPU 5090: stalled export download (e3 hung 2.5 h w
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 7, noise salt 'seed7'
+[robomme-policy] 2026-12-23 18:34:05 listening on 127.0.0.1:47704
+[8x-eval] 2026-12-24 02:34:08 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-23 18:45:55 VideoUnmask episode 48: fail after 109 steps (9.0 s)
+[robomme-client] 2026-12-23 18:46:06 VideoUnmask episode 49: success after 107 steps (9.4 s)
+[robomme-client] DONE {"task": "VideoUnmask", "dataset": "val", "episodes": 50, "success": 13, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 13, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 02:46:07 client exit 0; every requested episode has a row
+[x8-lane g4] 2026-12-24 02:46:07 end x8_robomme16_dagger_e4_VideoUnmask_val_s7 rc 0
+[x8-lane g4] 2026-12-24 02:46:07 start x8_robomme16_dagger_e4_MoveCube_val_s7 (robomme16_dagger e4 MoveCube val seed 7)
+[8x-eval] 2026-12-24 02:46:08 x8_robomme16_dagger_e4_MoveCube_val_s7: 50 episodes to run (MoveCube val; export outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-24 02:49:11 GPU 4, port 47704; code 216f441 8-GPU 5090: stalled export download (e3 hung 2.5 h w
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_dagger_e4/export_e4.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9, inference seed 7, noise salt 'seed7'
+[robomme-policy] 2026-12-23 18:51:06 listening on 127.0.0.1:47704
+[8x-eval] 2026-12-24 02:51:12 client: episodes 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-23 19:07:16 MoveCube episode 48: success after 195 steps (18.5 s)
+[robomme-client] 2026-12-23 19:07:35 MoveCube episode 49: success after 178 steps (17.3 s)
+[robomme-client] DONE {"task": "MoveCube", "dataset": "val", "episodes": 50, "success": 38, "errors": 0, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 38, "errors": 0, "missing": []}
+[8x-eval] 2026-12-24 03:07:36 client exit 0; every requested episode has a row
+[x8-lane g4] 2026-12-24 03:07:36 end x8_robomme16_dagger_e4_MoveCube_val_s7 rc 0
+[x8-lane g4] 2026-12-24 03:07:36 lane done: 0 failed once, 0 still failed

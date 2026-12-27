@@ -1,0 +1,11 @@
+[8x-eval] 2026-12-21 05:38:46 x8_robomme16_y0_e48000_VideoPlaceOrder_val: 16 episodes to run (VideoPlaceOrder val; export outputs/fullft/exports/robomme16_y0_e48000/export_e48000.pt; root scripts/robomme/eval_roots/robomme16_lite)
+[8x-eval] 2026-12-21 05:41:50 GPU 0, port 47700; code e265fa5 robomme_client: only SceneGenerationError ends one e
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: 'RECORDS.json'); T5 for every goal
+[robomme-policy] outputs/fullft/exports/robomme16_y0_e48000/export_e48000.pt: history arprop, action dim 7, steps 10, execute 8, norm 672dd83b214d71d9
+[robomme-policy] 2026-12-20 21:43:29 listening on 127.0.0.1:47700
+[8x-eval] 2026-12-21 05:43:31 client: episodes 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49
+[robomme-client] 2026-12-20 21:49:29 VideoPlaceOrder episode 48: fail after 178 steps (19.7 s)
+[robomme-client] 2026-12-20 21:49:55 VideoPlaceOrder episode 49: fail after 207 steps (25.1 s)
+[robomme-client] DONE {"task": "VideoPlaceOrder", "dataset": "val", "episodes": 16, "success": 2, "errors": 2, "max_steps": 1300}
+[8x-eval] SUMMARY_ALL {"episodes": 50, "requested": 50, "success": 10, "errors": 2, "missing": []}
+[8x-eval] 2026-12-21 05:49:56 client exit 0; every requested episode has a row

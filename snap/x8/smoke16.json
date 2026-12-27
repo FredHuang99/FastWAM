@@ -1,0 +1,489 @@
+{
+"what": "8x5090 acceptance item 1",
+"at": "2026-12-18 20:36:44",
+"passed": 48,
+"episodes": 48,
+"pass": true,
+"rows": [
+{
+"task": "BinFill",
+"episode": 0,
+"list_len": 1,
+"image_mean": 120.3,
+"image_std": 53.1,
+"status": "ok",
+"passed": true,
+"seconds": 2.2
+},
+{
+"task": "BinFill",
+"episode": 1,
+"list_len": 1,
+"image_mean": 119.3,
+"image_std": 53.6,
+"status": "ok",
+"passed": true,
+"seconds": 0.4
+},
+{
+"task": "BinFill",
+"episode": 2,
+"list_len": 1,
+"image_mean": 120.3,
+"image_std": 53.1,
+"status": "ok",
+"passed": true,
+"seconds": 0.5
+},
+{
+"task": "PickXtimes",
+"episode": 0,
+"list_len": 1,
+"image_mean": 120.7,
+"image_std": 52.8,
+"status": "ok",
+"passed": true,
+"seconds": 0.4
+},
+{
+"task": "PickXtimes",
+"episode": 1,
+"list_len": 1,
+"image_mean": 120.8,
+"image_std": 52.9,
+"status": "ok",
+"passed": true,
+"seconds": 0.4
+},
+{
+"task": "PickXtimes",
+"episode": 2,
+"list_len": 1,
+"image_mean": 120.5,
+"image_std": 53.3,
+"status": "ok",
+"passed": true,
+"seconds": 0.4
+},
+{
+"task": "SwingXtimes",
+"episode": 0,
+"list_len": 1,
+"image_mean": 121.1,
+"image_std": 52.8,
+"status": "ok",
+"passed": true,
+"seconds": 0.4
+},
+{
+"task": "SwingXtimes",
+"episode": 1,
+"list_len": 1,
+"image_mean": 120.9,
+"image_std": 52.9,
+"status": "ok",
+"passed": true,
+"seconds": 0.4
+},
+{
+"task": "SwingXtimes",
+"episode": 2,
+"list_len": 1,
+"image_mean": 120.6,
+"image_std": 53.3,
+"status": "ok",
+"passed": true,
+"seconds": 0.4
+},
+{
+"task": "StopCube",
+"episode": 0,
+"list_len": 1,
+"image_mean": 120.6,
+"image_std": 52.5,
+"status": "ok",
+"passed": true,
+"seconds": 0.5
+},
+{
+"task": "StopCube",
+"episode": 1,
+"list_len": 1,
+"image_mean": 121.0,
+"image_std": 52.6,
+"status": "ok",
+"passed": true,
+"seconds": 0.4
+},
+{
+"task": "StopCube",
+"episode": 2,
+"list_len": 1,
+"image_mean": 120.7,
+"image_std": 52.5,
+"status": "ok",
+"passed": true,
+"seconds": 0.4
+},
+{
+"task": "VideoUnmask",
+"episode": 0,
+"list_len": 67,
+"image_mean": 121.9,
+"image_std": 53.0,
+"status": "ok",
+"passed": true,
+"seconds": 0.8
+},
+{
+"task": "VideoUnmask",
+"episode": 1,
+"list_len": 67,
+"image_mean": 121.8,
+"image_std": 53.0,
+"status": "ok",
+"passed": true,
+"seconds": 0.8
+},
+{
+"task": "VideoUnmask",
+"episode": 2,
+"list_len": 67,
+"image_mean": 122.8,
+"image_std": 53.5,
+"status": "ok",
+"passed": true,
+"seconds": 1.0
+},
+{
+"task": "VideoUnmaskSwap",
+"episode": 0,
+"list_len": 169,
+"image_mean": 121.8,
+"image_std": 52.9,
+"status": "ok",
+"passed": true,
+"seconds": 1.6
+},
+{
+"task": "VideoUnmaskSwap",
+"episode": 1,
+"list_len": 169,
+"image_mean": 121.7,
+"image_std": 53.0,
+"status": "ok",
+"passed": true,
+"seconds": 1.6
+},
+{
+"task": "VideoUnmaskSwap",
+"episode": 2,
+"list_len": 115,
+"image_mean": 122.2,
+"image_std": 53.2,
+"status": "ok",
+"passed": true,
+"seconds": 1.2
+},
+{
+"task": "ButtonUnmask",
+"episode": 0,
+"list_len": 1,
+"image_mean": 120.4,
+"image_std": 52.9,
+"status": "ok",
+"passed": true,
+"seconds": 0.4
+},
+{
+"task": "ButtonUnmask",
+"episode": 1,
+"list_len": 1,
+"image_mean": 120.3,
+"image_std": 52.9,
+"status": "ok",
+"passed": true,
+"seconds": 0.4
+},
+{
+"task": "ButtonUnmask",
+"episode": 2,
+"list_len": 1,
+"image_mean": 120.2,
+"image_std": 53.0,
+"status": "ok",
+"passed": true,
+"seconds": 0.5
+},
+{
+"task": "ButtonUnmaskSwap",
+"episode": 0,
+"list_len": 1,
+"image_mean": 120.7,
+"image_std": 53.0,
+"status": "ok",
+"passed": true,
+"seconds": 0.4
+},
+{
+"task": "ButtonUnmaskSwap",
+"episode": 1,
+"list_len": 1,
+"image_mean": 120.6,
+"image_std": 53.1,
+"status": "ok",
+"passed": true,
+"seconds": 0.4
+},
+{
+"task": "ButtonUnmaskSwap",
+"episode": 2,
+"list_len": 1,
+"image_mean": 120.6,
+"image_std": 53.1,
+"status": "ok",
+"passed": true,
+"seconds": 0.5
+},
+{
+"task": "PickHighlight",
+"episode": 0,
+"list_len": 1,
+"image_mean": 120.3,
+"image_std": 52.9,
+"status": "ok",
+"passed": true,
+"seconds": 0.4
+},
+{
+"task": "PickHighlight",
+"episode": 1,
+"list_len": 1,
+"image_mean": 120.3,
+"image_std": 53.1,
+"status": "ok",
+"passed": true,
+"seconds": 0.4
+},
+{
+"task": "PickHighlight",
+"episode": 2,
+"list_len": 1,
+"image_mean": 120.1,
+"image_std": 53.3,
+"status": "ok",
+"passed": true,
+"seconds": 0.4
+},
+{
+"task": "VideoRepick",
+"episode": 0,
+"list_len": 322,
+"image_mean": 120.2,
+"image_std": 53.1,
+"status": "ok",
+"passed": true,
+"seconds": 2.8
+},
+{
+"task": "VideoRepick",
+"episode": 1,
+"list_len": 344,
+"image_mean": 120.2,
+"image_std": 53.2,
+"status": "ok",
+"passed": true,
+"seconds": 3.0
+},
+{
+"task": "VideoRepick",
+"episode": 2,
+"list_len": 314,
+"image_mean": 120.1,
+"image_std": 53.1,
+"status": "ok",
+"passed": true,
+"seconds": 2.7
+},
+{
+"task": "VideoPlaceButton",
+"episode": 0,
+"list_len": 766,
+"image_mean": 121.8,
+"image_std": 53.6,
+"status": "ok",
+"passed": true,
+"seconds": 6.6
+},
+{
+"task": "VideoPlaceButton",
+"episode": 1,
+"list_len": 758,
+"image_mean": 121.6,
+"image_std": 53.4,
+"status": "ok",
+"passed": true,
+"seconds": 6.4
+},
+{
+"task": "VideoPlaceButton",
+"episode": 2,
+"list_len": 744,
+"image_mean": 121.8,
+"image_std": 54.1,
+"status": "ok",
+"passed": true,
+"seconds": 6.4
+},
+{
+"task": "VideoPlaceOrder",
+"episode": 0,
+"list_len": 735,
+"image_mean": 122.0,
+"image_std": 53.6,
+"status": "ok",
+"passed": true,
+"seconds": 6.2
+},
+{
+"task": "VideoPlaceOrder",
+"episode": 1,
+"list_len": 1106,
+"image_mean": 122.0,
+"image_std": 53.7,
+"status": "ok",
+"passed": true,
+"seconds": 9.3
+},
+{
+"task": "VideoPlaceOrder",
+"episode": 2,
+"list_len": 958,
+"image_mean": 121.8,
+"image_std": 54.0,
+"status": "ok",
+"passed": true,
+"seconds": 8.2
+},
+{
+"task": "MoveCube",
+"episode": 0,
+"list_len": 235,
+"image_mean": 120.7,
+"image_std": 52.8,
+"status": "ok",
+"passed": true,
+"seconds": 2.7
+},
+{
+"task": "MoveCube",
+"episode": 1,
+"list_len": 259,
+"image_mean": 120.6,
+"image_std": 52.7,
+"status": "ok",
+"passed": true,
+"seconds": 2.8
+},
+{
+"task": "MoveCube",
+"episode": 2,
+"list_len": 244,
+"image_mean": 120.6,
+"image_std": 52.8,
+"status": "ok",
+"passed": true,
+"seconds": 2.6
+},
+{
+"task": "InsertPeg",
+"episode": 0,
+"list_len": 239,
+"image_mean": 121.1,
+"image_std": 52.3,
+"status": "ok",
+"passed": true,
+"seconds": 3.4
+},
+{
+"task": "InsertPeg",
+"episode": 1,
+"list_len": 285,
+"image_mean": 121.3,
+"image_std": 52.5,
+"status": "ok",
+"passed": true,
+"seconds": 3.8
+},
+{
+"task": "InsertPeg",
+"episode": 2,
+"list_len": 241,
+"image_mean": 121.0,
+"image_std": 52.5,
+"status": "ok",
+"passed": true,
+"seconds": 3.4
+},
+{
+"task": "PatternLock",
+"episode": 0,
+"list_len": 49,
+"image_mean": 123.5,
+"image_std": 53.0,
+"status": "ok",
+"passed": true,
+"seconds": 2.1
+},
+{
+"task": "PatternLock",
+"episode": 1,
+"list_len": 64,
+"image_mean": 122.8,
+"image_std": 52.9,
+"status": "ok",
+"passed": true,
+"seconds": 2.3
+},
+{
+"task": "PatternLock",
+"episode": 2,
+"list_len": 131,
+"image_mean": 123.4,
+"image_std": 52.9,
+"status": "ok",
+"passed": true,
+"seconds": 3.4
+},
+{
+"task": "RouteStick",
+"episode": 0,
+"list_len": 101,
+"image_mean": 124.5,
+"image_std": 53.2,
+"status": "ok",
+"passed": true,
+"seconds": 4.7
+},
+{
+"task": "RouteStick",
+"episode": 1,
+"list_len": 101,
+"image_mean": 123.8,
+"image_std": 52.7,
+"status": "ok",
+"passed": true,
+"seconds": 4.4
+},
+{
+"task": "RouteStick",
+"episode": 2,
+"list_len": 251,
+"image_mean": 124.0,
+"image_std": 53.2,
+"status": "ok",
+"passed": true,
+"seconds": 7.0
+}
+]
+}

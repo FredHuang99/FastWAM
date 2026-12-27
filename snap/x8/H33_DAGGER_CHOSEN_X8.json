@@ -1,0 +1,101 @@
+{
+ "chosen": "e4",
+ "tag": "e4",
+ "mean": 0.33375,
+ "rule": "best validation mean over 16 tasks, seed 7, x8 (8-GPU RTX 5090; D-1223-1); tie -> earlier",
+ "machine": "x8 (8-GPU RTX 5090; D-1223-1)",
+ "epochs": {
+  "e1": {
+   "complete": true,
+   "why_not": [],
+   "per_task": {
+    "BinFill": 0.1,
+    "PickXtimes": 0.2,
+    "SwingXtimes": 0.22,
+    "StopCube": 0.04,
+    "VideoUnmask": 0.24,
+    "VideoUnmaskSwap": 0.22,
+    "ButtonUnmask": 0.14,
+    "ButtonUnmaskSwap": 0.12,
+    "PickHighlight": 0.46,
+    "VideoRepick": 0.08,
+    "VideoPlaceButton": 0.22,
+    "VideoPlaceOrder": 0.16,
+    "MoveCube": 0.36,
+    "InsertPeg": 0.02,
+    "PatternLock": 0.14,
+    "RouteStick": 0.06
+   },
+   "mean": 0.17375000000000002
+  },
+  "e2": {
+   "complete": true,
+   "why_not": [],
+   "per_task": {
+    "BinFill": 0.3,
+    "PickXtimes": 0.36,
+    "SwingXtimes": 0.44,
+    "StopCube": 0.18,
+    "VideoUnmask": 0.38,
+    "VideoUnmaskSwap": 0.26,
+    "ButtonUnmask": 0.32,
+    "ButtonUnmaskSwap": 0.18,
+    "PickHighlight": 0.46,
+    "VideoRepick": 0.18,
+    "VideoPlaceButton": 0.2,
+    "VideoPlaceOrder": 0.2,
+    "MoveCube": 0.46,
+    "InsertPeg": 0.06,
+    "PatternLock": 0.16,
+    "RouteStick": 0.18
+   },
+   "mean": 0.27
+  },
+  "e3": {
+   "complete": true,
+   "why_not": [],
+   "per_task": {
+    "BinFill": 0.26,
+    "PickXtimes": 0.44,
+    "SwingXtimes": 0.7,
+    "StopCube": 0.08,
+    "VideoUnmask": 0.28,
+    "VideoUnmaskSwap": 0.22,
+    "ButtonUnmask": 0.24,
+    "ButtonUnmaskSwap": 0.2,
+    "PickHighlight": 0.52,
+    "VideoRepick": 0.08,
+    "VideoPlaceButton": 0.24,
+    "VideoPlaceOrder": 0.28,
+    "MoveCube": 0.64,
+    "InsertPeg": 0.1,
+    "PatternLock": 0.28,
+    "RouteStick": 0.22
+   },
+   "mean": 0.29875
+  },
+  "e4": {
+   "complete": true,
+   "why_not": [],
+   "per_task": {
+    "BinFill": 0.26,
+    "PickXtimes": 0.44,
+    "SwingXtimes": 0.88,
+    "StopCube": 0.22,
+    "VideoUnmask": 0.26,
+    "VideoUnmaskSwap": 0.24,
+    "ButtonUnmask": 0.26,
+    "ButtonUnmaskSwap": 0.2,
+    "PickHighlight": 0.56,
+    "VideoRepick": 0.14,
+    "VideoPlaceButton": 0.28,
+    "VideoPlaceOrder": 0.18,
+    "MoveCube": 0.76,
+    "InsertPeg": 0.2,
+    "PatternLock": 0.38,
+    "RouteStick": 0.08
+   },
+   "mean": 0.33375
+  }
+ }
+}
