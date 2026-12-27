@@ -20,6 +20,14 @@
 #              mwam-rmb:sm120 = docker commit of mwam-rmb): sim5090.sh check + the online preflight  log ~/mwam/results/rmb_probe.log
 #   resume     after a reboot (12-26 20:4x): start mwam-rmb again, restart our two loops (autopilot, results push) if
 #              they are not running, and restart the downloads if obs_cf1600 e10 is not complete. No GPU.
+#   smoke      12-27: the first closed-loop episodes here, ~20-40 min on ONE healthy GPU idle for 3 min, detached in its own
+#              container mwam-rmb-smoke (sees only that GPU). First puts two things a closed loop needs and the probe does not
+#              test into mwam-rmb (then re-commits mwam-rmb:sm120): pynvml in the policy env (the loop records the GPU's uuid
+#              with it) and Intel's Open Image Denoise 2.3.3 at /opt/oidn-2.3.3 (SAPIEN's bundled OIDN 2.0.1 has no CUDA
+#              kernels for RTX 50 GPUs: undenoised renders, the 11-11 collapse; online.py loads 2.3.3 where it exists).
+#              Then obs_s1600 e10, execute 8, seed-42 bank scenes 1-5 (its A40 run v21/obs_s1600_e10 is the reference;
+#              descriptive only).   logs ~/mwam/results/rmb_smoke.log, rmb_smoke_run.log, rmb_smoke_mem.log
+#   smokecheck read-only: is the smoke container still running, its last lines, denoiser, GPU memory peak, each episode
 #   status     the last lines of every log above
 # Folders: the container's /opt/rmbench-env, /opt/miniforge, /restore-tmp, /mnt/tmp live in $RMB (next to the checkout,
 # on its disk); $RES (readlink -f ~/mwam/FastWAM) is mounted read-write at /workspace/FastWAM (RMBench goes into it).
@@ -41,9 +49,9 @@ CW=/workspace/FastWAM-memory2
 PIMG=${POLICY_IMG:-mwam-policy:latest}
 SIM=$CW/scripts/memory_v2/migrate/sim5090.sh
 mkdir -p $L
-STEP=${1:?check | container | env | simkit | build | fetch | unpack | probe | resume | status}
+STEP=${1:?check | container | env | simkit | build | fetch | unpack | probe | resume | smoke | smokecheck | status}
 LOG=$L/rmb_$STEP.log
-[ "$STEP" = status ] || exec > >(tee -a $LOG) 2>&1
+case "$STEP" in status|smokecheck) ;; *) exec > >(tee -a $LOG) 2>&1 ;; esac
 say() { echo "[rmb-x8] $(date '+%F %T') $*"; }
 up() { docker inspect -f '{{.State.Running}}' $C 2>/dev/null | grep -q true; }
 need_up() { up || { say "container $C is not running: run step container first"; exit 1; }; }
@@ -265,10 +273,7 @@ probe() {   # 12-26 23:5x: in a short-lived container that sees ONE healthy GPU 
   local G U
   read -r G U < <(idle_gpu) || true
   [ -n "${U:-}" ] || { say "no healthy GPU idle for 3 minutes: try again later"; exit 1; }
-  local RUN=(docker run --rm --gpus "device=$U" --network host --ipc host --ulimit nofile=65536:65536
-    -e NVIDIA_DRIVER_CAPABILITIES=compute,graphics,utility,video -e HOME=/root
-    -v $RR:$CW -v $RES:/workspace/FastWAM -v $RMB/env:/opt/rmbench-env -v $RMB/miniforge:/opt/miniforge
-    -v $RMB/restore-tmp:/restore-tmp -v $RMB/tmp:/mnt/tmp -v $L:/results $IMG)
+  run_array $U
   say "GPU $G ($U), alone in a probe container: sim5090.sh check (imports, versions vs the A40, CUDA matmul, SAPIEN render)"
   "${RUN[@]}" bash $SIM check; say "check exit code $?"
   say "GPU $G: online preflight (MWAM_DENSE_VERIFY=0, MWAM_TEXT_SOURCE=cache)"
@@ -296,8 +301,111 @@ resume() {   # 12-26 20:4x: the .36 box is being rebooted (GPU trouble); everyth
   return 0
 }
 
+run_array() {   # $1 = one GPU's uuid, then extra docker run options: sets RUN (a container that sees only that GPU)
+  RUN=(docker run --rm "${@:2}" --gpus "device=$1" --network host --ipc host --ulimit nofile=65536:65536
+    -e NVIDIA_DRIVER_CAPABILITIES=compute,graphics,utility,video -e HOME=/root
+    -v $RR:$CW -v $RES:/workspace/FastWAM -v $RMB/env:/opt/rmbench-env -v $RMB/miniforge:/opt/miniforge
+    -v $RMB/restore-tmp:/restore-tmp -v $RMB/tmp:/mnt/tmp -v $L:/results mwam-rmb:sm120)
+}
+
+OIDN=/opt/oidn-2.3.3      # online.py OIDN_FIX = /opt/oidn-2.3.3/lib (the simulator process preloads it where it exists)
+OIDN_URL=https://github.com/RenderKit/oidn/releases/download/v2.3.3/oidn-2.3.3.x86_64.linux.tar.gz
+OIDN_SHA=3c385230d9e6f63527ba72f2229594dbac5051674219d72e0044b5d0b841796f   # 64,809,031 B (Opus downloaded it 12-27 14:16)
+OIDN_SIZE=64809031
+SC=mwam-rmb-smoke
+SMOKE_N=${SMOKE_N:-5}
+
+fixes() {   # 12-27 14:3x: what the probe's preflight showed missing for a closed loop (pynvml) and what it does not test (OIDN)
+  local changed=0
+  if docker exec $C /opt/mwam/bin/python -c "import pynvml" 2>/dev/null; then say "policy env: pynvml present"
+  else
+    say "policy env: pynvml missing (the closed loop records the GPU's uuid with it): pip install nvidia-ml-py"
+    docker exec $C /opt/mwam/bin/python -m pip install -q nvidia-ml-py 2>&1 | tail -n 3
+    docker exec $C /opt/mwam/bin/python -c "import pynvml" || { say "pynvml still missing"; return 1; }
+    say "policy env: pynvml installed ($(docker exec $C /opt/mwam/bin/python -m pip show nvidia-ml-py 2>/dev/null | grep -i '^version'))"
+    changed=1
+  fi
+  if docker exec $C test -e $OIDN/lib/libOpenImageDenoise.so.2; then say "Open Image Denoise 2.3.3 present at $OIDN"
+  else
+    say "Open Image Denoise 2.3.3 -> $OIDN (Intel's release, size and sha256 checked; nothing else in the container changes)"
+    docker exec -i $C /opt/mwam/bin/python - "$OIDN_URL" "$OIDN_SHA" "$OIDN_SIZE" <<'PY' || { say "OIDN download FAILED"; return 1; }
+import hashlib, sys, urllib.request
+url, sha, size = sys.argv[1], sys.argv[2], int(sys.argv[3])
+urllib.request.urlretrieve(url, "/tmp/oidn.tgz")
+data = open("/tmp/oidn.tgz", "rb").read()
+got = hashlib.sha256(data).hexdigest()
+print(f"  downloaded {len(data):,} B sha256 {got}")
+sys.exit(0 if (got == sha and len(data) == size) else 3)
+PY
+    docker exec $C mkdir -p $OIDN && docker exec $C tar -xzf /tmp/oidn.tgz -C $OIDN --strip-components=1 \
+      || { say "OIDN unpack FAILED"; return 1; }
+    docker exec $C rm -f /tmp/oidn.tgz
+    docker exec $C test -e $OIDN/lib/libOpenImageDenoise_device_cuda.so.2.3.3 || { say "OIDN unpacked without its CUDA device library"; return 1; }
+    say "Open Image Denoise 2.3.3 unpacked: $(docker exec $C du -sh $OIDN | cut -f1)"
+    changed=1
+  fi
+  if [ $changed = 1 ] || ! docker image inspect mwam-rmb:sm120 > /dev/null 2>&1; then
+    docker exec $C rm -rf /root/.cache/pip
+    docker commit -m "rmb_x8.sh fixes $(date '+%F %T')" $C mwam-rmb:sm120 > /dev/null || { say "docker commit FAILED"; return 1; }
+    say "image mwam-rmb:sm120 re-committed"
+  fi
+  return 0
+}
+
+smoke() {
+  need_up
+  icd
+  fixes || exit 1
+  local E=outputs/fullft/exports/obs_s1600_e10/export_e10.pt B=outputs/memory_v2/closed_loop/scenes_seed42_n100_observe_and_pickup
+  local OUT=outputs/memory_v2/closed_loop/x8smoke
+  [ -f $RR/$E ] || { say "missing $RR/$E (step unpack puts it there)"; exit 1; }
+  [ -e $RR/$B ] || { say "missing $RR/$B (the kit's scene bank)"; exit 1; }
+  if docker ps -a --format '{{.Names}}' | grep -qx $SC; then
+    say "container $SC already exists ($(docker inspect -f '{{.State.Status}}' $SC)): nothing started; smokecheck shows it"; exit 1
+  fi
+  local G U
+  read -r G U < <(idle_gpu) || true
+  [ -n "${U:-}" ] || { say "no healthy GPU idle for 3 minutes: try again later"; exit 1; }
+  run_array $U --name $SC
+  say "GPU $G ($U), container $SC: obs_s1600 e10, execute 8, observe_and_pickup seed-42 bank scenes 1-$SMOKE_N -> $RR/$OUT"
+  echo "== $(date '+%F %T') smoke on GPU $G ($U)" >> $L/rmb_smoke_run.log
+  setsid nohup "${RUN[@]}" env MWAM_DENSE_VERIFY=0 MWAM_TEXT_SOURCE=cache PYTHONPATH=$CW/src bash -c \
+    "cd $CW && timeout 7200 /opt/mwam/bin/python -m fastwam.memory_v2.online run --checkpoint $CW/$E --label obs_s1600_e10 \
+     --modes on --scenes $CW/$B --tasks observe_and_pickup --output $CW/$OUT --execute 8 --limit $SMOKE_N --stop-on-error; \
+     echo \"[smoke] \$(date '+%F %T') exit code \$?\"" >> $L/rmb_smoke_run.log 2>&1 < /dev/null &
+  setsid nohup bash -c "sleep 30; while docker inspect -f '{{.State.Running}}' $SC 2>/dev/null | grep -q true; do
+    echo \"\$(date '+%F %T') \$(nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv,noheader -i $U)\"; sleep 30; done" \
+    >> $L/rmb_smoke_mem.log 2>&1 < /dev/null &
+  say "started, detached (the first episode also JIT-builds CuRobo's kernels for sm_120). Read it with: bash $R/scripts/rmbench_x8/rmb_x8.sh smokecheck"
+}
+
+smokecheck() {   # read-only
+  local O=outputs/memory_v2/closed_loop/x8smoke/obs_s1600_e10/on/observe_and_pickup
+  say "container $SC: $(docker inspect -f '{{.State.Status}} since {{.State.StartedAt}}' $SC 2>/dev/null || echo 'not present (finished, or never started)')"
+  echo "== last lines of $L/rmb_smoke_run.log"
+  grep -v -E 'UserWarning|warn\(' $L/rmb_smoke_run.log 2>/dev/null | tail -n 25
+  echo "== denoiser: $(grep -m1 -h 'Open Image Denoise from' $L/rmb_smoke_run.log 2>/dev/null || echo 'no line yet')"
+  echo "== 'OIDN Error' lines: run log $(grep -c 'OIDN Error' $L/rmb_smoke_run.log 2>/dev/null); episode folders $(cat $RR/$O/seed_*/*.log 2>/dev/null | grep -c 'OIDN Error')"
+  echo "== GPU memory: peak $(awk '{v=$3+0; if (v>m) m=v} END {print m+0}' $L/rmb_smoke_mem.log 2>/dev/null) MiB of 32607 ($(cat $L/rmb_smoke_mem.log 2>/dev/null | wc -l) samples, every 30 s)"
+  echo "== episodes (result.json)"
+  if up; then
+    docker exec -i $C /opt/mwam/bin/python - "$CW/$O" <<'PY'
+import glob, json, sys
+rows = [json.load(open(f)) for f in glob.glob(sys.argv[1] + "/seed_*/result.json")]
+for r in sorted(rows, key=lambda r: (r.get("ordinal") is None, r.get("ordinal") or 0, r.get("seed"))):
+    print(f"  ordinal {r.get('ordinal')} seed {r.get('seed')}: success {int(bool(r.get('success')))} targets {r.get('executed_targets')} "
+          f"termination {r.get('termination')} decisions {r.get('decisions')} policy_s {float(r.get('policy_seconds_mean') or 0):.2f} "
+          f"sim_s {r.get('simulator_seconds')} wall_s {float(r.get('wall_seconds') or 0):.0f}")
+print(f"finished {len(rows)}, successes {sum(bool(r.get('success')) for r in rows)}")
+PY
+  else
+    ls -d $RR/$O/seed_* 2>/dev/null | sed 's/^/  /'; echo "  ($C not running: result.json not parsed)"
+  fi
+  return 0
+}
+
 status() {
-  for s in check container env simkit build fetch unpack probe; do
+  for s in check container env simkit build fetch unpack probe smoke; do
     [ -f $L/rmb_$s.log ] && { echo "== $L/rmb_$s.log"; tail -n 6 $L/rmb_$s.log; }
   done
   up && echo "== $C running" || echo "== $C NOT running"
@@ -305,7 +413,7 @@ status() {
 
 case "$STEP" in
   check) check ;; container) container ;; env) env_ ;; simkit) simkit ;; build) build ;; fetch) fetch ;; unpack) unpack ;;
-  probe) probe ;; resume) resume ;;
+  probe) probe ;; resume) resume ;; smoke) smoke ;; smokecheck) smokecheck ;;
   status) status ;;
   *) say "unknown step $STEP"; exit 2 ;;
 esac

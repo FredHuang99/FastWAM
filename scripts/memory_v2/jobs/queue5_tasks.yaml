@@ -118901,3 +118901,15 @@ tasks:
   hypothesis: "read-only: the setup errors in B1's seed-0 runs, and whether other models finished the same seeds"
   command: "bash /workspace/FastWAM-memory2/scripts/fullft/b1s0_errors.sh"
   pass_if: "m['rc'] == 0"
+
+# 12-27 14:3x (Opus): the A40 reference for the .36 box's first closed-loop episodes (rmb_x8.sh smoke: obs_s1600 e10,
+# execute 8, seed-42 bank scenes 1-5): the same model's registered A40 run v21/obs_s1600_e10, scenes 1-10, per episode
+# (success, targets, policy / simulator / wall seconds). Read-only, CPU; descriptive only (different denoisers).
+- id: A40-x8smoke-ref-check
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "read-only: obs_s1600 e10's A40 episodes on seed-42 bank scenes 1-10 (reference for the .36 smoke run)"
+  command: "bash -c 'cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/rmbench_x8/x8smoke_ref.py --n 10'"
+  pass_if: "m['rc'] == 0"
