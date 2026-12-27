@@ -118890,3 +118890,14 @@ tasks:
   hypothesis: "after the FullPolicy os fix: B1's 18 failed + 45 skipped tasks and its report back to pending"
   command: "bash /workspace/FastWAM-memory2/scripts/fullft/queue_reset.sh /workspace/FastWAM-memory2/scripts/fullft/resets/B1_20261227.txt \"not __import__('test_local_import_order')._uses_before_local_import(__import__('pathlib').Path('src/fastwam/fullft/online.py'))\""
   pass_if: "m['rc'] == 0"
+
+# 12-27 10:5x (Opus): B1's seed-0 runs have episodes ending in ERROR.json at environment setup; what the exception is
+# and whether other models finished those seeds on the same list -> outputs/fullft/B1S0_ERRORS.txt. Read-only, CPU.
+- id: A40-B1s0-errors-check
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "read-only: the setup errors in B1's seed-0 runs, and whether other models finished the same seeds"
+  command: "bash /workspace/FastWAM-memory2/scripts/fullft/b1s0_errors.sh"
+  pass_if: "m['rc'] == 0"
