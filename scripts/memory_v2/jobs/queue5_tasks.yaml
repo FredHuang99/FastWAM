@@ -119111,3 +119111,50 @@ tasks:
   hypothesis: "v7 item 9: the two pause-256 ledger cells, descriptive (E22a arithmetic, no state word) -> E22V7_CELLS.json"
   command: "bash -c 'cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/e22v7_report.py'"
   pass_if: "m['rc'] == 0"
+
+# 12-28 15:1x (Opus; v7 figure request, user 12-28 13:42 "v7我同意你去执行"): the screenshots of the official demos and of
+# B1's counterfactual groups. No model runs (the benchmark's own expert replays seed by seed, `online gen`, with
+# gen_demos.py's capture hook: an extra 1280 x 960 camera with the head camera's pose / fovy). Steps:
+#   fetch    the pinned official demo_clean of the seven tasks the request names (press/fetch.py, public dataset) -- the
+#            A40 has none of them; read-only for everything else
+#   pick     V7_PICK.json: which demos to replay (training demos only) + item 8 (stage decisions over 50 and over the 45
+#            training demos); CPU
+#   shots    the replays + V7_SHOTS.json (events per frame, replay vs official trajectory, wall frame, candidates) +
+#            320 x 240 previews; one A40 GPU
+#   preview  the previews pushed to branch figs-v7-preview (v7_push.sh; Opus chooses the frames there)
+- id: A40-v7-official-fetch
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 6
+  hypothesis: "v7: official demo_clean of observe_and_pickup / rearrange / press / battery / swap_T / put_back / swap (pinned revision)"
+  command: "bash -c 'cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/memory_v2/press/fetch.py --task observe_and_pickup rearrange_blocks press_button battery_try swap_T put_back_block swap_blocks'"
+  pass_if: "m['rc'] == 0"
+- id: A40-v7-pick-check
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 2
+  after: ["A40-v7-official-fetch"]
+  hypothesis: "v7: which demos to replay (training demos) + item 8 decision counts over 50 / 45 demos -> V7_PICK.json"
+  command: "bash -c 'cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v7_pick.py'"
+  pass_if: "m['rc'] == 0"
+- id: A40-v7-shots
+  lane: a40
+  kind: shell
+  need_mib: 30000
+  timeout_h: 12
+  after: ["A40-v7-pick-check"]
+  requires_pass: ["A40-v7-pick-check"]
+  hypothesis: "v7: replay the picked demos with the 1280x960 capture camera; describe them (V7_SHOTS.json) + previews"
+  command: "bash /workspace/FastWAM-memory2/scripts/fullft/v7_shots.sh"
+  pass_if: "m['rc'] == 0"
+- id: A40-v7-preview-push-check
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 1
+  after: ["A40-v7-shots"]
+  hypothesis: "v7: the 320x240 previews + V7_SHOTS.json -> branch figs-v7-preview"
+  command: "bash /workspace/FastWAM-memory2/scripts/fullft/v7_push.sh outputs/memory_v2/v7shots/preview figs-v7-preview"
+  pass_if: "m['rc'] == 0"

@@ -34,6 +34,89 @@ import sys
 import time
 
 
+def install_capture_hook(task):
+    """12-28 (Opus; v7 figure request, user 12-28 13:42): MWAM_CAPTURE_DIR set -> every frame the replay SAVES (phase 2,
+    Base_Task._take_picture with save_data) is also rendered by one extra camera with the head camera's pose, fovy, near
+    and far at MWAM_CAPTURE_W x MWAM_CAPTURE_H (default 1280 x 960), written as PNG:
+        $MWAM_CAPTURE_DIR/<task>/seed_<seed>[_t<K>]/<frame:05d>.png      (frame = the hdf5 frame index, FRAME_IDX)
+        .../frames.jsonl      per frame: frame, wall (an entity named 'wall' in the scene)
+        .../setup.json        at frame 0: seed, forced target, the env's scalar attributes, observe_and_pickup's
+                              candidates (model name / id / x, y, z) and target index, the capture camera's settings
+    Nothing the hdf5 holds changes (the head camera and its pictures are untouched; the extra camera only reads the
+    scene). Unset -> exactly as before. MWAM_CAPTURE_EVERY N: every N-th frame (default 1)."""
+    root = os.environ.get("MWAM_CAPTURE_DIR")
+    if not root:
+        return
+    import importlib
+    import numpy as np
+    bt = importlib.import_module("envs._base_task")
+    W, H = int(os.environ.get("MWAM_CAPTURE_W", "1280")), int(os.environ.get("MWAM_CAPTURE_H", "960"))
+    every = max(1, int(os.environ.get("MWAM_CAPTURE_EVERY", "1")))
+    target = os.environ.get("MWAM_CAPTURE_TARGET", "")
+    orig_setup, orig_take = bt.Base_Task.setup_demo, bt.Base_Task._take_picture
+
+    def save_png(path, img):
+        try:
+            from PIL import Image
+            Image.fromarray(img).save(path)
+        except ImportError:
+            import cv2
+            cv2.imwrite(path, img[..., ::-1])
+
+    def setup_demo(self, *a, **kw):
+        self._mwam_seed = kw.get("seed")
+        self._mwam_cap, self._mwam_cap_err = None, False
+        return orig_setup(self, *a, **kw)
+
+    def take(self):
+        orig_take(self)
+        if not getattr(self, "save_data", False):
+            return
+        try:
+            capture(self)
+        except Exception as e:                       # noqa: BLE001 -- a capture problem never stops the replay
+            if not getattr(self, "_mwam_cap_err", False):
+                print(f"[gen] capture FAILED at frame {int(self.FRAME_IDX) - 1}: {type(e).__name__}: {e}", flush=True)
+                self._mwam_cap_err = True
+
+    def capture(self):
+        idx = int(self.FRAME_IDX) - 1
+        d = os.path.join(root, task, f"seed_{self._mwam_seed}" + (f"_t{target}" if target else ""))
+        os.makedirs(d, exist_ok=True)
+        head = self.cameras.static_camera_list[self.cameras.head_camera_id]
+        if getattr(self, "_mwam_cap", None) is None:
+            fovy = float(getattr(head, "fovy"))
+            near, far = float(getattr(head, "near", 0.1)), float(getattr(head, "far", 100.0))
+            self._mwam_cap = self.scene.add_camera(name="mwam_capture", width=W, height=H, fovy=fovy, near=near, far=far)
+            info = {"seed": self._mwam_seed, "forced_target": target or None, "width": W, "height": H,
+                    "fovy_deg": float(np.rad2deg(fovy)), "near": near, "far": far,
+                    "head": {"width": int(getattr(head, "width", 0)), "height": int(getattr(head, "height", 0))},
+                    "attrs": {k: v for k, v in vars(self).items()
+                              if isinstance(v, (int, float, str, bool)) and not k.startswith("__") and len(str(v)) < 200}}
+            objs = getattr(self, "object", None)
+            if isinstance(objs, (list, tuple)) and objs:
+                names = list(getattr(self, "object_modelnames", []) or [])
+                ids = list(getattr(self, "object_ids", []) or [])
+                info["candidates"] = [{"index": i, "model": names[i] if i < len(names) else None,
+                                       "model_id": ids[i] if i < len(ids) else None,
+                                       "xyz": [round(float(x), 4) for x in o.get_pose().p]} for i, o in enumerate(objs)]
+                info["target_object_idx"] = getattr(self, "target_object_idx", None)
+            json.dump(info, open(os.path.join(d, "setup.json"), "w"), indent=1, default=str)
+        self._mwam_cap.entity.set_pose(head.entity.get_pose())
+        wall = any(getattr(e, "name", "") == "wall" for e in self.scene.entities)
+        with open(os.path.join(d, "frames.jsonl"), "w" if idx == 0 else "a") as f:
+            f.write(json.dumps({"frame": idx, "wall": wall}) + "\n")
+        if idx % every:
+            return
+        self._mwam_cap.take_picture()
+        rgba = np.asarray(self._mwam_cap.get_picture("Color"))
+        img = (np.clip(rgba[..., :3], 0, 1) * 255).round().astype(np.uint8) if rgba.dtype != np.uint8 else rgba[..., :3]
+        save_png(os.path.join(d, f"{idx:05d}.png"), img)
+
+    bt.Base_Task.setup_demo, bt.Base_Task._take_picture = setup_demo, take
+    print(f"[gen] capture hook: {W}x{H} head-camera copy every {every} saved frame(s) -> {root}", flush=True)
+
+
 def load_collect():
     sys.path.insert(0, os.getcwd())
     spec = importlib.util.spec_from_file_location("rmbench_collect_data", os.path.join(os.getcwd(), "scripts", "collect_data.py"))
@@ -104,6 +187,7 @@ def main():
     cd = load_collect()
     if args.target is not None:
         install_target_hook(args.task, int(args.target))
+    install_capture_hook(args.task)                  # 12-28: off unless MWAM_CAPTURE_DIR is set
     want = len(args.seeds) if args.seeds is not None else int(args.episodes or 0)
     if args.press_quota:
         want = 45 * int(args.press_quota)
