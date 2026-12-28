@@ -153,6 +153,15 @@ def main():
                 if f is not None and caps.get(f):
                     preview(d / "capture" / f"c{caps[f][0]:05d}.png", P / "obs_ar_e30_cap" / d.name / f"f{f:05d}.jpg")
         e["wrong_lifted_frame"] = lift_at
+        # item 11: the first executed target after which the scene holds the wall (object record '_actors' has 'wall'),
+        # and the task's get_obs_cnt there (envs/observe_and_pickup.py: check_success adds the wall at its 20th call)
+        for r in rows(d / "executed_actions.jsonl"):
+            oa = r.get("objects_after") or {}
+            if "wall" in (oa.get("_actors") or {}):
+                e["wall_first_target"] = int(r["completed_target_id"]) - 1
+                e["wall_get_obs_cnt"] = (oa.get("_flags") or {}).get("get_obs_cnt")
+                e["wall_physics_step_id"] = r.get("physics_step_id")
+                break
         rep["find_same"].append(e)
         print(f"obs_ar_e30_cap {d.name}: {e['class']}; target {e['target']} {e['names'][e['target']] if e['names'] and e['target'] is not None else ''}; "
               f"lifted {e['lifted']} {[e['names'][i] for i in e['lifted']] if e['names'] else ''}; lift frame {lift_at}", flush=True)
