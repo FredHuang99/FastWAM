@@ -128,8 +128,15 @@ def main():
     e = shots.get(("swap_blocks", "seed_0"), {})
     opens = sorted(ev(e, "open"))
     closes = sorted(ev(e, "close"))
-    # the press is the left arm's LAST lowest point (the first one after release 3 is the placing descent; 12-28 21:2x)
-    press = ev(e, "bottom", 0)[-1] if len(opens) >= 3 and ev(e, "bottom", 0) and ev(e, "bottom", 0)[-1] > opens[2] else None
+    # the press: after release 3 the left arm closes its gripper and pushes the button; the replay stops at success, so
+    # the press is the episode's LAST captured frame and no "bottom" event follows it (12-28 22:2x; 494 was the placing
+    # descent, 515 the arm back at its side)
+    press = None
+    cdir = V2 / "capture" / "swap_blocks" / "seed_0"
+    lc = ev(e, "close", 0)
+    if len(opens) >= 3 and lc and lc[-1] > opens[2] and cdir.exists():
+        last = max((int(p.stem) for p in cdir.glob("[0-9]*.png")), default=None)
+        press = last if last is not None and last > lc[-1] else None
     s1 = closes[1] if len(closes) > 1 else None
     s2 = closes[2] if len(closes) > 2 else None
     dec = {"S": [s1, s2, press], "opens": opens, "closes": closes}
