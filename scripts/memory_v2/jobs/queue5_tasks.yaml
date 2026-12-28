@@ -119304,3 +119304,17 @@ tasks:
   hypothesis: "v7: read both find-same reruns + RMBench take_action fixed steps -> V7_REP.json, branch figs-v7-rep-preview"
   command: "bash -c 'cd /workspace/FastWAM-memory2 && grep -n \"n_step = 50\\|1 / 250\" /workspace/FastWAM/resources/RMBench/envs/_base_task.py | head -n 12; PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v7_rep.py && bash scripts/fullft/v7_push.sh outputs/memory_v2/v7shots/rep_preview figs-v7-rep-preview'"
   pass_if: "m['rc'] == 0"
+
+# 12-28 20:0x (Opus; v7): pick the frames by fixed rules (scripts/fullft/v7_pack.py; the choices are written in its
+# docstring before the copy) from the r2 replays and the capture reruns, then push the full-resolution PNGs, the
+# 320 x 240 memory-slot frames and FRAMES.json to branch figs-v7-frames.
+- id: A40-v7-pack-check
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 1
+  after: ["A40-v7-shots-r2", "A40-v7-rep2-check"]
+  requires_pass: ["A40-v7-shots-r2"]
+  hypothesis: "v7: frames picked and copied (fig1_frames) -> branch figs-v7-frames"
+  command: "bash -c 'cd /workspace/FastWAM-memory2 && /opt/mwam/bin/python scripts/fullft/v7_pack.py && bash scripts/fullft/v7_push.sh outputs/memory_v2/v7shots/fig1_frames figs-v7-frames'"
+  pass_if: "m['rc'] == 0"
