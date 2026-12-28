@@ -289,8 +289,50 @@ def main():
     from sim_feedback import physical_state, object_snapshot
     from sim_instrumentation import joint_details, contact_pairs, object_contacts
 
+    cap_state = {'n': 0, 'camera': None, 'failed': False}
+
+    def hires(environment, kind):
+        """12-28 v7 figure request (Opus): MWAM_CAPTURE=1 -> every observation the policy is given (loop frames AND frames
+        injected by hold / event stress) is also rendered by one extra camera with the head camera's pose / fovy / near /
+        far at MWAM_CAPTURE_W x MWAM_CAPTURE_H (1280 x 960) into <episode>/capture/c<n>.png, with capture.jsonl (n, the
+        policy frame id at that moment, kind). The policy's own inputs are untouched (the extra camera only reads the
+        scene after get_obs rendered it). Off (default): nothing runs. A capture error never stops the episode."""
+        if os.environ.get('MWAM_CAPTURE', '').strip() != '1' or cap_state['failed']:
+            return
+        try:
+            head = environment.cameras.static_camera_list[environment.cameras.head_camera_id]
+            if cap_state['camera'] is None:
+                w, h = int(os.environ.get('MWAM_CAPTURE_W', '1280')), int(os.environ.get('MWAM_CAPTURE_H', '960'))
+                cap_state['camera'] = environment.scene.add_camera(name='mwam_capture', width=w, height=h,
+                                                                   fovy=float(head.fovy), near=float(head.near),
+                                                                   far=float(head.far))
+                (directory / 'capture').mkdir(exist_ok=True)
+            cam = cap_state['camera']
+            cam.entity.set_pose(head.entity.get_pose())
+            cam.take_picture()
+            rgba = np.asarray(cam.get_picture('Color'))
+            img = (np.clip(rgba[..., :3], 0, 1) * 255).round().astype(np.uint8) if rgba.dtype != np.uint8 else rgba[..., :3]
+            n = cap_state['n']
+            try:
+                from PIL import Image
+                Image.fromarray(img).save(directory / 'capture' / f'c{n:05d}.png')
+            except ImportError:
+                import cv2
+                cv2.imwrite(str(directory / 'capture' / f'c{n:05d}.png'), img[..., ::-1])
+            append(directory / 'capture.jsonl', {'n': n, 'frame_id': int(getattr(policy_ref[0], 'frame_id', -1)) if policy_ref else -1,
+                                                 'kind': kind})
+            cap_state['n'] = n + 1
+        except Exception as error:                           # noqa: BLE001
+            cap_state['failed'] = True
+            print(f'[capture] FAILED: {type(error).__name__}: {error}', flush=True)
+
+    policy_ref = []
+
     class BoundedPolicy(deploy_policy.RPCPolicy):
         def capture(self, environment, observation):
+            if not policy_ref:
+                policy_ref.append(self)
+            hires(environment, 'observation')
             item = super().capture(environment, observation)
             pose = ee_poses(environment)
             if pose is not None:
