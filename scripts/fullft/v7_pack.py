@@ -58,6 +58,9 @@ def small(src, dst, size=(320, 240)):
 
 
 def main():
+    if OUT.exists():                                  # a re-pick starts clean; the previous pick is kept aside
+        import time
+        OUT.rename(OUT.with_name(f"fig1_frames.old_{int(time.time())}"))
     OUT.mkdir(parents=True, exist_ok=True)
     shots = {(e["task"], e["folder"]): e for e in load(F / "V7_SHOTS_v7shots_r2.json")["episodes"]}
     rep = load(F / "V7_REP.json")
@@ -125,13 +128,14 @@ def main():
     e = shots.get(("swap_blocks", "seed_0"), {})
     opens = sorted(ev(e, "open"))
     closes = sorted(ev(e, "close"))
-    press = first_after(ev(e, "bottom", 0), opens[2]) if len(opens) >= 3 else None
+    # the press is the left arm's LAST lowest point (the first one after release 3 is the placing descent; 12-28 21:2x)
+    press = ev(e, "bottom", 0)[-1] if len(opens) >= 3 and ev(e, "bottom", 0) and ev(e, "bottom", 0)[-1] > opens[2] else None
     s1 = closes[1] if len(closes) > 1 else None
     s2 = closes[2] if len(closes) > 2 else None
     dec = {"S": [s1, s2, press], "opens": opens, "closes": closes}
     for f, n, w in ((0, "start", "start"), (s1, "S1_move2", "grasp for move 2: which block to move now (stage)"),
                     (s2, "S2_move3", "grasp for move 3: the first-moved block goes back (stage)"),
-                    (press, "S3_press", "after move 3: the swap is done, press (stage)")):
+                    (press, "S3_press", "after move 3: the swap is done, presses the button (stage)")):
         if f is not None:
             demo(7, "swap_blocks", "seed_0", f, f"c7_swap_ep0_{n}_f{f:05d}.png", w, dec)
     e = shots.get(("press_button", "seed_0"), {})
@@ -195,7 +199,18 @@ def main():
             picks.append((inj[len(inj) // 2], F0, "pause_mid", "inside the pause (middle injected frame)"))
             picks.append((inj[-1], F0, "first_decision_after_pause", "first decision after the pause (re-captured frame)"))
         if tag == "clock":
-            picks.append((caps[-1]["n"], caps[-1]["frame_id"], "press", "presses the button before move 3 (last frame)"))
+            # the press: the first executed target after which the task's press_cnt >= 1 (objects_after); the capture
+            # of the next frame shows the pressed button (12-28 21:2x: the episode runs on to the step limit, so its
+            # last frame is not the press)
+            pf = None
+            for i, r in enumerate(rows(d / "executed_actions.jsonl")):
+                if int((r.get("objects_after") or {}).get("press_cnt") or 0) >= 1:
+                    pf = i + 1
+                    break
+            if pf is not None and m.get(pf):
+                picks.append((m[pf][0], pf, "press", f"has pressed the button before move 3 (press_cnt >= 1 after target {pf - 1})"))
+            else:
+                out["notes"].append(f"item 4 clock: no press_cnt >= 1 found (pf {pf})")
         else:
             g = first_after(sorted(e2["frame"] for e2 in x["events"] if e2["kind"] == "close"), F0)
             if g is not None and m.get(g):

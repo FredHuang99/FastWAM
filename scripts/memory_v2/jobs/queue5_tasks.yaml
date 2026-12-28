@@ -119318,3 +119318,16 @@ tasks:
   hypothesis: "v7: frames picked and copied (fig1_frames) -> branch figs-v7-frames"
   command: "bash -c 'cd /workspace/FastWAM-memory2 && /opt/mwam/bin/python scripts/fullft/v7_pack.py && bash scripts/fullft/v7_push.sh outputs/memory_v2/v7shots/fig1_frames figs-v7-frames'"
   pass_if: "m['rc'] == 0"
+
+# 12-28 21:2x (Opus; v7): two press frames were picked wrong in the first pack (I looked at every frame): the clock
+# model's "press" was the episode's last frame (999; the episode runs on to the step limit after pressing), and swap
+# ep0's S3 "press" was the descent that places block 3. Fixed in v7_pack.py (clock: first target with press_cnt >= 1;
+# swap: the left arm's last lowest point). Re-pick and re-push (the old pick is kept aside, renamed).
+- id: A40-v7-pack2-check
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "v7: frames re-picked (two press frames fixed) -> branch figs-v7-frames"
+  command: "bash -c 'cd /workspace/FastWAM-memory2 && /opt/mwam/bin/python scripts/fullft/v7_pack.py && bash scripts/fullft/v7_push.sh outputs/memory_v2/v7shots/fig1_frames figs-v7-frames'"
+  pass_if: "m['rc'] == 0"
