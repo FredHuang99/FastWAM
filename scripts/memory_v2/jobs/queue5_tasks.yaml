@@ -118913,3 +118913,46 @@ tasks:
   hypothesis: "read-only: obs_s1600 e10's A40 episodes on seed-42 bank scenes 1-10 (reference for the .36 smoke run)"
   command: "bash -c 'cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/rmbench_x8/x8smoke_ref.py --n 10'"
   pass_if: "m['rc'] == 0"
+
+# 12-28 13:5x (Opus; user 12-28 13:42 "v7我同意你去执行"): read-only survey for the writing chat's figure / pause-cell
+# request v7 (project_docs/claude/MemWAM_Fig1_OpusRequest_v7_20261226.md). Prints only (scripts/fullft/v7_survey.sh).
+- id: A40-v7-survey-rmb-check
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "read-only: RMBench camera / frame saving / task expert code for the v7 screenshots"
+  command: "bash /workspace/FastWAM-memory2/scripts/fullft/v7_survey.sh rmb"
+  pass_if: "m['rc'] == 0"
+- id: A40-v7-survey-data-check
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "read-only: where the official demos / seeds / 45-5 split / generated find-same data / events files are (A40)"
+  command: "bash /workspace/FastWAM-memory2/scripts/fullft/v7_survey.sh data"
+  pass_if: "m['rc'] == 0"
+- id: A40-v7-survey-runs-check
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "read-only: E22a swap pause-1024 scenes (clock failed, ledger succeeded), object-logged find-same runs"
+  command: "bash /workspace/FastWAM-memory2/scripts/fullft/v7_survey.sh runs"
+  pass_if: "m['rc'] == 0"
+- id: A100-v7-survey-data-check
+  lane: cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "read-only: where the official demos / seeds / generated find-same data are (A100; E22a ran here)"
+  command: "bash /workspace/FastWAM-memory2/scripts/fullft/v7_survey.sh data"
+  pass_if: "m['rc'] == 0"
+- id: A100-v7-survey-runs-check
+  lane: cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "read-only: E22a swap pause-1024 scenes on the A100 (where they ran), object-logged find-same runs"
+  command: "bash /workspace/FastWAM-memory2/scripts/fullft/v7_survey.sh runs"
+  pass_if: "m['rc'] == 0"
