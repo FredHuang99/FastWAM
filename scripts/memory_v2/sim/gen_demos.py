@@ -49,11 +49,12 @@ def install_capture_hook(task):
         return
     import importlib
     import numpy as np
-    bt = importlib.import_module("envs._base_task")
+    # setup_demo is defined by each task class (not Base_Task): patch the task's own class (12-28 15:48 fix)
+    bt_cls = getattr(importlib.import_module(f"envs.{task}"), task)
     W, H = int(os.environ.get("MWAM_CAPTURE_W", "1280")), int(os.environ.get("MWAM_CAPTURE_H", "960"))
     every = max(1, int(os.environ.get("MWAM_CAPTURE_EVERY", "1")))
     target = os.environ.get("MWAM_CAPTURE_TARGET", "")
-    orig_setup, orig_take = bt.Base_Task.setup_demo, bt.Base_Task._take_picture
+    orig_setup, orig_take = bt_cls.setup_demo, bt_cls._take_picture
 
     def save_png(path, img):
         try:
@@ -113,7 +114,7 @@ def install_capture_hook(task):
         img = (np.clip(rgba[..., :3], 0, 1) * 255).round().astype(np.uint8) if rgba.dtype != np.uint8 else rgba[..., :3]
         save_png(os.path.join(d, f"{idx:05d}.png"), img)
 
-    bt.Base_Task.setup_demo, bt.Base_Task._take_picture = setup_demo, take
+    bt_cls.setup_demo, bt_cls._take_picture = setup_demo, take
     print(f"[gen] capture hook: {W}x{H} head-camera copy every {every} saved frame(s) -> {root}", flush=True)
 
 

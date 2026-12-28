@@ -119230,3 +119230,26 @@ tasks:
   hypothesis: "v7 items 2 / 4: read the capture reruns (V7_REP.json) + previews -> branch figs-v7-rep-preview"
   command: "bash -c 'cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v7_rep.py && bash scripts/fullft/v7_push.sh outputs/memory_v2/v7shots/rep_preview figs-v7-rep-preview'"
   pass_if: "m['rc'] == 0"
+
+# 12-28 16:5x (Opus): A40-v7-shots ERROR 15:48 -- the capture hook patched Base_Task.setup_demo, which RMBench defines on
+# each task class instead (AttributeError, every gen call stopped before the replay; nothing written). Fixed in
+# gen_demos.py (patches the task's own class; tested on a stand-in class). Same command again under new ids.
+- id: A40-v7-shots2
+  lane: a40
+  kind: shell
+  need_mib: 30000
+  timeout_h: 12
+  after: ["A40-v7-pick-check"]
+  requires_pass: ["A40-v7-pick-check"]
+  hypothesis: "v7: replay the picked demos with the 1280x960 capture camera (rerun after the hook fix)"
+  command: "bash /workspace/FastWAM-memory2/scripts/fullft/v7_shots.sh"
+  pass_if: "m['rc'] == 0"
+- id: A40-v7-preview-push2-check
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 1
+  after: ["A40-v7-shots2"]
+  hypothesis: "v7: the 320x240 previews + V7_SHOTS.json -> branch figs-v7-preview (after the rerun)"
+  command: "bash /workspace/FastWAM-memory2/scripts/fullft/v7_push.sh outputs/memory_v2/v7shots/preview figs-v7-preview"
+  pass_if: "m['rc'] == 0"
