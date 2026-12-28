@@ -118956,3 +118956,158 @@ tasks:
   hypothesis: "read-only: E22a swap pause-1024 scenes on the A100 (where they ran), object-logged find-same runs"
   command: "bash /workspace/FastWAM-memory2/scripts/fullft/v7_survey.sh runs"
   pass_if: "m['rc'] == 0"
+
+# 12-28 13:5x (Opus; user 12-28 13:42 "v7我同意你去执行"): v7 item 9 -- the two cells the pause table lacks: E22a's
+# event (body-record) model ar2_prop_e30 on swap_blocks, pause 256, shown (vis, :history) / not shown (hid2, :hidden),
+# scenes 1-50, on the A100 like every other E22a cell (same labels / folder / shards as A100-E22-* and A100-E22h-*).
+# Descriptive only (scripts/fullft/e22v7_report.py, written before any episode): E22a's registered swap verdict is read
+# at the ledger's largest level (1024) and is not re-judged.
+- id: A100-E22v7-ledger-p256-vis-swap-s0
+  lane: loop
+  kind: closed_loop
+  need_mib: 30000
+  timeout_h: 10
+  hypothesis: "v7 item 9 (descriptive, e22v7_report.py): ar2_prop_e30, pause 256 vis, swap_blocks scenes 1-50; shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/ar2_prop_e30/export_e30.pt
+  label: ar2_prop_e30_p256_vis
+  modes: ["on"]
+  scenes: ["closed_loop/scenes_seed42_n100_swap_blocks"]
+  tasks: ["swap_blocks"]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "0/5", "--stress", "event:pause:256:history"]
+  output: closed_loop/e22
+  env: {MWAM_TEXT_SOURCE: "cache"}
+- id: A100-E22v7-ledger-p256-vis-swap-s1
+  lane: loop
+  kind: closed_loop
+  need_mib: 30000
+  timeout_h: 10
+  hypothesis: "v7 item 9 (descriptive, e22v7_report.py): ar2_prop_e30, pause 256 vis, swap_blocks scenes 1-50; shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/ar2_prop_e30/export_e30.pt
+  label: ar2_prop_e30_p256_vis
+  modes: ["on"]
+  scenes: ["closed_loop/scenes_seed42_n100_swap_blocks"]
+  tasks: ["swap_blocks"]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "1/5", "--stress", "event:pause:256:history"]
+  output: closed_loop/e22
+  env: {MWAM_TEXT_SOURCE: "cache"}
+- id: A100-E22v7-ledger-p256-vis-swap-s2
+  lane: loop
+  kind: closed_loop
+  need_mib: 30000
+  timeout_h: 10
+  hypothesis: "v7 item 9 (descriptive, e22v7_report.py): ar2_prop_e30, pause 256 vis, swap_blocks scenes 1-50; shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/ar2_prop_e30/export_e30.pt
+  label: ar2_prop_e30_p256_vis
+  modes: ["on"]
+  scenes: ["closed_loop/scenes_seed42_n100_swap_blocks"]
+  tasks: ["swap_blocks"]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "2/5", "--stress", "event:pause:256:history"]
+  output: closed_loop/e22
+  env: {MWAM_TEXT_SOURCE: "cache"}
+- id: A100-E22v7-ledger-p256-vis-swap-s3
+  lane: loop
+  kind: closed_loop
+  need_mib: 30000
+  timeout_h: 10
+  hypothesis: "v7 item 9 (descriptive, e22v7_report.py): ar2_prop_e30, pause 256 vis, swap_blocks scenes 1-50; shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/ar2_prop_e30/export_e30.pt
+  label: ar2_prop_e30_p256_vis
+  modes: ["on"]
+  scenes: ["closed_loop/scenes_seed42_n100_swap_blocks"]
+  tasks: ["swap_blocks"]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "3/5", "--stress", "event:pause:256:history"]
+  output: closed_loop/e22
+  env: {MWAM_TEXT_SOURCE: "cache"}
+- id: A100-E22v7-ledger-p256-vis-swap-s4
+  lane: loop
+  kind: closed_loop
+  need_mib: 30000
+  timeout_h: 10
+  hypothesis: "v7 item 9 (descriptive, e22v7_report.py): ar2_prop_e30, pause 256 vis, swap_blocks scenes 1-50; shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/ar2_prop_e30/export_e30.pt
+  label: ar2_prop_e30_p256_vis
+  modes: ["on"]
+  scenes: ["closed_loop/scenes_seed42_n100_swap_blocks"]
+  tasks: ["swap_blocks"]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "4/5", "--stress", "event:pause:256:history"]
+  output: closed_loop/e22
+  env: {MWAM_TEXT_SOURCE: "cache"}
+- id: A100-E22v7-ledger-p256-hid-swap-s0
+  lane: loop
+  kind: closed_loop
+  need_mib: 30000
+  timeout_h: 10
+  hypothesis: "v7 item 9 (descriptive, e22v7_report.py): ar2_prop_e30, pause 256 hid, swap_blocks scenes 1-50; shard 0 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/ar2_prop_e30/export_e30.pt
+  label: ar2_prop_e30_p256_hid2
+  modes: ["on"]
+  scenes: ["closed_loop/scenes_seed42_n100_swap_blocks"]
+  tasks: ["swap_blocks"]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "0/5", "--stress", "event:pause:256:hidden"]
+  output: closed_loop/e22
+  env: {MWAM_TEXT_SOURCE: "cache"}
+- id: A100-E22v7-ledger-p256-hid-swap-s1
+  lane: loop
+  kind: closed_loop
+  need_mib: 30000
+  timeout_h: 10
+  hypothesis: "v7 item 9 (descriptive, e22v7_report.py): ar2_prop_e30, pause 256 hid, swap_blocks scenes 1-50; shard 1 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/ar2_prop_e30/export_e30.pt
+  label: ar2_prop_e30_p256_hid2
+  modes: ["on"]
+  scenes: ["closed_loop/scenes_seed42_n100_swap_blocks"]
+  tasks: ["swap_blocks"]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "1/5", "--stress", "event:pause:256:hidden"]
+  output: closed_loop/e22
+  env: {MWAM_TEXT_SOURCE: "cache"}
+- id: A100-E22v7-ledger-p256-hid-swap-s2
+  lane: loop
+  kind: closed_loop
+  need_mib: 30000
+  timeout_h: 10
+  hypothesis: "v7 item 9 (descriptive, e22v7_report.py): ar2_prop_e30, pause 256 hid, swap_blocks scenes 1-50; shard 2 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/ar2_prop_e30/export_e30.pt
+  label: ar2_prop_e30_p256_hid2
+  modes: ["on"]
+  scenes: ["closed_loop/scenes_seed42_n100_swap_blocks"]
+  tasks: ["swap_blocks"]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "2/5", "--stress", "event:pause:256:hidden"]
+  output: closed_loop/e22
+  env: {MWAM_TEXT_SOURCE: "cache"}
+- id: A100-E22v7-ledger-p256-hid-swap-s3
+  lane: loop
+  kind: closed_loop
+  need_mib: 30000
+  timeout_h: 10
+  hypothesis: "v7 item 9 (descriptive, e22v7_report.py): ar2_prop_e30, pause 256 hid, swap_blocks scenes 1-50; shard 3 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/ar2_prop_e30/export_e30.pt
+  label: ar2_prop_e30_p256_hid2
+  modes: ["on"]
+  scenes: ["closed_loop/scenes_seed42_n100_swap_blocks"]
+  tasks: ["swap_blocks"]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "3/5", "--stress", "event:pause:256:hidden"]
+  output: closed_loop/e22
+  env: {MWAM_TEXT_SOURCE: "cache"}
+- id: A100-E22v7-ledger-p256-hid-swap-s4
+  lane: loop
+  kind: closed_loop
+  need_mib: 30000
+  timeout_h: 10
+  hypothesis: "v7 item 9 (descriptive, e22v7_report.py): ar2_prop_e30, pause 256 hid, swap_blocks scenes 1-50; shard 4 of 5"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/ar2_prop_e30/export_e30.pt
+  label: ar2_prop_e30_p256_hid2
+  modes: ["on"]
+  scenes: ["closed_loop/scenes_seed42_n100_swap_blocks"]
+  tasks: ["swap_blocks"]
+  online_args: ["--execute", "8", "--limit", "50", "--shard", "4/5", "--stress", "event:pause:256:hidden"]
+  output: closed_loop/e22
+  env: {MWAM_TEXT_SOURCE: "cache"}
+- id: A100-E22v7-report
+  lane: cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 1
+  after: ["A100-E22v7-ledger-p256-vis-swap-s0", "A100-E22v7-ledger-p256-vis-swap-s1", "A100-E22v7-ledger-p256-vis-swap-s2", "A100-E22v7-ledger-p256-vis-swap-s3", "A100-E22v7-ledger-p256-vis-swap-s4", "A100-E22v7-ledger-p256-hid-swap-s0", "A100-E22v7-ledger-p256-hid-swap-s1", "A100-E22v7-ledger-p256-hid-swap-s2", "A100-E22v7-ledger-p256-hid-swap-s3", "A100-E22v7-ledger-p256-hid-swap-s4"]
+  hypothesis: "v7 item 9: the two pause-256 ledger cells, descriptive (E22a arithmetic, no state word) -> E22V7_CELLS.json"
+  command: "bash -c 'cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/e22v7_report.py'"
+  pass_if: "m['rc'] == 0"
