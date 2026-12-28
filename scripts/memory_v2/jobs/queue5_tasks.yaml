@@ -119339,3 +119339,11 @@ tasks:
   hypothesis: "v7: swap S3 press = the episode's last frame (the replay stops at success) -> branch figs-v7-frames"
   command: "bash -c 'cd /workspace/FastWAM-memory2 && /opt/mwam/bin/python scripts/fullft/v7_pack.py && bash scripts/fullft/v7_push.sh outputs/memory_v2/v7shots/fig1_frames figs-v7-frames'"
   pass_if: "m['rc'] == 0"
+- id: A40-v7-pack4-check
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "v7: clock slot frame 0 was a blank capture (rerun predates the frame-0 fix) -> next capture, noted; branch figs-v7-frames"
+  command: "bash -c 'cd /workspace/FastWAM-memory2 && /opt/mwam/bin/python scripts/fullft/v7_pack.py && bash scripts/fullft/v7_push.sh outputs/memory_v2/v7shots/fig1_frames figs-v7-frames'"
+  pass_if: "m['rc'] == 0"

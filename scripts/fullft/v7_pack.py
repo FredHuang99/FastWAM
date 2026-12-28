@@ -232,12 +232,20 @@ def main():
         for ent in fd.get("ledger") or []:
             i = int(ent[0])
             n = i if i < F0 else i + 1
-            src = cap_png(d, n)
-            name = f"slots/b4_{tag}_slot_f{i:05d}_c{n:05d}.png"
+            src, used = cap_png(d, n), n
+            # these reruns predate the capture frame-0 fix: c00000 is a blank render, so take the next capture and say so
+            from PIL import Image
+            while src.exists() and float(np.asarray(Image.open(src).convert("L"), dtype=np.float32).std()) < 2.0 and used < n + 3:
+                used += 1
+                src = cap_png(d, used)
+            if used != n:
+                out["notes"].append(f"item 4 {tag} slot frame {i}: capture c{n:05d} is blank (capture camera's first render, "
+                                    f"before the frame-0 fix), used c{used:05d}")
+            name = f"slots/b4_{tag}_slot_f{i:05d}_c{used:05d}.png"
             if src.exists():
                 small(src, OUT / name)
-            slots.append({"policy_frame": i, "capture": n, "entry": ent, "in_pause": F0 <= i <= F0 + int(x["stress"][0]["k"]) - 1,
-                          "file": name if src.exists() else None})
+            slots.append({"policy_frame": i, "capture": n, "capture_used": used, "entry": ent,
+                          "in_pause": F0 <= i <= F0 + int(x["stress"][0]["k"]) - 1, "file": name if src.exists() else None})
         out[f"item4_{tag}_first_decision"] = {"frame_id": fd.get("frame_id"), "history_ids": fd.get("history_ids"),
                                               "slots": slots, "pause": [F0, F0 + int(x["stress"][0]["k"]) - 1],
                                               "success": x["success"], "class": x["class"]}
