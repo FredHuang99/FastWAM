@@ -89,6 +89,9 @@ def install_capture_hook(task):
             fovy = float(getattr(head, "fovy"))
             near, far = float(getattr(head, "near", 0.1)), float(getattr(head, "far", 100.0))
             self._mwam_cap = self.scene.add_camera(name="mwam_capture", width=W, height=H, fovy=fovy, near=near, far=far)
+            self._mwam_cap.entity.set_pose(head.entity.get_pose())
+            self.scene.update_render()               # 12-28 18:2x: a camera added after the last update_render
+                                                     # renders blank grey until the next one (seen on every frame 0)
             info = {"seed": self._mwam_seed, "forced_target": target or None, "width": W, "height": H,
                     "fovy_deg": float(np.rad2deg(fovy)), "near": near, "far": far,
                     "head": {"width": int(getattr(head, "width", 0)), "height": int(getattr(head, "height", 0))},

@@ -119253,3 +119253,54 @@ tasks:
   hypothesis: "v7: the 320x240 previews + V7_SHOTS.json -> branch figs-v7-preview (after the rerun)"
   command: "bash /workspace/FastWAM-memory2/scripts/fullft/v7_push.sh outputs/memory_v2/v7shots/preview figs-v7-preview"
   pass_if: "m['rc'] == 0"
+
+# 12-28 18:3x (Opus; v7): every capture's first picture (frame 0) came out blank grey -- a camera added after the last
+# update_render renders nothing until the next one. Fixed in gen_demos.py and sim_adapter.py (update_render right after
+# the capture camera is added). Frame 0 matters (the find-same reference is on the shelf only before the wall), so:
+#   shots-r2   the demo replays again in their own folder (V7_TAG=r2 -> outputs/memory_v2/v7shots_r2), previews to
+#              branch figs-v7-preview-r2
+#   cap-obs-r2 obs_ar e30 on find-same scenes 1-8 again (label obs_ar_e30_cap2; scenes 1, 3, 4, 6, 8 picked wrong in the
+#              first rerun) so a wrong pick has its frame 0; rep2 reads both and also checks RMBench take_action's fixed
+#              50 physics steps for a zero-length move (the pause frames' duration)
+- id: A40-v7-shots-r2
+  lane: a40
+  kind: shell
+  need_mib: 30000
+  timeout_h: 12
+  after: ["A40-v7-pick-check"]
+  requires_pass: ["A40-v7-pick-check"]
+  hypothesis: "v7: demo replays with the capture camera, frame-0 fix, own folder v7shots_r2"
+  command: "bash -c 'V7_TAG=r2 bash /workspace/FastWAM-memory2/scripts/fullft/v7_shots.sh'"
+  pass_if: "m['rc'] == 0"
+- id: A40-v7-preview-r2-push-check
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 1
+  after: ["A40-v7-shots-r2"]
+  hypothesis: "v7: previews of the r2 replays -> branch figs-v7-preview-r2"
+  command: "bash /workspace/FastWAM-memory2/scripts/fullft/v7_push.sh outputs/memory_v2/v7shots_r2/preview figs-v7-preview-r2"
+  pass_if: "m['rc'] == 0"
+- id: A40-v7-cap-obs-r2
+  lane: a40
+  kind: closed_loop
+  need_mib: 30000
+  timeout_h: 6
+  hypothesis: "v7 figure rerun with the capture camera (obs_ar_e30_cap2, frame-0 fix); pictures only"
+  checkpoint: /workspace/FastWAM-memory2/outputs/fullft/exports/obs_ar_e30/export_e30.pt
+  label: obs_ar_e30_cap2
+  modes: ["on"]
+  scenes: ["closed_loop/scenes_seed42_n100_observe_and_pickup"]
+  tasks: ["observe_and_pickup"]
+  online_args: ["--execute", "8", "--limit", "8"]
+  output: closed_loop/v7cap
+  env: {MWAM_TEXT_SOURCE: "cache", MWAM_CAPTURE: "1", MWAM_OBJECT_LOG: "1"}
+- id: A40-v7-rep2-check
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 1
+  after: ["A40-v7-cap-obs-r2"]
+  hypothesis: "v7: read both find-same reruns + RMBench take_action fixed steps -> V7_REP.json, branch figs-v7-rep-preview"
+  command: "bash -c 'cd /workspace/FastWAM-memory2 && grep -n \"n_step = 50\\|1 / 250\" /workspace/FastWAM/resources/RMBench/envs/_base_task.py | head -n 12; PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v7_rep.py && bash scripts/fullft/v7_push.sh outputs/memory_v2/v7shots/rep_preview figs-v7-rep-preview'"
+  pass_if: "m['rc'] == 0"

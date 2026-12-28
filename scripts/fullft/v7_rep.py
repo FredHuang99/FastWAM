@@ -131,7 +131,9 @@ def main():
             print(f"{lab} {d.name}: success {ep['success']} class {ep['class']}; pause {ep['stress'][:1]}; "
                   f"first decision after {fd.get('frame_id')} ledger {fd.get('ledger_in_pause')}/{fd.get('ledger_entries')} "
                   f"in pause; seconds {ep.get('pause_seconds')}; captures {ep['captures']}", flush=True)
-    for d in sorted((O / "obs_ar_e30_cap" / "on" / "observe_and_pickup").glob("seed_*")):
+    for d in sorted(list((O / "obs_ar_e30_cap" / "on" / "observe_and_pickup").glob("seed_*")) +
+                    list((O / "obs_ar_e30_cap2" / "on" / "observe_and_pickup").glob("seed_*"))):
+        lab = d.parts[-4]
         if not (d / "OBJECTS_META.json").exists():
             continue
         e = osp.episode(d, 0.05)
@@ -151,8 +153,9 @@ def main():
                     break
             for f in (0, lift_at):
                 if f is not None and caps.get(f):
-                    preview(d / "capture" / f"c{caps[f][0]:05d}.png", P / "obs_ar_e30_cap" / d.name / f"f{f:05d}.jpg")
+                    preview(d / "capture" / f"c{caps[f][0]:05d}.png", P / lab / d.name / f"f{f:05d}.jpg")
         e["wrong_lifted_frame"] = lift_at
+        e["label"] = lab
         # item 11: the first executed target after which the scene holds the wall (object record '_actors' has 'wall'),
         # and the task's get_obs_cnt there (envs/observe_and_pickup.py: check_success adds the wall at its 20th call)
         for r in rows(d / "executed_actions.jsonl"):
@@ -163,7 +166,7 @@ def main():
                 e["wall_physics_step_id"] = r.get("physics_step_id")
                 break
         rep["find_same"].append(e)
-        print(f"obs_ar_e30_cap {d.name}: {e['class']}; target {e['target']} {e['names'][e['target']] if e['names'] and e['target'] is not None else ''}; "
+        print(f"{lab} {d.name}: {e['class']}; target {e['target']} {e['names'][e['target']] if e['names'] and e['target'] is not None else ''}; "
               f"lifted {e['lifted']} {[e['names'][i] for i in e['lifted']] if e['names'] else ''}; lift frame {lift_at}", flush=True)
     (F / "V7_REP.json").write_text(json.dumps(rep, indent=1, default=str) + "\n")
     P.mkdir(parents=True, exist_ok=True)

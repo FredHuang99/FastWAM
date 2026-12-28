@@ -307,6 +307,9 @@ def main():
                                                                    fovy=float(head.fovy), near=float(head.near),
                                                                    far=float(head.far))
                 (directory / 'capture').mkdir(exist_ok=True)
+                cap_state['camera'].entity.set_pose(head.entity.get_pose())
+                environment.scene.update_render()    # 12-28 18:2x: a new camera renders blank grey until the next
+                                                     # update_render (every capture's frame 0 was grey)
             cam = cap_state['camera']
             cam.entity.set_pose(head.entity.get_pose())
             cam.take_picture()

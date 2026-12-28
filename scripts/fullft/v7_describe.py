@@ -14,6 +14,7 @@ For every capture folder outputs/memory_v2/v7shots/capture/<task>/seed_<seed>[_t
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -24,7 +25,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 R = Path("/workspace/FastWAM-memory2")
 F = R / "outputs/fullft"
-V = R / "outputs/memory_v2/v7shots"
+V = Path(os.environ.get("V7_DIR", str(R / "outputs/memory_v2/v7shots")))
 
 
 def joint(path):
@@ -100,7 +101,7 @@ def main():
               f"match {row.get('match_official', {}).get('max_abs_diff_joint')}, wall {row['wall_first_frame']}, "
               f"target {row['target_object_idx']}", flush=True)
     out = {"run": "v7 screenshots: replays described", "episodes": rows}
-    (F / "V7_SHOTS.json").write_text(json.dumps(out, indent=1) + "\n")
+    (F / ("V7_SHOTS.json" if V.name == "v7shots" else f"V7_SHOTS_{V.name}.json")).write_text(json.dumps(out, indent=1) + "\n")
     (V / "preview").mkdir(parents=True, exist_ok=True)
     (V / "preview" / "V7_SHOTS.json").write_text(json.dumps(out, indent=1) + "\n")
     print(f"written outputs/fullft/V7_SHOTS.json ({len(rows)} episodes)")

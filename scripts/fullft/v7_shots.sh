@@ -9,7 +9,7 @@
 set -u
 R=${R:-/workspace/FastWAM-memory2}
 F=$R/outputs/fullft
-V=$R/outputs/memory_v2/v7shots
+V=$R/outputs/memory_v2/v7shots${V7_TAG:+_$V7_TAG}       # V7_TAG=r2 -> a separate run folder
 mkdir -p $V/capture $V/gen
 LOG=$F/V7_SHOTS_$(date +%Y%m%d_%H%M).txt
 exec > >(tee -a "$LOG") 2>&1
@@ -49,7 +49,7 @@ while IFS=$'\t' read -r task seeds target; do
   fi
 done < $V/plan.tsv
 unset MWAM_CAPTURE_TARGET
-$PY scripts/fullft/v7_describe.py || FAIL=1
+V7_DIR=$V $PY scripts/fullft/v7_describe.py || FAIL=1
 say "PNG count: $(find $V/capture -name '*.png' | wc -l); disk $(du -sh $V | cut -f1)"
 say "finished, FAIL=$FAIL"
 exit $FAIL
