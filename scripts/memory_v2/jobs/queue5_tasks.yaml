@@ -119347,3 +119347,11 @@ tasks:
   hypothesis: "v7: clock slot frame 0 was a blank capture (rerun predates the frame-0 fix) -> next capture, noted; branch figs-v7-frames"
   command: "bash -c 'cd /workspace/FastWAM-memory2 && /opt/mwam/bin/python scripts/fullft/v7_pack.py && bash scripts/fullft/v7_push.sh outputs/memory_v2/v7shots/fig1_frames figs-v7-frames'"
   pass_if: "m['rc'] == 0"
+- id: A40-E21-press-check
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "12-30 writer Q6 (paper Table 5): per failed E21 swap episode, blocks' trays at each press, moves after s3, presses, termination -> outputs/fullft/E21_PRESS_CHECK.json (read-only)"
+  command: "bash -c 'cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/e21_press_check.py'"
+  pass_if: "m['rc'] == 0"
