@@ -69,7 +69,18 @@ while :; do
   fi
   rm -f $SELF.new
   # (2) + (3)
-  LIST=$(docker exec $C cat $REPO/scripts/robomme/a40_clients.txt 2>/dev/null | grep -v '^#' | awk 'NF >= 3')
+  RAW=$(docker exec $C cat $REPO/scripts/robomme/a40_clients.txt 2>/dev/null | grep -v '^#')
+  # 12-29 14:5x: a line that is just PAUSED stops every client, the first one (mwam_robomme_a40) too, and keeps them
+  # stopped (not removed; user 14:45: our compute work is over, leave the GPUs to his other work). Removing the line
+  # brings them back on the next round (create / start as above).
+  if echo "$RAW" | grep -qx 'PAUSED'; then
+    for name in $(docker ps --format '{{.Names}}' | grep -E '^mwam_robomme_a40(_[0-9]+)?$'); do
+      docker stop $name > /dev/null 2>&1 && say "$name: list says PAUSED: stopped" || say "$name: list says PAUSED: docker stop FAILED"
+    done
+    sleep 300 9>&-
+    continue
+  fi
+  LIST=$(echo "$RAW" | awk 'NF >= 3')
   [ -n "$LIST" ] || LIST="mwam_robomme_a40 47613 $(docker inspect mwam_robomme_a40 --format '{{range .HostConfig.DeviceRequests}}{{range .DeviceIDs}}{{.}}{{end}}{{end}}' 2>/dev/null | tr -d '"')"
   now=$(date +%s)
   echo "$LIST" | while read -r name port gpu; do

@@ -6,11 +6,14 @@
 # daemon. The renderers are spread one per GPU (the first, made 12-07, renders on GPU 7; one used 586 MiB and 5%),
 # next to the ~30 GB the policy of an evaluation takes. The A40 host ran 8 RMBench simulations at once before; if
 # its CPUs fall behind with 8 RoboMME ones, lines come off here (the watchdog stops the unlisted containers).
-mwam_robomme_a40 47613 7
-mwam_robomme_a40_2 47623 0
-mwam_robomme_a40_3 47633 1
-mwam_robomme_a40_4 47643 2
-mwam_robomme_a40_5 47653 3
-mwam_robomme_a40_6 47663 4
-mwam_robomme_a40_7 47673 5
-mwam_robomme_a40_8 47683 6
+# 12-29 14:5x PAUSED (user 14:45: our GPU work is over; free the A40 for his other work). The watchdog stops all
+# clients and keeps them stopped. To bring them back, delete the PAUSED line and un-comment the 8 lines below.
+PAUSED
+# mwam_robomme_a40 47613 7
+# mwam_robomme_a40_2 47623 0
+# mwam_robomme_a40_3 47633 1
+# mwam_robomme_a40_4 47643 2
+# mwam_robomme_a40_5 47653 3
+# mwam_robomme_a40_6 47663 4
+# mwam_robomme_a40_7 47673 5
+# mwam_robomme_a40_8 47683 6
