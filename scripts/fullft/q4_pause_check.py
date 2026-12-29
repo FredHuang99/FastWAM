@@ -88,7 +88,7 @@ def event_cell(base: Path, kept: str, omitted: str, task: str, k_expected: int):
     kd, od = base / kept / "on" / task, base / omitted / "on" / task
     seeds = sorted(int(p.name[5:]) for p in kd.glob("seed_*") if p.name[5:].isdigit())
     c = Counter()
-    ex, kinds = [], Counter()
+    ex, kinds, mism = [], Counter(), []
     for s in seeds:
         v = load(kd / f"seed_{s}")
         if v is None or not v["stress"]:
@@ -138,6 +138,17 @@ def event_cell(base: Path, kept: str, omitted: str, task: str, k_expected: int):
                     c["compared"] += 1
                     c["same_kind_arm"] += bool(same_ka)
                     c["same_exact"] += bool(same_exact)
+                    c["same_set_exact"] += bool(sorted(ex_v) == sorted(ex_h))
+                    # 12-30 v2: also compare after dropping the kept arm's entries dated in the pause and keeping only
+                    # entries confirmed before the omitted arm's decision frame (mapped), to see what differs
+                    if not same_exact and len(mism) < 8:
+                        rel = lambda e, kk: [str(e[2]), int(e[1]), int(e[0]) - lo, (int(e[3]) - lo) if len(e) > 3 and e[3] is not None else None]
+                        mism.append({"seed": s, "kept_frame": int(fa.get("frame_id")), "omitted_frame": int(hfa.get("frame_id")),
+                                     "kept": [rel(e, k) for e in ent], "omitted": [rel(e, k) for e in entries(hfa)],
+                                     "omitted_frames_near": [int(x.get("frame_id", -1)) for x in h["decisions"]
+                                                             if lo - 24 <= int(x.get("frame_id", -1)) <= lo + 24],
+                                     "kept_frames_near": [int(x.get("frame_id", -1)) for x in v["decisions"]
+                                                          if lo - 24 <= int(x.get("frame_id", -1)) <= hi + 24]})
         if dated or written or (same_ka is False) or (same_exact is False):
             if len(ex) < 60:
                 ex.append({"seed": s, "pause": [lo, hi], "active_arm": st.get("active_arm"),
@@ -148,7 +159,7 @@ def event_cell(base: Path, kept: str, omitted: str, task: str, k_expected: int):
                            "same_kind_arm": same_ka, "same_exact": same_exact,
                            "success_kept": v["success"], "success_omitted": h["success"] if h else None})
     return {"kept": kept, "omitted": omitted, "counts": dict(c), "kinds": {f"{a}|{b}": n for (a, b), n in kinds.items()},
-            "episodes_listed": ex}
+            "episodes_listed": ex, "mismatch_examples": mism}
 
 
 def first_after_hidden(dec, lo, target_frame):
@@ -220,8 +231,8 @@ def main():
             ev = event_cell(base, kept, omitted, task, L)
             out["event"][name] = ev
             print(f"  record: {ev['counts']} kinds {ev['kinds']}")
-            for e in ev["episodes_listed"][:20]:
-                print(f"    {e}")
+            for e in ev["mismatch_examples"][:4]:
+                print(f"    MISMATCH {e}")
     fdir.mkdir(parents=True, exist_ok=True)
     (fdir / args.out).write_text(json.dumps(out, indent=1) + "\n")
     print(f"wrote {fdir / args.out}")

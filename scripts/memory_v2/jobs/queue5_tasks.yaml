@@ -119374,3 +119374,21 @@ tasks:
   hypothesis: "12-30 writer Q4/Q5: the same audit on the A100 (Part-32 event-variant 256-frame swap cells) -> outputs/fullft/Q4_PAUSE_AUDIT_A100.json (read-only)"
   command: "bash -c 'cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/q4_pause_check.py --out Q4_PAUSE_AUDIT_A100.json'"
   pass_if: "m['rc'] == 0"
+# 12-30 v2 of the same audit: the first run found the kept arm's record at its first decision after the pause equal to
+# the omitted arm's in only 29/50 (swap) and 24/50 (put) episodes; v2 dumps both records for up to 8 mismatches per cell.
+- id: A100-q4-pause2-check
+  lane: cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "12-30 writer Q4: q4_pause_check v2 (mismatch records dumped) -> outputs/fullft/Q4_PAUSE_AUDIT2_A100.json (read-only)"
+  command: "bash -c 'cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/q4_pause_check.py --out Q4_PAUSE_AUDIT2_A100.json'"
+  pass_if: "m['rc'] == 0"
+- id: A40-q4-pause2-check
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "12-30 writer Q4: q4_pause_check v2 on the A40 (E1 / E5 64-frame cells) -> outputs/fullft/Q4_PAUSE_AUDIT2_A40.json (read-only)"
+  command: "bash -c 'cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/q4_pause_check.py --out Q4_PAUSE_AUDIT2_A40.json'"
+  pass_if: "m['rc'] == 0"
