@@ -119355,3 +119355,22 @@ tasks:
   hypothesis: "12-30 writer Q6 (paper Table 5): per failed E21 swap episode, blocks' trays at each press, moves after s3, presses, termination -> outputs/fullft/E21_PRESS_CHECK.json (read-only)"
   command: "bash -c 'cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/e21_press_check.py'"
   pass_if: "m['rc'] == 0"
+
+# 12-30 (Opus; writer's alignment request v1, Q4 / Q5): read-only audit of the pause test's records and validity
+# (no new episodes). A40 holds E1 / E5 / E22a (incl. the fetched hid2 cells), the A100 the Part-32 256-frame cells.
+- id: A40-q4-pause-check
+  lane: a40cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "12-30 writer Q4/Q5: event variant's record around the pause (entries dated / written in the pause, new vs omitted arm, first decision after) and validity of every pause cell -> outputs/fullft/Q4_PAUSE_AUDIT_A40.json (read-only)"
+  command: "bash -c 'cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/q4_pause_check.py --out Q4_PAUSE_AUDIT_A40.json'"
+  pass_if: "m['rc'] == 0"
+- id: A100-q4-pause-check
+  lane: cpu
+  kind: shell
+  need_mib: 0
+  timeout_h: 1
+  hypothesis: "12-30 writer Q4/Q5: the same audit on the A100 (Part-32 event-variant 256-frame swap cells) -> outputs/fullft/Q4_PAUSE_AUDIT_A100.json (read-only)"
+  command: "bash -c 'cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/q4_pause_check.py --out Q4_PAUSE_AUDIT_A100.json'"
+  pass_if: "m['rc'] == 0"
