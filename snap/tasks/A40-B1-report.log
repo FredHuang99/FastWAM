@@ -1,0 +1,74 @@
+
+[queue5] 2026-12-27 06:24:10 $ bash -c cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/fs1600_verdict.py report
+{
+ "run": "B1 obs_cf1600 e10 (registered above its line in scripts/fullft/h200_queue.txt)",
+ "time": "2026-12-26 22:24:10",
+ "gate16": {
+  "finished": false,
+  "x8_1_50": 0,
+  "x16_1_50": 0
+ },
+ "reference_obs_s1600_e10_x8_1_100": 89,
+ "reference_registered": 89,
+ "reading1": {
+  "status": "the 16-step gate is not finished"
+ },
+ "reading2": {
+  "status": "not finished",
+  "cf_done": 0,
+  "s_done": 100
+ }
+}
+
+[queue5] 2026-12-27 10:26:49 $ bash -c cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/fs1600_verdict.py report
+{
+ "run": "B1 obs_cf1600 e10 (registered above its line in scripts/fullft/h200_queue.txt)",
+ "time": "2026-12-27 02:26:50",
+ "gate16": {
+  "finished": true,
+  "scenes_1_50": {
+   "scenes": 50,
+   "new": 46,
+   "ref": 47,
+   "D": -0.02,
+   "ci95": [
+    -0.06,
+    0.0
+   ],
+   "only_new": 0,
+   "only_ref": 1
+  },
+  "gain_1_50": -1,
+  "passes": false
+ },
+ "reference_obs_s1600_e10_x8_1_100": 89,
+ "reference_registered": 89,
+ "reading1": {
+  "steps": 8,
+  "seed42_finished": 100,
+  "seed42_count": 91,
+  "seed0": {
+   "finished": 96,
+   "successes": 92
+  },
+  "word": "MAIN TABLE: obs_cf1600 (seed 42 91 > 89; the cell reports its seed-0 number)"
+ },
+ "reading2": {
+  "status": "done",
+  "pairs": 100,
+  "compare": {
+   "scenes": 100,
+   "new": 91,
+   "ref": 89,
+   "D": 0.02,
+   "ci95": [
+    -0.03,
+    0.08
+   ],
+   "only_new": 5,
+   "only_ref": 3
+  },
+  "word": "PAIRING NOT WORSE AT EQUAL SCALE",
+  "final_word": "PAIRING NOT WORSE AT EQUAL SCALE"
+ }
+}

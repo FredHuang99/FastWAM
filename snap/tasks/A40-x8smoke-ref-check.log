@@ -1,0 +1,14 @@
+
+[queue5] 2026-12-27 14:28:20 $ bash -c bash -c 'cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/rmbench_x8/x8smoke_ref.py --n 10'
+v21/obs_s1600_e10, observe_and_pickup, seed-42 bank scenes 1-10 (bank has 100)
+  scene   1 seed 4300000: success 0 targets 250 termination official_target_limit decisions 32 policy_s 0.61 sim_s 156.65709693499957 wall_s 171
+  scene   2 seed 4300001: success 1 targets 101 termination success decisions 13 policy_s 0.58 sim_s 96.60720892500831 wall_s 111
+  scene   3 seed 4300002: success 1 targets 114 termination success decisions 15 policy_s 0.77 sim_s 97.67744923799182 wall_s 119
+  scene   4 seed 4300003: success 0 targets 250 termination official_target_limit decisions 32 policy_s 0.56 sim_s 144.87562616399373 wall_s 158
+  scene   5 seed 4300004: success 1 targets 97 termination success decisions 13 policy_s 0.58 sim_s 90.71785027100123 wall_s 111
+  scene   6 seed 4300005: success 1 targets 91 termination success decisions 12 policy_s 0.58 sim_s 84.77423959699809 wall_s 108
+  scene   7 seed 4300006: success 1 targets 100 termination success decisions 13 policy_s 0.65 sim_s 92.08182653001859 wall_s 103
+  scene   8 seed 4300007: success 1 targets 107 termination success decisions 14 policy_s 0.57 sim_s 104.09953710102127 wall_s 117
+  scene   9 seed 4300008: success 1 targets 101 termination success decisions 13 policy_s 0.67 sim_s 98.39268904898199 wall_s 109
+  scene  10 seed 4300010: success 1 targets 107 termination success decisions 14 policy_s 0.57 sim_s 104.99029684098787 wall_s 130
+finished 10, successes 8

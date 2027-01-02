@@ -1,0 +1,39 @@
+
+[queue5] 2026-12-27 10:58:06 $ bash -c bash /workspace/FastWAM-memory2/scripts/fullft/b1s0_errors.sh
+[b1s0-errors] 2026-12-27 02:58:06
+== obs_cf1600_e10_s0 seed_100013  (result.json: no)
+   RuntimeError('[backend] pid=2406366 fused_graph_v1; native guards retained; launch_blocking unset\n[backend bootstrap] pid=2406366 module=__main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\n============= Co
+   other run joint9g_s17_e5_s0: NOT finished (ERROR.json)
+   other run obs_s1600_s18_e10_s0: NOT finished (ERROR.json)
+== obs_cf1600_e10_s0 seed_100013_interrupted_1798336424528221907  (result.json: no)
+   RuntimeError('[backend] pid=2382157 fused_graph_v1; native guards retained; launch_blocking unset\n[backend bootstrap] pid=2382157 module=__main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\n============= Co
+== obs_cf1600_e10_s0 seed_100013_interrupted_1798337205521746514  (result.json: no)
+   RuntimeError('[backend] pid=2401906 fused_graph_v1; native guards retained; launch_blocking unset\n[backend bootstrap] pid=2401906 module=__main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\n============= Co
+== obs_cf1600_e10_s0 seed_100058  (result.json: no)
+   RuntimeError('[backend] pid=2409950 fused_graph_v1; native guards retained; launch_blocking unset\n[backend bootstrap] pid=2409950 module=__main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\n============= Co
+   other run joint9g_s17_e5_s0: NOT finished (ERROR.json)
+   other run obs_s1600_s18_e10_s0: NOT finished (ERROR.json)
+== obs_cf1600_e10_s0 seed_100058_interrupted_1798337573730097100  (result.json: no)
+   RuntimeError('[backend] pid=2402576 fused_graph_v1; native guards retained; launch_blocking unset\n[backend bootstrap] pid=2402576 module=__main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\n============= Co
+== obs_cf1600_e10_s0 seed_100058_interrupted_1798338312165719750  (result.json: no)
+   RuntimeError('[backend] pid=2407240 fused_graph_v1; native guards retained; launch_blocking unset\n[backend bootstrap] pid=2407240 module=__main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\n============= Co
+== obs_cf1600_e10_s0 seed_100083  (result.json: no)
+   RuntimeError('[backend] pid=2406815 fused_graph_v1; native guards retained; launch_blocking unset\n[backend bootstrap] pid=2406815 module=__main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\n============= Co
+   other run joint9g_s17_e5_s0: NOT finished (ERROR.json)
+   other run obs_s1600_s18_e10_s0: NOT finished (ERROR.json)
+== obs_cf1600_e10_s0 seed_100083_interrupted_1798336473872769227  (result.json: no)
+   RuntimeError('[backend] pid=2390106 fused_graph_v1; native guards retained; launch_blocking unset\n[backend bootstrap] pid=2390106 module=__main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\n============= Co
+== obs_cf1600_e10_s0 seed_100083_interrupted_1798337250091009506  (result.json: no)
+   RuntimeError('[backend] pid=2402410 fused_graph_v1; native guards retained; launch_blocking unset\n[backend bootstrap] pid=2402410 module=__main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\n============= Co
+== obs_cf1600_e10_s0 seed_100099  (result.json: no)
+   RuntimeError('[backend] pid=2409524 fused_graph_v1; native guards retained; launch_blocking unset\n[backend bootstrap] pid=2409524 module=__main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\n============= Co
+   other run joint9g_s17_e5_s0: NOT finished (ERROR.json)
+   other run obs_s1600_s18_e10_s0: NOT finished (ERROR.json)
+== obs_cf1600_e10_s0 seed_100099_interrupted_1798337207125881175  (result.json: no)
+   RuntimeError('[backend] pid=2402114 fused_graph_v1; native guards retained; launch_blocking unset\n[backend bootstrap] pid=2402114 module=__main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\n============= Co
+== obs_cf1600_e10_s0 seed_100099_interrupted_1798337943130274664  (result.json: no)
+   RuntimeError('[backend] pid=2406374 fused_graph_v1; native guards retained; launch_blocking unset\n[backend bootstrap] pid=2406374 module=__main__ source=/workspace/FastWAM/scripts/memory_s1/sim_eval.py\n============= Co
+[b1s0-errors] finished episodes per label:
+   closed_loop/b1s0: 96 result.json, 12 ERROR.json
+   closed_loop/w05s0: 96 result.json, 12 ERROR.json
+   closed_loop/w05s0: 96 result.json, 12 ERROR.json

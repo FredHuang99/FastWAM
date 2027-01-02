@@ -1,0 +1,7 @@
+
+[queue5] 2026-12-18 15:52:31 $ bash -c cd /workspace/FastWAM-memory2 && cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/w05_report.py report
+[w05] press_g1600_e5: seed 42 {'success': 36, 'finished': 100}, seed 0 {'success': 30, 'finished': 89}; current {'model': 'press_g400_s18_e10', 's42': 51, 's0': 51}; KEEP press_g400_s18_e10 (seed 42 36 <= 51; a tie keeps the current model)
+[w05] press_g1600_e3: seed 42 {'success': 34, 'finished': 100}, seed 0 {'success': 0, 'finished': 0}; current {'model': 'press_g400_s18_e10', 's42': 51, 's0': 51}; KEEP press_g400_s18_e10 (seed 42 34 <= 51; a tie keeps the current model)
+[w05] obs_s1600_s18_e10: seed 42 {'success': 0, 'finished': 0}, seed 0 {'success': 0, 'finished': 0}; current {'model': 'obs_s1600_e10', 's42': 89, 's0': 87}; pending (seed 42 not finished)
+[w05] joint9g_s17_e5: seed 42 avg None, seed 0 avg None (row 2: {'avg_seed42': 76.67, 'avg_seed0': 78.22})
+[w05] cell choice: {'press_button': 'keep press_g400_s18_e10', 'observe_and_pickup': 'keep obs_s1600_e10'}

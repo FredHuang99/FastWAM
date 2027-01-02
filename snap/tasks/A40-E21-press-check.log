@@ -1,0 +1,57 @@
+
+[queue5] 2026-12-30 03:02:14 $ bash -c bash -c 'cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/e21_press_check.py'
+untreated    e5/ar2_clock_e30: 50/50; classes {'success': 50}
+    terminations_of_failures: {}
+    failed_at_target_limit: 0
+    final_press_cnt_of_failures: {}
+    final_swapped_of_failures: {}
+    swapped_at_first_press_after_s3: {}
+    moves_after_s3_of_failures: {}
+    presses_per_failure: {}
+    targets s3 -> first press after s3: []
+a_ts1.5      e21/ar2_clock_e30_ts1.5: 0/50; classes {'pressed before s3': 50}
+    terminations_of_failures: {'official_target_limit': 50}
+    failed_at_target_limit: 50
+    final_press_cnt_of_failures: {'2': 18, '1': 23, '4': 6, '3': 2, '5': 1}
+    final_swapped_of_failures: {'False': 50}
+    swapped_at_first_press_after_s3: {}
+    moves_after_s3_of_failures: {'None': 50}
+    presses_per_failure: {'2': 18, '1': 23, '4': 6, '3': 2, '5': 1}
+    targets s3 -> first press after s3: []
+b_ts0.5      e21/ar2_clock_e30_ts0.5: 0/50; classes {'moved after s3, then pressed': 31, 'kept moving, no press': 19}
+    terminations_of_failures: {'official_target_limit': 50}
+    failed_at_target_limit: 50
+    final_press_cnt_of_failures: {'2': 15, '0': 19, '5': 2, '4': 8, '3': 2, '1': 4}
+    final_swapped_of_failures: {'False': 50}
+    swapped_at_first_press_after_s3: {'False': 31}
+    moves_after_s3_of_failures: {'2': 42, '3': 8}
+    presses_per_failure: {'2': 15, '0': 19, '5': 2, '4': 8, '3': 2, '1': 4}
+    targets s3 -> first press after s3: [438, 444, 447, 448, 448, 449, 463, 464, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473, 473, 473, 473, 475, 476, 477, 480, 481, 483, 483, 487, 487, 490]
+c_clkoff     e21/ar2_clock_e30_clkoff: 0/50; classes {'kept moving, no press': 50}
+    terminations_of_failures: {'official_target_limit': 50}
+    failed_at_target_limit: 50
+    final_press_cnt_of_failures: {'0': 50}
+    final_swapped_of_failures: {'False': 50}
+    swapped_at_first_press_after_s3: {}
+    moves_after_s3_of_failures: {'3': 45, '1': 2, '2': 3}
+    presses_per_failure: {'0': 50}
+    targets s3 -> first press after s3: []
+d_clkfreeze  e21/ar2_clock_e30_clkfreeze: 50/50; classes {'success': 50}
+    terminations_of_failures: {}
+    failed_at_target_limit: 0
+    final_press_cnt_of_failures: {}
+    final_swapped_of_failures: {}
+    swapped_at_first_press_after_s3: {}
+    moves_after_s3_of_failures: {}
+    presses_per_failure: {}
+    targets s3 -> first press after s3: []
+e_clkflat    e21/ar2_clock_e30_clkflat: 0/50; classes {'moved after s3, then pressed': 50}
+    terminations_of_failures: {'official_target_limit': 50}
+    failed_at_target_limit: 50
+    final_press_cnt_of_failures: {'1': 44, '2': 4, '3': 1, '7': 1}
+    final_swapped_of_failures: {'False': 50}
+    swapped_at_first_press_after_s3: {'False': 50}
+    moves_after_s3_of_failures: {'2': 49, '1': 1}
+    presses_per_failure: {'1': 44, '2': 4, '3': 1, '7': 1}
+    targets s3 -> first press after s3: [301, 439, 441, 441, 441, 443, 445, 446, 446, 447, 447, 447, 448, 448, 449, 449, 450, 452, 457, 458, 462, 462, 463, 464, 464, 465, 466, 467, 467, 468, 468, 468, 468, 468, 469, 469, 470, 470, 470, 471, 471, 473, 473, 474, 474, 475, 476, 481, 482, 503]
+scalars logged at a press: ['press_cnt', 'press_flag']

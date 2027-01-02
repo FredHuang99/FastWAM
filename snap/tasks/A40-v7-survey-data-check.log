@@ -1,0 +1,23 @@
+
+[queue5] 2026-12-28 13:59:26 $ bash -c bash /workspace/FastWAM-memory2/scripts/fullft/v7_survey.sh data
+[v7-survey] 2026-12-28 05:59:26 official demos (demo_clean) on this machine:
+  /workspace/FastWAM/resources/RMBench/data: __pycache__ _download.py decode_image_bit.py 
+  observe_and_pickup: data dir none, hdf5 0, scene_info 0
+  rearrange_blocks: data dir none, hdf5 0, scene_info 0
+  put_back_block: data dir none, hdf5 0, scene_info 0
+  swap_blocks: data dir none, hdf5 0, scene_info 0
+  press_button: data dir none, hdf5 0, scene_info 0
+  battery_try: data dir none, hdf5 0, scene_info 0
+  swap_T: data dir none, hdf5 0, scene_info 0
+[v7-survey] 2026-12-28 05:59:26 h5py python: /opt/rmbench-fused-env/bin/python
+== prepared manifests: val episodes per task
+  /workspace/FastWAM/resources/prepared_dense_h100_v1: alignment_approved.json alignment_review_template.json manifest.json recovery_verification.json 
+   manifest.json: 100 records
+    put_back_block: val 5, train 45; val ['put_back_block/episode_0000000', 'put_back_block/episode_0000001', 'put_back_block/episode_0000012', 'put_back_block/episode_0000027', 'put_back_block/episode_0000040']
+    swap_blocks: train 45, val 5; val ['swap_blocks/episode_0000007', 'swap_blocks/episode_0000010', 'swap_blocks/episode_0000032', 'swap_blocks/episode_0000038', 'swap_blocks/episode_0000047']
+   recovery_verification.json: 100 records
+    None: val 10, train 90; val ['put_back_block/episode_0000000', 'put_back_block/episode_0000001', 'put_back_block/episode_0000012', 'put_back_block/episode_0000027', 'put_back_block/episode_0000040', 'swap_blocks/episode_0000007', 'swap_blocks/episode_0000010', 'swap_blocks/episode_0000032']
+== generated find-same data (targets.jsonl)
+== events files (decision_count / events_stats)
+/workspace/FastWAM-memory2/outputs/fullft/events
+[v7-survey] 2026-12-28 05:59:49 data done

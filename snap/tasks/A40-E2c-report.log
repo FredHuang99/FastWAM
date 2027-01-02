@@ -1,0 +1,9 @@
+
+[queue5] 2026-12-17 16:17:07 $ bash -c cd /workspace/FastWAM-memory2 && cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/robomme/robomme_e2_verdict.py
+E2 PickXtimes ar_pause: ROBUST | V -0.03 H -0.02
+E2 PickXtimes ar_fidget: ROBUST | V -0.02 H -0.02
+E2 PickXtimes arprop_pause: UNCERTAIN at 100 pairs -> UNCERTAIN at 150 pairs (pre-set extension) | V -0.03 H 0.01
+E2 PickXtimes arprop_fidget: UNCERTAIN at 100 pairs -> ROBUST at 150 pairs (pre-set extension) | V -0.05 H 0.03
+E2 PickXtimes clock_pause: HURT | V -0.14 H 0.05 | through memory True
+E2 PickXtimes clock_fidget: HURT | V -0.16 H 0.02 | through memory True
+E2 paper: AS MEASURED (arprop pause UNCERTAIN, clock pause HURT)

@@ -1,0 +1,575 @@
+
+[queue5] 2026-12-02 01:25:10 $ bash -c C=/workspace/FastWAM-memory2/outputs/memory_v2/closed_loop; P=/opt/mwam/bin/python; S=/workspace/FastWAM-memory2/scripts/memory_v2/official_scenes.py; t=swap_T; B=$C/scenes_seed0_n100_$t; cd /workspace/FastWAM-memory2; for i in $(seq 1 60); do $P $S complete $B $t 100 && break; PYTHONPATH=src CUDA_VISIBLE_DEVICES=0 $P -m fastwam.memory_v2.online plan --seed 0 --episodes 100 --tasks $t --output $B && continue; $P $S skip-expert-error $B $t; rc=$?; [ $rc -eq 1 ] && exit 1; done; $P $S complete $B $t 100
+swap_T: /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_swap_T/swap_T.json NOT complete (0 scenes, next seed None)
+[closed-loop] WARNING dense config was recorded for sm9.0; this GPU is sm8.6: TORCH_EXTENSIONS_DIR -> /workspace/FastWAM/outputs/fused_environment_memory_v2_sm86/torch_extensions (give --extensions-dir to reuse built kernels)
+[plan] 2026-12-01 17:25:12 swap_T: 100 expert-feasible scenes, seed 0 -> /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_swap_T/swap_T.json
+[backend] pid=1269167 fused_graph_v1; native guards retained; launch_blocking unset
+[simulator_import] running 
+============= Config =============
+
+[95mMessy Table:[0m False
+[95mRandom Background:[0m False
+[95mRandom Light:[0m False
+[95mRandom Table Height:[0m 0
+[95mRandom Head Camera Distance:[0m 0
+[94mHead Camera Config:[0m LargeView, True
+[94mWrist Camera Config:[0m LargeView, True
+[94mEmbodiment Config:[0m aloha-agilex
+
+==================================
+[scene_setup] running task=swap_T seed=100000
+[backend] pid=1269300 fused_graph_v1; native guards retained; launch_blocking unset
+[backend] pid=1269299 fused_graph_v1; native guards retained; launch_blocking unset
+Warp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.
+Warp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.
+[planner_warmup] waiting batch=1
+[planner_warmup] running batch=1 wait_seconds=7.680500857532024e-05
+[planner_warmup] waiting batch=1
+[planner_warmup] complete batch=1 seconds=11.866330728982575
+[planner_warmup] running batch=1 wait_seconds=10.740591128997039
+[fused verified] pid=1269300 optimizers=5 captures=10 replays=284
+[planner_warmup] waiting batch=10
+[planner_warmup] complete batch=1 seconds=7.356556351995096
+[planner_warmup] running batch=10 wait_seconds=7.007746630988549
+[fused verified] pid=1269299 optimizers=5 captures=10 replays=284
+[planner_warmup] waiting batch=10
+[planner_warmup] complete batch=10 seconds=10.821302046999335
+[planner_warmup] running batch=10 wait_seconds=10.392912907991558
+[fused verified] pid=1269300 optimizers=10 captures=20 replays=599
+[planner_warmup] complete batch=10 seconds=3.913136515999213
+[fused verified] pid=1269299 optimizers=10 captures=20 replays=599
+[expert_filter] running task=swap_T seed=100000
+[freeze_instruction] running task=swap_T seed=100000
+[candidate] complete task=swap_T seed=100000 accepted=True seconds=50.99566763799521
+[scene-plan] swap_T accepted=1/100 candidate=100000 feasible=True seconds=51.0
+[scene_setup] running task=swap_T seed=100001
+[expert_filter] running task=swap_T seed=100001
+[freeze_instruction] running task=swap_T seed=100001
+[candidate] complete task=swap_T seed=100001 accepted=True seconds=3.47943068301538
+[scene-plan] swap_T accepted=2/100 candidate=100001 feasible=True seconds=3.5
+[scene_setup] running task=swap_T seed=100002
+[expert_filter] running task=swap_T seed=100002
+[freeze_instruction] running task=swap_T seed=100002
+[candidate] complete task=swap_T seed=100002 accepted=True seconds=2.9827856280026026
+[scene-plan] swap_T accepted=3/100 candidate=100002 feasible=True seconds=3.0
+[scene_setup] running task=swap_T seed=100003
+[expert_filter] running task=swap_T seed=100003
+[freeze_instruction] running task=swap_T seed=100003
+[candidate] complete task=swap_T seed=100003 accepted=True seconds=2.964188188983826
+[scene-plan] swap_T accepted=4/100 candidate=100003 feasible=True seconds=3.0
+[scene_setup] running task=swap_T seed=100004
+[expert_filter] running task=swap_T seed=100004
+[freeze_instruction] running task=swap_T seed=100004
+[candidate] complete task=swap_T seed=100004 accepted=True seconds=3.0260415590018965
+[scene-plan] swap_T accepted=5/100 candidate=100004 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100005
+[expert_filter] running task=swap_T seed=100005
+[freeze_instruction] running task=swap_T seed=100005
+[candidate] complete task=swap_T seed=100005 accepted=True seconds=3.019591126998421
+[scene-plan] swap_T accepted=6/100 candidate=100005 feasible=True seconds=3.0
+[scene_setup] running task=swap_T seed=100006
+[expert_filter] running task=swap_T seed=100006
+[freeze_instruction] running task=swap_T seed=100006
+[candidate] complete task=swap_T seed=100006 accepted=True seconds=3.075732222991064
+[scene-plan] swap_T accepted=7/100 candidate=100006 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100007
+[expert_filter] running task=swap_T seed=100007
+[freeze_instruction] running task=swap_T seed=100007
+[candidate] complete task=swap_T seed=100007 accepted=True seconds=3.0147582959907595
+[scene-plan] swap_T accepted=8/100 candidate=100007 feasible=True seconds=3.0
+[scene_setup] running task=swap_T seed=100008
+[expert_filter] running task=swap_T seed=100008
+[freeze_instruction] running task=swap_T seed=100008
+[candidate] complete task=swap_T seed=100008 accepted=True seconds=3.0268993159988895
+[scene-plan] swap_T accepted=9/100 candidate=100008 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100009
+[expert_filter] running task=swap_T seed=100009
+[freeze_instruction] running task=swap_T seed=100009
+[candidate] complete task=swap_T seed=100009 accepted=True seconds=3.0460825539776124
+[scene-plan] swap_T accepted=10/100 candidate=100009 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100010
+[expert_filter] running task=swap_T seed=100010
+[freeze_instruction] running task=swap_T seed=100010
+[candidate] complete task=swap_T seed=100010 accepted=True seconds=4.3396438189956825
+[scene-plan] swap_T accepted=11/100 candidate=100010 feasible=True seconds=4.4
+[scene_setup] running task=swap_T seed=100011
+[expert_filter] running task=swap_T seed=100011
+[freeze_instruction] running task=swap_T seed=100011
+[candidate] complete task=swap_T seed=100011 accepted=True seconds=4.423065317998407
+[scene-plan] swap_T accepted=12/100 candidate=100011 feasible=True seconds=4.5
+[scene_setup] running task=swap_T seed=100012
+[expert_filter] running task=swap_T seed=100012
+[freeze_instruction] running task=swap_T seed=100012
+[candidate] complete task=swap_T seed=100012 accepted=True seconds=2.9934924580156803
+[scene-plan] swap_T accepted=13/100 candidate=100012 feasible=True seconds=3.0
+[scene_setup] running task=swap_T seed=100013
+[expert_filter] running task=swap_T seed=100013
+[candidate] complete task=swap_T seed=100013 accepted=False seconds=5.609681532980176
+[scene-plan] swap_T accepted=13/100 candidate=100013 feasible=False seconds=5.6
+[scene_setup] running task=swap_T seed=100014
+[expert_filter] running task=swap_T seed=100014
+[freeze_instruction] running task=swap_T seed=100014
+[candidate] complete task=swap_T seed=100014 accepted=True seconds=3.6869204489921685
+[scene-plan] swap_T accepted=14/100 candidate=100014 feasible=True seconds=3.7
+[scene_setup] running task=swap_T seed=100015
+[expert_filter] running task=swap_T seed=100015
+[candidate] complete task=swap_T seed=100015 accepted=False seconds=2.757738968008198
+[scene-plan] swap_T accepted=14/100 candidate=100015 feasible=False seconds=2.8
+[scene_setup] running task=swap_T seed=100016
+[expert_filter] running task=swap_T seed=100016
+[freeze_instruction] running task=swap_T seed=100016
+[candidate] complete task=swap_T seed=100016 accepted=True seconds=3.0402437440061476
+[scene-plan] swap_T accepted=15/100 candidate=100016 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100017
+[expert_filter] running task=swap_T seed=100017
+[freeze_instruction] running task=swap_T seed=100017
+[candidate] complete task=swap_T seed=100017 accepted=True seconds=3.0349463660095353
+[scene-plan] swap_T accepted=16/100 candidate=100017 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100018
+[expert_filter] running task=swap_T seed=100018
+[freeze_instruction] running task=swap_T seed=100018
+[candidate] complete task=swap_T seed=100018 accepted=True seconds=3.0721595759969205
+[scene-plan] swap_T accepted=17/100 candidate=100018 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100019
+[expert_filter] running task=swap_T seed=100019
+[candidate] complete task=swap_T seed=100019 accepted=False seconds=4.201344194007106
+[scene-plan] swap_T accepted=17/100 candidate=100019 feasible=False seconds=4.2
+[scene_setup] running task=swap_T seed=100020
+[expert_filter] running task=swap_T seed=100020
+[freeze_instruction] running task=swap_T seed=100020
+[candidate] complete task=swap_T seed=100020 accepted=True seconds=3.00820920499973
+[scene-plan] swap_T accepted=18/100 candidate=100020 feasible=True seconds=3.0
+[scene_setup] running task=swap_T seed=100021
+[expert_filter] running task=swap_T seed=100021
+[freeze_instruction] running task=swap_T seed=100021
+[candidate] complete task=swap_T seed=100021 accepted=True seconds=5.969431673991494
+[scene-plan] swap_T accepted=19/100 candidate=100021 feasible=True seconds=6.0
+[scene_setup] running task=swap_T seed=100022
+[expert_filter] running task=swap_T seed=100022
+[freeze_instruction] running task=swap_T seed=100022
+[candidate] complete task=swap_T seed=100022 accepted=True seconds=3.085842270986177
+[scene-plan] swap_T accepted=20/100 candidate=100022 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100023
+[expert_filter] running task=swap_T seed=100023
+[freeze_instruction] running task=swap_T seed=100023
+[candidate] complete task=swap_T seed=100023 accepted=True seconds=2.977763860981213
+[scene-plan] swap_T accepted=21/100 candidate=100023 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100024
+[expert_filter] running task=swap_T seed=100024
+[freeze_instruction] running task=swap_T seed=100024
+[candidate] complete task=swap_T seed=100024 accepted=True seconds=3.1919897939951625
+[scene-plan] swap_T accepted=22/100 candidate=100024 feasible=True seconds=3.2
+[scene_setup] running task=swap_T seed=100025
+[expert_filter] running task=swap_T seed=100025
+[freeze_instruction] running task=swap_T seed=100025
+[candidate] complete task=swap_T seed=100025 accepted=True seconds=3.0195085819868837
+[scene-plan] swap_T accepted=23/100 candidate=100025 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100026
+[expert_filter] running task=swap_T seed=100026
+[freeze_instruction] running task=swap_T seed=100026
+[candidate] complete task=swap_T seed=100026 accepted=True seconds=3.0223532460222486
+[scene-plan] swap_T accepted=24/100 candidate=100026 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100027
+[expert_filter] running task=swap_T seed=100027
+[freeze_instruction] running task=swap_T seed=100027
+[candidate] complete task=swap_T seed=100027 accepted=True seconds=3.061976566008525
+[scene-plan] swap_T accepted=25/100 candidate=100027 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100028
+[expert_filter] running task=swap_T seed=100028
+[freeze_instruction] running task=swap_T seed=100028
+[candidate] complete task=swap_T seed=100028 accepted=True seconds=3.0381654480006546
+[scene-plan] swap_T accepted=26/100 candidate=100028 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100029
+[expert_filter] running task=swap_T seed=100029
+[freeze_instruction] running task=swap_T seed=100029
+[candidate] complete task=swap_T seed=100029 accepted=True seconds=3.059598764986731
+[scene-plan] swap_T accepted=27/100 candidate=100029 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100030
+[expert_filter] running task=swap_T seed=100030
+[freeze_instruction] running task=swap_T seed=100030
+[candidate] complete task=swap_T seed=100030 accepted=True seconds=3.101696877012728
+[scene-plan] swap_T accepted=28/100 candidate=100030 feasible=True seconds=3.2
+[scene_setup] running task=swap_T seed=100031
+[expert_filter] running task=swap_T seed=100031
+[freeze_instruction] running task=swap_T seed=100031
+[candidate] complete task=swap_T seed=100031 accepted=True seconds=3.133592336002039
+[scene-plan] swap_T accepted=29/100 candidate=100031 feasible=True seconds=3.2
+[scene_setup] running task=swap_T seed=100032
+[expert_filter] running task=swap_T seed=100032
+[freeze_instruction] running task=swap_T seed=100032
+[candidate] complete task=swap_T seed=100032 accepted=True seconds=3.0657032119925134
+[scene-plan] swap_T accepted=30/100 candidate=100032 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100033
+[expert_filter] running task=swap_T seed=100033
+[freeze_instruction] running task=swap_T seed=100033
+[candidate] complete task=swap_T seed=100033 accepted=True seconds=3.105313774984097
+[scene-plan] swap_T accepted=31/100 candidate=100033 feasible=True seconds=3.2
+[scene_setup] running task=swap_T seed=100034
+[expert_filter] running task=swap_T seed=100034
+[candidate] complete task=swap_T seed=100034 accepted=False seconds=2.76921529500396
+[scene-plan] swap_T accepted=31/100 candidate=100034 feasible=False seconds=2.8
+[scene_setup] running task=swap_T seed=100035
+[expert_filter] running task=swap_T seed=100035
+[freeze_instruction] running task=swap_T seed=100035
+[candidate] complete task=swap_T seed=100035 accepted=True seconds=3.010019815992564
+[scene-plan] swap_T accepted=32/100 candidate=100035 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100036
+[expert_filter] running task=swap_T seed=100036
+[freeze_instruction] running task=swap_T seed=100036
+[candidate] complete task=swap_T seed=100036 accepted=True seconds=3.029542042990215
+[scene-plan] swap_T accepted=33/100 candidate=100036 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100037
+[expert_filter] running task=swap_T seed=100037
+[freeze_instruction] running task=swap_T seed=100037
+[candidate] complete task=swap_T seed=100037 accepted=True seconds=3.165698655997403
+[scene-plan] swap_T accepted=34/100 candidate=100037 feasible=True seconds=3.2
+[scene_setup] running task=swap_T seed=100038
+[expert_filter] running task=swap_T seed=100038
+[freeze_instruction] running task=swap_T seed=100038
+[candidate] complete task=swap_T seed=100038 accepted=True seconds=3.0616674610064365
+[scene-plan] swap_T accepted=35/100 candidate=100038 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100039
+[expert_filter] running task=swap_T seed=100039
+[candidate] complete task=swap_T seed=100039 accepted=False seconds=2.7859685430012178
+[scene-plan] swap_T accepted=35/100 candidate=100039 feasible=False seconds=2.8
+[scene_setup] running task=swap_T seed=100040
+[expert_filter] running task=swap_T seed=100040
+[freeze_instruction] running task=swap_T seed=100040
+[candidate] complete task=swap_T seed=100040 accepted=True seconds=3.234982257010415
+[scene-plan] swap_T accepted=36/100 candidate=100040 feasible=True seconds=3.3
+[scene_setup] running task=swap_T seed=100041
+[expert_filter] running task=swap_T seed=100041
+[freeze_instruction] running task=swap_T seed=100041
+[candidate] complete task=swap_T seed=100041 accepted=True seconds=3.0572996590053663
+[scene-plan] swap_T accepted=37/100 candidate=100041 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100042
+[expert_filter] running task=swap_T seed=100042
+[freeze_instruction] running task=swap_T seed=100042
+[candidate] complete task=swap_T seed=100042 accepted=True seconds=3.0673995630058926
+[scene-plan] swap_T accepted=38/100 candidate=100042 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100043
+[expert_filter] running task=swap_T seed=100043
+[freeze_instruction] running task=swap_T seed=100043
+[candidate] complete task=swap_T seed=100043 accepted=True seconds=3.3207719119964167
+[scene-plan] swap_T accepted=39/100 candidate=100043 feasible=True seconds=3.5
+[scene_setup] running task=swap_T seed=100044
+[expert_filter] running task=swap_T seed=100044
+[freeze_instruction] running task=swap_T seed=100044
+[candidate] complete task=swap_T seed=100044 accepted=True seconds=4.175121995998779
+[scene-plan] swap_T accepted=40/100 candidate=100044 feasible=True seconds=4.2
+[scene_setup] running task=swap_T seed=100045
+[expert_filter] running task=swap_T seed=100045
+[freeze_instruction] running task=swap_T seed=100045
+[candidate] complete task=swap_T seed=100045 accepted=True seconds=3.0262997199897654
+[scene-plan] swap_T accepted=41/100 candidate=100045 feasible=True seconds=3.0
+[scene_setup] running task=swap_T seed=100046
+[expert_filter] running task=swap_T seed=100046
+[freeze_instruction] running task=swap_T seed=100046
+[candidate] complete task=swap_T seed=100046 accepted=True seconds=3.5525868329859804
+[scene-plan] swap_T accepted=42/100 candidate=100046 feasible=True seconds=3.6
+[scene_setup] running task=swap_T seed=100047
+[expert_filter] running task=swap_T seed=100047
+[freeze_instruction] running task=swap_T seed=100047
+[candidate] complete task=swap_T seed=100047 accepted=True seconds=4.342471298004966
+[scene-plan] swap_T accepted=43/100 candidate=100047 feasible=True seconds=4.4
+[scene_setup] running task=swap_T seed=100048
+[expert_filter] running task=swap_T seed=100048
+[freeze_instruction] running task=swap_T seed=100048
+[candidate] complete task=swap_T seed=100048 accepted=True seconds=3.184333309996873
+[scene-plan] swap_T accepted=44/100 candidate=100048 feasible=True seconds=3.2
+[scene_setup] running task=swap_T seed=100049
+[expert_filter] running task=swap_T seed=100049
+[freeze_instruction] running task=swap_T seed=100049
+[candidate] complete task=swap_T seed=100049 accepted=True seconds=3.037274244008586
+[scene-plan] swap_T accepted=45/100 candidate=100049 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100050
+[expert_filter] running task=swap_T seed=100050
+[freeze_instruction] running task=swap_T seed=100050
+[candidate] complete task=swap_T seed=100050 accepted=True seconds=3.1985898300190456
+[scene-plan] swap_T accepted=46/100 candidate=100050 feasible=True seconds=3.2
+[scene_setup] running task=swap_T seed=100051
+[expert_filter] running task=swap_T seed=100051
+[freeze_instruction] running task=swap_T seed=100051
+[candidate] complete task=swap_T seed=100051 accepted=True seconds=5.506252398015931
+[scene-plan] swap_T accepted=47/100 candidate=100051 feasible=True seconds=5.5
+[scene_setup] running task=swap_T seed=100052
+[expert_filter] running task=swap_T seed=100052
+[freeze_instruction] running task=swap_T seed=100052
+[candidate] complete task=swap_T seed=100052 accepted=True seconds=3.0154509999847505
+[scene-plan] swap_T accepted=48/100 candidate=100052 feasible=True seconds=3.0
+[scene_setup] running task=swap_T seed=100053
+[expert_filter] running task=swap_T seed=100053
+[freeze_instruction] running task=swap_T seed=100053
+[candidate] complete task=swap_T seed=100053 accepted=True seconds=4.4699698649928905
+[scene-plan] swap_T accepted=49/100 candidate=100053 feasible=True seconds=4.5
+[scene_setup] running task=swap_T seed=100054
+[expert_filter] running task=swap_T seed=100054
+[freeze_instruction] running task=swap_T seed=100054
+[candidate] complete task=swap_T seed=100054 accepted=True seconds=3.6666368469886947
+[scene-plan] swap_T accepted=50/100 candidate=100054 feasible=True seconds=3.7
+[scene_setup] running task=swap_T seed=100055
+[expert_filter] running task=swap_T seed=100055
+[freeze_instruction] running task=swap_T seed=100055
+[candidate] complete task=swap_T seed=100055 accepted=True seconds=3.543552532006288
+[scene-plan] swap_T accepted=51/100 candidate=100055 feasible=True seconds=3.6
+[scene_setup] running task=swap_T seed=100056
+[expert_filter] running task=swap_T seed=100056
+[freeze_instruction] running task=swap_T seed=100056
+[candidate] complete task=swap_T seed=100056 accepted=True seconds=4.704009295994183
+[scene-plan] swap_T accepted=52/100 candidate=100056 feasible=True seconds=4.8
+[scene_setup] running task=swap_T seed=100057
+[expert_filter] running task=swap_T seed=100057
+[freeze_instruction] running task=swap_T seed=100057
+[candidate] complete task=swap_T seed=100057 accepted=True seconds=3.0221638169896323
+[scene-plan] swap_T accepted=53/100 candidate=100057 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100058
+[expert_filter] running task=swap_T seed=100058
+[freeze_instruction] running task=swap_T seed=100058
+[candidate] complete task=swap_T seed=100058 accepted=True seconds=3.0680291219905484
+[scene-plan] swap_T accepted=54/100 candidate=100058 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100059
+[expert_filter] running task=swap_T seed=100059
+[freeze_instruction] running task=swap_T seed=100059
+[candidate] complete task=swap_T seed=100059 accepted=True seconds=3.0813338450097945
+[scene-plan] swap_T accepted=55/100 candidate=100059 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100060
+[expert_filter] running task=swap_T seed=100060
+[freeze_instruction] running task=swap_T seed=100060
+[candidate] complete task=swap_T seed=100060 accepted=True seconds=3.0158577090187464
+[scene-plan] swap_T accepted=56/100 candidate=100060 feasible=True seconds=3.0
+[scene_setup] running task=swap_T seed=100061
+[expert_filter] running task=swap_T seed=100061
+[freeze_instruction] running task=swap_T seed=100061
+[candidate] complete task=swap_T seed=100061 accepted=True seconds=3.0738398219982628
+[scene-plan] swap_T accepted=57/100 candidate=100061 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100062
+[expert_filter] running task=swap_T seed=100062
+[freeze_instruction] running task=swap_T seed=100062
+[candidate] complete task=swap_T seed=100062 accepted=True seconds=3.140148581995163
+[scene-plan] swap_T accepted=58/100 candidate=100062 feasible=True seconds=3.2
+[scene_setup] running task=swap_T seed=100063
+[expert_filter] running task=swap_T seed=100063
+[freeze_instruction] running task=swap_T seed=100063
+[candidate] complete task=swap_T seed=100063 accepted=True seconds=3.0400887519936077
+[scene-plan] swap_T accepted=59/100 candidate=100063 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100064
+[expert_filter] running task=swap_T seed=100064
+[candidate] complete task=swap_T seed=100064 accepted=False seconds=2.781980742001906
+[scene-plan] swap_T accepted=59/100 candidate=100064 feasible=False seconds=2.8
+[scene_setup] running task=swap_T seed=100065
+[expert_filter] running task=swap_T seed=100065
+[freeze_instruction] running task=swap_T seed=100065
+[candidate] complete task=swap_T seed=100065 accepted=True seconds=3.0544615870167036
+[scene-plan] swap_T accepted=60/100 candidate=100065 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100066
+[expert_filter] running task=swap_T seed=100066
+[freeze_instruction] running task=swap_T seed=100066
+[candidate] complete task=swap_T seed=100066 accepted=True seconds=3.06674396400922
+[scene-plan] swap_T accepted=61/100 candidate=100066 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100067
+[expert_filter] running task=swap_T seed=100067
+[freeze_instruction] running task=swap_T seed=100067
+[candidate] complete task=swap_T seed=100067 accepted=True seconds=3.974317970976699
+[scene-plan] swap_T accepted=62/100 candidate=100067 feasible=True seconds=4.0
+[scene_setup] running task=swap_T seed=100068
+[expert_filter] running task=swap_T seed=100068
+[freeze_instruction] running task=swap_T seed=100068
+[candidate] complete task=swap_T seed=100068 accepted=True seconds=3.0453858699765988
+[scene-plan] swap_T accepted=63/100 candidate=100068 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100069
+[expert_filter] running task=swap_T seed=100069
+[freeze_instruction] running task=swap_T seed=100069
+[candidate] complete task=swap_T seed=100069 accepted=True seconds=3.0728309320111293
+[scene-plan] swap_T accepted=64/100 candidate=100069 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100070
+[expert_filter] running task=swap_T seed=100070
+[freeze_instruction] running task=swap_T seed=100070
+[candidate] complete task=swap_T seed=100070 accepted=True seconds=5.117153856990626
+[scene-plan] swap_T accepted=65/100 candidate=100070 feasible=True seconds=5.2
+[scene_setup] running task=swap_T seed=100071
+[expert_filter] running task=swap_T seed=100071
+[freeze_instruction] running task=swap_T seed=100071
+[candidate] complete task=swap_T seed=100071 accepted=True seconds=3.0033502859878354
+[scene-plan] swap_T accepted=66/100 candidate=100071 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100072
+[expert_filter] running task=swap_T seed=100072
+[candidate] complete task=swap_T seed=100072 accepted=False seconds=2.7911355440155603
+[scene-plan] swap_T accepted=66/100 candidate=100072 feasible=False seconds=2.8
+[scene_setup] running task=swap_T seed=100073
+[expert_filter] running task=swap_T seed=100073
+[freeze_instruction] running task=swap_T seed=100073
+[candidate] complete task=swap_T seed=100073 accepted=True seconds=3.122010709019378
+[scene-plan] swap_T accepted=67/100 candidate=100073 feasible=True seconds=3.2
+[scene_setup] running task=swap_T seed=100074
+[expert_filter] running task=swap_T seed=100074
+[freeze_instruction] running task=swap_T seed=100074
+[candidate] complete task=swap_T seed=100074 accepted=True seconds=3.0864755020011216
+[scene-plan] swap_T accepted=68/100 candidate=100074 feasible=True seconds=3.3
+[scene_setup] running task=swap_T seed=100075
+[expert_filter] running task=swap_T seed=100075
+[freeze_instruction] running task=swap_T seed=100075
+[candidate] complete task=swap_T seed=100075 accepted=True seconds=4.38339940001606
+[scene-plan] swap_T accepted=69/100 candidate=100075 feasible=True seconds=4.4
+[scene_setup] running task=swap_T seed=100076
+[expert_filter] running task=swap_T seed=100076
+[freeze_instruction] running task=swap_T seed=100076
+[candidate] complete task=swap_T seed=100076 accepted=True seconds=3.025381198996911
+[scene-plan] swap_T accepted=70/100 candidate=100076 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100077
+[expert_filter] running task=swap_T seed=100077
+[freeze_instruction] running task=swap_T seed=100077
+[candidate] complete task=swap_T seed=100077 accepted=True seconds=5.805008427007124
+[scene-plan] swap_T accepted=71/100 candidate=100077 feasible=True seconds=5.8
+[scene_setup] running task=swap_T seed=100078
+[expert_filter] running task=swap_T seed=100078
+[freeze_instruction] running task=swap_T seed=100078
+[candidate] complete task=swap_T seed=100078 accepted=True seconds=4.376519490004284
+[scene-plan] swap_T accepted=72/100 candidate=100078 feasible=True seconds=4.4
+[scene_setup] running task=swap_T seed=100079
+[expert_filter] running task=swap_T seed=100079
+[freeze_instruction] running task=swap_T seed=100079
+[candidate] complete task=swap_T seed=100079 accepted=True seconds=3.1287227050052024
+[scene-plan] swap_T accepted=73/100 candidate=100079 feasible=True seconds=3.2
+[scene_setup] running task=swap_T seed=100080
+[expert_filter] running task=swap_T seed=100080
+[freeze_instruction] running task=swap_T seed=100080
+[candidate] complete task=swap_T seed=100080 accepted=True seconds=3.0111437710002065
+[scene-plan] swap_T accepted=74/100 candidate=100080 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100081
+[expert_filter] running task=swap_T seed=100081
+[freeze_instruction] running task=swap_T seed=100081
+[candidate] complete task=swap_T seed=100081 accepted=True seconds=3.070092221023515
+[scene-plan] swap_T accepted=75/100 candidate=100081 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100082
+[expert_filter] running task=swap_T seed=100082
+[freeze_instruction] running task=swap_T seed=100082
+[candidate] complete task=swap_T seed=100082 accepted=True seconds=3.0315914200036786
+[scene-plan] swap_T accepted=76/100 candidate=100082 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100083
+[expert_filter] running task=swap_T seed=100083
+[candidate] complete task=swap_T seed=100083 accepted=False seconds=2.758941327017965
+[scene-plan] swap_T accepted=76/100 candidate=100083 feasible=False seconds=2.8
+[scene_setup] running task=swap_T seed=100084
+[expert_filter] running task=swap_T seed=100084
+[freeze_instruction] running task=swap_T seed=100084
+[candidate] complete task=swap_T seed=100084 accepted=True seconds=3.0453521739982534
+[scene-plan] swap_T accepted=77/100 candidate=100084 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100085
+[expert_filter] running task=swap_T seed=100085
+[freeze_instruction] running task=swap_T seed=100085
+[candidate] complete task=swap_T seed=100085 accepted=True seconds=3.032791860983707
+[scene-plan] swap_T accepted=78/100 candidate=100085 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100086
+[expert_filter] running task=swap_T seed=100086
+[freeze_instruction] running task=swap_T seed=100086
+[candidate] complete task=swap_T seed=100086 accepted=True seconds=3.0096499159990344
+[scene-plan] swap_T accepted=79/100 candidate=100086 feasible=True seconds=3.0
+[scene_setup] running task=swap_T seed=100087
+[expert_filter] running task=swap_T seed=100087
+[freeze_instruction] running task=swap_T seed=100087
+[candidate] complete task=swap_T seed=100087 accepted=True seconds=3.063124843989499
+[scene-plan] swap_T accepted=80/100 candidate=100087 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100088
+[expert_filter] running task=swap_T seed=100088
+[freeze_instruction] running task=swap_T seed=100088
+[candidate] complete task=swap_T seed=100088 accepted=True seconds=2.999352376005845
+[scene-plan] swap_T accepted=81/100 candidate=100088 feasible=True seconds=3.0
+[scene_setup] running task=swap_T seed=100089
+[expert_filter] running task=swap_T seed=100089
+[freeze_instruction] running task=swap_T seed=100089
+[candidate] complete task=swap_T seed=100089 accepted=True seconds=2.9873245479830075
+[scene-plan] swap_T accepted=82/100 candidate=100089 feasible=True seconds=3.0
+[scene_setup] running task=swap_T seed=100090
+[expert_filter] running task=swap_T seed=100090
+[freeze_instruction] running task=swap_T seed=100090
+[candidate] complete task=swap_T seed=100090 accepted=True seconds=3.0121508469746914
+[scene-plan] swap_T accepted=83/100 candidate=100090 feasible=True seconds=3.0
+[scene_setup] running task=swap_T seed=100091
+[expert_filter] running task=swap_T seed=100091
+[freeze_instruction] running task=swap_T seed=100091
+[candidate] complete task=swap_T seed=100091 accepted=True seconds=3.184220647002803
+[scene-plan] swap_T accepted=84/100 candidate=100091 feasible=True seconds=3.2
+[scene_setup] running task=swap_T seed=100092
+[expert_filter] running task=swap_T seed=100092
+[freeze_instruction] running task=swap_T seed=100092
+[candidate] complete task=swap_T seed=100092 accepted=True seconds=3.0535435039782897
+[scene-plan] swap_T accepted=85/100 candidate=100092 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100093
+[expert_filter] running task=swap_T seed=100093
+[freeze_instruction] running task=swap_T seed=100093
+[candidate] complete task=swap_T seed=100093 accepted=True seconds=3.094568326981971
+[scene-plan] swap_T accepted=86/100 candidate=100093 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100094
+[expert_filter] running task=swap_T seed=100094
+[freeze_instruction] running task=swap_T seed=100094
+[candidate] complete task=swap_T seed=100094 accepted=True seconds=3.013152755011106
+[scene-plan] swap_T accepted=87/100 candidate=100094 feasible=True seconds=3.0
+[scene_setup] running task=swap_T seed=100095
+[expert_filter] running task=swap_T seed=100095
+[freeze_instruction] running task=swap_T seed=100095
+[candidate] complete task=swap_T seed=100095 accepted=True seconds=2.997823829005938
+[scene-plan] swap_T accepted=88/100 candidate=100095 feasible=True seconds=3.0
+[scene_setup] running task=swap_T seed=100096
+[expert_filter] running task=swap_T seed=100096
+[freeze_instruction] running task=swap_T seed=100096
+[candidate] complete task=swap_T seed=100096 accepted=True seconds=3.0299928589956835
+[scene-plan] swap_T accepted=89/100 candidate=100096 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100097
+[expert_filter] running task=swap_T seed=100097
+[freeze_instruction] running task=swap_T seed=100097
+[candidate] complete task=swap_T seed=100097 accepted=True seconds=3.0505424510047305
+[scene-plan] swap_T accepted=90/100 candidate=100097 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100098
+[expert_filter] running task=swap_T seed=100098
+[freeze_instruction] running task=swap_T seed=100098
+[candidate] complete task=swap_T seed=100098 accepted=True seconds=3.0417676319775637
+[scene-plan] swap_T accepted=91/100 candidate=100098 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100099
+[expert_filter] running task=swap_T seed=100099
+[freeze_instruction] running task=swap_T seed=100099
+[candidate] complete task=swap_T seed=100099 accepted=True seconds=3.076001562003512
+[scene-plan] swap_T accepted=92/100 candidate=100099 feasible=True seconds=3.2
+[scene_setup] running task=swap_T seed=100100
+[expert_filter] running task=swap_T seed=100100
+[freeze_instruction] running task=swap_T seed=100100
+[candidate] complete task=swap_T seed=100100 accepted=True seconds=3.0443830889998935
+[scene-plan] swap_T accepted=93/100 candidate=100100 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100101
+[expert_filter] running task=swap_T seed=100101
+[freeze_instruction] running task=swap_T seed=100101
+[candidate] complete task=swap_T seed=100101 accepted=True seconds=2.9971811609866563
+[scene-plan] swap_T accepted=94/100 candidate=100101 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100102
+[expert_filter] running task=swap_T seed=100102
+[freeze_instruction] running task=swap_T seed=100102
+[candidate] complete task=swap_T seed=100102 accepted=True seconds=3.0917792749824002
+[scene-plan] swap_T accepted=95/100 candidate=100102 feasible=True seconds=3.2
+[scene_setup] running task=swap_T seed=100103
+[expert_filter] running task=swap_T seed=100103
+[freeze_instruction] running task=swap_T seed=100103
+[candidate] complete task=swap_T seed=100103 accepted=True seconds=3.045231939991936
+[scene-plan] swap_T accepted=96/100 candidate=100103 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100104
+[expert_filter] running task=swap_T seed=100104
+[freeze_instruction] running task=swap_T seed=100104
+[candidate] complete task=swap_T seed=100104 accepted=True seconds=3.039144814014435
+[scene-plan] swap_T accepted=97/100 candidate=100104 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100105
+[expert_filter] running task=swap_T seed=100105
+[freeze_instruction] running task=swap_T seed=100105
+[candidate] complete task=swap_T seed=100105 accepted=True seconds=3.0206790489901323
+[scene-plan] swap_T accepted=98/100 candidate=100105 feasible=True seconds=3.1
+[scene_setup] running task=swap_T seed=100106
+[expert_filter] running task=swap_T seed=100106
+[freeze_instruction] running task=swap_T seed=100106
+[candidate] complete task=swap_T seed=100106 accepted=True seconds=4.244914199982304
+[scene-plan] swap_T accepted=99/100 candidate=100106 feasible=True seconds=4.3
+[scene_setup] running task=swap_T seed=100107
+[expert_filter] running task=swap_T seed=100107
+[freeze_instruction] running task=swap_T seed=100107
+[candidate] complete task=swap_T seed=100107 accepted=True seconds=4.380054385022959
+[scene-plan] swap_T accepted=100/100 candidate=100107 feasible=True seconds=4.4
+Data has been saved to eval_result/swap_T/deploy_policy/demo_clean/memory_s1_scene_plan/2026-12-01 17:25:23/_result.txt
+[plan] 2026-12-01 17:32:17 swap_T: complete=True scenes=100
+swap_T: /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_swap_T/swap_T.json complete (100 scenes, next seed 100108)
+swap_T: /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_swap_T/swap_T.json complete (100 scenes, next seed 100108)

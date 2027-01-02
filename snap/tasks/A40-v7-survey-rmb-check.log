@@ -1,0 +1,249 @@
+
+[queue5] 2026-12-28 13:59:26 $ bash -c bash /workspace/FastWAM-memory2/scripts/fullft/v7_survey.sh rmb
+[v7-survey] 2026-12-28 05:59:26 RMBench at /workspace/FastWAM/resources/RMBench: 
+== envs/camera/camera.py (head camera)
+45:    def __init__(self, bias=0, random_head_camera_dis=0, **kwags):
+52:        self.random_head_camera_dis = random_head_camera_dis
+54:        self.static_camera_config = []
+55:        self.head_camera_type = kwags["camera"].get("head_camera_type", "D435")
+58:        self.collect_head_camera = kwags["camera"].get("collect_head_camera", True)
+73:        self.static_camera_info_list = kwags["left_embodiment_config"]["static_camera_list"]
+74:        self.static_camera_num = len(self.static_camera_info_list)
+76:    def load_camera(self, scene):
+89:        # sensor_mount_actor = scene.create_actor_builder().build_kinematic()
+92:        def create_camera(camera_info, random_head_camera_dis=0):
+100:            cam_pos = cam_pos + random_dir * np.random.uniform(low=0, high=random_head_camera_dis)
+112:            camera = scene.add_camera(
+114:                width=camera_config["w"],
+115:                height=camera_config["h"],
+116:                fovy=np.deg2rad(camera_config["fovy"]),
+120:            camera.entity.set_pose(sapien.Pose(mat44))
+125:            #     sensor_mount_actor,
+128:            # camera.entity.set_pose(sapien.Pose(camera_info['position']))
+135:            self.left_camera = scene.add_camera(
+137:                width=wrist_camera_config["w"],
+138:                height=wrist_camera_config["h"],
+139:                fovy=np.deg2rad(wrist_camera_config["fovy"]),
+144:            self.right_camera = scene.add_camera(
+146:                width=wrist_camera_config["w"],
+147:                height=wrist_camera_config["h"],
+148:                fovy=np.deg2rad(wrist_camera_config["fovy"]),
+158:        #     sensor_mount_actor,
+164:        #     sensor_mount_actor,
+169:        self.head_camera_id = None
+170:        self.static_camera_list = []
+172:        self.static_camera_name = []
+174:        for i, camera_info in enumerate(self.static_camera_info_list):
+183:            if camera_info["name"] == "head_camera":
+184:                if self.collect_head_camera:
+185:                    self.head_camera_id = i
+186:                    camera_info["type"] = self.head_camera_type
+189:                                                          random_head_camera_dis=self.random_head_camera_dis)
+190:                    self.static_camera_list.append(camera)
+191:                    self.static_camera_name.append(camera_info["name"])
+193:                    self.static_camera_config.append(camera_config)
+208:                    #     sensor_mount_actor,
+214:                self.static_camera_list.append(camera)
+215:                self.static_camera_name.append(camera_info["name"])
+217:                self.static_camera_config.append(camera_config)
+220:        self.third_view_camera = scene.add_camera(
+== task_config/_camera_config.yml
+== task_config/demo_clean.yml (camera / save lines)
+== envs/_base_task.py _take_picture / get_obs (first lines)
+    def _take_picture(self):  # save data
+        if not self.save_data:
+            return
+        
+        self.language_annotation_cache += 1
+
+        if self.FRAME_IDX == 0:
+            self.folder_path = {"cache": f"{self.save_dir}/.cache/episode{self.ep_num}/"}
+            for directory in self.folder_path.values():  # remove previous data
+                if os.path.exists(directory):
+                    file_list = os.listdir(directory)
+                    for file in file_list:
+                        os.remove(directory + file)
+
+        pkl_dic = self.get_obs()
+        save_pkl(self.folder_path["cache"] + f"{self.FRAME_IDX}.pkl", pkl_dic)  # use cache
+        self.FRAME_IDX += 1
+411:    def load_camera(self, **kwags):
+417:        self.cameras = Camera(
+422:        self.cameras.load_camera(self.scene)
+428:    def _update_render(self):
+442:            self.cameras.update_wrist_camera(self.robot.left_camera.get_pose())
+444:            self.cameras.update_wrist_camera(self.robot.left_camera.get_pose(), self.robot.right_camera.get_pose())
+449:    def get_obs(self):
+451:        self.cameras.update_picture()
+459:        pkl_dic["observation"] = self.cameras.get_config()
+462:            rgb = self.cameras.get_rgb()
+467:            third_view_rgb = self.cameras.get_third_view_rgb()
+471:            mesh_segmentation = self.cameras.get_segmentation(level="mesh")
+== envs/observe_and_pickup.py (wall / shelf / target / get_obs_cnt / fail_flag / play_once)
+12:    def load_actors(self):
+13:        shelf_pose = rand_pose(
+19:        self.shelf = create_actor(
+21:            pose=shelf_pose,
+22:            modelname="008_shelf",
+27:        self.shelf.set_mass(0.1)
+29:        self.get_obs_cnt = 0
+38:                for outer_step in range(max_outer):
+40:                    for inner_step in range(max_inner):
+130:        self.target_object_idx = np.random.randint(len(self.object))
+140:            modelname=self.object_modelnames[self.target_object_idx],
+142:            model_id=self.object_ids[self.target_object_idx], 
+147:        self.fail_flag = False
+149:    def add_wall(self):
+150:        self.wall = create_box(
+155:            name="wall",
+159:    def play_once(self):
+160:        self.delay(delay_time=2, save_freq=-1, language_annotation="Wait for wall appear.") # 200 / 15
+161:        self.add_wall()
+162:        self.delay(delay_time=1, save_freq=-1, language_annotation=f'Pick up the target object.')
+163:        arm_tag = "left" if self.object[self.target_object_idx].get_pose().p[0] < 0 else "right"
+164:        self.move(self.grasp_actor(self.object[self.target_object_idx], arm_tag=arm_tag, pre_grasp_dis=0.1, grasp_dis=0.02), language_annotation=f'Pick up the target 
+166:        self.get_obs_cnt = 10000
+170:    def check_success(self):
+171:        if self.fail_flag:
+174:        self.get_obs_cnt += 1
+175:        if self.get_obs_cnt == 20:
+176:            self.add_wall()
+177:        elif self.get_obs_cnt < 20:
+182:                self.fail_flag = True
+185:        if self.object[self.target_object_idx].get_pose().p[2] > 0.8:
+== envs/rearrange_blocks.py play_once (calls)
+2:        self.move(self.grasp_actor(self.block1,arm_tag="right",pre_grasp_dis=0.1, grasp_dis=0.02), language_annotation=f'Pick up the {self.first_emp
+3:        self.move(self.move_by_displacement(arm_tag="right", z=0.1), language_annotation=f'Pick up the {self.first_empty_mat_name} block and move it
+4:        self.move(self.place_actor(self.block1, arm_tag="right", target_pose=self.target_pose1, functional_point_id=2, dis=0.01), language_annotatio
+5:        self.press_button()
+6:        self.move(self.back_to_origin(arm_tag="left"), language_annotation=f'Press button.')
+7:        self.move(self.move_by_displacement(arm_tag="right", z=0.1), language_annotation=f'Pick up the {self.second_block_name} block and move it be
+8:        self.move(self.grasp_actor(self.block2,arm_tag="right",pre_grasp_dis=0.1, grasp_dis=0.02), language_annotation=f'Pick up the {self.second_bl
+9:        self.move(self.move_by_displacement(arm_tag="right", z=0.1), language_annotation=f'Pick up the {self.second_block_name} block and move it be
+10:        self.move(self.place_actor(self.block2, arm_tag="right", target_pose=self.target_pose2, functional_point_id=2, dis=0.01), language_annotati
+14:    def press_button(self):
+15:        self.move(
+16:            self.grasp_actor(self.button, arm_tag="left", pre_grasp_dis=0.08, grasp_dis=0.08, contact_point_id=0),
+19:        self.move(self.move_by_displacement(arm_tag="left", z=-0.04), language_annotation=f'Press button.')
+20:        self.check_press_success()
+22:        self.move(self.move_by_displacement(arm_tag="left", z=0.04), language_annotation=f'Press button.')
+23:        self.set_button_unpressed(self.button)
+27:        if button_name == 'button':
+31:        art = button_actor.actor if hasattr(button_actor, "actor") else button_actor      
+33:        joint_names = [j.get_name() for j in joints]    
+38:    def set_button_unpressed(self, button_actor, joint_name="button_joint", target=0.0): 
+39:        art = button_actor.actor if hasattr(button_actor, "actor") else button_actor   
+41:        joint_names = [j.get_name() for j in joints]    
+48:    def check_button_pressed(self, button_actor, joint_name="button_joint", threshold=-0.005): 
+49:        art = button_actor.actor if hasattr(button_actor, "actor") else button_actor   
+51:        joint_names = [j.get_name() for j in joints]    
+== envs/put_back_block.py play_once (calls)
+2:        self.move(self.grasp_actor(self.block,arm_tag="right",pre_grasp_dis=0.1, grasp_dis=0.02), language_annotation=f'Pick up the block and move i
+3:        self.move(self.move_by_displacement(arm_tag="right", z=0.1), language_annotation=f'Pick up the block and move it to the center position.')
+4:        self.move(self.place_actor(self.block, arm_tag="right", target_pose=self.center_pose, functional_point_id=2, dis=0.02), language_annotation=
+6:        self.press_button()
+7:        self.move(self.back_to_origin(arm_tag="left"), language_annotation=f'Press the button.')
+8:        self.move(self.grasp_actor(self.block,arm_tag="right",pre_grasp_dis=0.02, grasp_dis=0.02), language_annotation=f'Move the block back to the 
+9:        self.move(self.move_by_displacement(arm_tag="right", z=0.1), language_annotation=f'Move the block back to the {self.mat_name} mat.')
+10:        self.move(self.place_actor(self.block, arm_tag="right", target_pose=self.target_pose, functional_point_id=2, dis=0.01), language_annotation
+14:    def press_button(self):
+15:        self.move(self.grasp_actor(self.button, arm_tag="left", pre_grasp_dis=0.08, grasp_dis=0.08, contact_point_id=0), language_annotation=f'Pres
+16:        self.move(self.move_by_displacement(arm_tag="left", z=-0.04), language_annotation=f'Press the button.')
+17:        self.update_press_success()
+19:        self.move(self.move_by_displacement(arm_tag="left", z=0.04), language_annotation=f'Press the button.')
+20:        self.set_button_unpressed(self.button)
+24:        if button_name == 'button':
+28:        art = button_actor.actor if hasattr(button_actor, "actor") else button_actor      
+30:        joint_names = [j.get_name() for j in joints]    
+35:    def set_button_unpressed(self, button_actor, joint_name="button_joint", target=0.0): 
+36:        art = button_actor.actor if hasattr(button_actor, "actor") else button_actor   
+38:        joint_names = [j.get_name() for j in joints]    
+45:    def check_button_pressed(self, button_actor, joint_name="button_joint", threshold=-0.005): 
+46:        art = button_actor.actor if hasattr(button_actor, "actor") else button_actor   
+48:        joint_names = [j.get_name() for j in joints]    
+51:        if qpos[idx] < threshold:
+57:        art = button_actor.actor if hasattr(button_actor, "actor") else button_actor   
+== envs/swap_blocks.py play_once (calls)
+7:        self.move(self.grasp_actor(self.block1, arm_tag=arm_tag, pre_grasp_dis=0.09, grasp_dis=0.02), language_annotation=f"Use {arm_tag} arm to pic
+8:        self.move(self.move_by_displacement(arm_tag=arm_tag, z=0.06), language_annotation=f"Use {arm_tag} arm to pick up the {self.get_block_pose(1)
+9:        self.move(self.place_actor(self.block1, arm_tag=arm_tag, functional_point_id=2, constrain="free", target_pose=basket3_center_pose, pre_dis=0
+11:        self.move(self.back_to_origin(arm_tag=arm_tag), language_annotation=f"Use {arm_tag} arm to pick up the {self.get_block_pose(1)} block and m
+14:        self.move(self.grasp_actor(self.block2, arm_tag=arm_tag, pre_grasp_dis=0.09, grasp_dis=0.02), language_annotation=f"Use {arm_tag} arm to pi
+15:        self.move(self.move_by_displacement(arm_tag=arm_tag, z=0.06), language_annotation=f"Use {arm_tag} arm to pick up the {self.get_block_pose(2
+16:        self.move(self.place_actor(self.block2, arm_tag=arm_tag, functional_point_id=2, constrain="free", target_pose=basket1_center_pose), languag
+18:        self.move(self.back_to_origin(arm_tag=arm_tag), language_annotation=f"Use {arm_tag} arm to pick up the {self.get_block_pose(2)} block and m
+21:        self.move(self.grasp_actor(self.block1, arm_tag=arm_tag, pre_grasp_dis=0.09, grasp_dis=0.02), language_annotation=f"Use {arm_tag} arm to pi
+22:        self.move(self.move_by_displacement(arm_tag=arm_tag, z=0.06), language_annotation=f"Use {arm_tag} arm to pick up the {self.get_block_pose(1
+23:        self.move(self.place_actor(self.block1, arm_tag=arm_tag, functional_point_id=2, constrain="free", target_pose=basket2_center_pose), languag
+25:        self.move(self.back_to_origin(arm_tag=arm_tag), language_annotation=f"Use {arm_tag} arm to pick up the {self.get_block_pose(1)} block and m
+26:        self.move(self.grasp_actor(self.button, arm_tag="left", pre_grasp_dis=0.08, grasp_dis=0.08,contact_point_id=0,),
+28:        self.move(self.move_by_displacement(arm_tag="left", z=-0.04), language_annotation='Press the button.')
+29:        self.update_press_success(self.button, "press_flag", "press_cnt")
+36:        if np.abs(block1_pose[0] - block2_pose[0]) < 0.03 and np.abs(block1_pose[2] - block2_pose[2]) < 0.01:
+42:        if block_id == 1:
+43:            return "left" if block1_pose[0] < block2_pose[0] else "right"
+44:        if block_id == 2:
+45:            return "left" if block1_pose[0] > block2_pose[0] else "right"
+48:        if basket1.get_pose().p[0] > 0.12 or basket2.get_pose().p[0] > 0.12:
+50:        elif basket1.get_pose().p[0] <= -0.12 or basket2.get_pose().p[0] <= -0.12:
+== envs/press_button.py play_once (calls)
+4:        while attemp_cnt_1 < self.card_id_1:
+5:            self.move(self.grasp_actor(
+8:                pre_grasp_dis=0.08,
+9:                grasp_dis=0.08,
+12:            self.move(self.move_by_displacement(arm_tag="left", z=-0.04), language_annotation='Press the left button one time.')
+13:            self.update_press_success(self.button1, "press_flag_1", "press_cnt_1")
+14:            self.move(self.move_by_displacement(arm_tag="left", z=0.04), language_annotation='Press the left button one time.')
+15:            self.set_button_unpressed(self.button1)
+16:            self.update_button_reset(self.button1, "press_flag_1")
+19:        while attemp_cnt_2 < self.card_id_2:
+20:            self.move(self.grasp_actor(
+23:                pre_grasp_dis=0.08,
+24:                grasp_dis=0.08,
+27:            self.move(self.move_by_displacement(arm_tag="left", z=-0.04), language_annotation='Press the middle button one time.')
+28:            self.update_press_success(self.button2, "press_flag_2", "press_cnt_2")
+29:            self.move(self.move_by_displacement(arm_tag="left", z=0.04), language_annotation='Press the middle button one time.')
+30:            self.set_button_unpressed(self.button2)
+31:            self.update_button_reset(self.button2, "press_flag_2")
+34:        self.move(self.back_to_origin(arm_tag="left"), language_annotation='Press the confirm button.')
+35:        self.move(self.grasp_actor(
+38:            pre_grasp_dis=0.08,
+39:            grasp_dis=0.08,
+42:        self.move(self.move_by_displacement(arm_tag="right", z=-0.045), language_annotation='Press the confirm button.')
+43:        self.update_press_success(self.check_button, "press_flag_check_button", "press_cnt_check_button")
+== envs/battery_try.py play_once (calls)
+2:        for idx, next_comb in enumerate(self.combination_lst):
+3:            arm_tag = ArmTag("left" if self.battery1.get_pose().p[0] < 0 else "right")
+4:            if idx == 0:
+5:                self.move(
+6:                    self.grasp_actor(self.battery1, arm_tag=arm_tag, pre_grasp_dis=0.1, grasp_dis=0.03),
+7:                    self.grasp_actor(self.battery2, arm_tag=arm_tag.opposite, pre_grasp_dis=0.1, grasp_dis=0.03),
+8:                    language_annotation="Use dual arm to pick up the batteries and place them into the battery slots in the positive direction.")
+9:                self.move(
+10:                    self.move_by_displacement(arm_tag=arm_tag, z=0.1),
+11:                    self.move_by_displacement(arm_tag=arm_tag.opposite, z=0.1),
+12:                    language_annotation="Use dual arm to pick up the batteries and place them into the battery slots in the positive direction.")
+13:                self.move(self.place_actor(self.battery1, arm_tag=arm_tag, target_pose=self.target_pose1_p.tolist()+self.quat_of_target_pose_0.toli
+14:                          language_annotation="Use dual arm to pick up the batteries and place them into the battery slots in the positive directio
+15:                self.move(self.back_to_origin(arm_tag=arm_tag), language_annotation="Use dual arm to pick up the batteries and place them into the 
+16:                self.move(self.place_actor(self.battery2, arm_tag=arm_tag.opposite, target_pose=self.target_pose2_p.tolist()+self.quat_of_target_po
+17:                          language_annotation="Use dual arm to pick up the batteries and place them into the battery slots in the positive directio
+18:                self.move(self.back_to_origin(arm_tag=arm_tag.opposite), language_annotation="Use dual arm to pick up the batteries and place them 
+20:                self.place_for_battery1(arm_tag, next_comb[0])
+21:                self.place_for_battery2(arm_tag.opposite, next_comb[1])
+23:            if curr_state == self.correct_combination:
+== envs/swap_T.py play_once (calls)
+2:        self.move(
+3:            self.grasp_actor(self.T_block1, arm_tag="left", pre_grasp_dis=0.05, gripper_pos=0.2),
+4:            self.grasp_actor(self.T_block2, arm_tag="right", pre_grasp_dis=0.05, gripper_pos=0.2),
+7:        self.move(
+8:            self.move_by_displacement(arm_tag="left", z=0.1),
+9:            self.move_by_displacement(arm_tag="right", z=0.1),
+12:        self.move(
+17:        self.move(self.place_actor(self.T_block1, arm_tag="left", target_pose=self.target_pose2, pre_dis=0.05, constrain="align"), language_annotat
+18:        # self.move(self.move_by_displacement(arm_tag="left", z=0.06), language_annotation="Lift the left arm.")
+19:        self.move(self.back_to_origin(arm_tag="left"), language_annotation="Use the left arm to place the red T-block into the initial pose of the 
+20:        self.move(self.place_actor(self.T_block2, arm_tag="right", target_pose=self.target_pose1, pre_dis=0.05, constrain="align"), language_annota
+21:        # self.move(self.move_by_displacement(arm_tag="right", z=0.06), language_annotation="Lift the right arm.")
+22:        self.move(self.back_to_origin(arm_tag="right"), language_annotation="Use the right arm to place the blue T-block into the initial pose of t
+[v7-survey] 2026-12-28 05:59:26 rmb done

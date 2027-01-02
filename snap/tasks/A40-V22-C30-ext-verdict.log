@@ -1,0 +1,4 @@
+
+[queue5] 2026-11-30 21:38:55 $ bash -c cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/v22_verdict.py c30
+{"run": "card 30 obs_cf800 (800 counterfactual scenes) against obs_s800", "sesoi": 0.15, "finished": {"obs_cf800_e10": 100, "obs_s800_e10": 100}, "main": {"scenes": 100, "new": 69, "ref": 49, "D": 0.2, "ci95": [0.09, 0.31], "only_new": 27, "only_ref": 7}, "verdict": "UNCERTAIN at 100 pairs -> UNCERTAIN at 200 pairs (pre-set extension)", "extension": {"r2_finished": {"obs_cf800_e10": 100, "obs_s800_e10": 100}, "pooled": {"scenes": 200, "new": 138, "ref": 95, "D": 0.215, "ci95": [0.14, 0.29], "only_new": 56, "only_ref": 13}, "verdict": "UNCERTAIN"}, "success_vs_bars": "69 vs 28 (pure-WAM best, self-reported, RoboTwin pre-training) and 20 (blind pick)", "seed_extension": "not due"}
+V22 C30: UNCERTAIN at 100 pairs -> UNCERTAIN at 200 pairs (pre-set extension)

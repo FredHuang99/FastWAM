@@ -1,0 +1,3 @@
+
+[queue5] 2026-12-19 05:35:56 $ bash -c cd /workspace/FastWAM-memory2 && python3 -c "import json, os, sys; L = 'scripts/robomme/eval_roots/robomme16_lite'; p = json.load(open(L + '/IDENTITY.json'))['config']['paths']; miss = [v for v in p.values() if not os.path.exists(v)]; print('lite root', L, 'paths', p, 'missing', miss); sys.exit(1 if miss or not os.path.getsize(L + '/NORM_STATS.json') else 0)"
+lite root scripts/robomme/eval_roots/robomme16_lite paths {'vae': '/workspace/FastWAM/resources/encoders/Wan2.2_VAE.pth', 't5': '/workspace/FastWAM/resources/encoders/models_t5_umt5-xxl-enc-bf16.pth', 'tokenizer': '/workspace/FastWAM/resources/tokenizer/google/umt5-xxl'} missing []

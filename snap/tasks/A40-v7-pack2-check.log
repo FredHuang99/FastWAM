@@ -1,0 +1,37 @@
+
+[queue5] 2026-12-28 21:19:56 $ bash -c bash -c 'cd /workspace/FastWAM-memory2 && /opt/mwam/bin/python scripts/fullft/v7_pack.py && bash scripts/fullft/v7_push.sh outputs/memory_v2/v7shots/fig1_frames figs-v7-frames'
+32 frames, notes []; item 11 demo {'seed_0': {'first_screen_frame': 44, 'jump': 21.99}, 'seed_1': {'first_screen_frame': 44, 'jump': 21.68}, 'seed_2': {'first_screen_frame': 44, 'jump': 21.34}, 'seed_3': {'first_screen_frame': 44, 'jump': 21.87}, 'seed_4': {'first_screen_frame': 44, 'jump': 22.37}, 'seed_5': {'first_screen_frame': 44, 'jump': 21.02}}
+  item 1 a1_official_ep2_f00000.png frame 0: frame 0: reference on the shelf
+  item 1 a1_official_ep1_f00000.png frame 0: frame 0: reference on the shelf
+  item 3 a3_cf_seed44000000_t0_f00000.png frame 0: frame 0
+  item 3 a3_cf_seed44000000_t4_f00000.png frame 0: frame 0
+  item 3 a3_cf_seed44000000_t2_f00000.png frame 0: frame 0
+  item 5 c5_rearrange_ep0_start_f00000.png frame 0: start
+  item 5 c5_rearrange_ep0_first_placed_f00126.png frame 126: first block placed (right release)
+  item 5 c5_rearrange_ep0_press_f00210.png frame 210: button pressed (left arm lowest)
+  item 5 c5_rearrange_ep0_move_other_f00324.png frame 324: grasps the other block (identity decision)
+  item 6 c6_putback_ep2_start_f00000.png frame 0: start
+  item 6 c6_putback_ep2_middle_f00136.png frame 136: block resting in the middle
+  item 6 c6_putback_ep2_press_f00205.png frame 205: button pressed
+  item 6 c6_putback_ep2_put_back_f00337.png frame 337: block put back at its original place (seen-place decision)
+  item 7 c7_swap_ep0_start_f00000.png frame 0: start
+  item 7 c7_swap_ep0_S1_move2_f00237.png frame 237: grasp for move 2: which block to move now (stage)
+  item 7 c7_swap_ep0_S2_move3_f00418.png frame 418: grasp for move 3: the first-moved block goes back (stage)
+  item 7 c7_swap_ep0_S3_press_f00515.png frame 515: after move 3: the swap is done, presses the button (stage)
+  item 10 d10_press_ep0_halfway_f00054.png frame 54: first press, halfway down (count decision after every press)
+  item 10 d10_battery_s1_after_first_fail_f00282.png frame 282: right after the first (failed) try's check press
+  item 10 d10_swapT_ep0_place_f00175.png frame 175: first T placed at the other T's original pose (seen-place decision)
+  item 2 a2_test_scene1_obsar_f00000_f00000.png frame 0: frame 0: reference (mouse) on the shelf
+  item 2 a2_test_scene1_obsar_lift_f00112.png frame 112: lifts the wrong object (toycar)
+  item 4 b4_clock_scene1_move1_done_c00119.png frame 119: first move done (release)
+  item 4 b4_clock_scene1_move2_done_c00317.png frame 317: second move done (release)
+  item 4 b4_clock_scene1_pause_mid_c00865.png frame 352: inside the pause (middle injected frame)
+  item 4 b4_clock_scene1_first_decision_after_pause_c01377.png frame 352: first decision after the pause (re-captured frame)
+  item 4 b4_clock_scene1_press_c01443.png frame 418: has pressed the button before move 3 (press_cnt >= 1 after target 417)
+  item 4 b4_event_scene1_move1_done_c00121.png frame 121: first move done (release)
+  item 4 b4_event_scene1_move2_done_c00316.png frame 316: second move done (release)
+  item 4 b4_event_scene1_pause_mid_c00865.png frame 352: inside the pause (middle injected frame)
+  item 4 b4_event_scene1_first_decision_after_pause_c01377.png frame 352: first decision after the pause (re-captured frame)
+  item 4 b4_event_scene1_grasp_first_moved_c01434.png frame 409: grasps the block moved first (move 3)
+[v7-push] 2026-12-28 21:20:08 77 files, 22M
+[v7-push] 2026-12-28 21:20:14 pushed figs-v7-frames

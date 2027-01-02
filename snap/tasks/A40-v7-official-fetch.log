@@ -1,0 +1,397 @@
+
+[queue5] 2026-12-28 15:09:39 $ bash -c bash -c 'cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/memory_v2/press/fetch.py --task observe_and_pickup rearrange_blocks press_button battery_try swap_T put_back_block swap_blocks'
+== 2026-12-28 15:09:39 RMBench fetch: task observe_and_pickup rearrange_blocks press_button battery_try swap_T put_back_block swap_blocks, out /workspace/FastWAM-memory2/outputs/memory_v2/press
+
+######## observe_and_pickup
+already downloaded (DOWNLOAD.json present): not downloading again
+
+== /workspace/FastWAM-memory2/outputs/memory_v2/press/demo_clean/observe_and_pickup/DOWNLOAD.json: revision 5d8ff21038fb, zip sha256 34c1f36887b6a729.. (hub 34c1f36887b6a729..), counts {'data': 50, 'video': 50, 'instruction': 50}
+names: episode_0000000.hdf5 .. episode_0000049.hdf5
+
+== hdf5 layout: episode_0000000.hdf5 (observe_and_pickup) vs episode_0000000.hdf5 (put_back)  attrs {'source_format': 'RMBench', 'source_path': 'native_collection'}
+  action/left_arm_joint_states                     observ ((148, 6), 'float32')              put_back -
+  action/left_ee_joint_states                      observ ((148, 1), 'float32')              put_back -
+  action/left_ee_poses                             observ ((148, 7), 'float32')              put_back -
+  action/right_arm_joint_states                    observ ((148, 6), 'float32')              put_back -
+  action/right_ee_joint_states                     observ ((148, 1), 'float32')              put_back -
+  action/right_ee_poses                            observ ((148, 7), 'float32')              put_back -
+  additional_info/frequency                        observ ((), 'int32')                      put_back -
+  data_format_version                              observ ((), 'object')                     put_back -
+  instructions                                     observ ((), 'object')                     put_back -
+  state/left_arm_joint_states                      observ ((148, 6), 'float32')              put_back -
+  state/left_ee_joint_states                       observ ((148, 1), 'float32')              put_back -
+  state/left_ee_poses                              observ ((148, 7), 'float32')              put_back -
+  state/right_arm_joint_states                     observ ((148, 6), 'float32')              put_back -
+  state/right_ee_joint_states                      observ ((148, 1), 'float32')              put_back -
+  state/right_ee_poses                             observ ((148, 7), 'float32')              put_back -
+  vision/cam_head/colors                           observ ((148,), '|S15598')                put_back -
+  vision/cam_head/extrinsics_matrix                observ ((148, 4, 4), 'float32')           put_back -
+  vision/cam_head/intrinsic_matrix                 observ ((148, 3, 3), 'float32')           put_back -
+  vision/cam_head/shape                            observ ((3,), 'int32')                    put_back -
+  vision/cam_left_wrist/colors                     observ ((148,), '|S12628')                put_back -
+  vision/cam_left_wrist/extrinsics_matrix          observ ((148, 4, 4), 'float32')           put_back -
+  vision/cam_left_wrist/intrinsic_matrix           observ ((148, 3, 3), 'float32')           put_back -
+  vision/cam_left_wrist/shape                      observ ((3,), 'int32')                    put_back -
+  vision/cam_right_wrist/colors                    observ ((148,), '|S9159')                 put_back -
+  vision/cam_right_wrist/extrinsics_matrix         observ ((148, 4, 4), 'float32')           put_back -
+  vision/cam_right_wrist/intrinsic_matrix          observ ((148, 3, 3), 'float32')           put_back -
+  vision/cam_right_wrist/shape                     observ ((3,), 'int32')                    put_back -
+  vision/cam_third_view/colors                     observ ((148,), '|S10325')                put_back -
+  vision/cam_third_view/extrinsics_matrix          observ ((148, 4, 4), 'float32')           put_back -
+  vision/cam_third_view/intrinsic_matrix           observ ((148, 3, 3), 'float32')           put_back -
+  vision/cam_third_view/shape                      observ ((3,), 'int32')                    put_back -
+
+== episode lengths (50 files): min 147 median 149.0 max 154; total 7468 frames (put_back demos: see RECORDS length, e.g. 347)
+end-effector pose datasets (to locate presses in the demos): ['action/left_ee_poses', 'action/right_ee_poses', 'state/left_ee_poses', 'state/right_ee_poses']
+
+== instruction episode_0000000.json (50 files): {
+  "seen": [
+    "Initially, there is one target object on the shelf and five random objects on the table. Then, a screen obscures the target object. Pick up the corresponding target object from the table and lift it up."
+  ],
+  "unseen": [
+    "Initially, there is one target object on the shelf and five random objects on the table. Then, a screen obscures the target object. Pick up the corresponding target object from the table and lift it up."
+  ]
+}
+videos: 50 (episode_0000000.mp4)
+disk: 0.43 GB in /workspace/FastWAM-memory2/outputs/memory_v2/press/demo_clean/observe_and_pickup/aloha_agilex
+
+######## rearrange_blocks
+hub: data/rearrange_blocks/demo_clean.zip @ 5d8ff21038fb: 0.79 GB (LFS sha256 26fcda70d4d09935093d8028339dfcf05644939e527782d9557c4ec85e6195c8); free here 4.09 TB
+downloaded /workspace/FastWAM-memory2/outputs/memory_v2/press/download/data/rearrange_blocks/demo_clean.zip in 1.4 min
+zip: 158 entries; first: ['rearrange_blocks/', 'rearrange_blocks/aloha_agilex/', 'rearrange_blocks/aloha_agilex/data/', 'rearrange_blocks/aloha_agilex/video/', 'rearrange_blocks/aloha_agilex/instruction/', 'rearrange_blocks/aloha_agilex/scene_info.json']
+-> /workspace/FastWAM-memory2/outputs/memory_v2/press/demo_clean/rearrange_blocks/aloha_agilex: {'data': 50, 'video': 50, 'instruction': 50}; DOWNLOAD.json written
+zip removed (its sha256 is in DOWNLOAD.json; --keep-zip keeps it)
+
+== /workspace/FastWAM-memory2/outputs/memory_v2/press/demo_clean/rearrange_blocks/DOWNLOAD.json: revision 5d8ff21038fb, zip sha256 26fcda70d4d09935.. (hub 26fcda70d4d09935..), counts {'data': 50, 'video': 50, 'instruction': 50}
+names: episode_0000000.hdf5 .. episode_0000049.hdf5
+
+== hdf5 layout: episode_0000000.hdf5 (rearrange_blocks) vs episode_0000000.hdf5 (put_back)  attrs {'source_format': 'RMBench', 'source_path': 'native_collection'}
+  action/left_arm_joint_states                     rearra ((404, 6), 'float32')              put_back -
+  action/left_ee_joint_states                      rearra ((404, 1), 'float32')              put_back -
+  action/left_ee_poses                             rearra ((404, 7), 'float32')              put_back -
+  action/right_arm_joint_states                    rearra ((404, 6), 'float32')              put_back -
+  action/right_ee_joint_states                     rearra ((404, 1), 'float32')              put_back -
+  action/right_ee_poses                            rearra ((404, 7), 'float32')              put_back -
+  additional_info/frequency                        rearra ((), 'int32')                      put_back -
+  data_format_version                              rearra ((), 'object')                     put_back -
+  instructions                                     rearra ((), 'object')                     put_back -
+  state/left_arm_joint_states                      rearra ((404, 6), 'float32')              put_back -
+  state/left_ee_joint_states                       rearra ((404, 1), 'float32')              put_back -
+  state/left_ee_poses                              rearra ((404, 7), 'float32')              put_back -
+  state/right_arm_joint_states                     rearra ((404, 6), 'float32')              put_back -
+  state/right_ee_joint_states                      rearra ((404, 1), 'float32')              put_back -
+  state/right_ee_poses                             rearra ((404, 7), 'float32')              put_back -
+  vision/cam_head/colors                           rearra ((404,), '|S18700')                put_back -
+  vision/cam_head/extrinsics_matrix                rearra ((404, 4, 4), 'float32')           put_back -
+  vision/cam_head/intrinsic_matrix                 rearra ((404, 3, 3), 'float32')           put_back -
+  vision/cam_head/shape                            rearra ((3,), 'int32')                    put_back -
+  vision/cam_left_wrist/colors                     rearra ((404,), '|S11884')                put_back -
+  vision/cam_left_wrist/extrinsics_matrix          rearra ((404, 4, 4), 'float32')           put_back -
+  vision/cam_left_wrist/intrinsic_matrix           rearra ((404, 3, 3), 'float32')           put_back -
+  vision/cam_left_wrist/shape                      rearra ((3,), 'int32')                    put_back -
+  vision/cam_right_wrist/colors                    rearra ((404,), '|S15529')                put_back -
+  vision/cam_right_wrist/extrinsics_matrix         rearra ((404, 4, 4), 'float32')           put_back -
+  vision/cam_right_wrist/intrinsic_matrix          rearra ((404, 3, 3), 'float32')           put_back -
+  vision/cam_right_wrist/shape                     rearra ((3,), 'int32')                    put_back -
+  vision/cam_third_view/colors                     rearra ((404,), '|S14648')                put_back -
+  vision/cam_third_view/extrinsics_matrix          rearra ((404, 4, 4), 'float32')           put_back -
+  vision/cam_third_view/intrinsic_matrix           rearra ((404, 3, 3), 'float32')           put_back -
+  vision/cam_third_view/shape                      rearra ((3,), 'int32')                    put_back -
+
+== episode lengths (50 files): min 396 median 402.0 max 408; total 20085 frames (put_back demos: see RECORDS length, e.g. 347)
+end-effector pose datasets (to locate presses in the demos): ['action/left_ee_poses', 'action/right_ee_poses', 'state/left_ee_poses', 'state/right_ee_poses']
+
+== instruction episode_0000000.json (50 files): {
+  "seen": [
+    "Move the block between the two mats onto the empty mat, press the button, then move the other block (the one that started on a mat) to the space between the two mats."
+  ],
+  "unseen": [
+    "Move the block between the two mats onto the empty mat, press the button, then move the other block (the one that started on a mat) to the space between the two mats."
+  ]
+}
+videos: 50 (episode_0000000.mp4)
+disk: 1.23 GB in /workspace/FastWAM-memory2/outputs/memory_v2/press/demo_clean/rearrange_blocks/aloha_agilex
+
+######## press_button
+already downloaded (DOWNLOAD.json present): not downloading again
+
+== /workspace/FastWAM-memory2/outputs/memory_v2/press/demo_clean/press_button/DOWNLOAD.json: revision 5d8ff21038fb, zip sha256 3305ff9e3c3fc85d.. (hub 3305ff9e3c3fc85d..), counts {'data': 50, 'video': 50, 'instruction': 50}
+names: episode_0000000.hdf5 .. episode_0000049.hdf5
+
+== hdf5 layout: episode_0000000.hdf5 (press_button) vs episode_0000000.hdf5 (put_back)  attrs {'source_format': 'RMBench', 'source_path': 'native_collection'}
+  action/left_arm_joint_states                     press_ ((573, 6), 'float32')              put_back -
+  action/left_ee_joint_states                      press_ ((573, 1), 'float32')              put_back -
+  action/left_ee_poses                             press_ ((573, 7), 'float32')              put_back -
+  action/right_arm_joint_states                    press_ ((573, 6), 'float32')              put_back -
+  action/right_ee_joint_states                     press_ ((573, 1), 'float32')              put_back -
+  action/right_ee_poses                            press_ ((573, 7), 'float32')              put_back -
+  additional_info/frequency                        press_ ((), 'int32')                      put_back -
+  data_format_version                              press_ ((), 'object')                     put_back -
+  instructions                                     press_ ((), 'object')                     put_back -
+  state/left_arm_joint_states                      press_ ((573, 6), 'float32')              put_back -
+  state/left_ee_joint_states                       press_ ((573, 1), 'float32')              put_back -
+  state/left_ee_poses                              press_ ((573, 7), 'float32')              put_back -
+  state/right_arm_joint_states                     press_ ((573, 6), 'float32')              put_back -
+  state/right_ee_joint_states                      press_ ((573, 1), 'float32')              put_back -
+  state/right_ee_poses                             press_ ((573, 7), 'float32')              put_back -
+  vision/cam_head/colors                           press_ ((573,), '|S18895')                put_back -
+  vision/cam_head/extrinsics_matrix                press_ ((573, 4, 4), 'float32')           put_back -
+  vision/cam_head/intrinsic_matrix                 press_ ((573, 3, 3), 'float32')           put_back -
+  vision/cam_head/shape                            press_ ((3,), 'int32')                    put_back -
+  vision/cam_left_wrist/colors                     press_ ((573,), '|S18956')                put_back -
+  vision/cam_left_wrist/extrinsics_matrix          press_ ((573, 4, 4), 'float32')           put_back -
+  vision/cam_left_wrist/intrinsic_matrix           press_ ((573, 3, 3), 'float32')           put_back -
+  vision/cam_left_wrist/shape                      press_ ((3,), 'int32')                    put_back -
+  vision/cam_right_wrist/colors                    press_ ((573,), '|S12155')                put_back -
+  vision/cam_right_wrist/extrinsics_matrix         press_ ((573, 4, 4), 'float32')           put_back -
+  vision/cam_right_wrist/intrinsic_matrix          press_ ((573, 3, 3), 'float32')           put_back -
+  vision/cam_right_wrist/shape                     press_ ((3,), 'int32')                    put_back -
+  vision/cam_third_view/colors                     press_ ((573,), '|S18385')                put_back -
+  vision/cam_third_view/extrinsics_matrix          press_ ((573, 4, 4), 'float32')           put_back -
+  vision/cam_third_view/intrinsic_matrix           press_ ((573, 3, 3), 'float32')           put_back -
+  vision/cam_third_view/shape                      press_ ((3,), 'int32')                    put_back -
+
+== episode lengths (50 files): min 283 median 528.0 max 629; total 26302 frames (put_back demos: see RECORDS length, e.g. 347)
+end-effector pose datasets (to locate presses in the demos): ['action/left_ee_poses', 'action/right_ee_poses', 'state/left_ee_poses', 'state/right_ee_poses']
+
+== instruction episode_0000000.json (50 files): {
+  "seen": [
+    "Observe the two numbers on the table. Press the left button the number of times corresponding to the number on the left, and press the middle button the number of times corresponding to the number on the right. Then press the right button once to confirm."
+  ],
+  "unseen": [
+    "Observe the two numbers on the table. Press the left button the number of times corresponding to the number on the left, and press the middle button the number of times corresponding to the number on the right. Then press the right button once to confirm."
+  ]
+}
+videos: 50 (episode_0000000.mp4)
+disk: 1.82 GB in /workspace/FastWAM-memory2/outputs/memory_v2/press/demo_clean/press_button/aloha_agilex
+
+######## battery_try
+hub: data/battery_try/demo_clean.zip @ 5d8ff21038fb: 1.49 GB (LFS sha256 b3c0413ec4319e804842a79bc53b14aa34b0a753d25188b7d43fad3f651fcdb6); free here 4.09 TB
+downloaded /workspace/FastWAM-memory2/outputs/memory_v2/press/download/data/battery_try/demo_clean.zip in 2.2 min
+zip: 158 entries; first: ['battery_try/', 'battery_try/aloha_agilex/', 'battery_try/aloha_agilex/data/', 'battery_try/aloha_agilex/video/', 'battery_try/aloha_agilex/instruction/', 'battery_try/aloha_agilex/scene_info.json']
+-> /workspace/FastWAM-memory2/outputs/memory_v2/press/demo_clean/battery_try/aloha_agilex: {'data': 50, 'video': 50, 'instruction': 50}; DOWNLOAD.json written
+zip removed (its sha256 is in DOWNLOAD.json; --keep-zip keeps it)
+
+== /workspace/FastWAM-memory2/outputs/memory_v2/press/demo_clean/battery_try/DOWNLOAD.json: revision 5d8ff21038fb, zip sha256 b3c0413ec4319e80.. (hub b3c0413ec4319e80..), counts {'data': 50, 'video': 50, 'instruction': 50}
+names: episode_0000000.hdf5 .. episode_0000049.hdf5
+
+== hdf5 layout: episode_0000000.hdf5 (battery_try) vs episode_0000000.hdf5 (put_back)  attrs {'source_format': 'RMBench', 'source_path': 'native_collection'}
+  action/left_arm_joint_states                     batter ((668, 6), 'float32')              put_back -
+  action/left_ee_joint_states                      batter ((668, 1), 'float32')              put_back -
+  action/left_ee_poses                             batter ((668, 7), 'float32')              put_back -
+  action/right_arm_joint_states                    batter ((668, 6), 'float32')              put_back -
+  action/right_ee_joint_states                     batter ((668, 1), 'float32')              put_back -
+  action/right_ee_poses                            batter ((668, 7), 'float32')              put_back -
+  additional_info/frequency                        batter ((), 'int32')                      put_back -
+  data_format_version                              batter ((), 'object')                     put_back -
+  instructions                                     batter ((), 'object')                     put_back -
+  state/left_arm_joint_states                      batter ((668, 6), 'float32')              put_back -
+  state/left_ee_joint_states                       batter ((668, 1), 'float32')              put_back -
+  state/left_ee_poses                              batter ((668, 7), 'float32')              put_back -
+  state/right_arm_joint_states                     batter ((668, 6), 'float32')              put_back -
+  state/right_ee_joint_states                      batter ((668, 1), 'float32')              put_back -
+  state/right_ee_poses                             batter ((668, 7), 'float32')              put_back -
+  vision/cam_head/colors                           batter ((668,), '|S20146')                put_back -
+  vision/cam_head/extrinsics_matrix                batter ((668, 4, 4), 'float32')           put_back -
+  vision/cam_head/intrinsic_matrix                 batter ((668, 3, 3), 'float32')           put_back -
+  vision/cam_head/shape                            batter ((3,), 'int32')                    put_back -
+  vision/cam_left_wrist/colors                     batter ((668,), '|S17235')                put_back -
+  vision/cam_left_wrist/extrinsics_matrix          batter ((668, 4, 4), 'float32')           put_back -
+  vision/cam_left_wrist/intrinsic_matrix           batter ((668, 3, 3), 'float32')           put_back -
+  vision/cam_left_wrist/shape                      batter ((3,), 'int32')                    put_back -
+  vision/cam_right_wrist/colors                    batter ((668,), '|S18219')                put_back -
+  vision/cam_right_wrist/extrinsics_matrix         batter ((668, 4, 4), 'float32')           put_back -
+  vision/cam_right_wrist/intrinsic_matrix          batter ((668, 3, 3), 'float32')           put_back -
+  vision/cam_right_wrist/shape                     batter ((3,), 'int32')                    put_back -
+  vision/cam_third_view/colors                     batter ((668,), '|S15941')                put_back -
+  vision/cam_third_view/extrinsics_matrix          batter ((668, 4, 4), 'float32')           put_back -
+  vision/cam_third_view/intrinsic_matrix           batter ((668, 3, 3), 'float32')           put_back -
+  vision/cam_third_view/shape                      batter ((3,), 'int32')                    put_back -
+
+== episode lengths (50 files): min 456 median 667.5 max 889; total 33653 frames (put_back demos: see RECORDS length, e.g. 347)
+end-effector pose datasets (to locate presses in the demos): ['action/left_ee_poses', 'action/right_ee_poses', 'state/left_ee_poses', 'state/right_ee_poses']
+
+== instruction episode_0000000.json (50 files): {
+  "seen": [
+    "There are two batteries and a battery slot on the table. Combining the two batteries in different orientations causes the dashboard needle to rotate."
+  ],
+  "unseen": [
+    "There are two batteries and a battery slot on the table. Combining the two batteries in different orientations causes the dashboard needle to rotate."
+  ]
+}
+videos: 50 (episode_0000000.mp4)
+disk: 2.42 GB in /workspace/FastWAM-memory2/outputs/memory_v2/press/demo_clean/battery_try/aloha_agilex
+
+######## swap_T
+hub: data/swap_T/demo_clean.zip @ 5d8ff21038fb: 0.76 GB (LFS sha256 bb64c97430178abea75ea47144e5db8213fb2b434aa458cc07a9815b0dbfee78); free here 4.09 TB
+downloaded /workspace/FastWAM-memory2/outputs/memory_v2/press/download/data/swap_T/demo_clean.zip in 1.0 min
+zip: 158 entries; first: ['swap_T/', 'swap_T/aloha_agilex/', 'swap_T/aloha_agilex/data/', 'swap_T/aloha_agilex/video/', 'swap_T/aloha_agilex/instruction/', 'swap_T/aloha_agilex/scene_info.json']
+-> /workspace/FastWAM-memory2/outputs/memory_v2/press/demo_clean/swap_T/aloha_agilex: {'data': 50, 'video': 50, 'instruction': 50}; DOWNLOAD.json written
+zip removed (its sha256 is in DOWNLOAD.json; --keep-zip keeps it)
+
+== /workspace/FastWAM-memory2/outputs/memory_v2/press/demo_clean/swap_T/DOWNLOAD.json: revision 5d8ff21038fb, zip sha256 bb64c97430178abe.. (hub bb64c97430178abe..), counts {'data': 50, 'video': 50, 'instruction': 50}
+names: episode_0000000.hdf5 .. episode_0000049.hdf5
+
+== hdf5 layout: episode_0000000.hdf5 (swap_T) vs episode_0000000.hdf5 (put_back)  attrs {'source_format': 'RMBench', 'source_path': 'native_collection'}
+  action/left_arm_joint_states                     swap_T ((345, 6), 'float32')              put_back -
+  action/left_ee_joint_states                      swap_T ((345, 1), 'float32')              put_back -
+  action/left_ee_poses                             swap_T ((345, 7), 'float32')              put_back -
+  action/right_arm_joint_states                    swap_T ((345, 6), 'float32')              put_back -
+  action/right_ee_joint_states                     swap_T ((345, 1), 'float32')              put_back -
+  action/right_ee_poses                            swap_T ((345, 7), 'float32')              put_back -
+  additional_info/frequency                        swap_T ((), 'int32')                      put_back -
+  data_format_version                              swap_T ((), 'object')                     put_back -
+  instructions                                     swap_T ((), 'object')                     put_back -
+  state/left_arm_joint_states                      swap_T ((345, 6), 'float32')              put_back -
+  state/left_ee_joint_states                       swap_T ((345, 1), 'float32')              put_back -
+  state/left_ee_poses                              swap_T ((345, 7), 'float32')              put_back -
+  state/right_arm_joint_states                     swap_T ((345, 6), 'float32')              put_back -
+  state/right_ee_joint_states                      swap_T ((345, 1), 'float32')              put_back -
+  state/right_ee_poses                             swap_T ((345, 7), 'float32')              put_back -
+  vision/cam_head/colors                           swap_T ((345,), '|S19784')                put_back -
+  vision/cam_head/extrinsics_matrix                swap_T ((345, 4, 4), 'float32')           put_back -
+  vision/cam_head/intrinsic_matrix                 swap_T ((345, 3, 3), 'float32')           put_back -
+  vision/cam_head/shape                            swap_T ((3,), 'int32')                    put_back -
+  vision/cam_left_wrist/colors                     swap_T ((345,), '|S13100')                put_back -
+  vision/cam_left_wrist/extrinsics_matrix          swap_T ((345, 4, 4), 'float32')           put_back -
+  vision/cam_left_wrist/intrinsic_matrix           swap_T ((345, 3, 3), 'float32')           put_back -
+  vision/cam_left_wrist/shape                      swap_T ((3,), 'int32')                    put_back -
+  vision/cam_right_wrist/colors                    swap_T ((345,), '|S14144')                put_back -
+  vision/cam_right_wrist/extrinsics_matrix         swap_T ((345, 4, 4), 'float32')           put_back -
+  vision/cam_right_wrist/intrinsic_matrix          swap_T ((345, 3, 3), 'float32')           put_back -
+  vision/cam_right_wrist/shape                     swap_T ((3,), 'int32')                    put_back -
+  vision/cam_third_view/colors                     swap_T ((345,), '|S21342')                put_back -
+  vision/cam_third_view/extrinsics_matrix          swap_T ((345, 4, 4), 'float32')           put_back -
+  vision/cam_third_view/intrinsic_matrix           swap_T ((345, 3, 3), 'float32')           put_back -
+  vision/cam_third_view/shape                      swap_T ((3,), 'int32')                    put_back -
+
+== episode lengths (50 files): min 331 median 344.0 max 358; total 17149 frames (put_back demos: see RECORDS length, e.g. 347)
+end-effector pose datasets (to locate presses in the demos): ['action/left_ee_poses', 'action/right_ee_poses', 'state/left_ee_poses', 'state/right_ee_poses']
+
+== instruction episode_0000000.json (50 files): {
+  "seen": [
+    "Swap the poses of the two T-blocks, including both position and orientation."
+  ],
+  "unseen": [
+    "Swap the poses of the two T-blocks, including both position and orientation."
+  ]
+}
+videos: 50 (episode_0000000.mp4)
+disk: 1.21 GB in /workspace/FastWAM-memory2/outputs/memory_v2/press/demo_clean/swap_T/aloha_agilex
+
+######## put_back_block
+hub: data/put_back_block/demo_clean.zip @ 5d8ff21038fb: 0.84 GB (LFS sha256 4e214d22994fb1909a4b79d46c7f8583035a2afe3aaa698003c5eb431eeeebc0); free here 4.09 TB
+downloaded /workspace/FastWAM-memory2/outputs/memory_v2/press/download/data/put_back_block/demo_clean.zip in 1.3 min
+zip: 158 entries; first: ['put_back_block/', 'put_back_block/aloha_agilex/', 'put_back_block/aloha_agilex/data/', 'put_back_block/aloha_agilex/video/', 'put_back_block/aloha_agilex/instruction/', 'put_back_block/aloha_agilex/scene_info.json']
+-> /workspace/FastWAM-memory2/outputs/memory_v2/press/demo_clean/put_back_block/aloha_agilex: {'data': 50, 'video': 50, 'instruction': 50}; DOWNLOAD.json written
+zip removed (its sha256 is in DOWNLOAD.json; --keep-zip keeps it)
+
+== /workspace/FastWAM-memory2/outputs/memory_v2/press/demo_clean/put_back_block/DOWNLOAD.json: revision 5d8ff21038fb, zip sha256 4e214d22994fb190.. (hub 4e214d22994fb190..), counts {'data': 50, 'video': 50, 'instruction': 50}
+names: episode_0000000.hdf5 .. episode_0000049.hdf5
+
+== hdf5 layout: episode_0000000.hdf5 (put_back_block) vs episode_0000000.hdf5 (put_back)  attrs {'source_format': 'RMBench', 'source_path': 'native_collection'}
+  action/left_arm_joint_states                     put_ba ((347, 6), 'float32')              put_back -
+  action/left_ee_joint_states                      put_ba ((347, 1), 'float32')              put_back -
+  action/left_ee_poses                             put_ba ((347, 7), 'float32')              put_back -
+  action/right_arm_joint_states                    put_ba ((347, 6), 'float32')              put_back -
+  action/right_ee_joint_states                     put_ba ((347, 1), 'float32')              put_back -
+  action/right_ee_poses                            put_ba ((347, 7), 'float32')              put_back -
+  additional_info/frequency                        put_ba ((), 'int32')                      put_back -
+  data_format_version                              put_ba ((), 'object')                     put_back -
+  instructions                                     put_ba ((), 'object')                     put_back -
+  state/left_arm_joint_states                      put_ba ((347, 6), 'float32')              put_back -
+  state/left_ee_joint_states                       put_ba ((347, 1), 'float32')              put_back -
+  state/left_ee_poses                              put_ba ((347, 7), 'float32')              put_back -
+  state/right_arm_joint_states                     put_ba ((347, 6), 'float32')              put_back -
+  state/right_ee_joint_states                      put_ba ((347, 1), 'float32')              put_back -
+  state/right_ee_poses                             put_ba ((347, 7), 'float32')              put_back -
+  vision/cam_head/colors                           put_ba ((347,), '|S19806')                put_back -
+  vision/cam_head/extrinsics_matrix                put_ba ((347, 4, 4), 'float32')           put_back -
+  vision/cam_head/intrinsic_matrix                 put_ba ((347, 3, 3), 'float32')           put_back -
+  vision/cam_head/shape                            put_ba ((3,), 'int32')                    put_back -
+  vision/cam_left_wrist/colors                     put_ba ((347,), '|S12126')                put_back -
+  vision/cam_left_wrist/extrinsics_matrix          put_ba ((347, 4, 4), 'float32')           put_back -
+  vision/cam_left_wrist/intrinsic_matrix           put_ba ((347, 3, 3), 'float32')           put_back -
+  vision/cam_left_wrist/shape                      put_ba ((3,), 'int32')                    put_back -
+  vision/cam_right_wrist/colors                    put_ba ((347,), '|S15930')                put_back -
+  vision/cam_right_wrist/extrinsics_matrix         put_ba ((347, 4, 4), 'float32')           put_back -
+  vision/cam_right_wrist/intrinsic_matrix          put_ba ((347, 3, 3), 'float32')           put_back -
+  vision/cam_right_wrist/shape                     put_ba ((3,), 'int32')                    put_back -
+  vision/cam_third_view/colors                     put_ba ((347,), '|S15176')                put_back -
+  vision/cam_third_view/extrinsics_matrix          put_ba ((347, 4, 4), 'float32')           put_back -
+  vision/cam_third_view/intrinsic_matrix           put_ba ((347, 3, 3), 'float32')           put_back -
+  vision/cam_third_view/shape                      put_ba ((3,), 'int32')                    put_back -
+
+== episode lengths (50 files): min 342 median 349.0 max 363; total 17562 frames (put_back demos: see RECORDS length, e.g. 347)
+end-effector pose datasets (to locate presses in the demos): ['action/left_ee_poses', 'action/right_ee_poses', 'state/left_ee_poses', 'state/right_ee_poses']
+
+== instruction episode_0000000.json (50 files): {
+  "seen": [
+    "There are four mats, one block, and a button on the table. One block is on one of the mats. First, put the block to the center, then press the button. Then, put the block back in its original position."
+  ],
+  "unseen": [
+    "There are four mats, one block, and a button on the table. One block is on one of the mats. First, put the block to the center, then press the button. Then, put the block back in its original position."
+  ]
+}
+videos: 50 (episode_0000000.mp4)
+disk: 1.13 GB in /workspace/FastWAM-memory2/outputs/memory_v2/press/demo_clean/put_back_block/aloha_agilex
+
+######## swap_blocks
+hub: data/swap_blocks/demo_clean.zip @ 5d8ff21038fb: 1.56 GB (LFS sha256 f8d816db580116d786a2983f0b8d9fcdc569b5a5f257c39ee5bea3ad7188fff2); free here 4.08 TB
+downloaded /workspace/FastWAM-memory2/outputs/memory_v2/press/download/data/swap_blocks/demo_clean.zip in 2.3 min
+zip: 158 entries; first: ['swap_blocks/', 'swap_blocks/aloha_agilex/', 'swap_blocks/aloha_agilex/data/', 'swap_blocks/aloha_agilex/video/', 'swap_blocks/aloha_agilex/instruction/', 'swap_blocks/aloha_agilex/scene_info.json']
+-> /workspace/FastWAM-memory2/outputs/memory_v2/press/demo_clean/swap_blocks/aloha_agilex: {'data': 50, 'video': 50, 'instruction': 50}; DOWNLOAD.json written
+zip removed (its sha256 is in DOWNLOAD.json; --keep-zip keeps it)
+
+== /workspace/FastWAM-memory2/outputs/memory_v2/press/demo_clean/swap_blocks/DOWNLOAD.json: revision 5d8ff21038fb, zip sha256 f8d816db580116d7.. (hub f8d816db580116d7..), counts {'data': 50, 'video': 50, 'instruction': 50}
+names: episode_0000000.hdf5 .. episode_0000049.hdf5
+
+== hdf5 layout: episode_0000000.hdf5 (swap_blocks) vs episode_0000000.hdf5 (put_back)  attrs {'source_format': 'RMBench', 'source_path': 'native_collection'}
+  action/left_arm_joint_states                     swap_b ((621, 6), 'float32')              put_back -
+  action/left_ee_joint_states                      swap_b ((621, 1), 'float32')              put_back -
+  action/left_ee_poses                             swap_b ((621, 7), 'float32')              put_back -
+  action/right_arm_joint_states                    swap_b ((621, 6), 'float32')              put_back -
+  action/right_ee_joint_states                     swap_b ((621, 1), 'float32')              put_back -
+  action/right_ee_poses                            swap_b ((621, 7), 'float32')              put_back -
+  additional_info/frequency                        swap_b ((), 'int32')                      put_back -
+  data_format_version                              swap_b ((), 'object')                     put_back -
+  instructions                                     swap_b ((), 'object')                     put_back -
+  state/left_arm_joint_states                      swap_b ((621, 6), 'float32')              put_back -
+  state/left_ee_joint_states                       swap_b ((621, 1), 'float32')              put_back -
+  state/left_ee_poses                              swap_b ((621, 7), 'float32')              put_back -
+  state/right_arm_joint_states                     swap_b ((621, 6), 'float32')              put_back -
+  state/right_ee_joint_states                      swap_b ((621, 1), 'float32')              put_back -
+  state/right_ee_poses                             swap_b ((621, 7), 'float32')              put_back -
+  vision/cam_head/colors                           swap_b ((621,), '|S21283')                put_back -
+  vision/cam_head/extrinsics_matrix                swap_b ((621, 4, 4), 'float32')           put_back -
+  vision/cam_head/intrinsic_matrix                 swap_b ((621, 3, 3), 'float32')           put_back -
+  vision/cam_head/shape                            swap_b ((3,), 'int32')                    put_back -
+  vision/cam_left_wrist/colors                     swap_b ((621,), '|S25904')                put_back -
+  vision/cam_left_wrist/extrinsics_matrix          swap_b ((621, 4, 4), 'float32')           put_back -
+  vision/cam_left_wrist/intrinsic_matrix           swap_b ((621, 3, 3), 'float32')           put_back -
+  vision/cam_left_wrist/shape                      swap_b ((3,), 'int32')                    put_back -
+  vision/cam_right_wrist/colors                    swap_b ((621,), '|S27472')                put_back -
+  vision/cam_right_wrist/extrinsics_matrix         swap_b ((621, 4, 4), 'float32')           put_back -
+  vision/cam_right_wrist/intrinsic_matrix          swap_b ((621, 3, 3), 'float32')           put_back -
+  vision/cam_right_wrist/shape                     swap_b ((3,), 'int32')                    put_back -
+  vision/cam_third_view/colors                     swap_b ((621,), '|S18226')                put_back -
+  vision/cam_third_view/extrinsics_matrix          swap_b ((621, 4, 4), 'float32')           put_back -
+  vision/cam_third_view/intrinsic_matrix           swap_b ((621, 3, 3), 'float32')           put_back -
+  vision/cam_third_view/shape                      swap_b ((3,), 'int32')                    put_back -
+
+== episode lengths (50 files): min 585 median 596.5 max 643; total 30017 frames (put_back demos: see RECORDS length, e.g. 347)
+end-effector pose datasets (to locate presses in the demos): ['action/left_ee_poses', 'action/right_ee_poses', 'state/left_ee_poses', 'state/right_ee_poses']
+
+== instruction episode_0000000.json (50 files): {
+  "seen": [
+    "There are three traies on the table, and two blocks are placed in two different traies. You may move only one block at a time, and each tray can hold at most one block. Swap the positions of the two blocks. Finally press the button."
+  ],
+  "unseen": [
+    "There are three traies on the table, and two blocks are placed in two different traies. You may move only one block at a time, and each tray can hold at most one block. Swap the positions of the two blocks. Finally press the button."
+  ]
+}
+videos: 50 (episode_0000000.mp4)
+disk: 2.79 GB in /workspace/FastWAM-memory2/outputs/memory_v2/press/demo_clean/swap_blocks/aloha_agilex
+
+== 2026-12-28 15:18:40 done: 7/7 tasks ok
+RMB_FETCH: /workspace/FastWAM-memory2/outputs/memory_v2/report/RMB_FETCH_20261228_1518.txt

@@ -1,0 +1,7 @@
+
+[queue5] 2026-12-22 09:54:19 $ bash -c cd /workspace/FastWAM-memory2 && PARTS='W0 W1 W2 W3' DUTY=0 bash scripts/fullft/fs_cf1555_build_5090.sh prep
+[fs1555-build] 2026-12-22 09:54:20 checkout 66e3afd B1 verdict (fs1600_verdict.py) and its A40 cards, wr; GPU 0; stage prep  ; parts W0 W1 W2 W3
+[fs1555-build] 2026-12-22 09:54:21 dense_observe_and_pickup_cf1555_v1: 1555 episodes linked
+[fs1555-build] 2026-12-22 09:55:31 build_dense dense_observe_and_pickup_cf1555_v1 GPU=0 MWAM_BUILD_PREPARE_ONLY=1 exit 0 ([dense-task] 2026-12-22 01:55:30 prepare only: /workspace/FastWAM-memory2/outputs/memory_v2/press/dense_observe_and_pickup_cf1555_v1)
+[fs1555-build] 2026-12-22 09:55:31 dense_observe_and_pickup_cf1555probe2_v1: 10 episodes linked
+[fs1555-build] 2026-12-22 01:55:31 finished, exit code 0; log /workspace/FastWAM-memory2/outputs/fullft/FS1555_BUILD_prep_20261222_0154.txt

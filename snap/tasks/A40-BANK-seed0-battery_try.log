@@ -1,0 +1,642 @@
+
+[queue5] 2026-12-07 21:13:04 $ bash -c C=/workspace/FastWAM-memory2/outputs/memory_v2/closed_loop; P=/opt/mwam/bin/python; S=/workspace/FastWAM-memory2/scripts/memory_v2/official_scenes.py; t=battery_try; B=$C/scenes_seed0_n100_$t; cd /workspace/FastWAM-memory2; for i in $(seq 1 60); do $P $S complete $B $t 100 && break; PYTHONPATH=src CUDA_VISIBLE_DEVICES=3 $P -m fastwam.memory_v2.online plan --seed 0 --episodes 100 --tasks $t --output $B && continue; $P $S skip-expert-error $B $t; rc=$?; [ $rc -eq 1 ] && exit 1; done; $P $S complete $B $t 100
+battery_try: /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_battery_try/battery_try.json NOT complete (0 scenes, next seed None)
+[closed-loop] WARNING dense config was recorded for sm9.0; this GPU is sm8.6: TORCH_EXTENSIONS_DIR -> /workspace/FastWAM/outputs/fused_environment_memory_v2_sm86/torch_extensions (give --extensions-dir to reuse built kernels)
+[plan] 2026-12-07 13:13:05 battery_try: 100 expert-feasible scenes, seed 0 -> /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_battery_try/battery_try.json
+[backend] pid=184084 fused_graph_v1; native guards retained; launch_blocking unset
+[simulator_import] running 
+============= Config =============
+
+[95mMessy Table:[0m False
+[95mRandom Background:[0m False
+[95mRandom Light:[0m False
+[95mRandom Table Height:[0m 0
+[95mRandom Head Camera Distance:[0m 0
+[94mHead Camera Config:[0m LargeView, True
+[94mWrist Camera Config:[0m LargeView, True
+[94mEmbodiment Config:[0m aloha-agilex
+
+==================================
+[scene_setup] running task=battery_try seed=100000
+[backend] pid=184178 fused_graph_v1; native guards retained; launch_blocking unset
+[backend] pid=184179 fused_graph_v1; native guards retained; launch_blocking unset
+Warp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.
+Warp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.
+[planner_warmup] waiting batch=1
+[planner_warmup] running batch=1 wait_seconds=0.0005441460525617003
+[planner_warmup] waiting batch=1
+[planner_warmup] complete batch=1 seconds=4.985399033990689
+[planner_warmup] running batch=1 wait_seconds=4.968480770010501
+[fused verified] pid=184179 optimizers=5 captures=10 replays=284
+[planner_warmup] waiting batch=10
+[planner_warmup] complete batch=1 seconds=4.864349137060344
+[planner_warmup] running batch=10 wait_seconds=4.554253298090771
+[fused verified] pid=184178 optimizers=5 captures=10 replays=284
+[planner_warmup] waiting batch=10
+[planner_warmup] complete batch=10 seconds=4.005105154006742
+[planner_warmup] running batch=10 wait_seconds=3.779205468017608
+[fused verified] pid=184179 optimizers=10 captures=20 replays=599
+[planner_warmup] complete batch=10 seconds=3.9306049309670925
+[fused verified] pid=184178 optimizers=10 captures=20 replays=599
+[expert_filter] running task=battery_try seed=100000
+[freeze_instruction] running task=battery_try seed=100000
+[candidate] complete task=battery_try seed=100000 accepted=True seconds=39.92496855906211
+[scene-plan] battery_try accepted=1/100 candidate=100000 feasible=True seconds=40.0
+[scene_setup] running task=battery_try seed=100001
+[expert_filter] running task=battery_try seed=100001
+[freeze_instruction] running task=battery_try seed=100001
+[candidate] complete task=battery_try seed=100001 accepted=True seconds=6.713319097994827
+[scene-plan] battery_try accepted=2/100 candidate=100001 feasible=True seconds=6.7
+[scene_setup] running task=battery_try seed=100002
+[expert_filter] running task=battery_try seed=100002
+[freeze_instruction] running task=battery_try seed=100002
+[candidate] complete task=battery_try seed=100002 accepted=True seconds=7.8628757850965485
+[scene-plan] battery_try accepted=3/100 candidate=100002 feasible=True seconds=7.9
+[scene_setup] running task=battery_try seed=100003
+[expert_filter] running task=battery_try seed=100003
+[freeze_instruction] running task=battery_try seed=100003
+[candidate] complete task=battery_try seed=100003 accepted=True seconds=6.346820779959671
+[scene-plan] battery_try accepted=4/100 candidate=100003 feasible=True seconds=6.4
+[scene_setup] running task=battery_try seed=100004
+[expert_filter] running task=battery_try seed=100004
+[freeze_instruction] running task=battery_try seed=100004
+[candidate] complete task=battery_try seed=100004 accepted=True seconds=5.681421270011924
+[scene-plan] battery_try accepted=5/100 candidate=100004 feasible=True seconds=5.7
+[scene_setup] running task=battery_try seed=100005
+[expert_filter] running task=battery_try seed=100005
+[freeze_instruction] running task=battery_try seed=100005
+[candidate] complete task=battery_try seed=100005 accepted=True seconds=11.58575430791825
+[scene-plan] battery_try accepted=6/100 candidate=100005 feasible=True seconds=11.6
+[scene_setup] running task=battery_try seed=100006
+[expert_filter] running task=battery_try seed=100006
+[freeze_instruction] running task=battery_try seed=100006
+[candidate] complete task=battery_try seed=100006 accepted=True seconds=7.864740820019506
+[scene-plan] battery_try accepted=7/100 candidate=100006 feasible=True seconds=7.9
+[scene_setup] running task=battery_try seed=100007
+[expert_filter] running task=battery_try seed=100007
+[freeze_instruction] running task=battery_try seed=100007
+[candidate] complete task=battery_try seed=100007 accepted=True seconds=9.285915135988034
+[scene-plan] battery_try accepted=8/100 candidate=100007 feasible=True seconds=9.6
+[scene_setup] running task=battery_try seed=100008
+[expert_filter] running task=battery_try seed=100008
+[freeze_instruction] running task=battery_try seed=100008
+[candidate] complete task=battery_try seed=100008 accepted=True seconds=4.209216992021538
+[scene-plan] battery_try accepted=9/100 candidate=100008 feasible=True seconds=4.2
+[scene_setup] running task=battery_try seed=100009
+[expert_filter] running task=battery_try seed=100009
+[freeze_instruction] running task=battery_try seed=100009
+[candidate] complete task=battery_try seed=100009 accepted=True seconds=5.700499881058931
+[scene-plan] battery_try accepted=10/100 candidate=100009 feasible=True seconds=6.1
+[scene_setup] running task=battery_try seed=100010
+[expert_filter] running task=battery_try seed=100010
+[freeze_instruction] running task=battery_try seed=100010
+[candidate] complete task=battery_try seed=100010 accepted=True seconds=6.757064891047776
+[scene-plan] battery_try accepted=11/100 candidate=100010 feasible=True seconds=6.9
+[scene_setup] running task=battery_try seed=100011
+[expert_filter] running task=battery_try seed=100011
+[freeze_instruction] running task=battery_try seed=100011
+[candidate] complete task=battery_try seed=100011 accepted=True seconds=8.73445020604413
+[scene-plan] battery_try accepted=12/100 candidate=100011 feasible=True seconds=9.1
+[scene_setup] running task=battery_try seed=100012
+[expert_filter] running task=battery_try seed=100012
+[freeze_instruction] running task=battery_try seed=100012
+[candidate] complete task=battery_try seed=100012 accepted=True seconds=9.100475681945682
+[scene-plan] battery_try accepted=13/100 candidate=100012 feasible=True seconds=9.1
+[scene_setup] running task=battery_try seed=100013
+[expert_filter] running task=battery_try seed=100013
+[freeze_instruction] running task=battery_try seed=100013
+[candidate] complete task=battery_try seed=100013 accepted=True seconds=10.593558024964295
+[scene-plan] battery_try accepted=14/100 candidate=100013 feasible=True seconds=10.6
+[scene_setup] running task=battery_try seed=100014
+[expert_filter] running task=battery_try seed=100014
+[freeze_instruction] running task=battery_try seed=100014
+[candidate] complete task=battery_try seed=100014 accepted=True seconds=7.9210323330480605
+[scene-plan] battery_try accepted=15/100 candidate=100014 feasible=True seconds=8.0
+[scene_setup] running task=battery_try seed=100015
+[expert_filter] running task=battery_try seed=100015
+[freeze_instruction] running task=battery_try seed=100015
+[candidate] complete task=battery_try seed=100015 accepted=True seconds=4.587412309017964
+[scene-plan] battery_try accepted=16/100 candidate=100015 feasible=True seconds=4.8
+[scene_setup] running task=battery_try seed=100016
+[expert_filter] running task=battery_try seed=100016
+[freeze_instruction] running task=battery_try seed=100016
+[candidate] complete task=battery_try seed=100016 accepted=True seconds=13.620218302006833
+[scene-plan] battery_try accepted=17/100 candidate=100016 feasible=True seconds=13.7
+[scene_setup] running task=battery_try seed=100017
+[expert_filter] running task=battery_try seed=100017
+[freeze_instruction] running task=battery_try seed=100017
+[candidate] complete task=battery_try seed=100017 accepted=True seconds=4.293226702022366
+[scene-plan] battery_try accepted=18/100 candidate=100017 feasible=True seconds=4.3
+[scene_setup] running task=battery_try seed=100018
+[expert_filter] running task=battery_try seed=100018
+[freeze_instruction] running task=battery_try seed=100018
+[candidate] complete task=battery_try seed=100018 accepted=True seconds=7.173982535023242
+[scene-plan] battery_try accepted=19/100 candidate=100018 feasible=True seconds=7.2
+[scene_setup] running task=battery_try seed=100019
+[expert_filter] running task=battery_try seed=100019
+[freeze_instruction] running task=battery_try seed=100019
+[candidate] complete task=battery_try seed=100019 accepted=True seconds=6.146593873971142
+[scene-plan] battery_try accepted=20/100 candidate=100019 feasible=True seconds=6.2
+[scene_setup] running task=battery_try seed=100020
+[expert_filter] running task=battery_try seed=100020
+[freeze_instruction] running task=battery_try seed=100020
+[candidate] complete task=battery_try seed=100020 accepted=True seconds=6.936847530887462
+[scene-plan] battery_try accepted=21/100 candidate=100020 feasible=True seconds=7.0
+[scene_setup] running task=battery_try seed=100021
+[expert_filter] running task=battery_try seed=100021
+[freeze_instruction] running task=battery_try seed=100021
+[candidate] complete task=battery_try seed=100021 accepted=True seconds=10.390365561004728
+[scene-plan] battery_try accepted=22/100 candidate=100021 feasible=True seconds=10.4
+[scene_setup] running task=battery_try seed=100022
+[expert_filter] running task=battery_try seed=100022
+[freeze_instruction] running task=battery_try seed=100022
+[candidate] complete task=battery_try seed=100022 accepted=True seconds=8.147165465983562
+[scene-plan] battery_try accepted=23/100 candidate=100022 feasible=True seconds=8.2
+[scene_setup] running task=battery_try seed=100023
+[expert_filter] running task=battery_try seed=100023
+[freeze_instruction] running task=battery_try seed=100023
+[candidate] complete task=battery_try seed=100023 accepted=True seconds=8.318701305892318
+[scene-plan] battery_try accepted=24/100 candidate=100023 feasible=True seconds=8.3
+[scene_setup] running task=battery_try seed=100024
+[expert_filter] running task=battery_try seed=100024
+[freeze_instruction] running task=battery_try seed=100024
+[candidate] complete task=battery_try seed=100024 accepted=True seconds=7.993716727010906
+[scene-plan] battery_try accepted=25/100 candidate=100024 feasible=True seconds=8.0
+[scene_setup] running task=battery_try seed=100025
+[expert_filter] running task=battery_try seed=100025
+[freeze_instruction] running task=battery_try seed=100025
+[candidate] complete task=battery_try seed=100025 accepted=True seconds=8.6290254520718
+[scene-plan] battery_try accepted=26/100 candidate=100025 feasible=True seconds=8.7
+[scene_setup] running task=battery_try seed=100026
+[expert_filter] running task=battery_try seed=100026
+[freeze_instruction] running task=battery_try seed=100026
+[candidate] complete task=battery_try seed=100026 accepted=True seconds=5.797262822045013
+[scene-plan] battery_try accepted=27/100 candidate=100026 feasible=True seconds=5.8
+[scene_setup] running task=battery_try seed=100027
+[expert_filter] running task=battery_try seed=100027
+[freeze_instruction] running task=battery_try seed=100027
+[candidate] complete task=battery_try seed=100027 accepted=True seconds=8.169168767984957
+[scene-plan] battery_try accepted=28/100 candidate=100027 feasible=True seconds=8.2
+[scene_setup] running task=battery_try seed=100028
+[expert_filter] running task=battery_try seed=100028
+[freeze_instruction] running task=battery_try seed=100028
+[candidate] complete task=battery_try seed=100028 accepted=True seconds=4.101611627964303
+[scene-plan] battery_try accepted=29/100 candidate=100028 feasible=True seconds=4.1
+[scene_setup] running task=battery_try seed=100029
+[expert_filter] running task=battery_try seed=100029
+[freeze_instruction] running task=battery_try seed=100029
+[candidate] complete task=battery_try seed=100029 accepted=True seconds=9.515882845968008
+[scene-plan] battery_try accepted=30/100 candidate=100029 feasible=True seconds=9.5
+[scene_setup] running task=battery_try seed=100030
+[expert_filter] running task=battery_try seed=100030
+[freeze_instruction] running task=battery_try seed=100030
+[candidate] complete task=battery_try seed=100030 accepted=True seconds=5.652818016940728
+[scene-plan] battery_try accepted=31/100 candidate=100030 feasible=True seconds=5.7
+[scene_setup] running task=battery_try seed=100031
+[expert_filter] running task=battery_try seed=100031
+[freeze_instruction] running task=battery_try seed=100031
+[candidate] complete task=battery_try seed=100031 accepted=True seconds=10.593835024978034
+[scene-plan] battery_try accepted=32/100 candidate=100031 feasible=True seconds=10.6
+[scene_setup] running task=battery_try seed=100032
+[expert_filter] running task=battery_try seed=100032
+[candidate] complete task=battery_try seed=100032 accepted=False seconds=9.060729139950126
+[scene-plan] battery_try accepted=32/100 candidate=100032 feasible=False seconds=9.1
+[scene_setup] running task=battery_try seed=100033
+[expert_filter] running task=battery_try seed=100033
+[freeze_instruction] running task=battery_try seed=100033
+[candidate] complete task=battery_try seed=100033 accepted=True seconds=4.224751624977216
+[scene-plan] battery_try accepted=33/100 candidate=100033 feasible=True seconds=4.3
+[scene_setup] running task=battery_try seed=100034
+[expert_filter] running task=battery_try seed=100034
+[freeze_instruction] running task=battery_try seed=100034
+[candidate] complete task=battery_try seed=100034 accepted=True seconds=10.890483231050894
+[scene-plan] battery_try accepted=34/100 candidate=100034 feasible=True seconds=10.9
+[scene_setup] running task=battery_try seed=100035
+[expert_filter] running task=battery_try seed=100035
+[freeze_instruction] running task=battery_try seed=100035
+[candidate] complete task=battery_try seed=100035 accepted=True seconds=8.912057670066133
+[scene-plan] battery_try accepted=35/100 candidate=100035 feasible=True seconds=8.9
+[scene_setup] running task=battery_try seed=100036
+[expert_filter] running task=battery_try seed=100036
+[freeze_instruction] running task=battery_try seed=100036
+[candidate] complete task=battery_try seed=100036 accepted=True seconds=8.209084228030406
+[scene-plan] battery_try accepted=36/100 candidate=100036 feasible=True seconds=8.2
+[scene_setup] running task=battery_try seed=100037
+[expert_filter] running task=battery_try seed=100037
+[freeze_instruction] running task=battery_try seed=100037
+[candidate] complete task=battery_try seed=100037 accepted=True seconds=6.6945261880755424
+[scene-plan] battery_try accepted=37/100 candidate=100037 feasible=True seconds=6.7
+[scene_setup] running task=battery_try seed=100038
+[expert_filter] running task=battery_try seed=100038
+[freeze_instruction] running task=battery_try seed=100038
+[candidate] complete task=battery_try seed=100038 accepted=True seconds=11.853913525003009
+[scene-plan] battery_try accepted=38/100 candidate=100038 feasible=True seconds=11.9
+[scene_setup] running task=battery_try seed=100039
+[expert_filter] running task=battery_try seed=100039
+[freeze_instruction] running task=battery_try seed=100039
+[candidate] complete task=battery_try seed=100039 accepted=True seconds=4.383521692943759
+[scene-plan] battery_try accepted=39/100 candidate=100039 feasible=True seconds=4.4
+[scene_setup] running task=battery_try seed=100040
+[expert_filter] running task=battery_try seed=100040
+[freeze_instruction] running task=battery_try seed=100040
+[candidate] complete task=battery_try seed=100040 accepted=True seconds=12.21814423496835
+[scene-plan] battery_try accepted=40/100 candidate=100040 feasible=True seconds=12.3
+[scene_setup] running task=battery_try seed=100041
+[expert_filter] running task=battery_try seed=100041
+[freeze_instruction] running task=battery_try seed=100041
+[candidate] complete task=battery_try seed=100041 accepted=True seconds=4.390465451055206
+[scene-plan] battery_try accepted=41/100 candidate=100041 feasible=True seconds=4.4
+[scene_setup] running task=battery_try seed=100042
+[expert_filter] running task=battery_try seed=100042
+[freeze_instruction] running task=battery_try seed=100042
+[candidate] complete task=battery_try seed=100042 accepted=True seconds=6.758516228990629
+[scene-plan] battery_try accepted=42/100 candidate=100042 feasible=True seconds=6.8
+[scene_setup] running task=battery_try seed=100043
+[expert_filter] running task=battery_try seed=100043
+[freeze_instruction] running task=battery_try seed=100043
+[candidate] complete task=battery_try seed=100043 accepted=True seconds=8.261734883999452
+[scene-plan] battery_try accepted=43/100 candidate=100043 feasible=True seconds=8.3
+[scene_setup] running task=battery_try seed=100044
+[expert_filter] running task=battery_try seed=100044
+[freeze_instruction] running task=battery_try seed=100044
+[candidate] complete task=battery_try seed=100044 accepted=True seconds=10.257472552009858
+[scene-plan] battery_try accepted=44/100 candidate=100044 feasible=True seconds=10.3
+[scene_setup] running task=battery_try seed=100045
+[expert_filter] running task=battery_try seed=100045
+[freeze_instruction] running task=battery_try seed=100045
+[candidate] complete task=battery_try seed=100045 accepted=True seconds=5.770790128968656
+[scene-plan] battery_try accepted=45/100 candidate=100045 feasible=True seconds=5.8
+[scene_setup] running task=battery_try seed=100046
+[expert_filter] running task=battery_try seed=100046
+[freeze_instruction] running task=battery_try seed=100046
+[candidate] complete task=battery_try seed=100046 accepted=True seconds=6.606253108009696
+[scene-plan] battery_try accepted=46/100 candidate=100046 feasible=True seconds=7.2
+[scene_setup] running task=battery_try seed=100047
+[expert_filter] running task=battery_try seed=100047
+[freeze_instruction] running task=battery_try seed=100047
+[candidate] complete task=battery_try seed=100047 accepted=True seconds=6.787117811967619
+[scene-plan] battery_try accepted=47/100 candidate=100047 feasible=True seconds=6.8
+[scene_setup] running task=battery_try seed=100048
+[expert_filter] running task=battery_try seed=100048
+[freeze_instruction] running task=battery_try seed=100048
+[candidate] complete task=battery_try seed=100048 accepted=True seconds=9.855865905992687
+[scene-plan] battery_try accepted=48/100 candidate=100048 feasible=True seconds=9.9
+[scene_setup] running task=battery_try seed=100049
+[expert_filter] running task=battery_try seed=100049
+[freeze_instruction] running task=battery_try seed=100049
+[candidate] complete task=battery_try seed=100049 accepted=True seconds=8.259000555961393
+[scene-plan] battery_try accepted=49/100 candidate=100049 feasible=True seconds=8.3
+[scene_setup] running task=battery_try seed=100050
+[expert_filter] running task=battery_try seed=100050
+[freeze_instruction] running task=battery_try seed=100050
+[candidate] complete task=battery_try seed=100050 accepted=True seconds=8.238814939977601
+[scene-plan] battery_try accepted=50/100 candidate=100050 feasible=True seconds=8.3
+[scene_setup] running task=battery_try seed=100051
+[expert_filter] running task=battery_try seed=100051
+[freeze_instruction] running task=battery_try seed=100051
+[candidate] complete task=battery_try seed=100051 accepted=True seconds=9.831165152019821
+[scene-plan] battery_try accepted=51/100 candidate=100051 feasible=True seconds=9.9
+[scene_setup] running task=battery_try seed=100052
+[expert_filter] running task=battery_try seed=100052
+[freeze_instruction] running task=battery_try seed=100052
+[candidate] complete task=battery_try seed=100052 accepted=True seconds=8.306393801001832
+[scene-plan] battery_try accepted=52/100 candidate=100052 feasible=True seconds=8.4
+[scene_setup] running task=battery_try seed=100053
+[expert_filter] running task=battery_try seed=100053
+[freeze_instruction] running task=battery_try seed=100053
+[candidate] complete task=battery_try seed=100053 accepted=True seconds=6.735681129037403
+[scene-plan] battery_try accepted=53/100 candidate=100053 feasible=True seconds=6.8
+[scene_setup] running task=battery_try seed=100054
+[expert_filter] running task=battery_try seed=100054
+[freeze_instruction] running task=battery_try seed=100054
+[candidate] complete task=battery_try seed=100054 accepted=True seconds=8.041540754027665
+[scene-plan] battery_try accepted=54/100 candidate=100054 feasible=True seconds=8.1
+[scene_setup] running task=battery_try seed=100055
+[expert_filter] running task=battery_try seed=100055
+[freeze_instruction] running task=battery_try seed=100055
+[candidate] complete task=battery_try seed=100055 accepted=True seconds=6.765339910984039
+[scene-plan] battery_try accepted=55/100 candidate=100055 feasible=True seconds=6.8
+[scene_setup] running task=battery_try seed=100056
+[expert_filter] running task=battery_try seed=100056
+[freeze_instruction] running task=battery_try seed=100056
+[candidate] complete task=battery_try seed=100056 accepted=True seconds=8.462993883993477
+[scene-plan] battery_try accepted=56/100 candidate=100056 feasible=True seconds=8.5
+[scene_setup] running task=battery_try seed=100057
+[expert_filter] running task=battery_try seed=100057
+[freeze_instruction] running task=battery_try seed=100057
+[candidate] complete task=battery_try seed=100057 accepted=True seconds=9.209196574985981
+[scene-plan] battery_try accepted=57/100 candidate=100057 feasible=True seconds=9.2
+[scene_setup] running task=battery_try seed=100058
+[expert_filter] running task=battery_try seed=100058
+[freeze_instruction] running task=battery_try seed=100058
+[candidate] complete task=battery_try seed=100058 accepted=True seconds=6.807596964994445
+[scene-plan] battery_try accepted=58/100 candidate=100058 feasible=True seconds=6.8
+[scene_setup] running task=battery_try seed=100059
+[expert_filter] running task=battery_try seed=100059
+[freeze_instruction] running task=battery_try seed=100059
+[candidate] complete task=battery_try seed=100059 accepted=True seconds=7.27020554500632
+[scene-plan] battery_try accepted=59/100 candidate=100059 feasible=True seconds=7.3
+[scene_setup] running task=battery_try seed=100060
+[expert_filter] running task=battery_try seed=100060
+[freeze_instruction] running task=battery_try seed=100060
+[candidate] complete task=battery_try seed=100060 accepted=True seconds=5.750517038046382
+[scene-plan] battery_try accepted=60/100 candidate=100060 feasible=True seconds=5.8
+[scene_setup] running task=battery_try seed=100061
+[expert_filter] running task=battery_try seed=100061
+[freeze_instruction] running task=battery_try seed=100061
+[candidate] complete task=battery_try seed=100061 accepted=True seconds=8.376324580982327
+[scene-plan] battery_try accepted=61/100 candidate=100061 feasible=True seconds=8.4
+[scene_setup] running task=battery_try seed=100062
+[expert_filter] running task=battery_try seed=100062
+[freeze_instruction] running task=battery_try seed=100062
+[candidate] complete task=battery_try seed=100062 accepted=True seconds=4.286972575937398
+[scene-plan] battery_try accepted=62/100 candidate=100062 feasible=True seconds=4.6
+[scene_setup] running task=battery_try seed=100063
+[expert_filter] running task=battery_try seed=100063
+[freeze_instruction] running task=battery_try seed=100063
+[candidate] complete task=battery_try seed=100063 accepted=True seconds=7.296932021970861
+[scene-plan] battery_try accepted=63/100 candidate=100063 feasible=True seconds=7.3
+[scene_setup] running task=battery_try seed=100064
+[expert_filter] running task=battery_try seed=100064
+[freeze_instruction] running task=battery_try seed=100064
+[candidate] complete task=battery_try seed=100064 accepted=True seconds=10.649197607068345
+[scene-plan] battery_try accepted=64/100 candidate=100064 feasible=True seconds=10.7
+[scene_setup] running task=battery_try seed=100065
+[expert_filter] running task=battery_try seed=100065
+[freeze_instruction] running task=battery_try seed=100065
+[candidate] complete task=battery_try seed=100065 accepted=True seconds=12.562286497908644
+[scene-plan] battery_try accepted=65/100 candidate=100065 feasible=True seconds=12.6
+[scene_setup] running task=battery_try seed=100066
+[expert_filter] running task=battery_try seed=100066
+[freeze_instruction] running task=battery_try seed=100066
+[candidate] complete task=battery_try seed=100066 accepted=True seconds=9.795265750028193
+[scene-plan] battery_try accepted=66/100 candidate=100066 feasible=True seconds=9.8
+[scene_setup] running task=battery_try seed=100067
+[expert_filter] running task=battery_try seed=100067
+[freeze_instruction] running task=battery_try seed=100067
+[candidate] complete task=battery_try seed=100067 accepted=True seconds=7.063695602002554
+[scene-plan] battery_try accepted=67/100 candidate=100067 feasible=True seconds=7.1
+[scene_setup] running task=battery_try seed=100068
+[expert_filter] running task=battery_try seed=100068
+[freeze_instruction] running task=battery_try seed=100068
+[candidate] complete task=battery_try seed=100068 accepted=True seconds=8.76821537700016
+[scene-plan] battery_try accepted=68/100 candidate=100068 feasible=True seconds=8.8
+[scene_setup] running task=battery_try seed=100069
+[expert_filter] running task=battery_try seed=100069
+[freeze_instruction] running task=battery_try seed=100069
+[candidate] complete task=battery_try seed=100069 accepted=True seconds=9.955198072013445
+[scene-plan] battery_try accepted=69/100 candidate=100069 feasible=True seconds=10.0
+[scene_setup] running task=battery_try seed=100070
+[expert_filter] running task=battery_try seed=100070
+[freeze_instruction] running task=battery_try seed=100070
+[candidate] complete task=battery_try seed=100070 accepted=True seconds=8.612770861014724
+[scene-plan] battery_try accepted=70/100 candidate=100070 feasible=True seconds=8.6
+[scene_setup] running task=battery_try seed=100071
+[expert_filter] running task=battery_try seed=100071
+[freeze_instruction] running task=battery_try seed=100071
+[candidate] complete task=battery_try seed=100071 accepted=True seconds=4.323315731948242
+[scene-plan] battery_try accepted=71/100 candidate=100071 feasible=True seconds=4.3
+[scene_setup] running task=battery_try seed=100072
+[expert_filter] running task=battery_try seed=100072
+[freeze_instruction] running task=battery_try seed=100072
+[candidate] complete task=battery_try seed=100072 accepted=True seconds=10.262788303080015
+[scene-plan] battery_try accepted=72/100 candidate=100072 feasible=True seconds=10.3
+[scene_setup] running task=battery_try seed=100073
+[expert_filter] running task=battery_try seed=100073
+[freeze_instruction] running task=battery_try seed=100073
+[candidate] complete task=battery_try seed=100073 accepted=True seconds=10.149602606077679
+[scene-plan] battery_try accepted=73/100 candidate=100073 feasible=True seconds=10.2
+[scene_setup] running task=battery_try seed=100074
+[expert_filter] running task=battery_try seed=100074
+[freeze_instruction] running task=battery_try seed=100074
+[candidate] complete task=battery_try seed=100074 accepted=True seconds=11.945836444967426
+[scene-plan] battery_try accepted=74/100 candidate=100074 feasible=True seconds=12.1
+[scene_setup] running task=battery_try seed=100075
+[expert_filter] running task=battery_try seed=100075
+[freeze_instruction] running task=battery_try seed=100075
+[candidate] complete task=battery_try seed=100075 accepted=True seconds=6.961350619094446
+[scene-plan] battery_try accepted=75/100 candidate=100075 feasible=True seconds=7.0
+[scene_setup] running task=battery_try seed=100076
+[expert_filter] running task=battery_try seed=100076
+[freeze_instruction] running task=battery_try seed=100076
+[candidate] complete task=battery_try seed=100076 accepted=True seconds=8.148123109014705
+[scene-plan] battery_try accepted=76/100 candidate=100076 feasible=True seconds=8.2
+[scene_setup] running task=battery_try seed=100077
+[expert_filter] running task=battery_try seed=100077
+[freeze_instruction] running task=battery_try seed=100077
+[candidate] complete task=battery_try seed=100077 accepted=True seconds=8.690652108052745
+[scene-plan] battery_try accepted=77/100 candidate=100077 feasible=True seconds=8.7
+[scene_setup] running task=battery_try seed=100078
+[expert_filter] running task=battery_try seed=100078
+[freeze_instruction] running task=battery_try seed=100078
+[candidate] complete task=battery_try seed=100078 accepted=True seconds=9.258401378057897
+[scene-plan] battery_try accepted=78/100 candidate=100078 feasible=True seconds=9.3
+[scene_setup] running task=battery_try seed=100079
+[expert_filter] running task=battery_try seed=100079
+[candidate] complete task=battery_try seed=100079 accepted=False seconds=7.609911900013685
+[scene-plan] battery_try accepted=78/100 candidate=100079 feasible=False seconds=7.6
+[scene_setup] running task=battery_try seed=100080
+[expert_filter] running task=battery_try seed=100080
+[freeze_instruction] running task=battery_try seed=100080
+[candidate] complete task=battery_try seed=100080 accepted=True seconds=8.589845441048965
+[scene-plan] battery_try accepted=79/100 candidate=100080 feasible=True seconds=8.6
+[scene_setup] running task=battery_try seed=100081
+[expert_filter] running task=battery_try seed=100081
+[freeze_instruction] running task=battery_try seed=100081
+[candidate] complete task=battery_try seed=100081 accepted=True seconds=10.794156252057292
+[scene-plan] battery_try accepted=80/100 candidate=100081 feasible=True seconds=10.8
+[scene_setup] running task=battery_try seed=100082
+[expert_filter] running task=battery_try seed=100082
+[freeze_instruction] running task=battery_try seed=100082
+[candidate] complete task=battery_try seed=100082 accepted=True seconds=10.219140765024349
+[scene-plan] battery_try accepted=81/100 candidate=100082 feasible=True seconds=10.3
+[scene_setup] running task=battery_try seed=100083
+[expert_filter] running task=battery_try seed=100083
+[freeze_instruction] running task=battery_try seed=100083
+[candidate] complete task=battery_try seed=100083 accepted=True seconds=8.559477412025444
+[scene-plan] battery_try accepted=82/100 candidate=100083 feasible=True seconds=8.6
+[scene_setup] running task=battery_try seed=100084
+[expert_filter] running task=battery_try seed=100084
+[freeze_instruction] running task=battery_try seed=100084
+[candidate] complete task=battery_try seed=100084 accepted=True seconds=7.033737696008757
+[scene-plan] battery_try accepted=83/100 candidate=100084 feasible=True seconds=7.1
+[scene_setup] running task=battery_try seed=100085
+[expert_filter] running task=battery_try seed=100085
+[freeze_instruction] running task=battery_try seed=100085
+[candidate] complete task=battery_try seed=100085 accepted=True seconds=11.227746938006021
+[scene-plan] battery_try accepted=84/100 candidate=100085 feasible=True seconds=11.3
+[scene_setup] running task=battery_try seed=100086
+[expert_filter] running task=battery_try seed=100086
+[freeze_instruction] running task=battery_try seed=100086
+[candidate] complete task=battery_try seed=100086 accepted=True seconds=10.26931179210078
+[scene-plan] battery_try accepted=85/100 candidate=100086 feasible=True seconds=10.9
+[scene_setup] running task=battery_try seed=100087
+[expert_filter] running task=battery_try seed=100087
+[freeze_instruction] running task=battery_try seed=100087
+[candidate] complete task=battery_try seed=100087 accepted=True seconds=9.982020513038151
+[scene-plan] battery_try accepted=86/100 candidate=100087 feasible=True seconds=10.0
+[scene_setup] running task=battery_try seed=100088
+[expert_filter] running task=battery_try seed=100088
+[freeze_instruction] running task=battery_try seed=100088
+[candidate] complete task=battery_try seed=100088 accepted=True seconds=5.536040566046722
+[scene-plan] battery_try accepted=87/100 candidate=100088 feasible=True seconds=5.6
+[scene_setup] running task=battery_try seed=100089
+[expert_filter] running task=battery_try seed=100089
+Traceback (most recent call last):
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 115, in freeze
+    info = environment.play_once()
+  File "/workspace/FastWAM/resources/RMBench/envs/battery_try.py", line 162, in play_once
+    self.place_for_battery2(arm_tag.opposite, next_comb[1])
+  File "/workspace/FastWAM/resources/RMBench/envs/battery_try.py", line 123, in place_for_battery2
+    self.move(self.grasp_actor(self.battery2, arm_tag=arm, pre_grasp_dis=0.1, grasp_dis=0.03), language_annotation="Pick up the right battery and place it into the battery slot in the positive direction.")
+  File "/workspace/FastWAM/resources/RMBench/envs/_base_task.py", line 1258, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/workspace/FastWAM/resources/RMBench/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 328, in <module>
+    main()
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 322, in main
+    plan_scenes(args, official)
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 156, in plan_scenes
+    official.main({"task_name": args.task, "task_config": "demo_clean", "ckpt_setting": "memory_s1_scene_plan",
+  File "/workspace/FastWAM/resources/RMBench/scripts/eval_policy.py", line 172, in main
+    st_seed, suc_num, task_total_reward = eval_policy(task_name,
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 127, in freeze
+    raise RuntimeError("Scene infrastructure failed; the candidate seed was not skipped. " + error)
+RuntimeError: Scene infrastructure failed; the candidate seed was not skipped. Traceback (most recent call last):
+  File "/workspace/FastWAM/scripts/memory_s1/sim_eval.py", line 115, in freeze
+    info = environment.play_once()
+  File "/workspace/FastWAM/resources/RMBench/envs/battery_try.py", line 162, in play_once
+    self.place_for_battery2(arm_tag.opposite, next_comb[1])
+  File "/workspace/FastWAM/resources/RMBench/envs/battery_try.py", line 123, in place_for_battery2
+    self.move(self.grasp_actor(self.battery2, arm_tag=arm, pre_grasp_dis=0.1, grasp_dis=0.03), language_annotation="Pick up the right battery and place it into the battery slot in the positive direction.")
+  File "/workspace/FastWAM/resources/RMBench/envs/_base_task.py", line 1258, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/workspace/FastWAM/resources/RMBench/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/FastWAM-memory2/src/fastwam/memory_v2/online.py", line 1378, in <module>
+    main()
+  File "/workspace/FastWAM-memory2/src/fastwam/memory_v2/online.py", line 1374, in main
+    {"preflight": cmd_preflight, "parity": cmd_parity, "plan": cmd_plan, "run": cmd_run, "summary": cmd_summary, "gen": cmd_gen}[args.command](args)
+  File "/workspace/FastWAM-memory2/src/fastwam/memory_v2/online.py", line 903, in cmd_plan
+    subprocess.run(cmd, cwd=Path(spec.root) / sim_cfg["closed_loop"]["simulator_root"], env=env, check=True)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/opt/rmbench-fused-env/bin/python', '-B', '-u', '/workspace/FastWAM/scripts/memory_s1/sim_eval.py', '--operation', 'plan', '--task', 'battery_try', '--episodes', '100', '--seed', '0', '--output', '/workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_battery_try/battery_try.json', '--contract', '/workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_battery_try/battery_try.contract.json', '--gpu-uuid', 'GPU-6fd68d6d-69bf-2fb1-f97c-407f2470548f', '--stop-root', '/workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_battery_try']' returned non-zero exit status 1.
+battery_try: seed 100089 rejected (expert exception: AssertionError: target_pose cannot be None for move action.); next_seed -> 100090
+battery_try: /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_battery_try/battery_try.json NOT complete (87 scenes, next seed 100090)
+[closed-loop] WARNING dense config was recorded for sm9.0; this GPU is sm8.6: TORCH_EXTENSIONS_DIR -> /workspace/FastWAM/outputs/fused_environment_memory_v2_sm86/torch_extensions (give --extensions-dir to reuse built kernels)
+[plan] 2026-12-07 13:26:03 battery_try: 100 expert-feasible scenes, seed 0 -> /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_battery_try/battery_try.json
+[backend] pid=188614 fused_graph_v1; native guards retained; launch_blocking unset
+[simulator_import] running 
+============= Config =============
+
+[95mMessy Table:[0m False
+[95mRandom Background:[0m False
+[95mRandom Light:[0m False
+[95mRandom Table Height:[0m 0
+[95mRandom Head Camera Distance:[0m 0
+[94mHead Camera Config:[0m LargeView, True
+[94mWrist Camera Config:[0m LargeView, True
+[94mEmbodiment Config:[0m aloha-agilex
+
+==================================
+[scene_setup] running task=battery_try seed=100090
+[backend] pid=188753 fused_graph_v1; native guards retained; launch_blocking unset
+[backend] pid=188754 fused_graph_v1; native guards retained; launch_blocking unset
+Warp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.
+Warp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.
+[planner_warmup] waiting batch=1
+[planner_warmup] waiting batch=1
+[planner_warmup] running batch=1 wait_seconds=0.00010177004151046276
+[planner_warmup] complete batch=1 seconds=6.625490826903842
+[planner_warmup] running batch=1 wait_seconds=6.678579966071993
+[fused verified] pid=188753 optimizers=5 captures=10 replays=284
+[planner_warmup] waiting batch=10
+[planner_warmup] complete batch=1 seconds=6.119538874947466
+[planner_warmup] running batch=10 wait_seconds=5.746097392984666
+[fused verified] pid=188754 optimizers=5 captures=10 replays=284
+[planner_warmup] waiting batch=10
+[planner_warmup] complete batch=10 seconds=4.739152633002959
+[planner_warmup] running batch=10 wait_seconds=4.333649044972844
+[fused verified] pid=188753 optimizers=10 captures=20 replays=599
+[planner_warmup] complete batch=10 seconds=4.646202837000601
+[fused verified] pid=188754 optimizers=10 captures=20 replays=599
+[expert_filter] running task=battery_try seed=100090
+[freeze_instruction] running task=battery_try seed=100090
+[candidate] complete task=battery_try seed=100090 accepted=True seconds=46.41294867102988
+[scene-plan] battery_try accepted=88/100 candidate=100090 feasible=True seconds=46.5
+[scene_setup] running task=battery_try seed=100091
+[expert_filter] running task=battery_try seed=100091
+[freeze_instruction] running task=battery_try seed=100091
+[candidate] complete task=battery_try seed=100091 accepted=True seconds=4.622206086991355
+[scene-plan] battery_try accepted=89/100 candidate=100091 feasible=True seconds=4.7
+[scene_setup] running task=battery_try seed=100092
+[expert_filter] running task=battery_try seed=100092
+[freeze_instruction] running task=battery_try seed=100092
+[candidate] complete task=battery_try seed=100092 accepted=True seconds=6.10456675698515
+[scene-plan] battery_try accepted=90/100 candidate=100092 feasible=True seconds=6.1
+[scene_setup] running task=battery_try seed=100093
+[expert_filter] running task=battery_try seed=100093
+[freeze_instruction] running task=battery_try seed=100093
+[candidate] complete task=battery_try seed=100093 accepted=True seconds=8.035294444998726
+[scene-plan] battery_try accepted=91/100 candidate=100093 feasible=True seconds=8.1
+[scene_setup] running task=battery_try seed=100094
+[expert_filter] running task=battery_try seed=100094
+[freeze_instruction] running task=battery_try seed=100094
+[candidate] complete task=battery_try seed=100094 accepted=True seconds=8.05470904998947
+[scene-plan] battery_try accepted=92/100 candidate=100094 feasible=True seconds=8.1
+[scene_setup] running task=battery_try seed=100095
+[expert_filter] running task=battery_try seed=100095
+[freeze_instruction] running task=battery_try seed=100095
+[candidate] complete task=battery_try seed=100095 accepted=True seconds=4.523533761035651
+[scene-plan] battery_try accepted=93/100 candidate=100095 feasible=True seconds=4.5
+[scene_setup] running task=battery_try seed=100096
+[expert_filter] running task=battery_try seed=100096
+[freeze_instruction] running task=battery_try seed=100096
+[candidate] complete task=battery_try seed=100096 accepted=True seconds=7.0178348099580035
+[scene-plan] battery_try accepted=94/100 candidate=100096 feasible=True seconds=7.1
+[scene_setup] running task=battery_try seed=100097
+[expert_filter] running task=battery_try seed=100097
+[freeze_instruction] running task=battery_try seed=100097
+[candidate] complete task=battery_try seed=100097 accepted=True seconds=5.899131210055202
+[scene-plan] battery_try accepted=95/100 candidate=100097 feasible=True seconds=5.9
+[scene_setup] running task=battery_try seed=100098
+[expert_filter] running task=battery_try seed=100098
+[freeze_instruction] running task=battery_try seed=100098
+[candidate] complete task=battery_try seed=100098 accepted=True seconds=6.218194502987899
+[scene-plan] battery_try accepted=96/100 candidate=100098 feasible=True seconds=6.2
+[scene_setup] running task=battery_try seed=100099
+[expert_filter] running task=battery_try seed=100099
+[freeze_instruction] running task=battery_try seed=100099
+[candidate] complete task=battery_try seed=100099 accepted=True seconds=7.651909288018942
+[scene-plan] battery_try accepted=97/100 candidate=100099 feasible=True seconds=7.7
+[scene_setup] running task=battery_try seed=100100
+[expert_filter] running task=battery_try seed=100100
+[freeze_instruction] running task=battery_try seed=100100
+[candidate] complete task=battery_try seed=100100 accepted=True seconds=6.480301145929843
+[scene-plan] battery_try accepted=98/100 candidate=100100 feasible=True seconds=6.5
+[scene_setup] running task=battery_try seed=100101
+[expert_filter] running task=battery_try seed=100101
+[freeze_instruction] running task=battery_try seed=100101
+[candidate] complete task=battery_try seed=100101 accepted=True seconds=9.472549344063736
+[scene-plan] battery_try accepted=99/100 candidate=100101 feasible=True seconds=9.5
+[scene_setup] running task=battery_try seed=100102
+[expert_filter] running task=battery_try seed=100102
+[freeze_instruction] running task=battery_try seed=100102
+[candidate] complete task=battery_try seed=100102 accepted=True seconds=9.617869553039782
+[scene-plan] battery_try accepted=100/100 candidate=100102 feasible=True seconds=9.7
+Data has been saved to eval_result/battery_try/deploy_policy/demo_clean/memory_s1_scene_plan/2026-12-07 13:26:14/_result.txt
+[plan] 2026-12-07 13:28:27 battery_try: complete=True scenes=100
+battery_try: /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_battery_try/battery_try.json complete (100 scenes, next seed 100103)
+battery_try: /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_battery_try/battery_try.json complete (100 scenes, next seed 100103)

@@ -1,0 +1,543 @@
+
+[queue5] 2026-12-02 01:23:55 $ bash -c C=/workspace/FastWAM-memory2/outputs/memory_v2/closed_loop; P=/opt/mwam/bin/python; S=/workspace/FastWAM-memory2/scripts/memory_v2/official_scenes.py; t=rearrange_blocks; B=$C/scenes_seed0_n100_$t; cd /workspace/FastWAM-memory2; for i in $(seq 1 60); do $P $S complete $B $t 100 && break; PYTHONPATH=src CUDA_VISIBLE_DEVICES=7 $P -m fastwam.memory_v2.online plan --seed 0 --episodes 100 --tasks $t --output $B && continue; $P $S skip-expert-error $B $t; rc=$?; [ $rc -eq 1 ] && exit 1; done; $P $S complete $B $t 100
+rearrange_blocks: /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_rearrange_blocks/rearrange_blocks.json NOT complete (0 scenes, next seed None)
+[closed-loop] WARNING dense config was recorded for sm9.0; this GPU is sm8.6: TORCH_EXTENSIONS_DIR -> /workspace/FastWAM/outputs/fused_environment_memory_v2_sm86/torch_extensions (give --extensions-dir to reuse built kernels)
+[plan] 2026-12-01 17:23:59 rearrange_blocks: 100 expert-feasible scenes, seed 0 -> /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_rearrange_blocks/rearrange_blocks.json
+[backend] pid=1268792 fused_graph_v1; native guards retained; launch_blocking unset
+[simulator_import] running 
+============= Config =============
+
+[95mMessy Table:[0m False
+[95mRandom Background:[0m False
+[95mRandom Light:[0m False
+[95mRandom Table Height:[0m 0
+[95mRandom Head Camera Distance:[0m 0
+[94mHead Camera Config:[0m LargeView, True
+[94mWrist Camera Config:[0m LargeView, True
+[94mEmbodiment Config:[0m aloha-agilex
+
+==================================
+[scene_setup] running task=rearrange_blocks seed=100000
+[backend] pid=1268895 fused_graph_v1; native guards retained; launch_blocking unset
+[backend] pid=1268894 fused_graph_v1; native guards retained; launch_blocking unset
+Warp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.
+[planner_warmup] waiting batch=1
+[planner_warmup] running batch=1 wait_seconds=7.929900311864913e-05
+Warp DeprecationWarning: The symbol `warp.torch.device_from_torch` will soon be removed from the public API. Use `warp.device_from_torch` instead.
+[planner_warmup] waiting batch=1
+[planner_warmup] complete batch=1 seconds=5.151241751998896
+[planner_warmup] running batch=1 wait_seconds=3.799301306018606
+[fused verified] pid=1268895 optimizers=5 captures=10 replays=284
+[planner_warmup] waiting batch=10
+[planner_warmup] complete batch=1 seconds=5.169685614993796
+[planner_warmup] running batch=10 wait_seconds=4.847011892008595
+[fused verified] pid=1268894 optimizers=5 captures=10 replays=284
+[planner_warmup] waiting batch=10
+[planner_warmup] complete batch=10 seconds=3.917110092996154
+[planner_warmup] running batch=10 wait_seconds=3.5034621930099092
+[fused verified] pid=1268895 optimizers=10 captures=20 replays=599
+[planner_warmup] complete batch=10 seconds=4.066554681980051
+[fused verified] pid=1268894 optimizers=10 captures=20 replays=599
+[expert_filter] running task=rearrange_blocks seed=100000
+[freeze_instruction] running task=rearrange_blocks seed=100000
+[candidate] complete task=rearrange_blocks seed=100000 accepted=True seconds=35.735794600012014
+[scene-plan] rearrange_blocks accepted=1/100 candidate=100000 feasible=True seconds=35.8
+[scene_setup] running task=rearrange_blocks seed=100001
+[expert_filter] running task=rearrange_blocks seed=100001
+[freeze_instruction] running task=rearrange_blocks seed=100001
+[candidate] complete task=rearrange_blocks seed=100001 accepted=True seconds=4.523797583009582
+[scene-plan] rearrange_blocks accepted=2/100 candidate=100001 feasible=True seconds=4.6
+[scene_setup] running task=rearrange_blocks seed=100002
+[expert_filter] running task=rearrange_blocks seed=100002
+[freeze_instruction] running task=rearrange_blocks seed=100002
+[candidate] complete task=rearrange_blocks seed=100002 accepted=True seconds=6.011019555007806
+[scene-plan] rearrange_blocks accepted=3/100 candidate=100002 feasible=True seconds=6.0
+[scene_setup] running task=rearrange_blocks seed=100003
+[expert_filter] running task=rearrange_blocks seed=100003
+[freeze_instruction] running task=rearrange_blocks seed=100003
+[candidate] complete task=rearrange_blocks seed=100003 accepted=True seconds=4.726068028016016
+[scene-plan] rearrange_blocks accepted=4/100 candidate=100003 feasible=True seconds=4.8
+[scene_setup] running task=rearrange_blocks seed=100004
+[expert_filter] running task=rearrange_blocks seed=100004
+[freeze_instruction] running task=rearrange_blocks seed=100004
+[candidate] complete task=rearrange_blocks seed=100004 accepted=True seconds=4.158994461002294
+[scene-plan] rearrange_blocks accepted=5/100 candidate=100004 feasible=True seconds=4.2
+[scene_setup] running task=rearrange_blocks seed=100005
+[expert_filter] running task=rearrange_blocks seed=100005
+[freeze_instruction] running task=rearrange_blocks seed=100005
+[candidate] complete task=rearrange_blocks seed=100005 accepted=True seconds=6.744013563002227
+[scene-plan] rearrange_blocks accepted=6/100 candidate=100005 feasible=True seconds=6.8
+[scene_setup] running task=rearrange_blocks seed=100006
+[expert_filter] running task=rearrange_blocks seed=100006
+[freeze_instruction] running task=rearrange_blocks seed=100006
+[candidate] complete task=rearrange_blocks seed=100006 accepted=True seconds=5.888282025989611
+[scene-plan] rearrange_blocks accepted=7/100 candidate=100006 feasible=True seconds=5.9
+[scene_setup] running task=rearrange_blocks seed=100007
+[expert_filter] running task=rearrange_blocks seed=100007
+[freeze_instruction] running task=rearrange_blocks seed=100007
+[candidate] complete task=rearrange_blocks seed=100007 accepted=True seconds=7.897804769978393
+[scene-plan] rearrange_blocks accepted=8/100 candidate=100007 feasible=True seconds=7.9
+[scene_setup] running task=rearrange_blocks seed=100008
+[expert_filter] running task=rearrange_blocks seed=100008
+[freeze_instruction] running task=rearrange_blocks seed=100008
+[candidate] complete task=rearrange_blocks seed=100008 accepted=True seconds=5.53984918500646
+[scene-plan] rearrange_blocks accepted=9/100 candidate=100008 feasible=True seconds=5.6
+[scene_setup] running task=rearrange_blocks seed=100009
+[expert_filter] running task=rearrange_blocks seed=100009
+[freeze_instruction] running task=rearrange_blocks seed=100009
+[candidate] complete task=rearrange_blocks seed=100009 accepted=True seconds=7.523609895986738
+[scene-plan] rearrange_blocks accepted=10/100 candidate=100009 feasible=True seconds=7.6
+[scene_setup] running task=rearrange_blocks seed=100010
+[expert_filter] running task=rearrange_blocks seed=100010
+[freeze_instruction] running task=rearrange_blocks seed=100010
+[candidate] complete task=rearrange_blocks seed=100010 accepted=True seconds=7.462720070994692
+[scene-plan] rearrange_blocks accepted=11/100 candidate=100010 feasible=True seconds=7.5
+[scene_setup] running task=rearrange_blocks seed=100011
+[expert_filter] running task=rearrange_blocks seed=100011
+[freeze_instruction] running task=rearrange_blocks seed=100011
+[candidate] complete task=rearrange_blocks seed=100011 accepted=True seconds=5.483164953999221
+[scene-plan] rearrange_blocks accepted=12/100 candidate=100011 feasible=True seconds=5.5
+[scene_setup] running task=rearrange_blocks seed=100012
+[expert_filter] running task=rearrange_blocks seed=100012
+[freeze_instruction] running task=rearrange_blocks seed=100012
+[candidate] complete task=rearrange_blocks seed=100012 accepted=True seconds=5.937548374000471
+[scene-plan] rearrange_blocks accepted=13/100 candidate=100012 feasible=True seconds=6.0
+[scene_setup] running task=rearrange_blocks seed=100013
+[expert_filter] running task=rearrange_blocks seed=100013
+[freeze_instruction] running task=rearrange_blocks seed=100013
+[candidate] complete task=rearrange_blocks seed=100013 accepted=True seconds=6.8638781549816485
+[scene-plan] rearrange_blocks accepted=14/100 candidate=100013 feasible=True seconds=6.9
+[scene_setup] running task=rearrange_blocks seed=100014
+[expert_filter] running task=rearrange_blocks seed=100014
+[freeze_instruction] running task=rearrange_blocks seed=100014
+[candidate] complete task=rearrange_blocks seed=100014 accepted=True seconds=7.284342595987255
+[scene-plan] rearrange_blocks accepted=15/100 candidate=100014 feasible=True seconds=7.3
+[scene_setup] running task=rearrange_blocks seed=100015
+[expert_filter] running task=rearrange_blocks seed=100015
+[freeze_instruction] running task=rearrange_blocks seed=100015
+[candidate] complete task=rearrange_blocks seed=100015 accepted=True seconds=5.813264291005908
+[scene-plan] rearrange_blocks accepted=16/100 candidate=100015 feasible=True seconds=5.8
+[scene_setup] running task=rearrange_blocks seed=100016
+[expert_filter] running task=rearrange_blocks seed=100016
+[freeze_instruction] running task=rearrange_blocks seed=100016
+[candidate] complete task=rearrange_blocks seed=100016 accepted=True seconds=4.544326472008834
+[scene-plan] rearrange_blocks accepted=17/100 candidate=100016 feasible=True seconds=4.6
+[scene_setup] running task=rearrange_blocks seed=100017
+[expert_filter] running task=rearrange_blocks seed=100017
+[freeze_instruction] running task=rearrange_blocks seed=100017
+[candidate] complete task=rearrange_blocks seed=100017 accepted=True seconds=5.644431861001067
+[scene-plan] rearrange_blocks accepted=18/100 candidate=100017 feasible=True seconds=5.7
+[scene_setup] running task=rearrange_blocks seed=100018
+[expert_filter] running task=rearrange_blocks seed=100018
+[freeze_instruction] running task=rearrange_blocks seed=100018
+[candidate] complete task=rearrange_blocks seed=100018 accepted=True seconds=4.2963553850131575
+[scene-plan] rearrange_blocks accepted=19/100 candidate=100018 feasible=True seconds=4.3
+[scene_setup] running task=rearrange_blocks seed=100019
+[expert_filter] running task=rearrange_blocks seed=100019
+[freeze_instruction] running task=rearrange_blocks seed=100019
+[candidate] complete task=rearrange_blocks seed=100019 accepted=True seconds=6.215200025006197
+[scene-plan] rearrange_blocks accepted=20/100 candidate=100019 feasible=True seconds=6.2
+[scene_setup] running task=rearrange_blocks seed=100020
+[expert_filter] running task=rearrange_blocks seed=100020
+[freeze_instruction] running task=rearrange_blocks seed=100020
+[candidate] complete task=rearrange_blocks seed=100020 accepted=True seconds=6.720241533010267
+[scene-plan] rearrange_blocks accepted=21/100 candidate=100020 feasible=True seconds=6.8
+[scene_setup] running task=rearrange_blocks seed=100021
+[expert_filter] running task=rearrange_blocks seed=100021
+[freeze_instruction] running task=rearrange_blocks seed=100021
+[candidate] complete task=rearrange_blocks seed=100021 accepted=True seconds=6.084131736017298
+[scene-plan] rearrange_blocks accepted=22/100 candidate=100021 feasible=True seconds=6.2
+[scene_setup] running task=rearrange_blocks seed=100022
+[expert_filter] running task=rearrange_blocks seed=100022
+[freeze_instruction] running task=rearrange_blocks seed=100022
+[candidate] complete task=rearrange_blocks seed=100022 accepted=True seconds=6.7199410290049855
+[scene-plan] rearrange_blocks accepted=23/100 candidate=100022 feasible=True seconds=6.7
+[scene_setup] running task=rearrange_blocks seed=100023
+[expert_filter] running task=rearrange_blocks seed=100023
+[freeze_instruction] running task=rearrange_blocks seed=100023
+[candidate] complete task=rearrange_blocks seed=100023 accepted=True seconds=5.745967310009291
+[scene-plan] rearrange_blocks accepted=24/100 candidate=100023 feasible=True seconds=5.8
+[scene_setup] running task=rearrange_blocks seed=100024
+[expert_filter] running task=rearrange_blocks seed=100024
+[freeze_instruction] running task=rearrange_blocks seed=100024
+[candidate] complete task=rearrange_blocks seed=100024 accepted=True seconds=4.193127993989037
+[scene-plan] rearrange_blocks accepted=25/100 candidate=100024 feasible=True seconds=4.2
+[scene_setup] running task=rearrange_blocks seed=100025
+[expert_filter] running task=rearrange_blocks seed=100025
+[freeze_instruction] running task=rearrange_blocks seed=100025
+[candidate] complete task=rearrange_blocks seed=100025 accepted=True seconds=5.424132596992422
+[scene-plan] rearrange_blocks accepted=26/100 candidate=100025 feasible=True seconds=5.5
+[scene_setup] running task=rearrange_blocks seed=100026
+[expert_filter] running task=rearrange_blocks seed=100026
+[freeze_instruction] running task=rearrange_blocks seed=100026
+[candidate] complete task=rearrange_blocks seed=100026 accepted=True seconds=5.640215591003653
+[scene-plan] rearrange_blocks accepted=27/100 candidate=100026 feasible=True seconds=5.7
+[scene_setup] running task=rearrange_blocks seed=100027
+[expert_filter] running task=rearrange_blocks seed=100027
+[freeze_instruction] running task=rearrange_blocks seed=100027
+[candidate] complete task=rearrange_blocks seed=100027 accepted=True seconds=4.271109391003847
+[scene-plan] rearrange_blocks accepted=28/100 candidate=100027 feasible=True seconds=4.3
+[scene_setup] running task=rearrange_blocks seed=100028
+[expert_filter] running task=rearrange_blocks seed=100028
+[freeze_instruction] running task=rearrange_blocks seed=100028
+[candidate] complete task=rearrange_blocks seed=100028 accepted=True seconds=6.3693049239809625
+[scene-plan] rearrange_blocks accepted=29/100 candidate=100028 feasible=True seconds=6.4
+[scene_setup] running task=rearrange_blocks seed=100029
+[expert_filter] running task=rearrange_blocks seed=100029
+[freeze_instruction] running task=rearrange_blocks seed=100029
+[candidate] complete task=rearrange_blocks seed=100029 accepted=True seconds=5.756150531000458
+[scene-plan] rearrange_blocks accepted=30/100 candidate=100029 feasible=True seconds=5.8
+[scene_setup] running task=rearrange_blocks seed=100030
+[expert_filter] running task=rearrange_blocks seed=100030
+[freeze_instruction] running task=rearrange_blocks seed=100030
+[candidate] complete task=rearrange_blocks seed=100030 accepted=True seconds=3.9743991830036975
+[scene-plan] rearrange_blocks accepted=31/100 candidate=100030 feasible=True seconds=4.0
+[scene_setup] running task=rearrange_blocks seed=100031
+[expert_filter] running task=rearrange_blocks seed=100031
+[freeze_instruction] running task=rearrange_blocks seed=100031
+[candidate] complete task=rearrange_blocks seed=100031 accepted=True seconds=5.305128287989646
+[scene-plan] rearrange_blocks accepted=32/100 candidate=100031 feasible=True seconds=5.3
+[scene_setup] running task=rearrange_blocks seed=100032
+[expert_filter] running task=rearrange_blocks seed=100032
+[freeze_instruction] running task=rearrange_blocks seed=100032
+[candidate] complete task=rearrange_blocks seed=100032 accepted=True seconds=7.133644283021567
+[scene-plan] rearrange_blocks accepted=33/100 candidate=100032 feasible=True seconds=7.2
+[scene_setup] running task=rearrange_blocks seed=100033
+[expert_filter] running task=rearrange_blocks seed=100033
+[freeze_instruction] running task=rearrange_blocks seed=100033
+[candidate] complete task=rearrange_blocks seed=100033 accepted=True seconds=7.1034778940083925
+[scene-plan] rearrange_blocks accepted=34/100 candidate=100033 feasible=True seconds=7.2
+[scene_setup] running task=rearrange_blocks seed=100034
+[expert_filter] running task=rearrange_blocks seed=100034
+[freeze_instruction] running task=rearrange_blocks seed=100034
+[candidate] complete task=rearrange_blocks seed=100034 accepted=True seconds=7.8883516319911
+[scene-plan] rearrange_blocks accepted=35/100 candidate=100034 feasible=True seconds=8.0
+[scene_setup] running task=rearrange_blocks seed=100035
+[expert_filter] running task=rearrange_blocks seed=100035
+[freeze_instruction] running task=rearrange_blocks seed=100035
+[candidate] complete task=rearrange_blocks seed=100035 accepted=True seconds=8.568119333009236
+[scene-plan] rearrange_blocks accepted=36/100 candidate=100035 feasible=True seconds=8.7
+[scene_setup] running task=rearrange_blocks seed=100036
+[expert_filter] running task=rearrange_blocks seed=100036
+[freeze_instruction] running task=rearrange_blocks seed=100036
+[candidate] complete task=rearrange_blocks seed=100036 accepted=True seconds=4.677313492982648
+[scene-plan] rearrange_blocks accepted=37/100 candidate=100036 feasible=True seconds=4.7
+[scene_setup] running task=rearrange_blocks seed=100037
+[expert_filter] running task=rearrange_blocks seed=100037
+[freeze_instruction] running task=rearrange_blocks seed=100037
+[candidate] complete task=rearrange_blocks seed=100037 accepted=True seconds=4.633079449005891
+[scene-plan] rearrange_blocks accepted=38/100 candidate=100037 feasible=True seconds=4.8
+[scene_setup] running task=rearrange_blocks seed=100038
+[expert_filter] running task=rearrange_blocks seed=100038
+[freeze_instruction] running task=rearrange_blocks seed=100038
+[candidate] complete task=rearrange_blocks seed=100038 accepted=True seconds=7.907817138009705
+[scene-plan] rearrange_blocks accepted=39/100 candidate=100038 feasible=True seconds=7.9
+[scene_setup] running task=rearrange_blocks seed=100039
+[expert_filter] running task=rearrange_blocks seed=100039
+[freeze_instruction] running task=rearrange_blocks seed=100039
+[candidate] complete task=rearrange_blocks seed=100039 accepted=True seconds=4.249560688011115
+[scene-plan] rearrange_blocks accepted=40/100 candidate=100039 feasible=True seconds=4.3
+[scene_setup] running task=rearrange_blocks seed=100040
+[expert_filter] running task=rearrange_blocks seed=100040
+[freeze_instruction] running task=rearrange_blocks seed=100040
+[candidate] complete task=rearrange_blocks seed=100040 accepted=True seconds=7.239845870994031
+[scene-plan] rearrange_blocks accepted=41/100 candidate=100040 feasible=True seconds=7.3
+[scene_setup] running task=rearrange_blocks seed=100041
+[expert_filter] running task=rearrange_blocks seed=100041
+[freeze_instruction] running task=rearrange_blocks seed=100041
+[candidate] complete task=rearrange_blocks seed=100041 accepted=True seconds=6.89415158200427
+[scene-plan] rearrange_blocks accepted=42/100 candidate=100041 feasible=True seconds=6.9
+[scene_setup] running task=rearrange_blocks seed=100042
+[expert_filter] running task=rearrange_blocks seed=100042
+[freeze_instruction] running task=rearrange_blocks seed=100042
+[candidate] complete task=rearrange_blocks seed=100042 accepted=True seconds=4.342663290997734
+[scene-plan] rearrange_blocks accepted=43/100 candidate=100042 feasible=True seconds=4.4
+[scene_setup] running task=rearrange_blocks seed=100043
+[expert_filter] running task=rearrange_blocks seed=100043
+[freeze_instruction] running task=rearrange_blocks seed=100043
+[candidate] complete task=rearrange_blocks seed=100043 accepted=True seconds=6.475283522013342
+[scene-plan] rearrange_blocks accepted=44/100 candidate=100043 feasible=True seconds=6.5
+[scene_setup] running task=rearrange_blocks seed=100044
+[expert_filter] running task=rearrange_blocks seed=100044
+[freeze_instruction] running task=rearrange_blocks seed=100044
+[candidate] complete task=rearrange_blocks seed=100044 accepted=True seconds=7.26021651001065
+[scene-plan] rearrange_blocks accepted=45/100 candidate=100044 feasible=True seconds=7.3
+[scene_setup] running task=rearrange_blocks seed=100045
+[expert_filter] running task=rearrange_blocks seed=100045
+[freeze_instruction] running task=rearrange_blocks seed=100045
+[candidate] complete task=rearrange_blocks seed=100045 accepted=True seconds=5.764851939020446
+[scene-plan] rearrange_blocks accepted=46/100 candidate=100045 feasible=True seconds=5.8
+[scene_setup] running task=rearrange_blocks seed=100046
+[expert_filter] running task=rearrange_blocks seed=100046
+[freeze_instruction] running task=rearrange_blocks seed=100046
+[candidate] complete task=rearrange_blocks seed=100046 accepted=True seconds=5.703059197025141
+[scene-plan] rearrange_blocks accepted=47/100 candidate=100046 feasible=True seconds=5.7
+[scene_setup] running task=rearrange_blocks seed=100047
+[expert_filter] running task=rearrange_blocks seed=100047
+[freeze_instruction] running task=rearrange_blocks seed=100047
+[candidate] complete task=rearrange_blocks seed=100047 accepted=True seconds=7.483019004983362
+[scene-plan] rearrange_blocks accepted=48/100 candidate=100047 feasible=True seconds=7.5
+[scene_setup] running task=rearrange_blocks seed=100048
+[expert_filter] running task=rearrange_blocks seed=100048
+[freeze_instruction] running task=rearrange_blocks seed=100048
+[candidate] complete task=rearrange_blocks seed=100048 accepted=True seconds=4.071849877014756
+[scene-plan] rearrange_blocks accepted=49/100 candidate=100048 feasible=True seconds=4.1
+[scene_setup] running task=rearrange_blocks seed=100049
+[expert_filter] running task=rearrange_blocks seed=100049
+[freeze_instruction] running task=rearrange_blocks seed=100049
+[candidate] complete task=rearrange_blocks seed=100049 accepted=True seconds=5.104471224010922
+[scene-plan] rearrange_blocks accepted=50/100 candidate=100049 feasible=True seconds=5.1
+[scene_setup] running task=rearrange_blocks seed=100050
+[expert_filter] running task=rearrange_blocks seed=100050
+[freeze_instruction] running task=rearrange_blocks seed=100050
+[candidate] complete task=rearrange_blocks seed=100050 accepted=True seconds=5.312480888998834
+[scene-plan] rearrange_blocks accepted=51/100 candidate=100050 feasible=True seconds=5.3
+[scene_setup] running task=rearrange_blocks seed=100051
+[expert_filter] running task=rearrange_blocks seed=100051
+[freeze_instruction] running task=rearrange_blocks seed=100051
+[candidate] complete task=rearrange_blocks seed=100051 accepted=True seconds=4.194477021985222
+[scene-plan] rearrange_blocks accepted=52/100 candidate=100051 feasible=True seconds=4.2
+[scene_setup] running task=rearrange_blocks seed=100052
+[expert_filter] running task=rearrange_blocks seed=100052
+[freeze_instruction] running task=rearrange_blocks seed=100052
+[candidate] complete task=rearrange_blocks seed=100052 accepted=True seconds=6.820031937008025
+[scene-plan] rearrange_blocks accepted=53/100 candidate=100052 feasible=True seconds=6.8
+[scene_setup] running task=rearrange_blocks seed=100053
+[expert_filter] running task=rearrange_blocks seed=100053
+[freeze_instruction] running task=rearrange_blocks seed=100053
+[candidate] complete task=rearrange_blocks seed=100053 accepted=True seconds=4.3153009450179525
+[scene-plan] rearrange_blocks accepted=54/100 candidate=100053 feasible=True seconds=4.3
+[scene_setup] running task=rearrange_blocks seed=100054
+[expert_filter] running task=rearrange_blocks seed=100054
+[freeze_instruction] running task=rearrange_blocks seed=100054
+[candidate] complete task=rearrange_blocks seed=100054 accepted=True seconds=4.378935524990084
+[scene-plan] rearrange_blocks accepted=55/100 candidate=100054 feasible=True seconds=4.4
+[scene_setup] running task=rearrange_blocks seed=100055
+[expert_filter] running task=rearrange_blocks seed=100055
+[freeze_instruction] running task=rearrange_blocks seed=100055
+[candidate] complete task=rearrange_blocks seed=100055 accepted=True seconds=7.572384958999464
+[scene-plan] rearrange_blocks accepted=56/100 candidate=100055 feasible=True seconds=7.7
+[scene_setup] running task=rearrange_blocks seed=100056
+[expert_filter] running task=rearrange_blocks seed=100056
+[freeze_instruction] running task=rearrange_blocks seed=100056
+[candidate] complete task=rearrange_blocks seed=100056 accepted=True seconds=8.688579385983758
+[scene-plan] rearrange_blocks accepted=57/100 candidate=100056 feasible=True seconds=8.9
+[scene_setup] running task=rearrange_blocks seed=100057
+[expert_filter] running task=rearrange_blocks seed=100057
+[freeze_instruction] running task=rearrange_blocks seed=100057
+[candidate] complete task=rearrange_blocks seed=100057 accepted=True seconds=6.110475668974686
+[scene-plan] rearrange_blocks accepted=58/100 candidate=100057 feasible=True seconds=6.3
+[scene_setup] running task=rearrange_blocks seed=100058
+[expert_filter] running task=rearrange_blocks seed=100058
+[freeze_instruction] running task=rearrange_blocks seed=100058
+[candidate] complete task=rearrange_blocks seed=100058 accepted=True seconds=4.779763433994958
+[scene-plan] rearrange_blocks accepted=59/100 candidate=100058 feasible=True seconds=4.9
+[scene_setup] running task=rearrange_blocks seed=100059
+[expert_filter] running task=rearrange_blocks seed=100059
+[freeze_instruction] running task=rearrange_blocks seed=100059
+[candidate] complete task=rearrange_blocks seed=100059 accepted=True seconds=8.419920070009539
+[scene-plan] rearrange_blocks accepted=60/100 candidate=100059 feasible=True seconds=8.5
+[scene_setup] running task=rearrange_blocks seed=100060
+[expert_filter] running task=rearrange_blocks seed=100060
+[freeze_instruction] running task=rearrange_blocks seed=100060
+[candidate] complete task=rearrange_blocks seed=100060 accepted=True seconds=6.302172880998114
+[scene-plan] rearrange_blocks accepted=61/100 candidate=100060 feasible=True seconds=6.3
+[scene_setup] running task=rearrange_blocks seed=100061
+[expert_filter] running task=rearrange_blocks seed=100061
+[freeze_instruction] running task=rearrange_blocks seed=100061
+[candidate] complete task=rearrange_blocks seed=100061 accepted=True seconds=5.222298089996912
+[scene-plan] rearrange_blocks accepted=62/100 candidate=100061 feasible=True seconds=5.3
+[scene_setup] running task=rearrange_blocks seed=100062
+[expert_filter] running task=rearrange_blocks seed=100062
+[freeze_instruction] running task=rearrange_blocks seed=100062
+[candidate] complete task=rearrange_blocks seed=100062 accepted=True seconds=4.3306693870108575
+[scene-plan] rearrange_blocks accepted=63/100 candidate=100062 feasible=True seconds=4.4
+[scene_setup] running task=rearrange_blocks seed=100063
+[expert_filter] running task=rearrange_blocks seed=100063
+[freeze_instruction] running task=rearrange_blocks seed=100063
+[candidate] complete task=rearrange_blocks seed=100063 accepted=True seconds=5.801464215997839
+[scene-plan] rearrange_blocks accepted=64/100 candidate=100063 feasible=True seconds=5.8
+[scene_setup] running task=rearrange_blocks seed=100064
+[expert_filter] running task=rearrange_blocks seed=100064
+[freeze_instruction] running task=rearrange_blocks seed=100064
+[candidate] complete task=rearrange_blocks seed=100064 accepted=True seconds=4.200816755008418
+[scene-plan] rearrange_blocks accepted=65/100 candidate=100064 feasible=True seconds=4.3
+[scene_setup] running task=rearrange_blocks seed=100065
+[expert_filter] running task=rearrange_blocks seed=100065
+[freeze_instruction] running task=rearrange_blocks seed=100065
+[candidate] complete task=rearrange_blocks seed=100065 accepted=True seconds=5.663772933010478
+[scene-plan] rearrange_blocks accepted=66/100 candidate=100065 feasible=True seconds=5.7
+[scene_setup] running task=rearrange_blocks seed=100066
+[expert_filter] running task=rearrange_blocks seed=100066
+[freeze_instruction] running task=rearrange_blocks seed=100066
+[candidate] complete task=rearrange_blocks seed=100066 accepted=True seconds=5.880400619003922
+[scene-plan] rearrange_blocks accepted=67/100 candidate=100066 feasible=True seconds=5.9
+[scene_setup] running task=rearrange_blocks seed=100067
+[expert_filter] running task=rearrange_blocks seed=100067
+[freeze_instruction] running task=rearrange_blocks seed=100067
+[candidate] complete task=rearrange_blocks seed=100067 accepted=True seconds=5.560254030016949
+[scene-plan] rearrange_blocks accepted=68/100 candidate=100067 feasible=True seconds=5.6
+[scene_setup] running task=rearrange_blocks seed=100068
+[expert_filter] running task=rearrange_blocks seed=100068
+[freeze_instruction] running task=rearrange_blocks seed=100068
+[candidate] complete task=rearrange_blocks seed=100068 accepted=True seconds=4.494124037009897
+[scene-plan] rearrange_blocks accepted=69/100 candidate=100068 feasible=True seconds=4.5
+[scene_setup] running task=rearrange_blocks seed=100069
+[expert_filter] running task=rearrange_blocks seed=100069
+[freeze_instruction] running task=rearrange_blocks seed=100069
+[candidate] complete task=rearrange_blocks seed=100069 accepted=True seconds=4.166623654018622
+[scene-plan] rearrange_blocks accepted=70/100 candidate=100069 feasible=True seconds=4.2
+[scene_setup] running task=rearrange_blocks seed=100070
+[expert_filter] running task=rearrange_blocks seed=100070
+[freeze_instruction] running task=rearrange_blocks seed=100070
+[candidate] complete task=rearrange_blocks seed=100070 accepted=True seconds=6.698391793994233
+[scene-plan] rearrange_blocks accepted=71/100 candidate=100070 feasible=True seconds=6.8
+[scene_setup] running task=rearrange_blocks seed=100071
+[expert_filter] running task=rearrange_blocks seed=100071
+[freeze_instruction] running task=rearrange_blocks seed=100071
+[candidate] complete task=rearrange_blocks seed=100071 accepted=True seconds=4.355323070980376
+[scene-plan] rearrange_blocks accepted=72/100 candidate=100071 feasible=True seconds=4.4
+[scene_setup] running task=rearrange_blocks seed=100072
+[expert_filter] running task=rearrange_blocks seed=100072
+[freeze_instruction] running task=rearrange_blocks seed=100072
+[candidate] complete task=rearrange_blocks seed=100072 accepted=True seconds=5.6220110499998555
+[scene-plan] rearrange_blocks accepted=73/100 candidate=100072 feasible=True seconds=5.7
+[scene_setup] running task=rearrange_blocks seed=100073
+[expert_filter] running task=rearrange_blocks seed=100073
+[freeze_instruction] running task=rearrange_blocks seed=100073
+[candidate] complete task=rearrange_blocks seed=100073 accepted=True seconds=4.163738850009395
+[scene-plan] rearrange_blocks accepted=74/100 candidate=100073 feasible=True seconds=4.2
+[scene_setup] running task=rearrange_blocks seed=100074
+[expert_filter] running task=rearrange_blocks seed=100074
+[freeze_instruction] running task=rearrange_blocks seed=100074
+[candidate] complete task=rearrange_blocks seed=100074 accepted=True seconds=5.632862135011237
+[scene-plan] rearrange_blocks accepted=75/100 candidate=100074 feasible=True seconds=5.7
+[scene_setup] running task=rearrange_blocks seed=100075
+[expert_filter] running task=rearrange_blocks seed=100075
+[freeze_instruction] running task=rearrange_blocks seed=100075
+[candidate] complete task=rearrange_blocks seed=100075 accepted=True seconds=4.571807113010436
+[scene-plan] rearrange_blocks accepted=76/100 candidate=100075 feasible=True seconds=4.6
+[scene_setup] running task=rearrange_blocks seed=100076
+[expert_filter] running task=rearrange_blocks seed=100076
+[freeze_instruction] running task=rearrange_blocks seed=100076
+[candidate] complete task=rearrange_blocks seed=100076 accepted=True seconds=4.300248213025043
+[scene-plan] rearrange_blocks accepted=77/100 candidate=100076 feasible=True seconds=4.3
+[scene_setup] running task=rearrange_blocks seed=100077
+[expert_filter] running task=rearrange_blocks seed=100077
+[freeze_instruction] running task=rearrange_blocks seed=100077
+[candidate] complete task=rearrange_blocks seed=100077 accepted=True seconds=5.726379791012732
+[scene-plan] rearrange_blocks accepted=78/100 candidate=100077 feasible=True seconds=5.8
+[scene_setup] running task=rearrange_blocks seed=100078
+[expert_filter] running task=rearrange_blocks seed=100078
+[freeze_instruction] running task=rearrange_blocks seed=100078
+[candidate] complete task=rearrange_blocks seed=100078 accepted=True seconds=4.098753522004699
+[scene-plan] rearrange_blocks accepted=79/100 candidate=100078 feasible=True seconds=4.2
+[scene_setup] running task=rearrange_blocks seed=100079
+[expert_filter] running task=rearrange_blocks seed=100079
+[freeze_instruction] running task=rearrange_blocks seed=100079
+[candidate] complete task=rearrange_blocks seed=100079 accepted=True seconds=7.7856107680127025
+[scene-plan] rearrange_blocks accepted=80/100 candidate=100079 feasible=True seconds=7.8
+[scene_setup] running task=rearrange_blocks seed=100080
+[expert_filter] running task=rearrange_blocks seed=100080
+[freeze_instruction] running task=rearrange_blocks seed=100080
+[candidate] complete task=rearrange_blocks seed=100080 accepted=True seconds=5.504245426011039
+[scene-plan] rearrange_blocks accepted=81/100 candidate=100080 feasible=True seconds=5.6
+[scene_setup] running task=rearrange_blocks seed=100081
+[expert_filter] running task=rearrange_blocks seed=100081
+[freeze_instruction] running task=rearrange_blocks seed=100081
+[candidate] complete task=rearrange_blocks seed=100081 accepted=True seconds=4.473988254001597
+[scene-plan] rearrange_blocks accepted=82/100 candidate=100081 feasible=True seconds=4.5
+[scene_setup] running task=rearrange_blocks seed=100082
+[expert_filter] running task=rearrange_blocks seed=100082
+[freeze_instruction] running task=rearrange_blocks seed=100082
+[candidate] complete task=rearrange_blocks seed=100082 accepted=True seconds=6.149620782001875
+[scene-plan] rearrange_blocks accepted=83/100 candidate=100082 feasible=True seconds=6.2
+[scene_setup] running task=rearrange_blocks seed=100083
+[expert_filter] running task=rearrange_blocks seed=100083
+[freeze_instruction] running task=rearrange_blocks seed=100083
+[candidate] complete task=rearrange_blocks seed=100083 accepted=True seconds=4.4707747570064384
+[scene-plan] rearrange_blocks accepted=84/100 candidate=100083 feasible=True seconds=4.5
+[scene_setup] running task=rearrange_blocks seed=100084
+[expert_filter] running task=rearrange_blocks seed=100084
+[freeze_instruction] running task=rearrange_blocks seed=100084
+[candidate] complete task=rearrange_blocks seed=100084 accepted=True seconds=5.398099359998014
+[scene-plan] rearrange_blocks accepted=85/100 candidate=100084 feasible=True seconds=5.4
+[scene_setup] running task=rearrange_blocks seed=100085
+[expert_filter] running task=rearrange_blocks seed=100085
+[freeze_instruction] running task=rearrange_blocks seed=100085
+[candidate] complete task=rearrange_blocks seed=100085 accepted=True seconds=4.530007876979653
+[scene-plan] rearrange_blocks accepted=86/100 candidate=100085 feasible=True seconds=4.6
+[scene_setup] running task=rearrange_blocks seed=100086
+[expert_filter] running task=rearrange_blocks seed=100086
+[freeze_instruction] running task=rearrange_blocks seed=100086
+[candidate] complete task=rearrange_blocks seed=100086 accepted=True seconds=5.494926006998867
+[scene-plan] rearrange_blocks accepted=87/100 candidate=100086 feasible=True seconds=5.7
+[scene_setup] running task=rearrange_blocks seed=100087
+[expert_filter] running task=rearrange_blocks seed=100087
+[freeze_instruction] running task=rearrange_blocks seed=100087
+[candidate] complete task=rearrange_blocks seed=100087 accepted=True seconds=4.40472371398937
+[scene-plan] rearrange_blocks accepted=88/100 candidate=100087 feasible=True seconds=4.4
+[scene_setup] running task=rearrange_blocks seed=100088
+[expert_filter] running task=rearrange_blocks seed=100088
+[freeze_instruction] running task=rearrange_blocks seed=100088
+[candidate] complete task=rearrange_blocks seed=100088 accepted=True seconds=7.490116405009758
+[scene-plan] rearrange_blocks accepted=89/100 candidate=100088 feasible=True seconds=7.5
+[scene_setup] running task=rearrange_blocks seed=100089
+[expert_filter] running task=rearrange_blocks seed=100089
+[freeze_instruction] running task=rearrange_blocks seed=100089
+[candidate] complete task=rearrange_blocks seed=100089 accepted=True seconds=5.495472151989816
+[scene-plan] rearrange_blocks accepted=90/100 candidate=100089 feasible=True seconds=5.5
+[scene_setup] running task=rearrange_blocks seed=100090
+[expert_filter] running task=rearrange_blocks seed=100090
+[freeze_instruction] running task=rearrange_blocks seed=100090
+[candidate] complete task=rearrange_blocks seed=100090 accepted=True seconds=4.80399727600161
+[scene-plan] rearrange_blocks accepted=91/100 candidate=100090 feasible=True seconds=4.8
+[scene_setup] running task=rearrange_blocks seed=100091
+[expert_filter] running task=rearrange_blocks seed=100091
+[freeze_instruction] running task=rearrange_blocks seed=100091
+[candidate] complete task=rearrange_blocks seed=100091 accepted=True seconds=7.362889904004987
+[scene-plan] rearrange_blocks accepted=92/100 candidate=100091 feasible=True seconds=7.4
+[scene_setup] running task=rearrange_blocks seed=100092
+[expert_filter] running task=rearrange_blocks seed=100092
+[freeze_instruction] running task=rearrange_blocks seed=100092
+[candidate] complete task=rearrange_blocks seed=100092 accepted=True seconds=5.669353481003782
+[scene-plan] rearrange_blocks accepted=93/100 candidate=100092 feasible=True seconds=5.7
+[scene_setup] running task=rearrange_blocks seed=100093
+[expert_filter] running task=rearrange_blocks seed=100093
+[freeze_instruction] running task=rearrange_blocks seed=100093
+[candidate] complete task=rearrange_blocks seed=100093 accepted=True seconds=5.78822473200853
+[scene-plan] rearrange_blocks accepted=94/100 candidate=100093 feasible=True seconds=5.8
+[scene_setup] running task=rearrange_blocks seed=100094
+[expert_filter] running task=rearrange_blocks seed=100094
+[freeze_instruction] running task=rearrange_blocks seed=100094
+[candidate] complete task=rearrange_blocks seed=100094 accepted=True seconds=7.92248896197998
+[scene-plan] rearrange_blocks accepted=95/100 candidate=100094 feasible=True seconds=8.0
+[scene_setup] running task=rearrange_blocks seed=100095
+[expert_filter] running task=rearrange_blocks seed=100095
+[freeze_instruction] running task=rearrange_blocks seed=100095
+[candidate] complete task=rearrange_blocks seed=100095 accepted=True seconds=5.945545019989368
+[scene-plan] rearrange_blocks accepted=96/100 candidate=100095 feasible=True seconds=6.0
+[scene_setup] running task=rearrange_blocks seed=100096
+[expert_filter] running task=rearrange_blocks seed=100096
+[freeze_instruction] running task=rearrange_blocks seed=100096
+[candidate] complete task=rearrange_blocks seed=100096 accepted=True seconds=6.426817225990817
+[scene-plan] rearrange_blocks accepted=97/100 candidate=100096 feasible=True seconds=6.5
+[scene_setup] running task=rearrange_blocks seed=100097
+[expert_filter] running task=rearrange_blocks seed=100097
+[freeze_instruction] running task=rearrange_blocks seed=100097
+[candidate] complete task=rearrange_blocks seed=100097 accepted=True seconds=6.926557933009462
+[scene-plan] rearrange_blocks accepted=98/100 candidate=100097 feasible=True seconds=7.0
+[scene_setup] running task=rearrange_blocks seed=100098
+[expert_filter] running task=rearrange_blocks seed=100098
+[freeze_instruction] running task=rearrange_blocks seed=100098
+[candidate] complete task=rearrange_blocks seed=100098 accepted=True seconds=8.82067705297959
+[scene-plan] rearrange_blocks accepted=99/100 candidate=100098 feasible=True seconds=8.9
+[scene_setup] running task=rearrange_blocks seed=100099
+[expert_filter] running task=rearrange_blocks seed=100099
+[freeze_instruction] running task=rearrange_blocks seed=100099
+[candidate] complete task=rearrange_blocks seed=100099 accepted=True seconds=7.760530504019698
+[scene-plan] rearrange_blocks accepted=100/100 candidate=100099 feasible=True seconds=7.8
+Data has been saved to eval_result/rearrange_blocks/deploy_policy/demo_clean/memory_s1_scene_plan/2026-12-01 17:24:09/_result.txt
+[plan] 2026-12-01 17:34:28 rearrange_blocks: complete=True scenes=100
+rearrange_blocks: /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_rearrange_blocks/rearrange_blocks.json complete (100 scenes, next seed 100100)
+rearrange_blocks: /workspace/FastWAM-memory2/outputs/memory_v2/closed_loop/scenes_seed0_n100_rearrange_blocks/rearrange_blocks.json complete (100 scenes, next seed 100100)

@@ -1,0 +1,32 @@
+
+[queue5] 2026-12-17 01:12:16 $ bash -c cd /workspace/FastWAM-memory2 && cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/h39_seedcheck.py
+[h39] put_back_block       ours 100 seeds 100000..100099  IDENTICAL
+[h39]   other bank scenes_seed18_n8_put_back_block: 8 seeds 1900000..1900007
+[h39]   other bank scenes_seed19_n8_put_back_block: 8 seeds 2000000..2000007
+[h39]   other bank scenes_seed20_n8_put_back_block: 8 seeds 2100000..2100007
+[h39]   other bank scenes_seed21_n8_put_back_block: 8 seeds 2200000..2200007
+[h39]   other bank scenes_seed22_n8_put_back_block: 8 seeds 2300000..2300007
+[h39]   other bank scenes_seed42_n100_put_back_block: 100 seeds 4300000..4300099
+[h39]   other bank scenes_seed42_n30_put_back_block: 30 seeds 4300000..4300029
+[h39] swap_blocks          ours 100 seeds 100001..100187  DIFFERENT at {'position': 16, 'ours': 100033, 'official': 100038}
+[h39]   other bank scenes_seed18_n8_swap_blocks: 8 seeds 1900001..1900018
+[h39]   other bank scenes_seed19_n8_swap_blocks: 8 seeds 2000000..2000018
+[h39]   other bank scenes_seed20_n8_swap_blocks: 8 seeds 2100000..2100013
+[h39]   other bank scenes_seed42_n100_swap_blocks: 100 seeds 4300000..4300226
+[h39]   other bank scenes_seed42_n20_swap_blocks: 20 seeds 4300000..4300033
+[h39] rearrange_blocks     ours 100 seeds 100000..100099  IDENTICAL
+[h39]   other bank scenes_seed42_n100_rearrange_blocks: 100 seeds 4300000..4300099
+[h39] press_button         ours 100 seeds 100000..100099  no official log for this task
+[h39]   other bank scenes_seed17_n10_press_button: 10 seeds 1800000..1800009
+[h39]   other bank scenes_seed42_n100_press_button: 100 seeds 4300000..4300099
+[h39] blocks_ranking_try   ours 100 seeds 100000..100099  no official log for this task
+[h39]   other bank scenes_seed42_n100_blocks_ranking_try: 100 seeds 4300000..4300100
+[h39] cover_blocks         ours 100 seeds 100000..100099  no official log for this task
+[h39]   other bank scenes_seed42_n100_cover_blocks: 100 seeds 4300000..4300099
+[h39] battery_try          ours 100 seeds 100000..100102  no official log for this task
+[h39]   other bank scenes_seed42_n100_battery_try: 100 seeds 4300000..4300100
+[h39] swap_T               ours 100 seeds 100000..100107  DIFFERENT at {'position': 13, 'ours': 100014, 'official': 100013}
+[h39]   other bank scenes_seed42_n100_swap_T: 100 seeds 4300000..4300107
+[h39] observe_and_pickup   ours 100 seeds 100000..100105  DIFFERENT at {'position': 13, 'ours': 100014, 'official': 100013}
+[h39]   other bank scenes_seed42_n100_observe_and_pickup: 100 seeds 4300000..4300101
+[h39] -> /workspace/FastWAM-memory2/outputs/fullft/H39_SEEDS.json

@@ -1,0 +1,5 @@
+
+[queue5] 2026-12-17 03:22:43 $ bash -c set -o pipefail; cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python -m pytest -q -p no:cacheprovider src/fastwam/fullft/tests/test_prefetch.py src/fastwam/fullft/tests/test_fullft.py src/fastwam/fullft/tests/test_ledger.py src/fastwam/fullft/tests/test_deed.py src/fastwam/fullft/tests/test_entries_by_task.py src/fastwam/fullft/tests/test_robomme_loop.py 2>&1 | tail -n 40
+Running 64 items in this shard
+................................................................         [100%]
+64 passed in 7.73s

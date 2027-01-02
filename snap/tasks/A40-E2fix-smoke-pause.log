@@ -1,0 +1,18 @@
+
+[queue5] 2026-12-16 07:21:22 $ bash -c cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=PickXtimes LABEL=robomme_e2fix_arprop_pauseV_ep01 EPISODES='0 1' NULL_EVENT='{"kind": "pause", "at": [48, 160], "steps": 100, "visible": true}' bash scripts/robomme/robomme_eval_5090.sh
+[robomme-eval] 2026-12-16 07:21:23 checkout 60ec95f E2 0-episode runs (12-16): RoboMME client reports an; GPU 7
+[robomme-eval] 2026-12-16 07:21:23 the resident RoboMME client is not up (no ping on port 47614 in 30 s): the user starts it on the host (Status 13.7)
+
+[queue5] 2026-12-16 07:32:01 $ bash -c cd /workspace/FastWAM-memory2 && GPU=$CUDA_VISIBLE_DEVICES RUN=robomme_r2_arprop TAG=e20 TASK=PickXtimes LABEL=robomme_e2fix_arprop_pauseV_ep01 EPISODES='0 1' NULL_EVENT='{"kind": "pause", "at": [48, 160], "steps": 100, "visible": true}' bash scripts/robomme/robomme_eval_5090.sh
+[robomme-eval] 2026-12-16 07:32:01 checkout 60ec95f E2 0-episode runs (12-16): RoboMME client reports an; GPU 5
+[robomme-eval] 2026-12-16 07:32:01 resident client is up
+[fetch] 2026-12-15 23:32:13 robomme_r2_arprop_e20 already here and checked
+[robomme-eval] 2026-12-16 07:32:13 job {"task": "PickXtimes", "dataset": "test", "episodes": [0, 1], "max_steps": 1300, "label": "robomme_e2fix_arprop_pauseV_ep01", "null_event": {"kind": "pause", "at": [48, 160], "steps": 100, "visible": true}}; export /workspace/FastWAM-memory2/outputs/fullft/exports/robomme_r2_arprop_e20/export_e20.pt
+[robomme-policy] no goal map from the conversion (FileNotFoundError: [Errno 2] No such file or directory: '/workspace/FastWAM-memory2/outputs/robomme/convert/RECORDS.json'); T5 for every goal
+[robomme-policy] /workspace/FastWAM-memory2/outputs/fullft/exports/robomme_r2_arprop_e20/export_e20.pt: history arprop, action dim 7, steps 10, execute 8, norm e791b810e9af4ab1
+[robomme-policy] 2026-12-15 23:33:47 listening on 127.0.0.1:47613
+[robomme-policy] 2026-12-15 23:33:51 client connected
+[robomme-policy] 2026-12-15 23:33:52 PickXtimes episode -1: error after 0 steps (0.0 s)
+[robomme-policy] SUMMARY {"task": "PickXtimes", "dataset": "test", "episodes": 1, "success": 0, "errors": 1, "status": {"error": 1}, "max_steps": 1300, "label": "robomme_e2fix_arprop_pauseV_ep01"}
+[robomme-policy] 2026-12-15 23:33:52 close
+[robomme-eval] 2026-12-16 07:33:53 SUMMARY {"task":"PickXtimes","dataset":"test","episodes":1,"success":0,"errors":1,"status":{"error":1},"max_steps":1300,"label":"robomme_e2fix_arprop_pauseV_ep01"}
