@@ -1,0 +1,38 @@
+
+[queue5] 2026-12-04 17:55:36 $ bash -c cd /workspace/FastWAM-memory2 && D=outputs/fullft/bank_press_button_a40 && C=outputs/memory_v2/closed_loop && mkdir -p $D && until /opt/hf-tools/bin/python scripts/memory_v2/migrate/relay.py get --prefix diag/bank_press_button_a40 --out $D && [ -s $D/bank_press_button_a40.tgz.sha256 ]; do echo "waiting for diag/bank_press_button_a40 $(date '+%F %T')"; sleep 300; done && (cd $D && sha256sum -c bank_press_button_a40.tgz.sha256) && if [ -d $C/scenes_seed42_n100_press_button ]; then mkdir -p $D/x && tar xzf $D/bank_press_button_a40.tgz -C $D/x && diff -r -q $D/x/scenes_seed42_n100_press_button $C/scenes_seed42_n100_press_button; else tar xzf $D/bank_press_button_a40.tgz -C $C; fi && bash scripts/fullft/a40_prep_task.sh press_button
+Traceback (most recent call last):
+  File "/opt/hf-tools/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 866, in hf_raise_for_status
+    response.raise_for_status()
+  File "/opt/hf-tools/lib/python3.12/site-packages/httpx2/_models.py", line 827, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx2.HTTPStatusError: Client error '404 Not Found' for url 'https://huggingface.co/api/models/hhyfred/memwam-diag-v1/tree/main/diag%2Fbank_press_button_a40?recursive=true&expand=false'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/migration/raid_runtime_v1/payload/memory2/scripts/memory_v2/migrate/relay.py", line 81, in <module>
+    main()
+  File "/migration/raid_runtime_v1/payload/memory2/scripts/memory_v2/migrate/relay.py", line 49, in main
+    names = [x.path for x in api.list_repo_tree(args.repo, path_in_repo=prefix, repo_type="model", recursive=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hf-tools/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 3969, in list_repo_tree
+    for path_info in paginate(path=tree_url, headers=headers, params={"recursive": recursive, "expand": expand}):
+  File "/opt/hf-tools/lib/python3.12/site-packages/huggingface_hub/utils/_pagination.py", line 36, in paginate
+    hf_raise_for_status(r)
+  File "/opt/hf-tools/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 886, in hf_raise_for_status
+    raise _format(RemoteEntryNotFoundError, message, response, repo_type=repo_type, repo_id=repo_id) from e
+huggingface_hub.errors.RemoteEntryNotFoundError: 404 Client Error. (Request ID: Root=1-6b128e1a-55a6fe2c04939b7833e41e83;3a699d89-cf0c-4d58-9601-9ba5bc1ea2f0)
+
+Entry Not Found for url: https://huggingface.co/api/models/hhyfred/memwam-diag-v1/tree/main/diag%2Fbank_press_button_a40?recursive=true&expand=false.
+diag/bank_press_button_a40 does not exist on "main"
+waiting for diag/bank_press_button_a40 2026-12-04 09:55:38
+[relay] get hhyfred/memwam-diag-v1/diag/bank_press_button_a40/bank_press_button_a40.tgz -> outputs/fullft/bank_press_button_a40/bank_press_button_a40.tgz (17066 bytes)
+[relay] get hhyfred/memwam-diag-v1/diag/bank_press_button_a40/bank_press_button_a40.tgz.sha256 -> outputs/fullft/bank_press_button_a40/bank_press_button_a40.tgz.sha256 (92 bytes)
+bank_press_button_a40.tgz: OK
+[prep] 2026-12-04 10:00:43 press_button; disk: /dev/nvme1n1p1  7.0T  6.1T  554G  92% /migration
+press_button: outputs/memory_v2/closed_loop/scenes_seed42_n100_press_button/press_button.json complete (100 scenes, next seed 4300100)
+[text] press_button: 'Observe the two numbers on the table. Press the left button the number of times corresponding to the number on the left, and press the middle button the number of times corresponding to the number on the right. Then press the right button once to confirm.' -> cache/press_button_episode_0000000/encodings.pt (102 MiB; 50 training episodes share the instruction)
+[text] press_button: 2 files checked against dense_press_button_v1/RELAY_MANIFEST.json (sha256); marker .text_only
+[text] press_button: 'Observe the two numbers on the table. Press the left button the number of times corresponding to the number on the left, and press the middle button the number of times corresponding to the number on the right. Then press the right button once to confirm.' -> cache/press_button_episode_0000000/encodings.pt (50 training episodes share it); fingerprint 86b7d3c298c6
+[prep] 2026-12-04 10:00:48 press_button ready

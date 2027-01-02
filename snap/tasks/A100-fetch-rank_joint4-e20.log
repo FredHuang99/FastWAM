@@ -1,0 +1,15 @@
+
+[queue5] 2026-12-07 02:03:08 $ bash -c RUN=rank_joint4 TAG=e20 bash /workspace/FastWAM-memory2/scripts/fullft/export_fetch.sh
+[fetch] 2026-12-06 18:03:10 waiting for exports/rank_joint4_e20 on the relay
+[fetch] 2026-12-06 18:08:12 waiting for exports/rank_joint4_e20 on the relay
+[fetch] 2026-12-06 18:13:13 waiting for exports/rank_joint4_e20 on the relay
+[fetch] disk before: /dev/nvme1n1p1  7.0T  6.2T  466G  94% /migration
+[fetch] 2026-12-06 18:18:15 fetching rank_joint4_e20 (attempt 1)
+[relay] get hhyfred/memwam-fullft/exports/rank_joint4_e20/export_e20.pt -> /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt (12042810181 bytes)
+[relay] get hhyfred/memwam-fullft/exports/rank_joint4_e20/export_e20.pt.sha256 -> /workspace/FastWAM-memory2/outputs/fullft/exports/rank_joint4_e20/export_e20.pt.sha256 (80 bytes)
+export_e20.pt: OK
+total 11760580
+drwxr-xr-x  2 root root        4096 Dec  6 18:35 .
+drwxr-xr-x 10 root root        4096 Dec  6 18:18 ..
+-rw-r--r--  1 root root 12042810181 Dec  6 18:35 export_e20.pt
+-rw-r--r--  1 root root          80 Dec  6 18:35 export_e20.pt.sha256

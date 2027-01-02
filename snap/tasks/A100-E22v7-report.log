@@ -1,0 +1,42 @@
+
+[queue5] 2026-12-28 22:43:13 $ bash -c bash -c 'cd /workspace/FastWAM-memory2 && PYTHONPATH=src /opt/mwam/bin/python scripts/fullft/e22v7_report.py'
+ar2_prop_e30   swap_blocks     pause  256: valid pairs 50, vis-only 0, hid-only 0, Delta +0, p 1.0000, hidden 50/50, slot share 0.00 -> NOT HURT
+{
+ "what": "E22a ledger (ar2_prop_e30) swap_blocks pause 256, scenes 1-50, A100; descriptive (v7 item 9)",
+ "labels": {
+  "vis": "ar2_prop_e30_p256_vis",
+  "hid2": "ar2_prop_e30_p256_hid2"
+ },
+ "arms": {
+  "vis": {
+   "finished": 50,
+   "success": 50
+  },
+  "hid2": {
+   "finished": 50,
+   "success": 50
+  }
+ },
+ "cell": {
+  "model": "ar2_prop_e30",
+  "task": "swap_blocks",
+  "level": 256,
+  "finished_vis": 50,
+  "finished_hid": 50,
+  "valid_pairs": 50,
+  "vis_only": 0,
+  "hid_only": 0,
+  "delta": 0,
+  "p": 1.0,
+  "hidden_success": 50,
+  "share_mean": 0.0,
+  "classes_vis": {},
+  "classes_hid": {}
+ },
+ "share_in_pause_first_decision_vis": {
+  "episodes": 50,
+  "mean": 0.0,
+  "min": 0.0,
+  "max": 0.0
+ }
+}

@@ -1,0 +1,25 @@
+
+[queue5] 2026-12-28 13:58:16 $ bash -c bash /workspace/FastWAM-memory2/scripts/fullft/v7_survey.sh data
+[v7-survey] 2026-12-28 05:58:16 official demos (demo_clean) on this machine:
+  /workspace/FastWAM/resources/RMBench/data/demo_clean: put_back_block swap_blocks 
+  /workspace/FastWAM/resources/RMBench/data: __pycache__ _download.py decode_image_bit.py demo_clean download_cache 
+  /workspace/FastWAM/resources/RMBench/data/demo_clean/put_back_block/aloha_agilex/seed.txt: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 4
+  /workspace/FastWAM/resources/RMBench/data/demo_clean/swap_blocks/aloha_agilex/seed.txt: 0 1 2 3 4 6 8 14 16 18 19 20 23 26 28 29 30 32 33 35 36 38 42 44 45 46 47 50 51 57 60 61 62 63 64 65 67 69 70 74 76 78 7
+  observe_and_pickup: data dir none, hdf5 0, scene_info 0
+  rearrange_blocks: data dir none, hdf5 0, scene_info 0
+  put_back_block: data dir /workspace/FastWAM/resources/RMBench/data/demo_clean/put_back_block/aloha_agilex/data, hdf5 50, scene_info 1
+  swap_blocks: data dir /workspace/FastWAM/resources/RMBench/data/demo_clean/swap_blocks/aloha_agilex/data, hdf5 50, scene_info 1
+  press_button: data dir none, hdf5 0, scene_info 0
+  battery_try: data dir none, hdf5 0, scene_info 0
+  swap_T: data dir none, hdf5 0, scene_info 0
+[v7-survey] 2026-12-28 05:58:17 h5py python: /opt/rmbench-fused-env/bin/python
+== prepared manifests: val episodes per task
+  /workspace/FastWAM/resources/prepared_dense_h100_v1: alignment_approved.json alignment_review_template.json audit_images episodes manifest.json recovery_verification.json 
+   manifest.json: 100 records
+    put_back_block: val 5, train 45; val ['put_back_block/episode_0000000', 'put_back_block/episode_0000001', 'put_back_block/episode_0000012', 'put_back_block/episode_0000027', 'put_back_block/episode_0000040']
+    swap_blocks: train 45, val 5; val ['swap_blocks/episode_0000007', 'swap_blocks/episode_0000010', 'swap_blocks/episode_0000032', 'swap_blocks/episode_0000038', 'swap_blocks/episode_0000047']
+   recovery_verification.json: 100 records
+    None: val 10, train 90; val ['put_back_block/episode_0000000', 'put_back_block/episode_0000001', 'put_back_block/episode_0000012', 'put_back_block/episode_0000027', 'put_back_block/episode_0000040', 'swap_blocks/episode_0000007', 'swap_blocks/episode_0000010', 'swap_blocks/episode_0000032']
+== generated find-same data (targets.jsonl)
+== events files (decision_count / events_stats)
+[v7-survey] 2026-12-28 05:58:17 data done
