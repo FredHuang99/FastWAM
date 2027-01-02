@@ -1,0 +1,17 @@
+put_back_block       demos  50 {"S": {"min": 1, "median": 1.0, "max": 1, "sum": 50}, "VL": {"min": 1, "median": 1.0, "max": 1, "sum": 50}} off-script 0
+rearrange_blocks     demos  50 {"S": {"min": 1, "median": 1.0, "max": 1, "sum": 50}, "VI": {"min": 1, "median": 1.0, "max": 1, "sum": 50}} off-script 0
+swap_blocks          demos  50 {"S": {"min": 2, "median": 3.0, "max": 3, "sum": 147}} off-script 3
+cover_blocks         demos  50 {"VI": {"min": 1, "median": 2.0, "max": 2, "sum": 90}} off-script 10
+battery_try          demos  50 {"E": {"min": 1, "median": 2.0, "max": 3, "sum": 101}} off-script 0
+blocks_ranking_try   demos  50 {"E": {"min": 1, "median": 3.0, "max": 5, "sum": 148}} off-script 0
+press_button         demos  50 {"C": {"min": 3, "median": 8.0, "max": 10, "sum": 398}} off-script 0
+swap_T               demos  50 {"VL": {"min": 1, "median": 2.0, "max": 2, "sum": 88}} off-script 12
+observe_and_pickup   demos  50 {"VI": {"min": 1, "median": 1.0, "max": 1, "sum": 50}} off-script 0
+d1 / ar_2task      put_back_block: {"S": 147}; swap_blocks: {"S": 50, "VL": 50}
+rearr_joint3       put_back_block: {"S": 197, "VI": 50}; swap_blocks: {"S": 100, "VL": 50, "VI": 50}; rearrange_blocks: {"S": 197, "VL": 50}
+swapT_joint3       put_back_block: {"S": 147, "VL": 88}; swap_blocks: {"S": 50, "VL": 138}; swap_T: {"S": 197, "VL": 50}
+joint4             put_back_block: {"S": 197, "VL": 88, "VI": 50}; swap_blocks: {"S": 100, "VL": 138, "VI": 50}; rearrange_blocks: {"S": 197, "VL": 138}; swap_T: {"S": 247, "VL": 50, "VI": 50}
+joint4p            put_back_block: {"S": 197, "C": 398, "VI": 50}; swap_blocks: {"S": 100, "C": 398, "VL": 50, "VI": 50}; rearrange_blocks: {"S": 197, "C": 398, "VL": 50}; press_button: {"S": 247, "VL": 50, "VI": 50}
+rank_joint4        put_back_block: {"S": 197, "E": 148, "VI": 50}; swap_blocks: {"S": 100, "E": 148, "VL": 50, "VI": 50}; rearrange_blocks: {"S": 197, "E": 148, "VL": 50}; blocks_ranking_try: {"S": 247, "VL": 50, "VI": 50}
+joint9 / joint9g   put_back_block: {"S": 197, "C": 398, "E": 249, "VL": 88, "VI": 190}; rearrange_blocks: {"S": 197, "C": 398, "E": 249, "VL": 138, "VI": 140}; swap_blocks: {"S": 100, "C": 398, "E": 249, "VL": 138, "VI": 190}; cover_blocks: {"S": 247, "C": 398, "E": 249, "VL": 138, "VI": 100}; battery_try: {"S": 247, "C": 398, "E": 148, "VL": 138, "VI": 190}; blocks_ranking_try: {"S": 247, "C": 398, "E": 101, "VL": 138, "VI": 190}; press_button: {"S": 247, "E": 249, "VL": 138, "VI": 190}; swap_T: {"S": 247, "C": 398, "E": 249, "VL": 50, "VI": 190}; observe_and_pickup: {"S": 247, "C": 398, "E": 249, "VL": 138, "VI": 140}
+DECISION COUNT written outputs/fullft/DECISION_COUNT.json

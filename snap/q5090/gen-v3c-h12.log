@@ -1,0 +1,44 @@
+[gen-v3c] 2026-12-16 05:26:15 checkout 979e451f 5090 (user 12-16 13:17 approved): gen-v3c-h12 on --
+[gen-v3c] 2026-12-16 05:26:23 dense_observe_and_pickup_gen155_v1: put (4.2G)
+[cache] dense_observe_and_pickup_gen155_v1: uploaded in 86 s (attempt 1)
+[cache] PUT DONE dense_observe_and_pickup_gen155_v1 -> hhyfred/memwam-caches/dense_observe_and_pickup_gen155_v1
+[gen-v3c] 2026-12-16 05:28:18 dense_observe_and_pickup_gen155_v1 on the cache relay
+[gen-v3c] 2026-12-16 05:28:18 dense_observe_and_pickup_gen600_v1: put (16G)
+[cache] dense_observe_and_pickup_gen600_v1: uploaded in 27 s (attempt 1)
+[cache] PUT DONE dense_observe_and_pickup_gen600_v1 -> hhyfred/memwam-caches/dense_observe_and_pickup_gen600_v1
+[gen-v3c] 2026-12-16 05:29:24 dense_observe_and_pickup_gen600_v1 on the cache relay
+[gen-v3c] 2026-12-16 05:29:25 dense_observe_and_pickup_gen800b_v1: put (22G)
+[cache] dense_observe_and_pickup_gen800b_v1: uploaded in 35 s (attempt 1)
+[cache] PUT DONE dense_observe_and_pickup_gen800b_v1 -> hhyfred/memwam-caches/dense_observe_and_pickup_gen800b_v1
+[gen-v3c] 2026-12-16 05:31:57 dense_observe_and_pickup_gen800b_v1 on the cache relay
+[gen-v3c] 2026-12-16 05:31:57 observe_and_pickup gen155_v3c: 155 demos in /workspace/FastWAM-memory2/outputs/fullft/gen_obs/links_dense_observe_and_pickup_gen155_v1/data
+[relay] put /workspace/FastWAM-memory2/outputs/fullft/events/events_observe_and_pickup_gen155_v3c.json (33675 bytes) -> hhyfred/memwam-diag-v1/diag/observe_and_pickup_gen155_v3c/events_observe_and_pickup_gen155_v3c.json
+{"task": "observe_and_pickup", "writer": "v3c", "rule": "EventRule(gripper_high=0.65, gripper_low=0.35, delta=0.012, min_path=0.015, use_gripper=True, use_reversal=True, provisional=0.002)", "data": "/workspace/FastWAM-memory2/outputs/fullft/gen_obs/links_dense_observe_and_pickup_gen155_v1/data", "check": {"every_demo_has_events": true, "share_within_official_range_pm2": 1.0, "official": {"n": 50, "min": 3, "median": 3.0, "max": 3}, "generated": {"n": 155, "min": 2, "median": 3, "max": 3}, "median_within_2": true, "pass": true}}
+GEN EVENTS observe_and_pickup gen155_v3c: PASS, 155 demos -> /workspace/FastWAM-memory2/outputs/fullft/events/events_observe_and_pickup_gen155_v3c.json
+relay put exit code 0
+[gen-v3c] 2026-12-16 05:32:03 observe_and_pickup gen155_v3c: exit code 0
+[gen-v3c] 2026-12-16 05:32:03 observe_and_pickup gen600_v3c: 600 demos in /workspace/FastWAM-memory2/outputs/fullft/gen_obs/links_dense_observe_and_pickup_gen600_v1/data
+[relay] put /workspace/FastWAM-memory2/outputs/fullft/events/events_observe_and_pickup_gen600_v3c.json (129466 bytes) -> hhyfred/memwam-diag-v1/diag/observe_and_pickup_gen600_v3c/events_observe_and_pickup_gen600_v3c.json
+{"task": "observe_and_pickup", "writer": "v3c", "rule": "EventRule(gripper_high=0.65, gripper_low=0.35, delta=0.012, min_path=0.015, use_gripper=True, use_reversal=True, provisional=0.002)", "data": "/workspace/FastWAM-memory2/outputs/fullft/gen_obs/links_dense_observe_and_pickup_gen600_v1/data", "check": {"every_demo_has_events": true, "share_within_official_range_pm2": 1.0, "official": {"n": 50, "min": 3, "median": 3.0, "max": 3}, "generated": {"n": 600, "min": 2, "median": 3.0, "max": 3}, "median_within_2": true, "pass": true}}
+GEN EVENTS observe_and_pickup gen600_v3c: PASS, 600 demos -> /workspace/FastWAM-memory2/outputs/fullft/events/events_observe_and_pickup_gen600_v3c.json
+relay put exit code 0
+[gen-v3c] 2026-12-16 05:32:09 observe_and_pickup gen600_v3c: exit code 0
+[gen-v3c] 2026-12-16 05:32:09 observe_and_pickup gen800b_v3c: 800 demos in /workspace/FastWAM-memory2/outputs/fullft/gen_obs/links_dense_observe_and_pickup_gen800b_v1/data
+[relay] put /workspace/FastWAM-memory2/outputs/fullft/events/events_observe_and_pickup_gen800b_v3c.json (173014 bytes) -> hhyfred/memwam-diag-v1/diag/observe_and_pickup_gen800b_v3c/events_observe_and_pickup_gen800b_v3c.json
+{"task": "observe_and_pickup", "writer": "v3c", "rule": "EventRule(gripper_high=0.65, gripper_low=0.35, delta=0.012, min_path=0.015, use_gripper=True, use_reversal=True, provisional=0.002)", "data": "/workspace/FastWAM-memory2/outputs/fullft/gen_obs/links_dense_observe_and_pickup_gen800b_v1/data", "check": {"every_demo_has_events": true, "share_within_official_range_pm2": 1.0, "official": {"n": 50, "min": 3, "median": 3.0, "max": 3}, "generated": {"n": 800, "min": 2, "median": 3.0, "max": 3}, "median_within_2": true, "pass": true}}
+GEN EVENTS observe_and_pickup gen800b_v3c: PASS, 800 demos -> /workspace/FastWAM-memory2/outputs/fullft/events/events_observe_and_pickup_gen800b_v3c.json
+relay put exit code 0
+[gen-v3c] 2026-12-16 05:32:21 observe_and_pickup gen800b_v3c: exit code 0
+[gen-v3c] 2026-12-16 05:32:21 swap_T g400_v3c: 400 demos in /workspace/FastWAM-memory2/outputs/fullft/gen_swap_T/links/data
+[relay] put /workspace/FastWAM-memory2/outputs/fullft/events/events_swap_T_g400_v3c.json (455492 bytes) -> hhyfred/memwam-diag-v1/diag/swap_T_g400_v3c/events_swap_T_g400_v3c.json
+{"task": "swap_T", "writer": "v3c", "rule": "EventRule(gripper_high=0.65, gripper_low=0.35, delta=0.012, min_path=0.015, use_gripper=True, use_reversal=True, provisional=0.002)", "data": "/workspace/FastWAM-memory2/outputs/fullft/gen_swap_T/links/data", "check": {"every_demo_has_events": true, "share_within_official_range_pm2": 1.0, "official": {"n": 50, "min": 18, "median": 18.0, "max": 20}, "generated": {"n": 400, "min": 17, "median": 18.0, "max": 22}, "median_within_2": true, "pass": true}}
+GEN EVENTS swap_T g400_v3c: PASS, 400 demos -> /workspace/FastWAM-memory2/outputs/fullft/events/events_swap_T_g400_v3c.json
+relay put exit code 0
+[gen-v3c] 2026-12-16 05:32:30 swap_T g400_v3c: exit code 0
+[gen-v3c] 2026-12-16 05:32:30 press_button g360_v3c: 360 demos in /workspace/FastWAM-memory2/outputs/fullft/gen_press/links_dense_press_button_g360_v1/data
+[relay] put /workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_g360_v3c.json (415934 bytes) -> hhyfred/memwam-diag-v1/diag/press_button_g360_v3c/events_press_button_g360_v3c.json
+{"task": "press_button", "writer": "v3c", "rule": "EventRule(gripper_high=0.65, gripper_low=0.35, delta=0.012, min_path=0.015, use_gripper=True, use_reversal=True, provisional=0.002)", "data": "/workspace/FastWAM-memory2/outputs/fullft/gen_press/links_dense_press_button_g360_v1/data", "check": {"every_demo_has_events": true, "share_within_official_range_pm2": 1.0, "official": {"n": 50, "min": 10, "median": 20.0, "max": 24}, "generated": {"n": 360, "min": 8, "median": 20.0, "max": 24}, "median_within_2": true, "pass": true}}
+GEN EVENTS press_button g360_v3c: PASS, 360 demos -> /workspace/FastWAM-memory2/outputs/fullft/events/events_press_button_g360_v3c.json
+relay put exit code 0
+[gen-v3c] 2026-12-16 05:32:41 press_button g360_v3c: exit code 0
+GEN V3C 5090: {'observe_and_pickup_gen600_v3c': 0, 'observe_and_pickup_gen800b_v3c': 0, 'press_button_g360_v3c': 0, 'swap_T_g400_v3c': 0, 'observe_and_pickup_gen155_v3c': 0, 'put_dense_observe_and_pickup_gen155_v1': 0, 'put_dense_observe_and_pickup_gen600_v1': 0, 'put_dense_observe_and_pickup_gen800b_v1': 0}

@@ -1,0 +1,11 @@
+[tgen] 2026-12-03 11:59:23 swap_T: checkout e7ce25f q5090 (user 19:55 "改成用gpu0吧"): every GPU lin; GPU 0; seeds from 40000000, 400 scenes
+xargs: echo: terminated by signal 13
+[genstats] frames: {'official_median': 344.0, 'generated_median': 344.0, 'pass': True}
+[genstats] success_rate: {'official': 0.9091, 'generated': 0.939, 'pass': True}
+[genstats] head_brightness: {'official_min': 232.09, 'official_max': 232.32, 'generated_median': 232.23, 'pass': True}
+[genstats] frames official 331-358 (n 50), generated 328-373 (n 400); head brightness official median 232.23
+GEN STATS PASS
+[tgen] 2026-12-03 11:59:31 swap_T: dense_swap_T_g400_v1: 400 episodes -> build_dense (val 0)
+[tgen] 2026-12-03 11:59:52 swap_T: build exit 1 ([W1203 11:59:51.873304370 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator()))
+[tgen] 2026-12-03 11:59:52 swap_T: dense_swap_T_g400_v1: no CACHE.json: stop (report)
+[tgen] 2026-12-03 11:59:52 finished, exit code 1; log /workspace/FastWAM-memory2/outputs/fullft/TASK_GEN_swap_T_20261203_1159.txt

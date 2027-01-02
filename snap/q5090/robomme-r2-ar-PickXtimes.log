@@ -1,0 +1,22 @@
+[robomme-eval] 2026-12-07 00:55:53 checkout f0be26c stepa_table.py: inventory also lists test-time varia; GPU 0
+[robomme-eval] 2026-12-07 00:55:55 resident client is up
+[fetch] disk before: /dev/nvme1n1p1  3.7T  2.9T  817G  79% /workspace/FastWAM-memory2
+[fetch] 2026-12-06 16:55:55 fetching robomme_r2_ar_e20 (attempt 1)
+[relay] get hhyfred/memwam-fullft/exports/robomme_r2_ar_e20/export_e20.pt -> /workspace/FastWAM-memory2/outputs/fullft/exports/robomme_r2_ar_e20/export_e20.pt (12041985379 bytes)
+[relay] get hhyfred/memwam-fullft/exports/robomme_r2_ar_e20/export_e20.pt.sha256 -> /workspace/FastWAM-memory2/outputs/fullft/exports/robomme_r2_ar_e20/export_e20.pt.sha256 (80 bytes)
+export_e20.pt: OK
+total 11759768
+drwxr-xr-x  2 root root        4096 Dec  6 16:57 .
+drwxr-xr-x 74 root root        4096 Dec  6 16:55 ..
+-rw-r--r--  1 root root 12041985379 Dec  6 16:57 export_e20.pt
+-rw-r--r--  1 root root          80 Dec  6 16:57 export_e20.pt.sha256
+[robomme-eval] 2026-12-07 00:57:37 job {"task": "PickXtimes", "dataset": "test", "episodes": null, "max_steps": 1300, "label": "robomme_r2_ar_e20_PickXtimes"}; export /workspace/FastWAM-memory2/outputs/fullft/exports/robomme_r2_ar_e20/export_e20.pt
+[robomme-policy] 2026-12-06 17:01:38 PickXtimes episode 20: fail after 323 steps (10.6 s)
+[robomme-policy] 2026-12-06 17:01:47 PickXtimes episode 21: success after 279 steps (9.1 s)
+[robomme-policy] text for 'pick up the blue cube and place it on the target, repeating this action three times, then press the button to stop': cache PickXtimes_episode_0000001
+[robomme-policy] 2026-12-06 17:02:08 PickXtimes episode 22: fail after 610 steps (20.2 s)
+[robomme-policy] 2026-12-06 17:02:12 PickXtimes episode 23: fail after 114 steps (4.0 s)
+[robomme-policy] 2026-12-06 17:02:27 PickXtimes episode 24: fail after 454 steps (14.5 s)
+[robomme-policy] SUMMARY {"task": "PickXtimes", "dataset": "test", "episodes": 25, "success": 3, "errors": 0, "status": {"fail": 22, "success": 3}, "max_steps": 1300, "label": "robomme_r2_ar_e20_PickXtimes"}
+[robomme-policy] 2026-12-06 17:02:36 close
+[robomme-eval] 2026-12-07 01:02:37 SUMMARY {"task":"PickXtimes","dataset":"test","episodes":25,"success":3,"errors":0,"status":{"fail":22,"success":3},"max_steps":1300,"label":"robomme_r2_ar_e20_PickXtimes"}

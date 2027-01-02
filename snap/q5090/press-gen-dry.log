@@ -1,0 +1,13 @@
+[pgen] 2026-12-01 14:42:47 checkout d3abc9f Press-gen stopped at check 2 (19:48; 368 / 368 demos; GPU 1
+[pgen] 2026-12-01 14:42:47 press_fast's writer: {"delta": 0.012, "min_path": 0.015, "why": "recall 0.899 -> 0.960; first-decision share (lag 0) 0.03 -> 0.08"}
+xargs: echo: terminated by signal 13
+[pgen] 1_pairs: {"train_scenes": 360, "pairs_present": 45, "min_per_pair": 8, "max_per_pair": 8, "missing_pairs": [], "probe_scenes": 8, "probe_n1": [1, 2, 3, 4, 5, 6, 7, 8], "pass": true}
+[pgen] 2_presses: {"demos": 368, "mismatches": 0, "first": [], "check_button": "cards", "described_check_presses_by_the_writer": {"generated": {"0": 368}, "official": {"0": 50}}, "described_terminal_press_at_check_button": {"generated": {"1 of 1": 368}, "official": {"1 of 1": 50}}, "pass": true}
+[pgen] 3_frames_by_sum: {"sums": {"6": {"official_n": 7, "official_median": 431.0, "generated_n": 40, "generated_median": 429.0, "pass": true}, "7": {"official_n": 10, "official_median": 480.0, "generated_n": 48, "generated_median": 477.5, "pass": true}, "8": {"official_n": 11, "official_median": 528.0, "generated_n": 56, "generated_median": 526.0, "pass": true}, "9": {"official_n": 8, "official_median": 577.0, "generate
+[pgen] 4_expert_success: {"official": 1.0, "generated": 1.0, "generated_kept": 360, "generated_failed": 0, "pass": true}
+[pgen] 5_head_brightness: {"pass": true, "skipped": "tests"}
+[pgen] 6_render_gate: {"file": "/workspace/FastWAM-memory2/outputs/fullft/gen_press/GEN_CHECK_RENDER.json", "pass": true}
+PRESS GEN CHECK PASS
+[W1201 14:42:49.858498178 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[pgen] 2026-12-01 14:42:50 dry check (cards) written; nothing cached or uploaded
+[pgen] 2026-12-01 14:42:50 finished, exit code 0; log /workspace/FastWAM-memory2/outputs/fullft/PRESS_GEN_5090_20261201_1442.txt

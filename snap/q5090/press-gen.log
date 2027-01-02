@@ -1,0 +1,25 @@
+[pgen] 2026-12-01 08:31:03 checkout 4827032 A40: plan v23 diagnostics 16 / 17 / 18(a) (55 tasks ; GPU 1
+[pgen] 2026-12-01 08:31:03 press_fast's writer: {"delta": 0.012, "min_path": 0.015, "why": "recall 0.899 -> 0.960; first-decision share (lag 0) 0.03 -> 0.08"}
+[pgen] check 28: {"readable_after_reset": "envs/press_button.py load_actors: card_id_1 = randint(1, 10), card_id_2 = randint(1, 11 - card_id_1) (code, 7d1cdfc)", "drawable_pairs": 45, "demos": 50, "train_demos": 45, "train_demos_with_counts": 45, "K_train_pairs": 25, "pairs_all_demos": 28}
+xargs: echo: terminated by signal 13
+[pgen] 2026-12-01 08:33:06 render seeds 0 1 2 : gen exit 0
+[gencheck] episode 0: PASS; cam 0 mean 0.168 >8 0.0; cam 1 mean 0.167 >8 0.0; cam 2 mean 0.137 >8 0.0 (away 0.258, 0.167, 0.137); frames [574, 573]; instruction same True
+[gencheck] episode 1: PASS; cam 0 mean 0.163 >8 0.0; cam 1 mean 0.171 >8 1e-05; cam 2 mean 0.159 >8 3e-05 (away 0.255, 0.17, 0.157); frames [523, 526]; instruction same True
+[gencheck] episode 2: PASS; cam 0 mean 0.16 >8 0.0; cam 1 mean 0.149 >8 0.0; cam 2 mean 0.144 >8 0.0 (away 0.261, 0.149, 0.144); frames [622, 625]; instruction same True
+GEN CHECK (background) PASS
+[W1201 08:33:08.011373664 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[pgen] 2026-12-01 08:33:08 card 8's render gate (background): exit 0
+[pgen] 2026-12-01 08:33:08 training scenes: quota 8 per pair from seed 31000000 (at most 6000 seeds)
+[pgen] 2026-12-01 11:43:23 training gen exit 0
+[pgen] 2026-12-01 11:43:23 probe scenes: one per N1 in 1-8 from seed 31900000
+[pgen] 2026-12-01 11:48:11 probe gen exit 0
+[pgen] 1_pairs: {"train_scenes": 360, "pairs_present": 45, "min_per_pair": 8, "max_per_pair": 8, "missing_pairs": [], "probe_scenes": 8, "probe_n1": [1, 2, 3, 4, 5, 6, 7, 8], "pass": true}
+[pgen] 2_presses: {"demos": 368, "mismatches": 368, "first": [{"seed": 31000000, "card": [5, 3], "presses_left_middle_check": [5, 3, 0], "problems": []}, {"seed": 31000001, "card": [4, 2], "presses_left_middle_check": [4, 2, 0], "problems": []}, {"seed": 31000002, "card": [7, 1], "presses_left_middle_check": [7, 1, 0], "problems": []}, {"seed": 31000003, "card": [7, 3], "presses_left_middle_check": [7, 3, 0], "prob
+[pgen] 3_frames_by_sum: {"sums": {"6": {"official_n": 7, "official_median": 431.0, "generated_n": 40, "generated_median": 429.0, "pass": true}, "7": {"official_n": 10, "official_median": 480.0, "generated_n": 48, "generated_median": 477.5, "pass": true}, "8": {"official_n": 11, "official_median": 528.0, "generated_n": 56, "generated_median": 526.0, "pass": true}, "9": {"official_n": 8, "official_median": 577.0, "generate
+[pgen] 4_expert_success: {"official": 1.0, "generated": 1.0, "generated_kept": 360, "generated_failed": 0, "pass": true}
+[pgen] 5_head_brightness: {"official_min": 225.7, "official_max": 226.89, "generated_median": 226.44, "pass": true}
+[pgen] 6_render_gate: {"file": "/workspace/FastWAM-memory2/outputs/fullft/gen_press/GEN_CHECK_RENDER.json", "pass": true}
+PRESS GEN CHECK FAIL
+[W1201 11:48:24.406285797 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[pgen] 2026-12-01 11:48:24 PRESS GEN CHECK FAIL: nothing cached or uploaded (report)
+[pgen] 2026-12-01 11:48:24 finished, exit code 1; log /workspace/FastWAM-memory2/outputs/fullft/PRESS_GEN_5090_20261201_0831.txt
